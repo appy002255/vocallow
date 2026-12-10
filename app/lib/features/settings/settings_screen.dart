@@ -1,0 +1,1317 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:csv/csv.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../data/models/vocab_models.dart';
+import '../../services/pwa_install_service.dart';
+import '../../state/app_providers.dart';
+import '../../theme/marshmallow_theme.dart';
+import '../../widgets/pwa_install_banner.dart';
+import '../../widgets/squishy_tap.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  Future<void> _launchImportWizard(BuildContext context, WidgetRef ref) async {
+    final theme = context.marshmallow;
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const <String>['csv', 'json'],
+      withData: true,
+    );
+    if (result == null || result.files.isEmpty || !context.mounted) return;
+
+    final picked = result.files.first;
+    String rawText;
+    if (picked.bytes != null) {
+      rawText = utf8.decode(picked.bytes!, allowMalformed: true);
+    } else if (picked.path != null) {
+      rawText = await File(picked.path!).readAsString();
+    } else {
+      return;
+    }
+
+    final parsed = _parseImportedFile(picked.name, rawText);
+    if (!context.mounted) return;
+
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (sheetCtx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: theme.borderStrong,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      LucideIcons.fileSpreadsheet,
+                      size: 20,
+                      color: theme.brandSoftText,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        '無損匯入預覽：${picked.name}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: theme.known.bg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      Icon(
+                        LucideIcons.shieldCheck,
+                        size: 18,
+                        color: theme.known.text,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          '偵測到 ${parsed.length} 筆有效詞條。只更新字庫內容，完整保留「已學過」、「重點」與 FSRS 複習進度。',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: theme.known.text,
+                            height: 1.45,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                ...parsed.take(4).map(
+                      (w) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          children: <Widget>[
+                            Text(
+                              w.rawHeadword,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: theme.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${w.pos}  ${w.zhMeaning}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: theme.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: theme.brandPrimary,
+                      foregroundColor: theme.brandOnPrimary,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                    ),
+                    onPressed: parsed.isEmpty
+                        ? null
+                        : () {
+                            final count = ref
+                                .read(vocabStoreProvider.notifier)
+                                .upsertImportedWords(parsed);
+                            Navigator.of(sheetCtx).pop();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('已無損合併 $count 筆單字，原有進度完整保留'),
+                              ),
+                            );
+                          },
+                    child: const Text(
+                      '確認無損合併匯入',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  /// Generates a stable natural key aligned 1:1 with `tools/vocab_etl/parse_ceec_pdf.py`
+  /// (`make_word_key`), preserving user progress across CSV/JSON re-imports.
+  String _makeWordKey({
+    required String word,
+    required String pos,
+    String? appendixCategory,
+    String? explicitKey,
+  }) {
+    if (explicitKey != null && explicitKey.trim().isNotEmpty) {
+      return explicitKey.trim();
+    }
+
+    const diacritics = <String, String>{
+      'á': 'a',
+      'à': 'a',
+      'â': 'a',
+      'ä': 'a',
+      'é': 'e',
+      'è': 'e',
+      'ê': 'e',
+      'ë': 'e',
+      'í': 'i',
+      'ì': 'i',
+      'î': 'i',
+      'ï': 'i',
+      'ó': 'o',
+      'ò': 'o',
+      'ô': 'o',
+      'ö': 'o',
+      'ú': 'u',
+      'ù': 'u',
+      'û': 'u',
+      'ü': 'u',
+      'ñ': 'n',
+      'ç': 'c',
+      '\u2019': "'",
+    };
+
+    final buf = StringBuffer();
+    for (final rune in word.trim().toLowerCase().runes) {
+      final ch = String.fromCharCode(rune);
+      buf.write(diacritics[ch] ?? ch);
+    }
+    final slug = buf
+        .toString()
+        .replaceAll(RegExp(r"[^a-z0-9\-']+"), '_')
+        .replaceAll(RegExp(r'^_+|_+$'), '');
+
+    final appCat = appendixCategory?.trim();
+    if (appCat != null && appCat.isNotEmpty) {
+      return 'appendix:$appCat::$slug';
+    }
+
+    final seen = <String>{};
+    final posTokens = <String>[];
+    for (final match in RegExp(r'[a-z]+').allMatches(pos.toLowerCase())) {
+      final tok = match.group(0)!;
+      if (seen.add(tok)) {
+        posTokens.add(tok);
+      }
+    }
+    final posGroup = posTokens.isEmpty ? 'all' : posTokens.join('_');
+    return '$slug::$posGroup';
+  }
+
+  List<VocabWord> _parseImportedFile(String fileName, String rawText) {
+    final cleaned = rawText.replaceFirst('\uFEFF', '').trim();
+    if (cleaned.isEmpty) return const <VocabWord>[];
+
+    if (fileName.toLowerCase().endsWith('.json')) {
+      try {
+        final decoded = jsonDecode(cleaned);
+        final rawList = decoded is Map<String, dynamic>
+            ? (decoded['words'] as List<dynamic>? ?? const <dynamic>[])
+            : (decoded is List<dynamic> ? decoded : const <dynamic>[]);
+        final out = <VocabWord>[];
+        for (final item in rawList) {
+          if (item is! Map<String, dynamic>) continue;
+          final word = (item['word'] as String? ?? '').trim();
+          final pos = (item['pos'] as String? ?? 'n.').trim();
+          final meaning = (item['zh_meaning'] as String? ?? '').trim();
+          if (word.isEmpty || meaning.isEmpty) continue;
+          final level = (item['gsat_level'] as num?)?.toInt() ?? 0;
+          final appCatRaw = item['appendix_category'] as String?;
+          final key = _makeWordKey(
+            word: word,
+            pos: pos,
+            appendixCategory: appCatRaw,
+            explicitKey: item['word_key'] as String?,
+          );
+          out.add(
+            VocabWord(
+              wordKey: key,
+              rawHeadword: (item['raw_headword'] as String? ?? word).trim(),
+              word: word,
+              pos: pos,
+              zhMeaning: meaning,
+              gsatLevel: level.clamp(0, 6),
+              appendixCategory: AppendixCategory.fromDb(appCatRaw),
+              ipa: item['ipa'] as String?,
+              kkPhonetic: item['kk_phonetic'] as String?,
+              ttsText: item['tts_text'] as String?,
+              exampleEn: item['example_en'] as String?,
+              exampleZh: item['example_zh'] as String?,
+              rootBreakdown: item['root_breakdown'] as String?,
+              notes: item['notes'] as String?,
+            ),
+          );
+        }
+        return out;
+      } catch (_) {
+        return const <VocabWord>[];
+      }
+    }
+
+    // CSV parsing with column alias support
+    try {
+      final rows = const CsvToListConverter(eol: '\n').convert(cleaned);
+      if (rows.length < 2) return const <VocabWord>[];
+      final headers = rows.first
+          .map((e) => e.toString().trim().toLowerCase())
+          .toList();
+
+      int colIndex(List<String> aliases) {
+        for (final alias in aliases) {
+          final idx = headers.indexOf(alias.toLowerCase());
+          if (idx >= 0) return idx;
+        }
+        return -1;
+      }
+
+      final keyIdx = colIndex(const <String>['word_key']);
+      final wordIdx = colIndex(const <String>['word', '單字', '英文', 'term']);
+      final rawIdx = colIndex(const <String>['raw_headword']);
+      final posIdx = colIndex(const <String>['pos', '詞性', 'part_of_speech']);
+      final meaningIdx =
+          colIndex(const <String>['zh_meaning', '中文', '解釋', '釋義', 'meaning']);
+      final levelIdx =
+          colIndex(const <String>['gsat_level', '級數', '級別', 'level']);
+      final appCatIdx = colIndex(const <String>['appendix_category', '附錄分類']);
+      final exEnIdx = colIndex(const <String>['example_en', '例句', 'sentence']);
+      final exZhIdx =
+          colIndex(const <String>['example_zh', '例句翻譯', 'sentence_zh']);
+
+      if (wordIdx < 0 || meaningIdx < 0) return const <VocabWord>[];
+
+      final out = <VocabWord>[];
+      for (int i = 1; i < rows.length; i++) {
+        final row = rows[i];
+        String cell(int idx) =>
+            (idx >= 0 && idx < row.length) ? row[idx].toString().trim() : '';
+
+        final word = cell(wordIdx);
+        final meaning = cell(meaningIdx);
+        if (word.isEmpty || meaning.isEmpty) continue;
+        final pos = posIdx >= 0 && cell(posIdx).isNotEmpty ? cell(posIdx) : 'n.';
+        final level = int.tryParse(
+              cell(levelIdx).replaceAll(RegExp(r'[^0-9]'), ''),
+            ) ??
+            0;
+        final appCatRaw = appCatIdx >= 0 && cell(appCatIdx).isNotEmpty
+            ? cell(appCatIdx)
+            : null;
+        final key = _makeWordKey(
+          word: word,
+          pos: pos,
+          appendixCategory: appCatRaw,
+          explicitKey: keyIdx >= 0 ? cell(keyIdx) : null,
+        );
+        out.add(
+          VocabWord(
+            wordKey: key,
+            rawHeadword:
+                rawIdx >= 0 && cell(rawIdx).isNotEmpty ? cell(rawIdx) : word,
+            word: word,
+            pos: pos,
+            zhMeaning: meaning,
+            gsatLevel: level.clamp(0, 6),
+            appendixCategory: AppendixCategory.fromDb(appCatRaw),
+            exampleEn: exEnIdx >= 0 && cell(exEnIdx).isNotEmpty
+                ? cell(exEnIdx)
+                : null,
+            exampleZh: exZhIdx >= 0 && cell(exZhIdx).isNotEmpty
+                ? cell(exZhIdx)
+                : null,
+          ),
+        );
+      }
+      return out;
+    } catch (_) {
+      return const <VocabWord>[];
+    }
+  }
+
+  Future<void> _exportProgressBackup(BuildContext context, WidgetRef ref) async {
+    try {
+      final store = ref.read(vocabStoreProvider);
+      final payload = <String, dynamic>{
+        'app': 'GXTRO Vocallow',
+        'bundle_id': 'com.gxtro.vocallow',
+        'exported_at': DateTime.now().toUtc().toIso8601String(),
+        'progress': store.progressByKey.values
+            .map((p) => p.toSnapshotJson())
+            .toList(),
+      };
+      final dir = await getTemporaryDirectory();
+      final dateStamp = DateTime.now().toIso8601String().substring(0, 10).replaceAll('-', '');
+      final file = File(p.join(dir.path, 'vocallow_progress_backup_$dateStamp.json'));
+      await file.writeAsString(const JsonEncoder.withIndent('  ').convert(payload));
+
+      await Share.shareXFiles(
+        <XFile>[XFile(file.path)],
+        subject: 'GXTRO Vocallow 學習進度備份',
+      );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('目前無法開啟系統分享，請稍後再試')),
+        );
+      }
+    }
+  }
+
+  void _showAboutAttributionSheet(BuildContext context) {
+    final theme = context.marshmallow;
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (sheetCtx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: theme.borderStrong,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  '關於 GXTRO Vocallow',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: theme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Package ID: com.gxtro.vocallow  |  v1.0.0（個人／非營利免費版）',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: theme.textTertiary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: theme.bgSurfaceSecondary,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+                    border: Border.all(color: theme.borderSubtle),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '大考中心詞彙表著作權與出處聲明',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '本軟體內建之高中英文詞彙分級表與附錄分類，資料來源為「財團法人大學入學考試中心基金會」公告之《高中英文參考詞彙表（111 學年度起適用）》。本應用程式為個人非營利教育學習用途，僅供免費自主複習使用，嚴禁作為任何營利或商業用途。',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: theme.textSecondary,
+                          height: 1.55,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '開源套件與資料致謝：Flutter (BSD-3-Clause)、Drift (MIT)、dart-fsrs (MIT)、flutter_card_swiper (MIT)、lucide_icons_flutter (ISC)、ipa-dict / CMUdict / ECDICT / OpenCC。',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: theme.textTertiary,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: theme.textPrimary,
+                      side: BorderSide(color: theme.borderStrong),
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(sheetCtx).pop();
+                      showLicensePage(
+                        context: context,
+                        applicationName: 'GXTRO Vocallow',
+                        applicationVersion: '1.0.0',
+                      );
+                    },
+                    icon: const Icon(LucideIcons.scale, size: 16),
+                    label: const Text('檢視完整開源授權清單'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.marshmallow;
+    final store = ref.watch(vocabStoreProvider);
+    final settings = ref.watch(appSettingsProvider);
+    final settingsNotifier = ref.read(appSettingsProvider.notifier);
+
+    final maxWeekly = store.weeklyReviewCounts.fold<int>(
+      10,
+      (prev, curr) => math.max(prev, curr),
+    );
+    const weekdayLabels = <String>['一', '二', '三', '四', '五', '六', '日'];
+
+    return Scaffold(
+      backgroundColor: theme.bgCanvas,
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 120),
+          children: <Widget>[
+            Text(
+              '進度與設定',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                color: theme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // 3-Column Stats Summary Card (1:1 iOS Prototype)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              decoration: BoxDecoration(
+                color: theme.bgSurface,
+                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                border: Border.all(
+                  color: theme.isDark
+                      ? theme.rimHighlightColor
+                      : theme.borderSubtle,
+                ),
+                boxShadow: theme.cardShadow,
+              ),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _StatColumn(
+                      label: '已學會',
+                      value: '${store.totalLearnedCount} 字',
+                      valueColor: theme.known.text,
+                    ),
+                  ),
+                  Container(width: 1, height: 40, color: theme.borderSubtle),
+                  Expanded(
+                    child: _StatColumn(
+                      label: '重點收藏',
+                      value: '${store.totalStarredCount} 字',
+                      valueColor: theme.star.text,
+                    ),
+                  ),
+                  Container(width: 1, height: 40, color: theme.borderSubtle),
+                  Expanded(
+                    child: _StatColumn(
+                      label: '連續天數',
+                      value: '${store.streakDays} 天',
+                      valueColor: theme.textPrimary,
+                      inlineIcon: LucideIcons.flame,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            // 7-Day Review Bar Chart (Plump Marshmallow Capsules)
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: theme.bgSurface,
+                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                border: Border.all(
+                  color: theme.isDark
+                      ? theme.rimHighlightColor
+                      : theme.borderSubtle,
+                ),
+                boxShadow: theme.cardShadow,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    '本週複習節奏（近 7 日）',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 108,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: List<Widget>.generate(
+                        store.weeklyReviewCounts.length,
+                        (i) {
+                          final count = store.weeklyReviewCounts[i];
+                          final isToday =
+                              i == store.weeklyReviewCounts.length - 1;
+                          final barHeight =
+                              math.max(24.0, (count / maxWeekly) * 78.0);
+                          return Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: <Widget>[
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeOutCubic,
+                                  width: 24,
+                                  height: barHeight,
+                                  decoration: BoxDecoration(
+                                    color: isToday
+                                        ? theme.brandPrimary
+                                        : theme.known.surface,
+                                    borderRadius: BorderRadius.circular(
+                                      MarshmallowRadii.pill,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  weekdayLabels[i % weekdayLabels.length],
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: isToday
+                                        ? FontWeight.w800
+                                        : FontWeight.w600,
+                                    color: isToday
+                                        ? theme.textPrimary
+                                        : theme.textTertiary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 22),
+
+            Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: Text(
+                '學習與手勢設定',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: theme.textSecondary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: theme.bgSurface,
+                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                border: Border.all(
+                  color: theme.isDark
+                      ? theme.rimHighlightColor
+                      : theme.borderSubtle,
+                ),
+                boxShadow: theme.cardShadow,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  // Daily Goal Slider
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        '每日目標字數',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: theme.bgSurfaceSecondary,
+                          borderRadius:
+                              BorderRadius.circular(MarshmallowRadii.pill),
+                        ),
+                        child: Text(
+                          '${settings.dailyGoal} 字/日',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Slider(
+                    value: settings.dailyGoal.toDouble().clamp(10, 60),
+                    min: 10,
+                    max: 60,
+                    divisions: 10,
+                    onChanged: (v) => settingsNotifier.setDailyGoal(v.round()),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 12),
+
+                  // Swipe Direction Pill Toggle
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        '左右滑動方向',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      SquishyTap(
+                        onTap: settingsNotifier.toggleSwipeDirection,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.bgSurfaceSecondary,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.pill),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                settings.reverseSwipeDirection
+                                    ? '左:學會 / 右:不會'
+                                    : '左:不會 / 右:學會',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.textPrimary,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Icon(
+                                LucideIcons.arrowLeftRight,
+                                size: 13,
+                                color: theme.textSecondary,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 12),
+
+                  // Sliding IPA / KK Toggle
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        '音標顯示格式',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 112,
+                        child: MarshmallowSlidingSegmented<PhoneticNotation>(
+                          height: 32,
+                          padding: const EdgeInsets.all(3),
+                          fontSize: 12,
+                          selectedValue: settings.phoneticNotation,
+                          items: const <({
+                            PhoneticNotation value,
+                            String label,
+                            IconData? icon
+                          })>[
+                            (
+                              value: PhoneticNotation.ipa,
+                              label: 'IPA',
+                              icon: null
+                            ),
+                            (
+                              value: PhoneticNotation.kk,
+                              label: 'KK',
+                              icon: null
+                            ),
+                          ],
+                          onSelected: settingsNotifier.setPhoneticNotation,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 12),
+
+                  // Theme Pill Toggle (1:1 Prototype)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        '外觀主題',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      SquishyTap(
+                        onTap: () {
+                          final next = theme.isDark
+                              ? VocallowThemePreference.light
+                              : VocallowThemePreference.dark;
+                          settingsNotifier.setThemePreference(next);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.brandSoftBg,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.pill),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                theme.isDark
+                                    ? LucideIcons.moon
+                                    : LucideIcons.sun,
+                                size: 14,
+                                color: theme.brandSoftText,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                theme.isDark ? '烤棉花糖可可夜' : '棉花糖晨光',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.brandSoftText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // Auto-speak on flip (iOS CupertinoSwitch)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        '翻面自動唸讀發音',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.autoSpeakOnFlip,
+                        onChanged: settingsNotifier.setAutoSpeakOnFlip,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // Online Human Voice + Test Voice Button
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '優先線上真人美式發音',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      SquishyTap(
+                        pressedScale: 0.92,
+                        onTap: () => ref
+                            .read(pronunciationServiceProvider)
+                            .speakText('vocabulary'),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.brandSoftBg,
+                            borderRadius: BorderRadius.circular(
+                              MarshmallowRadii.pill,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                LucideIcons.volume2,
+                                size: 13,
+                                color: theme.brandSoftText,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                '試聽',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.brandSoftText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.preferOnlineHumanVoice,
+                        onChanged: settingsNotifier.setPreferOnlineHumanVoice,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // Daily Mix Levels Multi-Select
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '每日複習級數範圍',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: List<Widget>.generate(6, (idx) {
+                          final lvl = idx + 1;
+                          final selected =
+                              settings.dailyMixLevels.contains(lvl);
+                          final palette = theme.levelPalette(lvl);
+                          return SquishyTap(
+                            pressedScale: 0.92,
+                            onTap: () =>
+                                settingsNotifier.toggleDailyMixLevel(lvl),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? palette.bg
+                                    : theme.bgSurfaceSecondary,
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.pill,
+                                ),
+                                border: Border.all(
+                                  color: selected
+                                      ? palette.text.withValues(alpha: 0.45)
+                                      : theme.borderSubtle,
+                                ),
+                              ),
+                              child: Text(
+                                'Lv.$lvl',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: selected
+                                      ? palette.text
+                                      : theme.textTertiary,
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // English Definition First (iOS CupertinoSwitch)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '英英釋義優先模式',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.englishDefinitionFirst,
+                        onChanged: settingsNotifier.setEnglishDefinitionFirst,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // Smart Shuffle New Words (iOS CupertinoSwitch)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '新字隨機混排複習',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.shuffleNewWords,
+                        onChanged: settingsNotifier.setShuffleNewWords,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            Text(
+              '字庫管理與著作權聲明',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: theme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: theme.bgSurface,
+                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                border: Border.all(color: theme.borderSubtle),
+                boxShadow: theme.cardShadow,
+              ),
+              child: Column(
+                children: <Widget>[
+                  ValueListenableBuilder<PwaInstallStatus>(
+                    valueListenable: PwaInstallService.instance.status,
+                    builder: (context, pwaInfo, _) {
+                      if (!pwaInfo.shouldShowSettingsEntry) {
+                        return const SizedBox.shrink();
+                      }
+                      return Column(
+                        children: <Widget>[
+                          _SettingsTile(
+                            icon: LucideIcons.smartphone,
+                            title: '安裝到手機桌面',
+                            subtitle: '全螢幕離線開啟，像原生 App 一樣順手',
+                            onTap: () => PwaInstallBanner.showInstallGuideSheet(
+                              context,
+                              pwaInfo,
+                            ),
+                          ),
+                          Divider(color: theme.borderSubtle),
+                        ],
+                      );
+                    },
+                  ),
+                  _SettingsTile(
+                    icon: LucideIcons.upload,
+                    title: '匯入 / 更新單字庫 (CSV / JSON)',
+                    subtitle: '${store.vocabPackTitle}（目前 ${store.words.length} 筆）',
+                    onTap: () => _launchImportWizard(context, ref),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  _SettingsTile(
+                    icon: LucideIcons.download,
+                    title: '匯出學習紀錄備份 (JSON)',
+                    subtitle: '完整備份已學過、重點與 FSRS 排程狀態',
+                    onTap: () => _exportProgressBackup(context, ref),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  _SettingsTile(
+                    icon: LucideIcons.fileText,
+                    title: '關於 GXTRO Vocallow 與詞彙表著作權聲明',
+                    subtitle: '財團法人大學入學考試中心基金會 111 詞彙表（非營利使用）',
+                    onTap: () => _showAboutAttributionSheet(context),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StatColumn extends StatelessWidget {
+  const _StatColumn({
+    required this.label,
+    required this.value,
+    required this.valueColor,
+    this.inlineIcon,
+  });
+
+  final String label;
+  final String value;
+  final Color valueColor;
+  final IconData? inlineIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    return Column(
+      children: <Widget>[
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: theme.textTertiary,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            if (inlineIcon != null) ...<Widget>[
+              Icon(inlineIcon, size: 17, color: valueColor),
+              const SizedBox(width: 4),
+            ],
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: valueColor,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _SettingsTile extends StatelessWidget {
+  const _SettingsTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    return SquishyTap(
+      onTap: onTap,
+      pressedScale: 0.97,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: theme.bgSurfaceSecondary,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 18, color: theme.brandSoftText),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: theme.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              LucideIcons.chevronRight,
+              size: 17,
+              color: theme.textTertiary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

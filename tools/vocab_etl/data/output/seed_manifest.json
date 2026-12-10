@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "pack_id": "ceec-gsat-111-core",
+  "version": "1.0.0",
+  "source_attribution": "詞彙表來源：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111學年度起適用）》（僅供非營利目的使用，轉載請註明出處）",
+  "sqlite_file": "gsat_vocab_seed.sqlite",
+  "sha256": "c3210d89ab11030b5731bf2cc37c478da6868c4d40aec267f75aafaa0bdb9af7",
+  "size_bytes": 3403776,
+  "stats": {
+    "total_words": 6166,
+    "core_words": 6012,
+    "appendix_words": 154,
+    "by_level": {
+      "1": 1002,
+      "2": 1002,
+      "3": 1002,
+      "4": 1002,
+      "5": 1002,
+      "6": 1002
+    },
+    "by_appendix": {
+      "numbers": 76,
+      "weekdays": 7,
+      "months": 12,
+      "seasons": 4,
+      "countries_regions": 27,
+      "continents": 7,
+      "oceans": 4,
+      "religions": 8,
+      "pos_terms": 9
+    },
+    "morphemes": 19
+  }
+}

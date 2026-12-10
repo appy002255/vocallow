@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GXTRO Vocallow — 學測英文 6,166 詞彙與歷屆真題</title>
+  <meta name="description" content="GXTRO Vocallow：收錄大考中心 111 詞彙表 6,166 詞條與 114–115 學測歷屆真題互動試答，支援 FSRS 記憶曲線與手機桌面離線安裝。" />
+  <meta name="theme-color" content="#FCF9F5" />
+  <link rel="icon" type="image/png" href="/app/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/app/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FCF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F5EFE8;
+      --border: #EAE1D8;
+      --text-1: #2D2624;
+      --text-2: #665B56;
+      --text-3: #756862;
+      --brand: #6E58B8;
+      --brand-on: #FFFFFF;
+      --brand-soft: #F2EEFE;
+      --brand-soft-text: #563D9E;
+      --known-bg: #E3F7EE;
+      --known-accent: #4EB88E;
+      --known-text: #1B6B4D;
+      --unknown-bg: #FDEBF0;
+      --unknown-accent: #F07590;
+      --unknown-text: #A82848;
+      --shadow-card: 0 12px 30px -6px rgba(92, 68, 56, 0.11), 0 3px 8px rgba(92, 68, 56, 0.05);
+      --shadow-cta: 0 10px 24px -4px rgba(110, 88, 184, 0.30);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-squishy: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html.dark {
+      --bg-canvas: #1A1514;
+      --bg-surface: #26201E;
+      --bg-surface-2: #322A27;
+      --border: #473D39;
+      --text-1: #F7EFEA;
+      --text-2: #C9BCB5;
+      --text-3: #A3948D;
+      --brand: #C3B2F7;
+      --brand-on: #1A1514;
+      --brand-soft: #2D2640;
+      --brand-soft-text: #DFD5FC;
+      --known-bg: #1E332B;
+      --known-accent: #7CD9B4;
+      --known-text: #AEEBD1;
+      --unknown-bg: #3A2229;
+      --unknown-accent: #F794AA;
+      --unknown-text: #FFC2D0;
+      --shadow-card: 0 14px 36px rgba(8, 5, 4, 0.48);
+      --shadow-cta: 0 12px 26px -4px rgba(195, 178, 247, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-block-start: 72px;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-1);
+      font-family: 'Nunito', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 240ms var(--ease-out-expo), color 240ms var(--ease-out-expo);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    .squishy {
+      transition: transform 160ms var(--ease-squishy), opacity 160ms ease, background-color 200ms ease, color 200ms ease;
+      cursor: pointer;
+    }
+    .squishy:active { transform: scale(0.95); }
+
+    @media (hover: hover) {
+      .squishy:hover { opacity: 0.92; }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+    }
+
+    /* Sticky Minimal Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px clamp(20px, 4vw, 48px);
+      background-color: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-1);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(110, 88, 184, 0.22);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: var(--brand);
+      color: var(--brand-on);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: var(--shadow-cta);
+    }
+
+    /* Hero: Asymmetric Exam Spotlight (Direction C) */
+    .hero {
+      min-height: min(74vh, 660px);
+      padding: clamp(44px, 7vh, 84px) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .hero-copy h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-copy p {
+      margin: 0 0 30px;
+      max-width: 480px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 9999px;
+      background: var(--brand);
+      color: var(--brand-on);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow-cta);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-3);
+    }
+
+    /* Interactive Exam Quiz Card (Concentric Radii: outer 28 = inner 16 + padding 12/24) */
+    .exam-card {
+      background: var(--bg-surface);
+      border: 1px solid transparent;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 260ms var(--ease-out-expo), opacity 200ms ease;
+    }
+    .exam-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .exam-badge {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--brand-soft);
+      color: var(--brand-soft-text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .exam-switch {
+      border: none;
+      background: var(--bg-surface-2);
+      color: var(--text-2);
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .exam-stem {
+      margin: 0 0 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-surface-2);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text-1);
+    }
+    .exam-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .exam-opt {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-1);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .exam-opt.correct {
+      background: var(--known-bg);
+      border-color: var(--known-accent);
+      color: var(--known-text);
+    }
+    .exam-opt.wrong {
+      background: var(--unknown-bg);
+      border-color: var(--unknown-accent);
+      color: var(--unknown-text);
+    }
+    .exam-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--known-bg);
+      color: var(--known-text);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+      display: none;
+    }
+    .exam-feedback.show {
+      display: block;
+      animation: fadeSlideIn 220ms var(--ease-out-expo) both;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Quiet Feature Strip (Grouped by space, zero nested boxes) */
+    .pillars {
+      padding: clamp(48px, 6vh, 72px) 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 56px);
+    }
+    .pillar h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+
+    /* Clean Tabbed Install Strip (Zero Box-in-Box) */
+    .install-section {
+      padding: clamp(48px, 6vh, 72px) 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+    .install-head h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .install-head p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .seg-track {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 9999px;
+      background: var(--bg-surface-2);
+      min-width: 240px;
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      box-shadow: 0 3px 10px rgba(92, 68, 56, 0.10);
+      transition: transform 260ms var(--ease-out-expo);
+    }
+    .seg-track[data-os="android"] .seg-thumb {
+      transform: translateX(100%);
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: color 220ms var(--ease-out-expo), transform 160ms var(--ease-squishy);
+    }
+    .seg-btn[aria-selected="true"] {
+      color: var(--text-1);
+    }
+
+    .install-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .install-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+    .step-dot {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: var(--brand-soft);
+      color: var(--brand-soft-text);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .install-steps strong { color: var(--text-1); }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text-3);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--brand-soft-text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Accessible Modal (Esc, focus-return, scroll-lock) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 21, 20, 0.48);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out-expo), visibility 200ms;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transform: scale(0.96);
+      transition: transform 220ms var(--ease-out-expo);
+    }
+    .modal-backdrop.open .modal-card { transform: scale(1); }
+    .modal-card h3 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+    .modal-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--text-2); }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 36px 0 36px;
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .install-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+    @media (max-width: 520px) {
+      .hide-sm { display: none; }
+      .exam-options { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+      }
+      .squishy:active { transform: none; }
+      .seg-thumb, .modal-card { transition: none; }
+      .exam-feedback.show { animation: fadeOnly 150ms ease both; }
+      @keyframes fadeOnly {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/app/icons/Icon-192.png" alt="GXTRO Vocallow" />
+        <span>GXTRO Vocallow</span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="pill-ghost squishy" type="button" aria-label="切換淺色或深色主題">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="hide-sm" id="themeLabel">深色</span>
+        </button>
+        <a class="pill-cta squishy" href="/app/">開啟 App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero: Asymmetric Exam Spotlight -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>背完單字，<br />直接寫學測真題。</h1>
+        <p>
+          收錄大考中心 111 詞彙表 6,166 個字與 106–115 學測 10 年歷屆試題。不用註冊、零廣告，放進手機桌面就能全螢幕離線複習。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary squishy" href="/app/">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>立即進入網頁版</span>
+          </a>
+          <button id="apkDownloadBtn" class="btn-secondary squishy" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>下載 Android APK</span>
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span>6,166 詞條離線字庫</span>
+          <span>106–115 十年學測真題試答</span>
+          <span>iPhone / Android 免商店安裝</span>
+        </div>
+      </div>
+
+      <!-- Interactive Past Exam Card -->
+      <div class="exam-card" aria-label="學測真題互動試答示範">
+        <div class="exam-top">
+          <span id="examBadge" class="exam-badge">115 學測英文 · 第 2 題</span>
+          <button id="switchExamBtn" class="exam-switch squishy" type="button">換下一題</button>
+        </div>
+        <p id="examStem" class="exam-stem"></p>
+        <div id="examOptions" class="exam-options"></div>
+        <div id="examFeedback" class="exam-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3 Quiet Editorial Pillars (Space instead of boxes) -->
+    <section class="pillars" aria-label="核心學習設計">
+      <div class="pillar">
+        <h2>防假性學會重抽</h2>
+        <p>左滑不會的單字會在 3 張後重新出現，即使第二次答對也先保留在隔日複習清單，搭配 FSRS 記憶曲線穩固長期記憶。</p>
+      </div>
+      <div class="pillar">
+        <h2>英英釋義＋字首字根</h2>
+        <p>卡片背面可一鍵切換繁中與 CEFR B1 英英釋義；點擊彩色字首、字根積木（如 spect、port）直接串讀同家族高頻字。</p>
+      </div>
+      <div class="pillar">
+        <h2>大考中心 Lv.1–6 與 9 附錄</h2>
+        <p>完整保留大考中心詞形標記、KK／IPA 雙音標與 6,010 筆學測情境例句，支援無重音搜尋與一鍵 JSON 進度備份。</p>
+      </div>
+    </section>
+
+    <!-- Tabbed Install Guide -->
+    <section id="install" class="install-section" aria-label="手機安裝方式">
+      <div class="install-head">
+        <h2>30 秒放進手機桌面</h2>
+        <p>免透過 App Store 或 Google Play，從網站直接安裝成全螢幕離線 App。</p>
+        <div class="seg-track" id="osTrack" data-os="ios" role="tablist" aria-label="選擇手機系統">
+          <div class="seg-thumb" aria-hidden="true"></div>
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-os="ios">iPhone</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-os="android">Android</button>
+        </div>
+      </div>
+
+      <ol id="installSteps" class="install-steps"></ol>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="/app/">開啟 GXTRO Vocallow</a>
+        <a href="/privacy.html">隱私權政策與著作權聲明</a>
+      </div>
+      <div>
+        《高中英文參考詞彙表（111 學年度起適用）》與 106–115 學測英文試題之著作權屬財團法人大學入學考試中心基金會所有；本站與應用程式僅供非營利個人學習使用，非大考中心官方出品。
+      </div>
+    </footer>
+  </main>
+
+  <!-- Accessible APK Modal -->
+  <div id="apkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
+    <div class="modal-card">
+      <h3 id="apkModalTitle">Android 原生 APK 下載</h3>
+      <p>
+        Android 安裝檔尚未綁定外部下載網址（將 <code>GXTRO-Vocallow-release.apk</code> 上傳至 GitHub Releases 後填入 <code>APK_DOWNLOAD_URL</code> 即可啟用直接下載）。
+      </p>
+      <p>現在也可以先點下方按鈕進入網頁版，在 Chrome 中直接選擇「安裝應用程式」離線使用。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button id="closeApkModal" class="pill-ghost squishy" type="button">關閉</button>
+        <a class="pill-cta squishy" href="/app/">前往網頁版</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APK_DOWNLOAD_URL = '';
+
+    // 1. Theme toggle
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const label = document.getElementById('themeLabel');
+      const saved = localStorage.getItem('vocallow_site_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.classList.add('dark');
+        label.textContent = '淺色';
+      }
+      btn.addEventListener('click', function () {
+        const isDark = root.classList.toggle('dark');
+        localStorage.setItem('vocallow_site_theme', isDark ? 'dark' : 'light');
+        label.textContent = isDark ? '淺色' : '深色';
+      });
+    })();
+
+    // 2. Interactive GSAT Exam Demo Card
+    (function () {
+      const QUESTIONS = [
+        {
+          badge: '115 學測英文 · 第 2 題',
+          stem: 'Because of the long weekend, we called several hotels and finally found one that still had a ______ for three nights.',
+          answer: 'A',
+          options: [
+            { label: 'A', text: 'vacancy (n. 空房)' },
+            { label: 'B', text: 'capacity (n. 容量)' },
+            { label: 'C', text: 'currency (n. 貨幣)' },
+            { label: 'D', text: 'privacy (n. 隱私)' }
+          ],
+          explain: '答對了！vacancy 意為「空房、空缺」（Lv.5），正是飯店訂房情境的學測高頻關鍵字。'
+        },
+        {
+          badge: '114 學測英文 · 示範題',
+          stem: 'The coach showed great ______ for the young players, cheering loudly even when the team fell behind.',
+          answer: 'C',
+          options: [
+            { label: 'A', text: 'obstacle (n. 障礙)' },
+            { label: 'B', text: 'hesitation (n. 猶豫)' },
+            { label: 'C', text: 'passion (n. 熱情)' },
+            { label: 'D', text: 'complaint (n. 抱怨)' }
+          ],
+          explain: '答對了！passion 意為「熱情、熱愛」（Lv.4），搭配動詞 show 符合後半句歡呼鼓舞的語氣。'
+        }
+      ];
+
+      let qIdx = 0;
+      let picked = null;
+      const badgeEl = document.getElementById('examBadge');
+      const stemEl = document.getElementById('examStem');
+      const optsEl = document.getElementById('examOptions');
+      const fbEl = document.getElementById('examFeedback');
+
+      function renderQuestion() {
+        const q = QUESTIONS[qIdx];
+        badgeEl.textContent = q.badge;
+        stemEl.textContent = q.stem;
+        fbEl.className = 'exam-feedback';
+        fbEl.textContent = '';
+
+        optsEl.innerHTML = q.options.map(opt => {
+          let cls = 'exam-opt squishy';
+          let mark = '';
+          if (picked !== null) {
+            if (opt.label === q.answer) {
+              cls += ' correct';
+              mark = '✓';
+            } else if (opt.label === picked) {
+              cls += ' wrong';
+              mark = '×';
+            }
+          }
+          return `<button type="button" class="${cls}" data-label="${opt.label}"><span>(${opt.label}) ${opt.text}</span><span>${mark}</span></button>`;
+        }).join('');
+
+        optsEl.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', function () {
+            picked = this.dataset.label;
+            renderQuestion();
+            fbEl.textContent = picked === q.answer
+              ? q.explain
+              : `正確答案是 (${q.answer})。${q.explain}`;
+            fbEl.className = 'exam-feedback show';
+          });
+        });
+      }
+
+      document.getElementById('switchExamBtn').addEventListener('click', function () {
+        qIdx = (qIdx + 1) % QUESTIONS.length;
+        picked = null;
+        renderQuestion();
+      });
+
+      renderQuestion();
+    })();
+
+    // 3. Tabbed Install Guide
+    (function () {
+      const STEPS = {
+        ios: [
+          '<strong>用 Safari 打開網頁版</strong>：點擊上方「立即進入網頁版」。（若從 LINE / IG 點開，請先按右上角選單選擇「以 Safari 開啟」。）',
+          '<strong>點擊底部「分享」圖示</strong>：在 Safari 下方工具列正中央找到方框向上箭頭。',
+          '<strong>選擇「加入主畫面」</strong>：點右上角「新增」，桌面立即出現 GXTRO Vocallow 圖示，全螢幕離線使用。'
+        ],
+        android: [
+          '<strong>方式一（推薦 PWA）</strong>：用 Chrome 進入網頁版後，點擊首頁提示「立即安裝」或右上角選單「安裝應用程式」。',
+          '<strong>方式二（原生 APK）</strong>：點擊上方「下載 Android APK」，下載完成後點擊安裝即可享受原生 SQLite 與震動回饋。',
+          '<strong>學習進度本機保存</strong>：已學過、重點收藏與 FSRS 記憶排程皆保存在裝置上，也可隨時匯出 JSON 備份。'
+        ]
+      };
+
+      const track = document.getElementById('osTrack');
+      const list = document.getElementById('installSteps');
+      const btns = track.querySelectorAll('.seg-btn');
+
+      function renderSteps(os, animate) {
+        track.dataset.os = os;
+        btns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.os === os)));
+        list.innerHTML = STEPS[os].map((html, i) => `
+          <li>
+            <span class="step-dot">${i + 1}</span>
+            <span>${html}</span>
+          </li>
+        `).join('');
+        if (animate) {
+          list.style.animation = 'none';
+          void list.offsetWidth;
+          list.style.animation = 'fadeSlideIn 220ms var(--ease-out-expo) both';
+        }
+      }
+
+      btns.forEach(b => b.addEventListener('click', () => renderSteps(b.dataset.os, true)));
+      renderSteps('ios', false);
+    })();
+
+    // 4. Accessible Modal with focus return & Esc close
+    (function () {
+      const openBtn = document.getElementById('apkDownloadBtn');
+      const modal = document.getElementById('apkModal');
+      const closeBtn = document.getElementById('closeApkModal');
+      let lastTrigger = null;
+
+      function openModal() {
+        if (APK_DOWNLOAD_URL && APK_DOWNLOAD_URL.trim().length > 0) {
+          window.open(APK_DOWNLOAD_URL.trim(), '_blank', 'noopener');
+          return;
+        }
+        lastTrigger = document.activeElement;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

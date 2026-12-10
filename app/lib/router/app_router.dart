@@ -1,0 +1,269 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../data/models/vocab_models.dart';
+import '../features/home/home_screen.dart';
+import '../features/library/library_screen.dart';
+import '../features/morpheme/morpheme_detail_screen.dart';
+import '../features/quiz/random_quiz_screen.dart';
+import '../features/review/swipe_review_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/word/word_detail_screen.dart';
+import '../theme/marshmallow_theme.dart';
+import '../widgets/squishy_tap.dart';
+
+final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+final _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: '/home',
+    routes: <RouteBase>[
+      ShellRoute(
+        navigatorKey: _shellNavigatorKey,
+        builder: (context, state, child) {
+          return _VocallowShellScaffold(
+            location: state.uri.path,
+            child: child,
+          );
+        },
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/home',
+            pageBuilder: (context, state) => _softTabPage(
+              key: state.pageKey,
+              child: const HomeScreen(),
+            ),
+          ),
+          GoRoute(
+            path: '/library',
+            pageBuilder: (context, state) {
+              final tab = state.uri.queryParameters['tab'];
+              final level =
+                  int.tryParse(state.uri.queryParameters['level'] ?? '');
+              final status = state.uri.queryParameters['status'];
+              return _softTabPage(
+                key: state.pageKey,
+                child: LibraryScreen(
+                  initialSegment: tab,
+                  initialLevel: level,
+                  initialStatusFilter: status,
+                ),
+              );
+            },
+          ),
+          GoRoute(
+            path: '/settings',
+            pageBuilder: (context, state) => _softTabPage(
+              key: state.pageKey,
+              child: const SettingsScreen(),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/review',
+        pageBuilder: (context, state) {
+          final request = state.extra as ReviewDeckRequest?;
+          return _iosSlidePage(
+            key: state.pageKey,
+            child: SwipeReviewScreen(request: request),
+          );
+        },
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/morpheme/:key',
+        pageBuilder: (context, state) {
+          final key = Uri.decodeComponent(state.pathParameters['key'] ?? '');
+          return _iosSlidePage(
+            key: state.pageKey,
+            child: MorphemeDetailScreen(morphemeKey: key),
+          );
+        },
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/quiz',
+        pageBuilder: (context, state) => _iosSlidePage(
+          key: state.pageKey,
+          child: const RandomQuizScreen(),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/word/:key',
+        pageBuilder: (context, state) {
+          final key = Uri.decodeComponent(state.pathParameters['key'] ?? '');
+          final crumbs = (state.extra as List<String>?) ?? const <String>[];
+          return _iosSlidePage(
+            key: state.pageKey,
+            child: WordDetailScreen(
+              wordKey: key,
+              breadcrumbs: crumbs,
+            ),
+          );
+        },
+      ),
+    ],
+  );
+});
+
+class _VocallowShellScaffold extends StatelessWidget {
+  const _VocallowShellScaffold({
+    required this.location,
+    required this.child,
+  });
+
+  final String location;
+  final Widget child;
+
+  int get _currentIndex {
+    if (location.startsWith('/library')) return 1;
+    if (location.startsWith('/settings')) return 2;
+    return 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+
+    return Scaffold(
+      backgroundColor: theme.bgCanvas,
+      body: Stack(
+        children: <Widget>[
+          Positioned.fill(child: child),
+          Positioned(
+            left: 20,
+            right: 20,
+            bottom: 14 + bottomInset,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 340),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                    boxShadow: theme.navFloatShadow,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color:
+                              theme.bgSurfaceElevated.withValues(alpha: 0.92),
+                          borderRadius:
+                              BorderRadius.circular(MarshmallowRadii.pill),
+                          border: Border.all(color: theme.borderSubtle),
+                        ),
+                        child: MarshmallowSlidingSegmented<int>(
+                          height: 44,
+                          padding: EdgeInsets.zero,
+                          trackColor: Colors.transparent,
+                          pillColor: theme.brandSoftBg,
+                          activeTextColor: theme.brandSoftText,
+                          inactiveTextColor: theme.textSecondary,
+                          pillShadow: const <BoxShadow>[],
+                          fontSize: 13,
+                          selectedValue: _currentIndex,
+                          items: const <({int value, String label, IconData? icon})>[
+                            (value: 0, label: '首頁', icon: LucideIcons.house),
+                            (
+                              value: 1,
+                              label: '單字庫',
+                              icon: LucideIcons.bookOpen,
+                            ),
+                            (
+                              value: 2,
+                              label: '進度',
+                              icon: LucideIcons.slidersHorizontal,
+                            ),
+                          ],
+                          onSelected: (index) {
+                            if (index == 0) context.go('/home');
+                            if (index == 1) context.go('/library');
+                            if (index == 2) context.go('/settings');
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+CustomTransitionPage<void> _softTabPage({
+  required LocalKey key,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: key,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 300),
+    reverseTransitionDuration: const Duration(milliseconds: 240),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+        reverseCurve: Curves.easeOutCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.018),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
+CustomTransitionPage<void> _iosSlidePage({
+  required LocalKey key,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: key,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 360),
+    reverseTransitionDuration: const Duration(milliseconds: 300),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+        reverseCurve: const Cubic(0.22, 1.0, 0.36, 1.0),
+      );
+      return FadeTransition(
+        opacity: Tween<double>(begin: 0.0, end: 1.0).animate(curved),
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.08, 0),
+            end: Offset.zero,
+          ).animate(curved),
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.985, end: 1.0).animate(curved),
+            child: child,
+          ),
+        ),
+      );
+    },
+  );
+}

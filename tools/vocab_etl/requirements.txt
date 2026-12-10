@@ -1,0 +1,7 @@
+# GXTRO Vocallow — Phase 0 CEEC 111 Vocabulary ETL Dependencies (Python 3.12+)
+# Primary PDF 3-column coordinate parser (MIT)
+pdfplumber>=0.11.4
+# Lightweight fallback PDF parser (BSD-3-Clause)
+pypdf>=5.0.0
+# Simplified -> Taiwan Traditional Chinese vocabulary conversion (Apache-2.0)
+opencc-python-reimplemented>=0.1.7

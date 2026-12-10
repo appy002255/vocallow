@@ -1,0 +1,23 @@
+# Cloudflare Pages Cache & Security Headers for GXTRO Vocallow
+
+/app/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/app/flutter_service_worker.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/app/flutter_bootstrap.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/app/manifest.json
+  Cache-Control: public, max-age=3600
+
+/app/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/app/canvaskit/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

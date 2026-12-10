@@ -1,0 +1,666 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/db/vocab_repository.dart';
+import '../data/models/vocab_models.dart';
+import '../data/seed/sample_seed_data.dart';
+import '../domain/srs/fsrs_service.dart';
+import '../services/pronunciation_service.dart';
+
+/// User-configurable study & UX preferences.
+@immutable
+class AppSettings {
+  const AppSettings({
+    this.dailyGoal = 20,
+    this.reverseSwipeDirection = false,
+    this.phoneticNotation = PhoneticNotation.kk,
+    this.autoSpeakOnFlip = false,
+    this.preferOnlineHumanVoice = true,
+    this.englishDefinitionFirst = false,
+    this.shuffleNewWords = true,
+    this.dailyMixLevels = const <int>{1, 2, 3, 4, 5, 6},
+    this.themePreference = VocallowThemePreference.system,
+    this.desiredRetention = 0.90,
+  });
+
+  final int dailyGoal;
+
+  /// false (default): Right = Known, Left = Unknown.
+  /// true (left-handed): Left = Known, Right = Unknown.
+  final bool reverseSwipeDirection;
+  final PhoneticNotation phoneticNotation;
+  final bool autoSpeakOnFlip;
+
+  /// When true on Web, single words play studio US human pronunciation first
+  /// with automatic fallback to natural browser TTS when offline.
+  final bool preferOnlineHumanVoice;
+
+  /// When true, card back shows Learner's English definition first; tap to reveal Chinese.
+  final bool englishDefinitionFirst;
+
+  /// When true, new words in review decks are smart-shuffled (FSRS due -> past-exam -> shuffled new)
+  /// instead of always starting alphabetically from A.
+  final bool shuffleNewWords;
+
+  /// Selected GSAT levels (1..6) included in Daily Mix & Unlearned review decks.
+  final Set<int> dailyMixLevels;
+  final VocallowThemePreference themePreference;
+  final double desiredRetention;
+
+  ThemeMode get materialThemeMode {
+    switch (themePreference) {
+      case VocallowThemePreference.light:
+        return ThemeMode.light;
+      case VocallowThemePreference.dark:
+        return ThemeMode.dark;
+      case VocallowThemePreference.system:
+        return ThemeMode.system;
+    }
+  }
+
+  AppSettings copyWith({
+    int? dailyGoal,
+    bool? reverseSwipeDirection,
+    PhoneticNotation? phoneticNotation,
+    bool? autoSpeakOnFlip,
+    bool? preferOnlineHumanVoice,
+    bool? englishDefinitionFirst,
+    bool? shuffleNewWords,
+    Set<int>? dailyMixLevels,
+    VocallowThemePreference? themePreference,
+    double? desiredRetention,
+  }) {
+    return AppSettings(
+      dailyGoal: dailyGoal ?? this.dailyGoal,
+      reverseSwipeDirection:
+          reverseSwipeDirection ?? this.reverseSwipeDirection,
+      phoneticNotation: phoneticNotation ?? this.phoneticNotation,
+      autoSpeakOnFlip: autoSpeakOnFlip ?? this.autoSpeakOnFlip,
+      preferOnlineHumanVoice:
+          preferOnlineHumanVoice ?? this.preferOnlineHumanVoice,
+      englishDefinitionFirst:
+          englishDefinitionFirst ?? this.englishDefinitionFirst,
+      shuffleNewWords: shuffleNewWords ?? this.shuffleNewWords,
+      dailyMixLevels: dailyMixLevels ?? this.dailyMixLevels,
+      themePreference: themePreference ?? this.themePreference,
+      desiredRetention: desiredRetention ?? this.desiredRetention,
+    );
+  }
+}
+
+class AppSettingsNotifier extends StateNotifier<AppSettings> {
+  AppSettingsNotifier() : super(const AppSettings());
+
+  void setDailyGoal(int goal) =>
+      state = state.copyWith(dailyGoal: goal.clamp(10, 100));
+
+  void toggleSwipeDirection() =>
+      state = state.copyWith(reverseSwipeDirection: !state.reverseSwipeDirection);
+
+  void setPhoneticNotation(PhoneticNotation notation) =>
+      state = state.copyWith(phoneticNotation: notation);
+
+  void setAutoSpeakOnFlip(bool enabled) =>
+      state = state.copyWith(autoSpeakOnFlip: enabled);
+
+  void setPreferOnlineHumanVoice(bool enabled) =>
+      state = state.copyWith(preferOnlineHumanVoice: enabled);
+
+  void setEnglishDefinitionFirst(bool enabled) =>
+      state = state.copyWith(englishDefinitionFirst: enabled);
+
+  void setShuffleNewWords(bool enabled) =>
+      state = state.copyWith(shuffleNewWords: enabled);
+
+  void toggleDailyMixLevel(int level) {
+    if (level < 1 || level > 6) return;
+    final next = Set<int>.from(state.dailyMixLevels);
+    if (next.contains(level)) {
+      if (next.length <= 1) return; // Always keep at least one level selected.
+      next.remove(level);
+    } else {
+      next.add(level);
+    }
+    state = state.copyWith(dailyMixLevels: next);
+  }
+
+  void setDailyMixLevels(Set<int> levels) {
+    final valid = levels.where((l) => l >= 1 && l <= 6).toSet();
+    if (valid.isEmpty) return;
+    state = state.copyWith(dailyMixLevels: valid);
+  }
+
+  void setThemePreference(VocallowThemePreference pref) =>
+      state = state.copyWith(themePreference: pref);
+}
+
+final appSettingsProvider =
+    StateNotifierProvider<AppSettingsNotifier, AppSettings>(
+  (ref) => AppSettingsNotifier(),
+);
+
+final fsrsServiceProvider = Provider<FsrsService>((ref) {
+  final retention = ref.watch(
+    appSettingsProvider.select((s) => s.desiredRetention),
+  );
+  return FsrsService(desiredRetention: retention, maximumInterval: 90);
+});
+
+final pronunciationServiceProvider = Provider<PronunciationService>((ref) {
+  final service = PronunciationService()
+    ..preferOnlineHumanVoice =
+        ref.read(appSettingsProvider).preferOnlineHumanVoice;
+  ref.listen<bool>(
+    appSettingsProvider.select((s) => s.preferOnlineHumanVoice),
+    (_, next) => service.preferOnlineHumanVoice = next,
+  );
+  ref.onDispose(service.dispose);
+  return service;
+});
+
+/// Formats a local calendar date as `YYYY-MM-DD`.
+String formatLocalDateKey(DateTime date) {
+  final local = date.toLocal();
+  final y = local.year.toString().padLeft(4, '0');
+  final m = local.month.toString().padLeft(2, '0');
+  final d = local.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
+/// Computes today's review count, active consecutive streak days, and the
+/// 7-day rolling window (`[today-6d, ..., today]`) from [countsByDate].
+({int todayCount, int streakDays, List<int> weeklyCounts}) computeDailyStats(
+  Map<String, int> countsByDate, {
+  DateTime? now,
+}) {
+  final localNow = (now ?? DateTime.now()).toLocal();
+  final today = DateTime(localNow.year, localNow.month, localNow.day);
+
+  final weekly = <int>[];
+  for (var offset = 6; offset >= 0; offset--) {
+    final day = today.subtract(Duration(days: offset));
+    weekly.add(countsByDate[formatLocalDateKey(day)] ?? 0);
+  }
+  final todayCount = weekly.last;
+
+  var streak = 0;
+  var cursor = todayCount > 0 ? today : today.subtract(const Duration(days: 1));
+  while ((countsByDate[formatLocalDateKey(cursor)] ?? 0) > 0) {
+    streak++;
+    cursor = cursor.subtract(const Duration(days: 1));
+  }
+
+  return (
+    todayCount: todayCount,
+    streakDays: streak,
+    weeklyCounts: weekly,
+  );
+}
+
+/// Aggregate repository state holding words, morphemes, user progress, and daily stats.
+@immutable
+class VocabStoreState {
+  const VocabStoreState({
+    required this.words,
+    required this.morphemes,
+    required this.progressByKey,
+    required this.todayReviewedCount,
+    required this.streakDays,
+    required this.weeklyReviewCounts,
+    this.dailyCountsByDate = const <String, int>{},
+    this.morphemeAnchorByKey = const <String, String>{},
+    required this.vocabPackTitle,
+    required this.vocabPackVersion,
+  });
+
+  final List<VocabWord> words;
+  final List<MorphemeItem> morphemes;
+  final Map<String, WordProgress> progressByKey;
+  final int todayReviewedCount;
+  final int streakDays;
+
+  /// Last 7 days counts (index 0 = 6 days ago, index 6 = today).
+  final List<int> weeklyReviewCounts;
+  final Map<String, int> dailyCountsByDate;
+
+  /// User-selected "My Anchor Word" (記憶救星) per morphemeKey.
+  final Map<String, String> morphemeAnchorByKey;
+  final String vocabPackTitle;
+  final String vocabPackVersion;
+
+  VocabWord? wordByKey(String key) {
+    for (final w in words) {
+      if (w.wordKey == key) return w;
+    }
+    return null;
+  }
+
+  MorphemeItem? morphemeByKey(String key) {
+    for (final m in morphemes) {
+      if (m.morphemeKey == key) return m;
+    }
+    return null;
+  }
+
+  WordProgress progressFor(String wordKey) {
+    return progressByKey[wordKey] ?? WordProgress(wordKey: wordKey);
+  }
+
+  List<VocabWord> get coreGsatWords =>
+      words.where((w) => w.gsatLevel >= 1 && w.gsatLevel <= 6).toList();
+
+  List<VocabWord> wordsForLevel(int level) =>
+      words.where((w) => w.gsatLevel == level && w.appendixCategory == null).toList();
+
+  List<VocabWord> wordsForAppendix(AppendixCategory category) =>
+      words.where((w) => w.appendixCategory == category).toList();
+
+  List<VocabWord> wordsForMorpheme(String morphemeKey) => words
+      .where((w) => w.morphemes.any((m) => m.morphemeKey == morphemeKey))
+      .toList();
+
+  int get totalLearnedCount => progressByKey.values
+      .where((p) => p.status == WordLearningStatus.learned)
+      .length;
+
+  int get totalStarredCount =>
+      progressByKey.values.where((p) => p.isStarred).length;
+
+  int get unlearnedAndLearningCount {
+    var count = 0;
+    for (final w in coreGsatWords) {
+      final status = progressFor(w.wordKey).status;
+      if (status != WordLearningStatus.learned) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  double levelProgressRatio(int level) {
+    final levelWords = wordsForLevel(level);
+    if (levelWords.isEmpty) return 0;
+    final learned = levelWords
+        .where((w) => progressFor(w.wordKey).status == WordLearningStatus.learned)
+        .length;
+    return learned / levelWords.length;
+  }
+
+  VocabStoreState copyWith({
+    List<VocabWord>? words,
+    List<MorphemeItem>? morphemes,
+    Map<String, WordProgress>? progressByKey,
+    int? todayReviewedCount,
+    int? streakDays,
+    List<int>? weeklyReviewCounts,
+    Map<String, int>? dailyCountsByDate,
+    Map<String, String>? morphemeAnchorByKey,
+    String? vocabPackTitle,
+    String? vocabPackVersion,
+  }) {
+    return VocabStoreState(
+      words: words ?? this.words,
+      morphemes: morphemes ?? this.morphemes,
+      progressByKey: progressByKey ?? this.progressByKey,
+      todayReviewedCount: todayReviewedCount ?? this.todayReviewedCount,
+      streakDays: streakDays ?? this.streakDays,
+      weeklyReviewCounts: weeklyReviewCounts ?? this.weeklyReviewCounts,
+      dailyCountsByDate: dailyCountsByDate ?? this.dailyCountsByDate,
+      morphemeAnchorByKey: morphemeAnchorByKey ?? this.morphemeAnchorByKey,
+      vocabPackTitle: vocabPackTitle ?? this.vocabPackTitle,
+      vocabPackVersion: vocabPackVersion ?? this.vocabPackVersion,
+    );
+  }
+}
+
+class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
+  VocabStoreNotifier(this._ref)
+      : super(
+          VocabStoreState(
+            words: SampleSeedData.words,
+            morphemes: SampleSeedData.morphemes,
+            progressByKey: SampleSeedData.initialProgress(),
+            todayReviewedCount: 0,
+            streakDays: 0,
+            weeklyReviewCounts: const <int>[0, 0, 0, 0, 0, 0, 0],
+            dailyCountsByDate: const <String, int>{},
+            vocabPackTitle: '大考中心 111 學年度詞彙表（示範樣本）',
+            vocabPackVersion: '1.0.0-sample',
+          ),
+        ) {
+    unawaited(_hydrateFromSqlite());
+  }
+
+  final Ref _ref;
+  VocabRepository? _repo;
+
+  Future<void> _hydrateFromSqlite() async {
+    try {
+      final repo = await VocabRepository.openIfSupported();
+      if (repo == null || !mounted) return;
+      _repo = repo;
+      final loaded = await repo.loadAll();
+      final dailyCounts = await repo.loadDailyReviewCounts();
+      final anchors = await repo.loadMorphemeAnchors();
+      if (!mounted || loaded.words.isEmpty) return;
+
+      final stats = computeDailyStats(dailyCounts);
+      state = state.copyWith(
+        words: loaded.words,
+        morphemes: loaded.morphemes.isNotEmpty
+            ? loaded.morphemes
+            : state.morphemes,
+        progressByKey: loaded.progressByKey,
+        dailyCountsByDate: dailyCounts,
+        morphemeAnchorByKey: anchors,
+        todayReviewedCount: stats.todayCount,
+        streakDays: stats.streakDays,
+        weeklyReviewCounts: stats.weeklyCounts,
+        vocabPackTitle: '大考中心 111 學年度詞彙表（離線完整版 ${loaded.words.length} 詞）',
+        vocabPackVersion: '1.0.0-phaseA',
+      );
+    } catch (_) {
+      // Keep sample data fallback if native SQLite initialization fails.
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_repo?.close());
+    super.dispose();
+  }
+
+  /// Applies a binary swipe decision via [FsrsService] and returns the result
+  /// along with an atomic [UndoEntry] snapshot.
+  ({SwipeReviewResult result, UndoEntry undoEntry}) recordSwipe({
+    required String wordKey,
+    required SwipeDecision decision,
+    required bool isRequeueAttempt,
+  }) {
+    final previous = state.progressFor(wordKey);
+    final fsrsService = _ref.read(fsrsServiceProvider);
+    final reviewResult = fsrsService.review(
+      current: previous,
+      decision: decision,
+      isRequeueAttempt: isRequeueAttempt,
+    );
+
+    final nextMap = Map<String, WordProgress>.from(state.progressByKey)
+      ..[wordKey] = reviewResult.updatedProgress;
+
+    final todayKey = formatLocalDateKey(DateTime.now());
+    final nextDaily = Map<String, int>.from(state.dailyCountsByDate);
+    nextDaily[todayKey] = (nextDaily[todayKey] ?? 0) + 1;
+    final stats = computeDailyStats(nextDaily);
+
+    state = state.copyWith(
+      progressByKey: nextMap,
+      dailyCountsByDate: nextDaily,
+      todayReviewedCount: stats.todayCount,
+      streakDays: stats.streakDays,
+      weeklyReviewCounts: stats.weeklyCounts,
+    );
+    unawaited(_repo?.saveProgress(reviewResult.updatedProgress));
+    unawaited(_repo?.saveDailyReviewCounts(nextDaily));
+
+    final undoEntry = UndoEntry(
+      wordKey: wordKey,
+      decision: decision,
+      previousProgress: previous,
+      isRequeueAttempt: isRequeueAttempt,
+      wasRequeueInserted: reviewResult.shouldRequeueInSession,
+      autoStarredTriggered: reviewResult.autoStarredNow,
+    );
+
+    return (result: reviewResult, undoEntry: undoEntry);
+  }
+
+  /// Atomically rolls back the last swipe using its captured [UndoEntry].
+  void undoSwipe(UndoEntry entry) {
+    final nextMap = Map<String, WordProgress>.from(state.progressByKey);
+    if (entry.previousProgress.status == WordLearningStatus.newWord &&
+        !entry.previousProgress.isStarred &&
+        entry.previousProgress.reps == 0) {
+      nextMap.remove(entry.wordKey);
+    } else {
+      nextMap[entry.wordKey] = entry.previousProgress;
+    }
+
+    final todayKey = formatLocalDateKey(DateTime.now());
+    final nextDaily = Map<String, int>.from(state.dailyCountsByDate);
+    final currentToday = nextDaily[todayKey] ?? 0;
+    if (currentToday > 1) {
+      nextDaily[todayKey] = currentToday - 1;
+    } else {
+      nextDaily.remove(todayKey);
+    }
+    final stats = computeDailyStats(nextDaily);
+
+    state = state.copyWith(
+      progressByKey: nextMap,
+      dailyCountsByDate: nextDaily,
+      todayReviewedCount: stats.todayCount,
+      streakDays: stats.streakDays,
+      weeklyReviewCounts: stats.weeklyCounts,
+    );
+    unawaited(_repo?.saveProgress(entry.previousProgress));
+    unawaited(_repo?.saveDailyReviewCounts(nextDaily));
+  }
+
+  /// Saves or clears the user's personal "記憶救星" (anchor word) for [morphemeKey].
+  void setMorphemeAnchor(String morphemeKey, String anchorWord) {
+    final trimmed = anchorWord.trim();
+    final next = Map<String, String>.from(state.morphemeAnchorByKey);
+    if (trimmed.isEmpty) {
+      next.remove(morphemeKey);
+    } else {
+      next[morphemeKey] = trimmed;
+    }
+    state = state.copyWith(morphemeAnchorByKey: next);
+    unawaited(_repo?.saveMorphemeAnchors(next));
+  }
+
+  /// Toggles the orthogonal Starred (重點) flag for [wordKey].
+  void toggleStar(String wordKey) {
+    final current = state.progressFor(wordKey);
+    final now = DateTime.now().toUtc();
+    final updated = current.copyWith(
+      isStarred: !current.isStarred,
+      starredAt: !current.isStarred ? now : current.starredAt,
+      updatedAt: now,
+    );
+    final nextMap = Map<String, WordProgress>.from(state.progressByKey)
+      ..[wordKey] = updated;
+    state = state.copyWith(progressByKey: nextMap);
+    unawaited(_repo?.saveProgress(updated));
+  }
+
+  /// Losslessly upserts imported custom words by [wordKey], preserving all
+  /// existing `progressByKey` entries.
+  int upsertImportedWords(List<VocabWord> imported) {
+    if (imported.isEmpty) return 0;
+    final byKey = <String, VocabWord>{
+      for (final w in state.words) w.wordKey: w,
+    };
+    for (final w in imported) {
+      byKey[w.wordKey] = w;
+    }
+    state = state.copyWith(
+      words: byKey.values.toList(growable: false),
+      vocabPackTitle: '大考中心 111 詞彙表 + 自訂匯入',
+    );
+    return imported.length;
+  }
+
+  /// Orders candidates by smart review priority:
+  /// 1. Learning (due) -> 2. Learned (due) -> 3. Unlearned past-exam words ->
+  /// 4. Other unlearned words -> 5. Fallback learned words.
+  /// When [shuffleNew] is true, buckets 3 and 4 are shuffled instead of A-Z.
+  List<VocabWord> _orderStudyDeck(
+    List<VocabWord> candidates, {
+    required bool shuffleNew,
+    int? seed,
+  }) {
+    final now = DateTime.now().toUtc();
+    final dueLearning = <VocabWord>[];
+    final dueLearned = <VocabWord>[];
+    final newExamWords = <VocabWord>[];
+    final newOtherWords = <VocabWord>[];
+    final fallback = <VocabWord>[];
+
+    for (final w in candidates) {
+      final p = state.progressFor(w.wordKey);
+      final isDue = p.dueAt != null && !p.dueAt!.toUtc().isAfter(now);
+      if (p.status == WordLearningStatus.learning) {
+        dueLearning.add(w);
+      } else if (p.status == WordLearningStatus.learned && isDue) {
+        dueLearned.add(w);
+      } else if (p.status == WordLearningStatus.newWord) {
+        if (w.examQuestions.isNotEmpty) {
+          newExamWords.add(w);
+        } else {
+          newOtherWords.add(w);
+        }
+      } else {
+        fallback.add(w);
+      }
+    }
+
+    if (shuffleNew) {
+      final rng = math.Random(seed);
+      newExamWords.shuffle(rng);
+      newOtherWords.shuffle(rng);
+    } else {
+      newExamWords
+          .sort((a, b) => a.word.toLowerCase().compareTo(b.word.toLowerCase()));
+      newOtherWords
+          .sort((a, b) => a.word.toLowerCase().compareTo(b.word.toLowerCase()));
+    }
+
+    return <VocabWord>[
+      ...dueLearning,
+      ...dueLearned,
+      ...newExamWords,
+      ...newOtherWords,
+      ...fallback,
+    ];
+  }
+
+  /// Builds the Daily Mix deck (due learning/learned first, then past-exam & shuffled new words)
+  /// filtered by the user's selected [AppSettings.dailyMixLevels].
+  ReviewDeckRequest buildDailyMixDeck({int limit = 20, int? seed}) {
+    final settings = _ref.read(appSettingsProvider);
+    final allowedLevels = settings.dailyMixLevels;
+    final filteredCore = state.coreGsatWords
+        .where((w) => allowedLevels.contains(w.gsatLevel))
+        .toList();
+    final ordered = _orderStudyDeck(
+      filteredCore.isNotEmpty ? filteredCore : state.coreGsatWords,
+      shuffleNew: settings.shuffleNewWords,
+      seed: seed,
+    ).take(limit).toList(growable: false);
+
+    final sortedLevels = allowedLevels.toList()..sort();
+    final title = sortedLevels.length == 6
+        ? '今日混合複習'
+        : '今日複習 Lv.${sortedLevels.join(',')}';
+
+    return ReviewDeckRequest(
+      title: title,
+      deckType: StudyDeckType.dailyMix,
+      wordKeys: ordered.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+
+  ReviewDeckRequest buildStarredDeck() {
+    final starred = state.words
+        .where((w) => state.progressFor(w.wordKey).isStarred)
+        .toList()
+      ..sort(
+        (a, b) => state
+            .progressFor(b.wordKey)
+            .unknownCount
+            .compareTo(state.progressFor(a.wordKey).unknownCount),
+      );
+    return ReviewDeckRequest(
+      title: '重點單字專攻',
+      deckType: StudyDeckType.starred,
+      wordKeys: starred.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+
+  ReviewDeckRequest buildUnlearnedDeck({int? seed}) {
+    final settings = _ref.read(appSettingsProvider);
+    final allowedLevels = settings.dailyMixLevels;
+    final unlearned = state.coreGsatWords
+        .where(
+          (w) =>
+              allowedLevels.contains(w.gsatLevel) &&
+              state.progressFor(w.wordKey).status != WordLearningStatus.learned,
+        )
+        .toList();
+    final ordered = _orderStudyDeck(
+      unlearned,
+      shuffleNew: settings.shuffleNewWords,
+      seed: seed,
+    );
+    return ReviewDeckRequest(
+      title: '未學與待加強',
+      deckType: StudyDeckType.customFilter,
+      wordKeys: ordered.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+
+  ReviewDeckRequest buildLevelDeck(int level, {int? seed}) {
+    final shuffleNew = _ref.read(appSettingsProvider).shuffleNewWords;
+    final ordered = _orderStudyDeck(
+      state.wordsForLevel(level),
+      shuffleNew: shuffleNew,
+      seed: seed,
+    );
+    return ReviewDeckRequest(
+      title: '學測 Level $level',
+      deckType: StudyDeckType.gsatLevel,
+      wordKeys: ordered.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+
+  ReviewDeckRequest buildMorphemeDeck(
+    String morphemeKey, {
+    bool unlearnedOnly = false,
+  }) {
+    final m = state.morphemeByKey(morphemeKey);
+    var list = state.wordsForMorpheme(morphemeKey);
+    if (unlearnedOnly) {
+      list = list
+          .where(
+            (w) =>
+                state.progressFor(w.wordKey).status !=
+                WordLearningStatus.learned,
+          )
+          .toList();
+    }
+    return ReviewDeckRequest(
+      title: m != null ? '字族 ${m.canonicalForm}' : '字首字根家族',
+      deckType: StudyDeckType.morpheme,
+      wordKeys: list.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+
+  ReviewDeckRequest buildAppendixDeck(AppendixCategory category) {
+    final list = state.wordsForAppendix(category);
+    return ReviewDeckRequest(
+      title: '附錄：${category.labelZh}',
+      deckType: StudyDeckType.appendix,
+      wordKeys: list.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+}
+
+final vocabStoreProvider =
+    StateNotifierProvider<VocabStoreNotifier, VocabStoreState>(
+  (ref) => VocabStoreNotifier(ref),
+);

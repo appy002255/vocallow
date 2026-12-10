@@ -1,0 +1,222 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:vocallow/data/models/vocab_models.dart';
+import 'package:vocallow/features/quiz/random_quiz_screen.dart';
+import 'package:vocallow/main.dart';
+import 'package:vocallow/services/pwa_install_service.dart';
+import 'package:vocallow/state/app_providers.dart';
+import 'package:vocallow/theme/marshmallow_theme.dart';
+import 'package:vocallow/utils/syllable_splitter.dart';
+import 'package:vocallow/utils/word_decomposition.dart';
+import 'package:vocallow/widgets/pwa_install_banner.dart';
+
+void main() {
+  testWidgets('GXTRO Vocallow boots to Home Dashboard', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: VocallowApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('GXTRO Vocallow'), findsOneWidget);
+    expect(find.text('首頁'), findsOneWidget);
+    expect(find.text('單字庫'), findsOneWidget);
+    expect(find.text('進度'), findsOneWidget);
+  });
+
+  testWidgets('PwaInstallBanner adapts for iOS Safari and hides in standalone', (
+    WidgetTester tester,
+  ) async {
+    const iosStatus = PwaInstallStatus(
+      isWeb: true,
+      isStandalone: false,
+      isIos: true,
+      isIosSafari: true,
+      isInAppBrowser: false,
+      canNativeInstall: false,
+      isDismissedRecently: false,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: MarshmallowTheme.buildThemeData(MarshmallowTheme.light),
+        home: const Scaffold(
+          body: PwaInstallBanner(overrideStatus: iosStatus),
+        ),
+      ),
+    );
+
+    expect(find.text('加入 iPhone 主畫面'), findsOneWidget);
+    expect(find.text('看教學'), findsOneWidget);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: MarshmallowTheme.buildThemeData(MarshmallowTheme.light),
+        home: const Scaffold(
+          body: PwaInstallBanner(
+            overrideStatus: PwaInstallStatus.unsupported(),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('加入 iPhone 主畫面'), findsNothing);
+  });
+
+  test('computeDailyStats starts at 0 and tracks consecutive streak accurately', () {
+    final empty = computeDailyStats(
+      const <String, int>{},
+      now: DateTime(2026, 5, 10, 14, 0),
+    );
+    expect(empty.todayCount, 0);
+    expect(empty.streakDays, 0);
+    expect(empty.weeklyCounts, const <int>[0, 0, 0, 0, 0, 0, 0]);
+
+    final threeDayStreak = computeDailyStats(
+      const <String, int>{
+        '2026-05-08': 5,
+        '2026-05-09': 12,
+        '2026-05-10': 3,
+      },
+      now: DateTime(2026, 5, 10, 14, 0),
+    );
+    expect(threeDayStreak.todayCount, 3);
+    expect(threeDayStreak.streakDays, 3);
+    expect(threeDayStreak.weeklyCounts, const <int>[0, 0, 0, 0, 5, 12, 3]);
+  });
+
+  test('AppSettings defaults shuffleNewWords to true and store starts with 0 stats', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    expect(container.read(appSettingsProvider).shuffleNewWords, isTrue);
+
+    final store = container.read(vocabStoreProvider);
+    expect(store.todayReviewedCount, 0);
+    expect(store.streakDays, 0);
+    expect(store.weeklyReviewCounts, const <int>[0, 0, 0, 0, 0, 0, 0]);
+
+    final deckA = container
+        .read(vocabStoreProvider.notifier)
+        .buildDailyMixDeck(limit: 20, seed: 42);
+    expect(deckA.wordKeys, isNotEmpty);
+  });
+
+  test('splitEnglishSyllables splits multi-syllable base words cleanly', () {
+    expect(splitEnglishSyllables('above'), const <String>['a', 'bove']);
+    expect(splitEnglishSyllables('apple'), const <String>['ap', 'ple']);
+    expect(splitEnglishSyllables('garden'), const <String>['gar', 'den']);
+    expect(splitEnglishSyllables('cat'), const <String>['cat']);
+  });
+
+  test('dailyMixLevels filters deck and generateLevelVocabQuiz produces 4 options', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final settingsNotifier = container.read(appSettingsProvider.notifier);
+    settingsNotifier.setDailyMixLevels(const <int>{4, 5});
+    expect(container.read(appSettingsProvider).dailyMixLevels, const <int>{4, 5});
+
+    // Guard: toggling off the last remaining level is ignored
+    settingsNotifier.toggleDailyMixLevel(4);
+    expect(container.read(appSettingsProvider).dailyMixLevels, const <int>{5});
+    settingsNotifier.toggleDailyMixLevel(5);
+    expect(container.read(appSettingsProvider).dailyMixLevels, const <int>{5});
+
+    final store = container.read(vocabStoreProvider);
+    final quiz = generateLevelVocabQuiz(
+      store: store,
+      levels: const <int>{1, 2, 3, 4, 5, 6},
+      style: VocabQuizStyle.enToZh,
+      count: 5,
+      seed: 7,
+    );
+    expect(quiz, isNotEmpty);
+    expect(quiz.first.options.length, 4);
+  });
+
+  test('decomposeWordLayer peels reversible -> reverse + ible and saves anchors', () {
+    const reverseWord = VocabWord(
+      wordKey: 'reverse::v_adj',
+      rawHeadword: 'reverse',
+      word: 'reverse',
+      pos: 'v./adj.',
+      zhMeaning: '反轉、相反的',
+      gsatLevel: 5,
+      morphemes: <WordMorphemeChip>[
+        WordMorphemeChip(
+          morphemeKey: 'prefix:re-',
+          type: MorphemeType.prefix,
+          canonicalForm: 're-',
+          meaningZh: '向後、再',
+          matchedSurface: 're',
+          orderIndex: 0,
+        ),
+        WordMorphemeChip(
+          morphemeKey: 'root:vers',
+          type: MorphemeType.root,
+          canonicalForm: 'vers/vert',
+          meaningZh: '轉變、改變',
+          matchedSurface: 'vers',
+          orderIndex: 1,
+        ),
+      ],
+    );
+    const reversibleWord = VocabWord(
+      wordKey: 'reversible::adj',
+      rawHeadword: 'reversible',
+      word: 'reversible',
+      pos: 'adj.',
+      zhMeaning: '可逆的',
+      gsatLevel: 6,
+    );
+    const fakeStore = VocabStoreState(
+      words: <VocabWord>[reverseWord, reversibleWord],
+      morphemes: <MorphemeItem>[
+        MorphemeItem(
+          morphemeKey: 'suffix:-able',
+          type: MorphemeType.suffix,
+          canonicalForm: '-able/-ible',
+          variants: <String>['able', 'ible'],
+          meaningZh: '有能力的、可以的',
+        ),
+        MorphemeItem(
+          morphemeKey: 'prefix:re-',
+          type: MorphemeType.prefix,
+          canonicalForm: 're-',
+          variants: <String>['re'],
+          meaningZh: '向後、再',
+        ),
+        MorphemeItem(
+          morphemeKey: 'root:vers',
+          type: MorphemeType.root,
+          canonicalForm: 'vers/vert',
+          variants: <String>['vers', 'vert'],
+          meaningZh: '轉變、改變',
+        ),
+      ],
+      progressByKey: <String, WordProgress>{},
+      todayReviewedCount: 0,
+      streakDays: 0,
+      weeklyReviewCounts: <int>[0, 0, 0, 0, 0, 0, 0],
+      vocabPackTitle: 'test',
+      vocabPackVersion: '1',
+    );
+
+    final layer1 = decomposeWordLayer(fakeStore, reversibleWord);
+    expect(layer1.length, 2);
+    expect(layer1.first.role, DecompRole.baseWord);
+    expect(layer1.first.linkedWord?.word, 'reverse');
+    expect(layer1.last.role, DecompRole.suffix);
+
+    final layer2 = decomposeWordLayer(fakeStore, reverseWord);
+    expect(layer2.length, 2);
+    expect(layer2.first.role, DecompRole.prefix);
+    expect(layer2.last.role, DecompRole.root);
+  });
+}

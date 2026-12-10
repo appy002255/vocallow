@@ -1,0 +1,3226 @@
+[
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "The mayor has such a ______ schedule that it takes weeks to arrange an interview with her.",
+    "options": [
+      {
+        "label": "A",
+        "word": "hasty"
+      },
+      {
+        "label": "B",
+        "word": "tight"
+      },
+      {
+        "label": "C",
+        "word": "diligent"
+      },
+      {
+        "label": "D",
+        "word": "routine"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "tight"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Jane started as an ______ art designer, but now she has a professional studio of her own.",
+    "options": [
+      {
+        "label": "A",
+        "word": "official"
+      },
+      {
+        "label": "B",
+        "word": "instant"
+      },
+      {
+        "label": "C",
+        "word": "amateur"
+      },
+      {
+        "label": "D",
+        "word": "elementary"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "amateur"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "The teaching ______ at the famous high school soon attracted more than a dozen well-qualified applicants.",
+    "options": [
+      {
+        "label": "A",
+        "word": "career"
+      },
+      {
+        "label": "B",
+        "word": "vacancy"
+      },
+      {
+        "label": "C",
+        "word": "expectation"
+      },
+      {
+        "label": "D",
+        "word": "inspiration"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "vacancy"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Designed by a young engineer, the new product has created far more profit than ______ expected.",
+    "options": [
+      {
+        "label": "A",
+        "word": "initially"
+      },
+      {
+        "label": "B",
+        "word": "genuinely"
+      },
+      {
+        "label": "C",
+        "word": "alternatively"
+      },
+      {
+        "label": "D",
+        "word": "fundamentally"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "initially"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "It has been confirmed that a balanced ______ of fruit and vegetables is a key element to good health.",
+    "options": [
+      {
+        "label": "A",
+        "word": "dimension"
+      },
+      {
+        "label": "B",
+        "word": "integration"
+      },
+      {
+        "label": "C",
+        "word": "provision"
+      },
+      {
+        "label": "D",
+        "word": "consumption"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "consumption"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "As a shy boy afraid of making public appearances, Timmy ______ the thought of speaking before large audiences.",
+    "options": [
+      {
+        "label": "A",
+        "word": "dreads"
+      },
+      {
+        "label": "B",
+        "word": "stresses"
+      },
+      {
+        "label": "C",
+        "word": "wanders"
+      },
+      {
+        "label": "D",
+        "word": "escapes"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "dreads"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "To the newly-crowned winner of the piano competition, music is his life's ______, which he has devoted himself to whole-heartedly.",
+    "options": [
+      {
+        "label": "A",
+        "word": "resource"
+      },
+      {
+        "label": "B",
+        "word": "impact"
+      },
+      {
+        "label": "C",
+        "word": "passion"
+      },
+      {
+        "label": "D",
+        "word": "emphasis"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "passion"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "The drunk driver who shouted at passers-by and ______ them with glass bottles was quickly arrested by the police.",
+    "options": [
+      {
+        "label": "A",
+        "word": "shattered"
+      },
+      {
+        "label": "B",
+        "word": "assaulted"
+      },
+      {
+        "label": "C",
+        "word": "overturned"
+      },
+      {
+        "label": "D",
+        "word": "condemned"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "assaulted"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "There were so many people at the bus station that I had to ______ my way through the crowd to board the bus in time.",
+    "options": [
+      {
+        "label": "A",
+        "word": "crash"
+      },
+      {
+        "label": "B",
+        "word": "tumble"
+      },
+      {
+        "label": "C",
+        "word": "elbow"
+      },
+      {
+        "label": "D",
+        "word": "struggle"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "elbow"
+  },
+  {
+    "exam_year": 115,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "Deadly shootings on US campuses have raised ______ concerns about how to prevent such tragic incidents from happening again.",
+    "options": [
+      {
+        "label": "A",
+        "word": "swift"
+      },
+      {
+        "label": "B",
+        "word": "brutal"
+      },
+      {
+        "label": "C",
+        "word": "harsh"
+      },
+      {
+        "label": "D",
+        "word": "grave"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "grave"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "If you put a ______ under a leaking faucet, you will be surprised at the amount of water collected in 24 hours.",
+    "options": [
+      {
+        "label": "A",
+        "word": "border"
+      },
+      {
+        "label": "B",
+        "word": "timer"
+      },
+      {
+        "label": "C",
+        "word": "container"
+      },
+      {
+        "label": "D",
+        "word": "marker"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "container"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "The local farmer s' market is popular as it offers a variety of fresh seasonal ______ to people in the community.",
+    "options": [
+      {
+        "label": "A",
+        "word": "produce"
+      },
+      {
+        "label": "B",
+        "word": "fashion"
+      },
+      {
+        "label": "C",
+        "word": "brand"
+      },
+      {
+        "label": "D",
+        "word": "trend"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "produce"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "As the years have passed by, many of my childhood memories are already ______; I can no longer recall clearly what happened back then.",
+    "options": [
+      {
+        "label": "A",
+        "word": "blurring"
+      },
+      {
+        "label": "B",
+        "word": "trimming"
+      },
+      {
+        "label": "C",
+        "word": "draining"
+      },
+      {
+        "label": "D",
+        "word": "glaring"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "blurring"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Racist remarks are by nature ______ and hurtful, and should be avoided on all occasions.",
+    "options": [
+      {
+        "label": "A",
+        "word": "excessive"
+      },
+      {
+        "label": "B",
+        "word": "furious"
+      },
+      {
+        "label": "C",
+        "word": "offensive"
+      },
+      {
+        "label": "D",
+        "word": "stubborn"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "offensive"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "Not satisfied with the first ______ of her essay, Mary revised it several times before turning it in to the teacher.",
+    "options": [
+      {
+        "label": "A",
+        "word": "text"
+      },
+      {
+        "label": "B",
+        "word": "brush"
+      },
+      {
+        "label": "C",
+        "word": "draft"
+      },
+      {
+        "label": "D",
+        "word": "plot"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "draft"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "Left ______ for years, the deserted house was filled with a thick coating of dust and a smell of old damp wood.",
+    "options": [
+      {
+        "label": "A",
+        "word": "casual"
+      },
+      {
+        "label": "B",
+        "word": "fragile"
+      },
+      {
+        "label": "C",
+        "word": "remote"
+      },
+      {
+        "label": "D",
+        "word": "vacant"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "vacant"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "The high school student showed ______ courage when she helped the old man escape from the fire.",
+    "options": [
+      {
+        "label": "A",
+        "word": "gigantic"
+      },
+      {
+        "label": "B",
+        "word": "exclusive"
+      },
+      {
+        "label": "C",
+        "word": "multiple"
+      },
+      {
+        "label": "D",
+        "word": "enormous"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "enormous"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "Publicly financed projects are often ______ or delayed during tough economic times due to a lack of resources.",
+    "options": [
+      {
+        "label": "A",
+        "word": "halted"
+      },
+      {
+        "label": "B",
+        "word": "hatched"
+      },
+      {
+        "label": "C",
+        "word": "possessed"
+      },
+      {
+        "label": "D",
+        "word": "reinforced"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "halted"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "Despite his busy schedule, the President ______ the school's graduation ceremony with his presence and a heartwarming speech.",
+    "options": [
+      {
+        "label": "A",
+        "word": "praised"
+      },
+      {
+        "label": "B",
+        "word": "graced"
+      },
+      {
+        "label": "C",
+        "word": "addressed"
+      },
+      {
+        "label": "D",
+        "word": "credited"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "graced"
+  },
+  {
+    "exam_year": 114,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "The manager of the company was sued for ______ abusing his colleagues, calling them \"hopeless losers.\"",
+    "options": [
+      {
+        "label": "A",
+        "word": "verbally"
+      },
+      {
+        "label": "B",
+        "word": "dominantly"
+      },
+      {
+        "label": "C",
+        "word": "legitimately"
+      },
+      {
+        "label": "D",
+        "word": "relevantly"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "verbally"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "People who desire a ______ figure should exercise regularly and maintain healthy eating habits.",
+    "options": [
+      {
+        "label": "A",
+        "word": "spicy"
+      },
+      {
+        "label": "B",
+        "word": "slender"
+      },
+      {
+        "label": "C",
+        "word": "slight"
+      },
+      {
+        "label": "D",
+        "word": "slippery"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "slender"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Watching the sun ______ from a sea of clouds is a must-do activity for all visitors to Ali Mountain.",
+    "options": [
+      {
+        "label": "A",
+        "word": "emerging"
+      },
+      {
+        "label": "B",
+        "word": "flashing"
+      },
+      {
+        "label": "C",
+        "word": "rushing"
+      },
+      {
+        "label": "D",
+        "word": "floating"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "emerging"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "Do you know what time the next bus is ______? I've been waiting here for more than 30 minutes.",
+    "options": [
+      {
+        "label": "A",
+        "word": "apt"
+      },
+      {
+        "label": "B",
+        "word": "due"
+      },
+      {
+        "label": "C",
+        "word": "bound"
+      },
+      {
+        "label": "D",
+        "word": "docked"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "due"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "The roasting heat and high ______ made me feel hot and sticky, no matter what I did to cool off.",
+    "options": [
+      {
+        "label": "A",
+        "word": "density"
+      },
+      {
+        "label": "B",
+        "word": "humidity"
+      },
+      {
+        "label": "C",
+        "word": "circulation"
+      },
+      {
+        "label": "D",
+        "word": "atmosphere"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "humidity"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "Artwork created by truly great artists such as Picasso and Monet will no doubt ______ the test of time.",
+    "options": [
+      {
+        "label": "A",
+        "word": "stay"
+      },
+      {
+        "label": "B",
+        "word": "take"
+      },
+      {
+        "label": "C",
+        "word": "serve"
+      },
+      {
+        "label": "D",
+        "word": "stand"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "stand"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "In some countries, military service is ______ for men only; women do not have to serve in the military.",
+    "options": [
+      {
+        "label": "A",
+        "word": "forceful"
+      },
+      {
+        "label": "B",
+        "word": "realistic"
+      },
+      {
+        "label": "C",
+        "word": "compulsory"
+      },
+      {
+        "label": "D",
+        "word": "distinctive"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "compulsory"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "The team complained that its leader always took the ______ for all the hard work done by the team members.",
+    "options": [
+      {
+        "label": "A",
+        "word": "advantage"
+      },
+      {
+        "label": "B",
+        "word": "revenge"
+      },
+      {
+        "label": "C",
+        "word": "remedy"
+      },
+      {
+        "label": "D",
+        "word": "credit"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "credit"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "Located at the center of the city, the business hotel ______ not only good service but also convenient public transport.",
+    "options": [
+      {
+        "label": "A",
+        "word": "proposes"
+      },
+      {
+        "label": "B",
+        "word": "contains"
+      },
+      {
+        "label": "C",
+        "word": "promises"
+      },
+      {
+        "label": "D",
+        "word": "confirms"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "promises"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "As blood supplies have fallen to a critically low level, many hospitals are making an ______ for the public to donate blood.",
+    "options": [
+      {
+        "label": "A",
+        "word": "appeal"
+      },
+      {
+        "label": "B",
+        "word": "approach"
+      },
+      {
+        "label": "C",
+        "word": "operation"
+      },
+      {
+        "label": "D",
+        "word": "observation"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "appeal"
+  },
+  {
+    "exam_year": 113,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "David felt disappointed when he found out that he could not choose his study partners, but would be ______ placed in a study group.",
+    "options": [
+      {
+        "label": "A",
+        "word": "eligibly"
+      },
+      {
+        "label": "B",
+        "word": "randomly"
+      },
+      {
+        "label": "C",
+        "word": "apparently"
+      },
+      {
+        "label": "D",
+        "word": "consequently"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "randomly"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "The bus driver often complains about chewing gum found under passenger seats because it is and very hard to remove.",
+    "options": [
+      {
+        "label": "A",
+        "word": "sticky"
+      },
+      {
+        "label": "B",
+        "word": "greasy"
+      },
+      {
+        "label": "C",
+        "word": "clumsy"
+      },
+      {
+        "label": "D",
+        "word": "mighty"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "sticky"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Jesse is a talented model. He can easily adopt an elegant for a camera shoot.",
+    "options": [
+      {
+        "label": "A",
+        "word": "clap"
+      },
+      {
+        "label": "B",
+        "word": "toss"
+      },
+      {
+        "label": "C",
+        "word": "pose"
+      },
+      {
+        "label": "D",
+        "word": "snap"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "pose"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "In order to draw her family tree, Mary tried to trace her back to their arrival in North America.",
+    "options": [
+      {
+        "label": "A",
+        "word": "siblings"
+      },
+      {
+        "label": "B",
+        "word": "commuters"
+      },
+      {
+        "label": "C",
+        "word": "ancestors"
+      },
+      {
+        "label": "D",
+        "word": "instructors"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "ancestors"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Upon the super typhoon warning, Nancy rushed to the supermarket —only to find the shelves almost ______ and the stock nearly gone.",
+    "options": [
+      {
+        "label": "A",
+        "word": "blank"
+      },
+      {
+        "label": "B",
+        "word": "bare"
+      },
+      {
+        "label": "C",
+        "word": "hollow"
+      },
+      {
+        "label": "D",
+        "word": "queer"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "bare"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "Even though Jack said \"Sorry!\" to me in person, I did not feel any in his apology.",
+    "options": [
+      {
+        "label": "A",
+        "word": "liability"
+      },
+      {
+        "label": "B",
+        "word": "generosity"
+      },
+      {
+        "label": "C",
+        "word": "integrity"
+      },
+      {
+        "label": "D",
+        "word": "sincerity"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "sincerity"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "My grandfather has astonishing powers of . He can still vividly describe his first day at school as a child.",
+    "options": [
+      {
+        "label": "A",
+        "word": "resolve"
+      },
+      {
+        "label": "B",
+        "word": "fraction"
+      },
+      {
+        "label": "C",
+        "word": "privilege"
+      },
+      {
+        "label": "D",
+        "word": "recall"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "recall"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "Recent research has found lots of evidence to the drug company's claims about its \"miracle\" tablets for curing cancer.",
+    "options": [
+      {
+        "label": "A",
+        "word": "provoke"
+      },
+      {
+        "label": "B",
+        "word": "counter"
+      },
+      {
+        "label": "C",
+        "word": "expose"
+      },
+      {
+        "label": "D",
+        "word": "convert"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "counter"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "Corrupt officials and misguided policies have the country's economy and burdened its people with enormous foreign debts.",
+    "options": [
+      {
+        "label": "A",
+        "word": "crippled"
+      },
+      {
+        "label": "B",
+        "word": "accelerated"
+      },
+      {
+        "label": "C",
+        "word": "rendered"
+      },
+      {
+        "label": "D",
+        "word": "ventured"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "crippled"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "As a record number of fans showed up for the baseball final, the highways around the stadium were with traffic all day.",
+    "options": [
+      {
+        "label": "A",
+        "word": "choked"
+      },
+      {
+        "label": "B",
+        "word": "disturbed"
+      },
+      {
+        "label": "C",
+        "word": "enclosed"
+      },
+      {
+        "label": "D",
+        "word": "injected"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "choked"
+  },
+  {
+    "exam_year": 112,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "Studies show that the unbiased media are in fact often deeply influenced by political ideology.",
+    "options": [
+      {
+        "label": "A",
+        "word": "undoubtedly"
+      },
+      {
+        "label": "B",
+        "word": "roughly"
+      },
+      {
+        "label": "C",
+        "word": "understandably"
+      },
+      {
+        "label": "D",
+        "word": "supposedly"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "supposedly"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "When Jeffery doesn't feel like cooking, he often orders pizza online and has it ______ to his house.",
+    "options": [
+      {
+        "label": "A",
+        "word": "advanced"
+      },
+      {
+        "label": "B",
+        "word": "delivered"
+      },
+      {
+        "label": "C",
+        "word": "offered"
+      },
+      {
+        "label": "D",
+        "word": "stretched"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "delivered"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Jane is the best ______ I have ever had. I cannot imagine running my office without her help.",
+    "options": [
+      {
+        "label": "A",
+        "word": "assistant"
+      },
+      {
+        "label": "B",
+        "word": "influence"
+      },
+      {
+        "label": "C",
+        "word": "contribution"
+      },
+      {
+        "label": "D",
+        "word": "politician"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "assistant"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "The temple celebrated Mazu Festival by hosting ten days of lion dances, Taiwanese operas, and traditional hand ______ shows.",
+    "options": [
+      {
+        "label": "A",
+        "word": "chat"
+      },
+      {
+        "label": "B",
+        "word": "quiz"
+      },
+      {
+        "label": "C",
+        "word": "puppet"
+      },
+      {
+        "label": "D",
+        "word": "variety"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "puppet"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "The new vaccine was banned by the Food and Drug Administration due to its fatal side effects.",
+    "options": [
+      {
+        "label": "A",
+        "word": "potentially"
+      },
+      {
+        "label": "B",
+        "word": "delicately"
+      },
+      {
+        "label": "C",
+        "word": "ambiguously"
+      },
+      {
+        "label": "D",
+        "word": "optionally"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "potentially"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "______ the photos with dates and keywords help you sort them easily in your file.",
+    "options": [
+      {
+        "label": "A",
+        "word": "Tagging"
+      },
+      {
+        "label": "B",
+        "word": "Flocking"
+      },
+      {
+        "label": "C",
+        "word": "Rolling"
+      },
+      {
+        "label": "D",
+        "word": "Snapping"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "Tagging"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "An ______ person is usually pleasant and easy to get along with, but don't expect that he or she will always say \"yes\" to everything.",
+    "options": [
+      {
+        "label": "A",
+        "word": "enormous"
+      },
+      {
+        "label": "B",
+        "word": "intimate"
+      },
+      {
+        "label": "C",
+        "word": "agreeable"
+      },
+      {
+        "label": "D",
+        "word": "ultimate"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "agreeable"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "Hidden deep in a small alley among various tiny shops, the entrance of the Michelin star restaurant is barely ______ to passersby.",
+    "options": [
+      {
+        "label": "A",
+        "word": "identical"
+      },
+      {
+        "label": "B",
+        "word": "visible"
+      },
+      {
+        "label": "C",
+        "word": "available"
+      },
+      {
+        "label": "D",
+        "word": "remarkable"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "visible"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "The original budget for my round-island trip was NT$5,000, but the ______ cost is likely to be 50 percent higher.",
+    "options": [
+      {
+        "label": "A",
+        "word": "moderate"
+      },
+      {
+        "label": "B",
+        "word": "absolute"
+      },
+      {
+        "label": "C",
+        "word": "promising"
+      },
+      {
+        "label": "D",
+        "word": "eventual"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "eventual"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "After watching a TV program on natural history, Adam decided to go on a ______ for dinosaur fossils in South Dakota.",
+    "options": [
+      {
+        "label": "A",
+        "word": "trial"
+      },
+      {
+        "label": "B",
+        "word": "route"
+      },
+      {
+        "label": "C",
+        "word": "strike"
+      },
+      {
+        "label": "D",
+        "word": "quest"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "quest"
+  },
+  {
+    "exam_year": 111,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "With pink cherry blossoms blooming everywhere, the valley ______ like a young bride under the bright spring sunshine.",
+    "options": [
+      {
+        "label": "A",
+        "word": "bounces"
+      },
+      {
+        "label": "B",
+        "word": "blushes"
+      },
+      {
+        "label": "C",
+        "word": "polishes"
+      },
+      {
+        "label": "D",
+        "word": "transfers"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "blushes"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "Tom is really a naughty boy. He likes to ______ and play jokes on his younger sister when their parents are not around.",
+    "options": [
+      {
+        "label": "A",
+        "word": "alert"
+      },
+      {
+        "label": "B",
+        "word": "spare"
+      },
+      {
+        "label": "C",
+        "word": "tease"
+      },
+      {
+        "label": "D",
+        "word": "oppose"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "tease"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Elderly shoppers in this store are advised to take the elevator rather than the ______, which may move too fast for them to keep their balance.",
+    "options": [
+      {
+        "label": "A",
+        "word": "airway"
+      },
+      {
+        "label": "B",
+        "word": "operator"
+      },
+      {
+        "label": "C",
+        "word": "escalator"
+      },
+      {
+        "label": "D",
+        "word": "instrument"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "escalator"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "Upon hearing its master's call, the dog wagged its tail, and followed her out of the room ______.",
+    "options": [
+      {
+        "label": "A",
+        "word": "obediently"
+      },
+      {
+        "label": "B",
+        "word": "apparently"
+      },
+      {
+        "label": "C",
+        "word": "logically"
+      },
+      {
+        "label": "D",
+        "word": "thoroughly"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "obediently"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Since many of our house plants are from humid jungle environments, they need ______ air to keep them green and healthy.",
+    "options": [
+      {
+        "label": "A",
+        "word": "moist"
+      },
+      {
+        "label": "B",
+        "word": "stale"
+      },
+      {
+        "label": "C",
+        "word": "crisp"
+      },
+      {
+        "label": "D",
+        "word": "fertile"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "moist"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "The skydiver managed to land safely after jumping out of the aircraft, even though her ______ failed to open in midair.",
+    "options": [
+      {
+        "label": "A",
+        "word": "glimpse"
+      },
+      {
+        "label": "B",
+        "word": "latitude"
+      },
+      {
+        "label": "C",
+        "word": "segment"
+      },
+      {
+        "label": "D",
+        "word": "parachute"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "parachute"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "The invention of the steam engine, which was used to power heavy machines, brought abo ut a ______ change in society.",
+    "options": [
+      {
+        "label": "A",
+        "word": "persuasive"
+      },
+      {
+        "label": "B",
+        "word": "harmonious"
+      },
+      {
+        "label": "C",
+        "word": "conventional"
+      },
+      {
+        "label": "D",
+        "word": "revolutionary"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "revolutionary"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "To encourage classroom ______, the teacher divided the class into groups and ask ed them to solve a problem together with their partners.",
+    "options": [
+      {
+        "label": "A",
+        "word": "operation"
+      },
+      {
+        "label": "B",
+        "word": "interaction"
+      },
+      {
+        "label": "C",
+        "word": "adjustment"
+      },
+      {
+        "label": "D",
+        "word": "explanation"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "interaction"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "Lisa ______ onto the ground and injured her ankle while she was playing basketball yesterday.",
+    "options": [
+      {
+        "label": "A",
+        "word": "buried"
+      },
+      {
+        "label": "B",
+        "word": "punched"
+      },
+      {
+        "label": "C",
+        "word": "scattered"
+      },
+      {
+        "label": "D",
+        "word": "tumbled"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "tumbled"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "Hundreds of residents received free testing ______ from the city government to find out if their water contained any harmful chemicals.",
+    "options": [
+      {
+        "label": "A",
+        "word": "kits"
+      },
+      {
+        "label": "B",
+        "word": "trials"
+      },
+      {
+        "label": "C",
+        "word": "zones"
+      },
+      {
+        "label": "D",
+        "word": "proofs"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "kits"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "The 2011 Nobel Peace Prize was awarded ______ to three women for the efforts they made in fighting for women's rights.",
+    "options": [
+      {
+        "label": "A",
+        "word": "actively"
+      },
+      {
+        "label": "B",
+        "word": "earnestly"
+      },
+      {
+        "label": "C",
+        "word": "jointly"
+      },
+      {
+        "label": "D",
+        "word": "naturally"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "jointly"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 11,
+    "stem_en": "The company is ______ and making great profits under the wise leadership of the chief executive officer.",
+    "options": [
+      {
+        "label": "A",
+        "word": "applauding"
+      },
+      {
+        "label": "B",
+        "word": "flourishing"
+      },
+      {
+        "label": "C",
+        "word": "circulating"
+      },
+      {
+        "label": "D",
+        "word": "exceeding"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "flourishing"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 12,
+    "stem_en": "It is absolutely ______ to waste your money on an expensive car when you cannot even get a driver 's license.",
+    "options": [
+      {
+        "label": "A",
+        "word": "absurd"
+      },
+      {
+        "label": "B",
+        "word": "cautious"
+      },
+      {
+        "label": "C",
+        "word": "vigorous"
+      },
+      {
+        "label": "D",
+        "word": "obstinate"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "absurd"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 13,
+    "stem_en": "The problem of illegal drug use is very complex and cannot be traced to merely one ______ reason.",
+    "options": [
+      {
+        "label": "A",
+        "word": "singular"
+      },
+      {
+        "label": "B",
+        "word": "countable"
+      },
+      {
+        "label": "C",
+        "word": "favorable"
+      },
+      {
+        "label": "D",
+        "word": "defensive"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "singular"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 14,
+    "stem_en": "The non-profit organization has ______ $1 million over five years to finance the const ruction of the medical center.",
+    "options": [
+      {
+        "label": "A",
+        "word": "equipped"
+      },
+      {
+        "label": "B",
+        "word": "resolved"
+      },
+      {
+        "label": "C",
+        "word": "committed"
+      },
+      {
+        "label": "D",
+        "word": "associated"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "committed"
+  },
+  {
+    "exam_year": 110,
+    "section": "詞彙題",
+    "question_no": 15,
+    "stem_en": "One week after the typhoon, some bridges were finally opened and bus service ______ in the country's most severely damaged areas.",
+    "options": [
+      {
+        "label": "A",
+        "word": "departed"
+      },
+      {
+        "label": "B",
+        "word": "resumed"
+      },
+      {
+        "label": "C",
+        "word": "transported"
+      },
+      {
+        "label": "D",
+        "word": "corresponded"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "resumed"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "After hours of discussion, our cla ss finally reached the ______ that we would go to Hualien for our graduation trip.",
+    "options": [
+      {
+        "label": "A",
+        "word": "balance"
+      },
+      {
+        "label": "B",
+        "word": "conclusion"
+      },
+      {
+        "label": "C",
+        "word": "definition"
+      },
+      {
+        "label": "D",
+        "word": "harmony"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "conclusion"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Jane ______ her teacher by passing the exam with a nearly perfect score ; she almost failed the course last semester.",
+    "options": [
+      {
+        "label": "A",
+        "word": "bored"
+      },
+      {
+        "label": "B",
+        "word": "amazed"
+      },
+      {
+        "label": "C",
+        "word": "charmed"
+      },
+      {
+        "label": "D",
+        "word": "informed"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "amazed"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "The vacuum cleaner is not working. Let's send it back to the ______ to have it inspected and repaired.",
+    "options": [
+      {
+        "label": "A",
+        "word": "lecturer"
+      },
+      {
+        "label": "B",
+        "word": "publisher"
+      },
+      {
+        "label": "C",
+        "word": "researcher"
+      },
+      {
+        "label": "D",
+        "word": "manufacturer"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "manufacturer"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Due to the global financial crisis, the country's exports ______ by 40 percent last month, the largest drop since 2000.",
+    "options": [
+      {
+        "label": "A",
+        "word": "flattered"
+      },
+      {
+        "label": "B",
+        "word": "transformed"
+      },
+      {
+        "label": "C",
+        "word": "relieved"
+      },
+      {
+        "label": "D",
+        "word": "decreased"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "decreased"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "The potato chips have been left uncovered on the table for such a long time that they no longer taste fresh and ______.",
+    "options": [
+      {
+        "label": "A",
+        "word": "solid"
+      },
+      {
+        "label": "B",
+        "word": "crispy"
+      },
+      {
+        "label": "C",
+        "word": "original"
+      },
+      {
+        "label": "D",
+        "word": "smooth"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "crispy"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "The townspeople built a ______ in memory of the brave teacher who sacrificed her life to save her students from a burning bus.",
+    "options": [
+      {
+        "label": "A",
+        "word": "monument"
+      },
+      {
+        "label": "B",
+        "word": "refugee"
+      },
+      {
+        "label": "C",
+        "word": "souvenir"
+      },
+      {
+        "label": "D",
+        "word": "firecracker"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "monument"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "The students in Professor Smith's classical Chinese class are required to ______ poems by famous Chinese poets.",
+    "options": [
+      {
+        "label": "A",
+        "word": "construct"
+      },
+      {
+        "label": "B",
+        "word": "expose"
+      },
+      {
+        "label": "C",
+        "word": "recite"
+      },
+      {
+        "label": "D",
+        "word": "install"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "recite"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "Although Mr. Tang claims that the house belongs to him, he has not offered any proof of ______.",
+    "options": [
+      {
+        "label": "A",
+        "word": "convention"
+      },
+      {
+        "label": "B",
+        "word": "relationship"
+      },
+      {
+        "label": "C",
+        "word": "insurance"
+      },
+      {
+        "label": "D",
+        "word": "ownership"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "ownership"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "Ancient Athens, famous for its early development of the democratic system, is often said to be the ______ of democracy.",
+    "options": [
+      {
+        "label": "A",
+        "word": "mission"
+      },
+      {
+        "label": "B",
+        "word": "target"
+      },
+      {
+        "label": "C",
+        "word": "cradle"
+      },
+      {
+        "label": "D",
+        "word": "milestone"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "cradle"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "The candy can no longer be sold because it was found to contain artificial ingredients far beyond the ______ level.",
+    "options": [
+      {
+        "label": "A",
+        "word": "abundant"
+      },
+      {
+        "label": "B",
+        "word": "immense"
+      },
+      {
+        "label": "C",
+        "word": "permissible"
+      },
+      {
+        "label": "D",
+        "word": "descriptive"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "permissible"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 11,
+    "stem_en": "Jack's excellent performance in last week's game has ______ all the doubts about his ability to play on our school basketball team.",
+    "options": [
+      {
+        "label": "A",
+        "word": "erased"
+      },
+      {
+        "label": "B",
+        "word": "canceled"
+      },
+      {
+        "label": "C",
+        "word": "overlooked"
+      },
+      {
+        "label": "D",
+        "word": "replaced"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "erased"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 12,
+    "stem_en": "It is bullying to ______ a foreign speaker's accent. No one deserves to be laughed at for their pronunciation.",
+    "options": [
+      {
+        "label": "A",
+        "word": "mock"
+      },
+      {
+        "label": "B",
+        "word": "sneak"
+      },
+      {
+        "label": "C",
+        "word": "prompt"
+      },
+      {
+        "label": "D",
+        "word": "glare"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "mock"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 13,
+    "stem_en": "Mary lost ten kilograms in three months, so her ______ skin-tight jeans are now hanging off her hips.",
+    "options": [
+      {
+        "label": "A",
+        "word": "barely"
+      },
+      {
+        "label": "B",
+        "word": "evenly"
+      },
+      {
+        "label": "C",
+        "word": "currently"
+      },
+      {
+        "label": "D",
+        "word": "formerly"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "formerly"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 14,
+    "stem_en": "The police officer showed us pictures of drunk driving accidents to highlight the importance of staying ______ on the road.",
+    "options": [
+      {
+        "label": "A",
+        "word": "sober"
+      },
+      {
+        "label": "B",
+        "word": "majestic"
+      },
+      {
+        "label": "C",
+        "word": "vigorous"
+      },
+      {
+        "label": "D",
+        "word": "noticeable"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "sober"
+  },
+  {
+    "exam_year": 109,
+    "section": "詞彙題",
+    "question_no": 15,
+    "stem_en": "The claim that eating chocolate can prevent heart disease is ______ because there is not enough scientific evidence to support it.",
+    "options": [
+      {
+        "label": "A",
+        "word": "creative"
+      },
+      {
+        "label": "B",
+        "word": "disputable"
+      },
+      {
+        "label": "C",
+        "word": "circular"
+      },
+      {
+        "label": "D",
+        "word": "magnificent"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "disputable"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "Bobby cared a lot about his ______ at home and asked his parents not to go through his things without his permission.",
+    "options": [
+      {
+        "label": "A",
+        "word": "discipline"
+      },
+      {
+        "label": "B",
+        "word": "facility"
+      },
+      {
+        "label": "C",
+        "word": "privacy"
+      },
+      {
+        "label": "D",
+        "word": "representation"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "privacy"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "The new manager is a real gentleman. He is kind and humble, totally different from the former manager, who was ______ and bossy.",
+    "options": [
+      {
+        "label": "A",
+        "word": "eager"
+      },
+      {
+        "label": "B",
+        "word": "liberal"
+      },
+      {
+        "label": "C",
+        "word": "mean"
+      },
+      {
+        "label": "D",
+        "word": "inferior"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "mean"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "The weather bureau ______ that the typhoon would bring strong winds and heavy rains, and warned everyone of the possible danger.",
+    "options": [
+      {
+        "label": "A",
+        "word": "conveyed"
+      },
+      {
+        "label": "B",
+        "word": "associated"
+      },
+      {
+        "label": "C",
+        "word": "interpreted"
+      },
+      {
+        "label": "D",
+        "word": "predicted"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "predicted"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Different airlines have different ______ for carry-on luggage, but many international airlines limit a carry-on piece to 7 kilograms.",
+    "options": [
+      {
+        "label": "A",
+        "word": "landmarks"
+      },
+      {
+        "label": "B",
+        "word": "restrictions"
+      },
+      {
+        "label": "C",
+        "word": "percentages"
+      },
+      {
+        "label": "D",
+        "word": "circumstances"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "restrictions"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "Many people were happy that the government had finally ______ Children's Day as a national holiday.",
+    "options": [
+      {
+        "label": "A",
+        "word": "appointed"
+      },
+      {
+        "label": "B",
+        "word": "declared"
+      },
+      {
+        "label": "C",
+        "word": "performed"
+      },
+      {
+        "label": "D",
+        "word": "involved"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "declared"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "To reach the goal of making her company a market leader, Michelle ______ a plan to open ten new stores around the country this year.",
+    "options": [
+      {
+        "label": "A",
+        "word": "advised"
+      },
+      {
+        "label": "B",
+        "word": "occupied"
+      },
+      {
+        "label": "C",
+        "word": "proposed"
+      },
+      {
+        "label": "D",
+        "word": "recognized"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "proposed"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "Silence in some way is as ______ as speech. It can be used to show, for example, di sagreement or lack of interest.",
+    "options": [
+      {
+        "label": "A",
+        "word": "sociable"
+      },
+      {
+        "label": "B",
+        "word": "expressive"
+      },
+      {
+        "label": "C",
+        "word": "reasonable"
+      },
+      {
+        "label": "D",
+        "word": "objective"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "expressive"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "This TV program is designed for children, ______ for those under five. It contains no violence or strong language.",
+    "options": [
+      {
+        "label": "A",
+        "word": "particularly"
+      },
+      {
+        "label": "B",
+        "word": "sensibly"
+      },
+      {
+        "label": "C",
+        "word": "moderately"
+      },
+      {
+        "label": "D",
+        "word": "considerably"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "particularly"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "Tommy, please put away the toys in the box, or you might ______ on them and hurt yourself.",
+    "options": [
+      {
+        "label": "A",
+        "word": "stumble"
+      },
+      {
+        "label": "B",
+        "word": "graze"
+      },
+      {
+        "label": "C",
+        "word": "navigate"
+      },
+      {
+        "label": "D",
+        "word": "dwell"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "stumble"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "The ______ costume party, held every September, is one of the biggest events of the school year.",
+    "options": [
+      {
+        "label": "A",
+        "word": "initial"
+      },
+      {
+        "label": "B",
+        "word": "annual"
+      },
+      {
+        "label": "C",
+        "word": "evident"
+      },
+      {
+        "label": "D",
+        "word": "occasional"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "annual"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 11,
+    "stem_en": "In a job interview, attitude and personality are usually important ______ that influence the decision of the interviewers.",
+    "options": [
+      {
+        "label": "A",
+        "word": "factors"
+      },
+      {
+        "label": "B",
+        "word": "outcomes"
+      },
+      {
+        "label": "C",
+        "word": "missions"
+      },
+      {
+        "label": "D",
+        "word": "identities"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "factors"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 12,
+    "stem_en": "The snow-capped mountain is described so ______ in the book that the scene seems to come alive in front of the reader's eyes.",
+    "options": [
+      {
+        "label": "A",
+        "word": "distantly"
+      },
+      {
+        "label": "B",
+        "word": "meaningfully"
+      },
+      {
+        "label": "C",
+        "word": "cheerfully"
+      },
+      {
+        "label": "D",
+        "word": "vividly"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "vividly"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 13,
+    "stem_en": "Surrounded by flowers blooming and birds ______ merrily, the Wangs had a good ti me hiking in the national park.",
+    "options": [
+      {
+        "label": "A",
+        "word": "napping"
+      },
+      {
+        "label": "B",
+        "word": "scooping"
+      },
+      {
+        "label": "C",
+        "word": "flipping"
+      },
+      {
+        "label": "D",
+        "word": "chirping"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "chirping"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 14,
+    "stem_en": "It is essential for us to maintain constant ______ with our friends to ensure that we have someone to talk to in times of need.",
+    "options": [
+      {
+        "label": "A",
+        "word": "benefit"
+      },
+      {
+        "label": "B",
+        "word": "contact"
+      },
+      {
+        "label": "C",
+        "word": "gesture"
+      },
+      {
+        "label": "D",
+        "word": "favor"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "contact"
+  },
+  {
+    "exam_year": 108,
+    "section": "詞彙題",
+    "question_no": 15,
+    "stem_en": "The young generation in this country has shown less interest in factory work and other ______ labor jobs, such as house construction and fruit picking.",
+    "options": [
+      {
+        "label": "A",
+        "word": "causal"
+      },
+      {
+        "label": "B",
+        "word": "durable"
+      },
+      {
+        "label": "C",
+        "word": "manual"
+      },
+      {
+        "label": "D",
+        "word": "violent"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "manual"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "Mangoes are a ______ fruit here in Taiwan; most of them reach their peak of sweetness in July.",
+    "options": [
+      {
+        "label": "A",
+        "word": "mature"
+      },
+      {
+        "label": "B",
+        "word": "usual"
+      },
+      {
+        "label": "C",
+        "word": "seasonal"
+      },
+      {
+        "label": "D",
+        "word": "particular"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "seasonal"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Writing term papers and giving oral reports are typical course ______ for college students.",
+    "options": [
+      {
+        "label": "A",
+        "word": "requirements"
+      },
+      {
+        "label": "B",
+        "word": "techniques"
+      },
+      {
+        "label": "C",
+        "word": "situations"
+      },
+      {
+        "label": "D",
+        "word": "principles"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "requirements"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "If we work hard to ______ our dreams when we are young, we will not feel that we missed out on something when we get old.",
+    "options": [
+      {
+        "label": "A",
+        "word": "distribute"
+      },
+      {
+        "label": "B",
+        "word": "fulfill"
+      },
+      {
+        "label": "C",
+        "word": "convince"
+      },
+      {
+        "label": "D",
+        "word": "monitor"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "fulfill"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "Few people will trust you if you continue making ______ promises and never make efforts to keep them.",
+    "options": [
+      {
+        "label": "A",
+        "word": "chilly"
+      },
+      {
+        "label": "B",
+        "word": "liberal"
+      },
+      {
+        "label": "C",
+        "word": "hollow"
+      },
+      {
+        "label": "D",
+        "word": "definite"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "hollow"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "Becky ______ her ankle while she was playing tennis last week. Now it still hurts badly.",
+    "options": [
+      {
+        "label": "A",
+        "word": "slipped"
+      },
+      {
+        "label": "B",
+        "word": "dumped"
+      },
+      {
+        "label": "C",
+        "word": "twisted"
+      },
+      {
+        "label": "D",
+        "word": "recovered"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "twisted"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "Research shows that men and women usually think differently. For example, they have quite different ______ about what marriage means in their life.",
+    "options": [
+      {
+        "label": "A",
+        "word": "decisions"
+      },
+      {
+        "label": "B",
+        "word": "beliefs"
+      },
+      {
+        "label": "C",
+        "word": "styles"
+      },
+      {
+        "label": "D",
+        "word": "degrees"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "beliefs"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "The new manager is very ______. For instance, the employees are given much shorter deadlines for the same tasks than before.",
+    "options": [
+      {
+        "label": "A",
+        "word": "persuasive"
+      },
+      {
+        "label": "B",
+        "word": "tolerable"
+      },
+      {
+        "label": "C",
+        "word": "suspicious"
+      },
+      {
+        "label": "D",
+        "word": "demanding"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "demanding"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "While the couple were looking ______ for their missing children, the kids were actually having fun in the woods nearby.",
+    "options": [
+      {
+        "label": "A",
+        "word": "anxiously"
+      },
+      {
+        "label": "B",
+        "word": "precisely"
+      },
+      {
+        "label": "C",
+        "word": "evidently"
+      },
+      {
+        "label": "D",
+        "word": "distinctly"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "anxiously"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "After delivering a very powerful speech, the award winner was ______ by a group of fans asking for her signature.",
+    "options": [
+      {
+        "label": "A",
+        "word": "deposited"
+      },
+      {
+        "label": "B",
+        "word": "reserved"
+      },
+      {
+        "label": "C",
+        "word": "vanished"
+      },
+      {
+        "label": "D",
+        "word": "surrounded"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "surrounded"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "The interviewees were trying very hard to ______ the interviewers that they were very capable and should be given the job.",
+    "options": [
+      {
+        "label": "A",
+        "word": "credit"
+      },
+      {
+        "label": "B",
+        "word": "impress"
+      },
+      {
+        "label": "C",
+        "word": "relieve"
+      },
+      {
+        "label": "D",
+        "word": "acquire"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "impress"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 11,
+    "stem_en": "After the first snow of the year, the entire grassland disappeared under a ______ of snow.",
+    "options": [
+      {
+        "label": "A",
+        "word": "flake"
+      },
+      {
+        "label": "B",
+        "word": "blossom"
+      },
+      {
+        "label": "C",
+        "word": "blanket"
+      },
+      {
+        "label": "D",
+        "word": "flash"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "blanket"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 12,
+    "stem_en": "Peter likes books with wide ______, which provide him with enough space to write notes.",
+    "options": [
+      {
+        "label": "A",
+        "word": "angles"
+      },
+      {
+        "label": "B",
+        "word": "margins"
+      },
+      {
+        "label": "C",
+        "word": "exceptions"
+      },
+      {
+        "label": "D",
+        "word": "limitations"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "margins"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 13,
+    "stem_en": "At the beginning of the semester, the teacher told the students that late assignments would receive a low grade as a ______.",
+    "options": [
+      {
+        "label": "A",
+        "word": "hardship"
+      },
+      {
+        "label": "B",
+        "word": "comment"
+      },
+      {
+        "label": "C",
+        "word": "bargain"
+      },
+      {
+        "label": "D",
+        "word": "penalty"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "penalty"
+  },
+  {
+    "exam_year": 107,
+    "section": "詞彙題",
+    "question_no": 14,
+    "stem_en": "Various studies have been ______ in this hospital to explore the link between a high-fat diet and cancer.",
+    "options": [
+      {
+        "label": "A",
+        "word": "conducted"
+      },
+      {
+        "label": "B",
+        "word": "confirmed"
+      },
+      {
+        "label": "C",
+        "word": "implied"
+      },
+      {
+        "label": "D",
+        "word": "improved"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "conducted"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 1,
+    "stem_en": "John's clock is not functioning ______. The alarm rings even when it's not set to go off.",
+    "options": [
+      {
+        "label": "A",
+        "word": "tenderly"
+      },
+      {
+        "label": "B",
+        "word": "properly"
+      },
+      {
+        "label": "C",
+        "word": "solidly"
+      },
+      {
+        "label": "D",
+        "word": "favorably"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "properly"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 2,
+    "stem_en": "Michael has decided to ______ a career in physics and has set his mind on becoming a professor.",
+    "options": [
+      {
+        "label": "A",
+        "word": "pursue"
+      },
+      {
+        "label": "B",
+        "word": "swear"
+      },
+      {
+        "label": "C",
+        "word": "reserve"
+      },
+      {
+        "label": "D",
+        "word": "draft"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "pursue"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 3,
+    "stem_en": "Peter plans to hike in a ______ part of Africa, where he might not meet another human being for days.",
+    "options": [
+      {
+        "label": "A",
+        "word": "native"
+      },
+      {
+        "label": "B",
+        "word": "tricky"
+      },
+      {
+        "label": "C",
+        "word": "remote"
+      },
+      {
+        "label": "D",
+        "word": "vacant"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "remote"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 4,
+    "stem_en": "People in this community tend to ______ with the group they belong to, and often put group interests before personal ones.",
+    "options": [
+      {
+        "label": "A",
+        "word": "appoint"
+      },
+      {
+        "label": "B",
+        "word": "eliminate"
+      },
+      {
+        "label": "C",
+        "word": "occupy"
+      },
+      {
+        "label": "D",
+        "word": "identify"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "identify"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 5,
+    "stem_en": "I mistook the man for a well-known actor and asked for his autograph; it was really ______.",
+    "options": [
+      {
+        "label": "A",
+        "word": "relaxing"
+      },
+      {
+        "label": "B",
+        "word": "embarrassing"
+      },
+      {
+        "label": "C",
+        "word": "appealing"
+      },
+      {
+        "label": "D",
+        "word": "defending"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "embarrassing"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 6,
+    "stem_en": "After spending most of her salary on rent and food, Amelia ______ had any money left for entertainment and other expenses.",
+    "options": [
+      {
+        "label": "A",
+        "word": "barely"
+      },
+      {
+        "label": "B",
+        "word": "fairly"
+      },
+      {
+        "label": "C",
+        "word": "merely"
+      },
+      {
+        "label": "D",
+        "word": "readily"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "barely"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 7,
+    "stem_en": "In the Bermuda Triangle, a region in the western part of the North Atlantic Ocean , some airplanes and ships were reported to have mysteriously disappeared without a ______.",
+    "options": [
+      {
+        "label": "A",
+        "word": "guide"
+      },
+      {
+        "label": "B",
+        "word": "trace"
+      },
+      {
+        "label": "C",
+        "word": "code"
+      },
+      {
+        "label": "D",
+        "word": "print"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "trace"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 8,
+    "stem_en": "Shouting greetings and waving a big sign, Tony ______ the passing shoppers to visit his shop and buy the freshly baked bread.",
+    "options": [
+      {
+        "label": "A",
+        "word": "accessed"
+      },
+      {
+        "label": "B",
+        "word": "edited"
+      },
+      {
+        "label": "C",
+        "word": "imposed"
+      },
+      {
+        "label": "D",
+        "word": "urged"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "urged"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 9,
+    "stem_en": "With a continuous 3 km stretch of golden sand, the b each attracts artists around the world each summer to create amazing ______ with its fine soft sand.",
+    "options": [
+      {
+        "label": "A",
+        "word": "constitutions"
+      },
+      {
+        "label": "B",
+        "word": "objections"
+      },
+      {
+        "label": "C",
+        "word": "sculptures"
+      },
+      {
+        "label": "D",
+        "word": "adventures"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "sculptures"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 10,
+    "stem_en": "The clouds parted and a ______ of light fell on the church, through the windows, and onto the floor.",
+    "options": [
+      {
+        "label": "A",
+        "word": "dip"
+      },
+      {
+        "label": "B",
+        "word": "beam"
+      },
+      {
+        "label": "C",
+        "word": "spark"
+      },
+      {
+        "label": "D",
+        "word": "path"
+      }
+    ],
+    "answer_label": "B",
+    "answer_word": "beam"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 11,
+    "stem_en": "Instead of a gift, Tim's grandmother always ______ some money in the birthday card she gave him.",
+    "options": [
+      {
+        "label": "A",
+        "word": "enclosed"
+      },
+      {
+        "label": "B",
+        "word": "installed"
+      },
+      {
+        "label": "C",
+        "word": "preserved"
+      },
+      {
+        "label": "D",
+        "word": "rewarded"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "enclosed"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 12,
+    "stem_en": "While winning a gold ______ is what every Olympic athlete dreams of, it becomes meaningless if it is achieved by cheating.",
+    "options": [
+      {
+        "label": "A",
+        "word": "signal"
+      },
+      {
+        "label": "B",
+        "word": "glory"
+      },
+      {
+        "label": "C",
+        "word": "medal"
+      },
+      {
+        "label": "D",
+        "word": "profit"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "medal"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 13,
+    "stem_en": "The thief went into the apartment building and stole some jewelry. He then ______ himself as a security guard and walked out the front gate.",
+    "options": [
+      {
+        "label": "A",
+        "word": "balanced"
+      },
+      {
+        "label": "B",
+        "word": "calculated"
+      },
+      {
+        "label": "C",
+        "word": "disguised"
+      },
+      {
+        "label": "D",
+        "word": "registered"
+      }
+    ],
+    "answer_label": "C",
+    "answer_word": "disguised"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 14,
+    "stem_en": "Due to numerous accident s that occurred while people were playing Pokémon GO, players were advised to be ______ of possible dangers in the environment.",
+    "options": [
+      {
+        "label": "A",
+        "word": "aware"
+      },
+      {
+        "label": "B",
+        "word": "ashamed"
+      },
+      {
+        "label": "C",
+        "word": "doubtful"
+      },
+      {
+        "label": "D",
+        "word": "guilty"
+      }
+    ],
+    "answer_label": "A",
+    "answer_word": "aware"
+  },
+  {
+    "exam_year": 106,
+    "section": "詞彙題",
+    "question_no": 15,
+    "stem_en": "Sherlock Holmes, a detective in a popular fiction series, has impressed readers with his amazing powers of ______ and his knowledge of trivial facts.",
+    "options": [
+      {
+        "label": "A",
+        "word": "innocence"
+      },
+      {
+        "label": "B",
+        "word": "estimation"
+      },
+      {
+        "label": "C",
+        "word": "assurance"
+      },
+      {
+        "label": "D",
+        "word": "observation"
+      }
+    ],
+    "answer_label": "D",
+    "answer_word": "observation"
+  }
+]

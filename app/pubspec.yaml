@@ -1,0 +1,72 @@
+name: vocallow
+description: GXTRO Vocallow - Taiwan GSAT (CEEC 111) English Vocabulary App with Marshmallow Modern Minimalist UI, Morpheme Breakdown, and FSRS Spaced Repetition.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management & Routing
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.0
+
+  # UI, Swipe Deck, Animations & Icons (MIT/ISC/BSD)
+  flutter_card_swiper: ^7.0.2
+  flutter_animate: ^4.5.0
+  lucide_icons_flutter: ^3.1.0
+
+  # Offline Database (SQLite + FTS5) & Spaced Repetition (FSRS v2)
+  drift: ^2.22.0
+  sqlite3_flutter_libs: ^0.5.24
+  fsrs: ^2.0.1
+
+  # Offline Text-to-Speech
+  flutter_tts: ^4.2.4
+
+  # Custom Vocabulary Import / Progress Backup
+  file_picker: ^8.1.4
+  csv: ^6.0.0
+  share_plus: ^10.1.2
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  drift_dev: ^2.22.0
+  build_runner: ^2.4.13
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/db/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-400.ttf
+          weight: 400
+        - asset: assets/fonts/Nunito-600.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-700.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-800.ttf
+          weight: 800
+    - family: NotoSansTC
+      fonts:
+        - asset: assets/fonts/NotoSansTC-Medium.otf
+          weight: 400
+        - asset: assets/fonts/NotoSansTC-Medium.otf
+          weight: 500
+        - asset: assets/fonts/NotoSansTC-Bold.otf
+          weight: 700
+        - asset: assets/fonts/NotoSansTC-Bold.otf
+          weight: 800
