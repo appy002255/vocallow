@@ -1,3 +1,2 @@
-# Cloudflare Pages routing rules
+# Cloudflare routing rules
 /app     /app/           301
-/app/*   /app/index.html 200
