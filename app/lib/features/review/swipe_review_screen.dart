@@ -1538,17 +1538,7 @@ class _CardFrontFace extends StatelessWidget {
                     ),
             ),
           ),
-          const SizedBox(height: 12),
         ],
-
-        Text(
-          '輕點字卡翻面 · 左右滑動判斷',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: theme.textTertiary,
-          ),
-        ),
       ],
     );
   }
