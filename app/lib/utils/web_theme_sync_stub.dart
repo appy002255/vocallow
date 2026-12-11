@@ -1,0 +1,1 @@
+void syncWebThemeColor(String hexColor) {}
