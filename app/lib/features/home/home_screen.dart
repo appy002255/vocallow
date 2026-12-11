@@ -10,6 +10,7 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/squishy_tap.dart';
+import '../../widgets/star_icon.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -306,7 +307,11 @@ class HomeScreen extends ConsumerWidget {
               children: <Widget>[
                 Expanded(
                   child: _BentoShortcutCard(
-                    icon: Icons.star_rounded,
+                    iconWidget: MarshmallowStarIcon(
+                      filled: true,
+                      size: 17,
+                      color: theme.star.text,
+                    ),
                     title: '重點單字',
                     subtitle: '${store.totalStarredCount} 字待複習',
                     bgColor: theme.star.bg,
@@ -475,7 +480,8 @@ class HomeScreen extends ConsumerWidget {
 
 class _BentoShortcutCard extends StatelessWidget {
   const _BentoShortcutCard({
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     required this.title,
     required this.subtitle,
     required this.bgColor,
@@ -484,7 +490,8 @@ class _BentoShortcutCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final String title;
   final String subtitle;
   final Color bgColor;
@@ -510,7 +517,10 @@ class _BentoShortcutCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(icon, size: 16, color: accentColor),
+                if (iconWidget != null)
+                  iconWidget!
+                else if (icon != null)
+                  Icon(icon, size: 16, color: accentColor),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(

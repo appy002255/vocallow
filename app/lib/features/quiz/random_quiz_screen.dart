@@ -10,6 +10,7 @@ import '../../data/models/vocab_models.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/squishy_tap.dart';
+import '../../widgets/star_icon.dart';
 
 enum RandomQuizMode { pastExam, levelVocab, examVault }
 
@@ -856,7 +857,13 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                   _buildVaultFilterPill(
                     context,
                     label: '收藏 (${store.totalStarredExamCount})',
-                    icon: Icons.star_rounded,
+                    iconWidget: MarshmallowStarIcon(
+                      filled: true,
+                      size: 14,
+                      color: _vaultFilter == ExamVaultFilter.starred
+                          ? theme.brandSoftText
+                          : theme.star.accent,
+                    ),
                     selected: _vaultFilter == ExamVaultFilter.starred,
                     onTap: () =>
                         setState(() => _vaultFilter = ExamVaultFilter.starred),
@@ -1004,11 +1011,9 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                                       },
                                       child: Padding(
                                         padding: const EdgeInsets.all(4),
-                                        child: Icon(
-                                          p.isStarred
-                                              ? Icons.star_rounded
-                                              : Icons.star_outline_rounded,
-                                          size: 20,
+                                        child: MarshmallowStarIcon(
+                                          filled: p.isStarred,
+                                          size: 19,
                                           color: p.isStarred
                                               ? theme.star.accent
                                               : theme.textTertiary,
@@ -1249,11 +1254,10 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                                       : theme.bgSurfaceSecondary,
                                   shape: BoxShape.circle,
                                 ),
-                                child: Icon(
-                                  examProgress.isStarred
-                                      ? Icons.star_rounded
-                                      : Icons.star_outline_rounded,
-                                  size: 18,
+                                alignment: Alignment.center,
+                                child: MarshmallowStarIcon(
+                                  filled: examProgress.isStarred,
+                                  size: 17,
                                   color: examProgress.isStarred
                                       ? theme.star.accent
                                       : theme.textSecondary,
@@ -1637,7 +1641,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
   Widget _buildVaultFilterPill(
     BuildContext context, {
     required String label,
-    IconData? icon,
+    Widget? iconWidget,
     required bool selected,
     required VoidCallback onTap,
   }) {
@@ -1656,13 +1660,9 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            if (icon != null) ...<Widget>[
-              Icon(
-                icon,
-                size: 14,
-                color: selected ? theme.brandSoftText : theme.textSecondary,
-              ),
-              const SizedBox(width: 4),
+            if (iconWidget != null) ...<Widget>[
+              iconWidget,
+              const SizedBox(width: 5),
             ],
             Text(
               label,

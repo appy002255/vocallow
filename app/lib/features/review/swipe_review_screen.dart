@@ -16,6 +16,7 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
 import '../../widgets/squishy_tap.dart';
+import '../../widgets/star_icon.dart';
 
 class _DeckCardSlot {
   const _DeckCardSlot({
@@ -562,20 +563,38 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                   ),
                   const SizedBox(width: 6),
                   if (activeWord != null && activeProgress != null)
-                    _RoundIconButton(
-                      icon: activeProgress.isStarred
-                          ? Icons.star_rounded
-                          : Icons.star_outline_rounded,
-                      tooltip: activeProgress.isStarred ? '移除重點' : '加入重點',
-                      active: activeProgress.isStarred,
-                      activeBg: theme.star.bg,
-                      activeColor: theme.star.accent,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        ref
-                            .read(vocabStoreProvider.notifier)
-                            .toggleStar(activeWord.wordKey);
-                      },
+                    Tooltip(
+                      message: activeProgress.isStarred ? '移除重點' : '加入重點',
+                      child: SquishyTap(
+                        pressedScale: 0.90,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          ref
+                              .read(vocabStoreProvider.notifier)
+                              .toggleStar(activeWord.wordKey);
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          curve: Curves.easeOutCubic,
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            color: activeProgress.isStarred
+                                ? theme.star.bg
+                                : theme.bgSurface,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: theme.borderSubtle),
+                          ),
+                          alignment: Alignment.center,
+                          child: MarshmallowStarIcon(
+                            filled: activeProgress.isStarred,
+                            size: 19,
+                            color: activeProgress.isStarred
+                                ? theme.star.accent
+                                : theme.textSecondary,
+                          ),
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -2519,11 +2538,9 @@ class _PastExamQuizSheetState extends ConsumerState<_PastExamQuizSheet> {
                             },
                             child: Padding(
                               padding: const EdgeInsets.all(4),
-                              child: Icon(
-                                ep.isStarred
-                                    ? Icons.star_rounded
-                                    : Icons.star_outline_rounded,
-                                size: 20,
+                              child: MarshmallowStarIcon(
+                                filled: ep.isStarred,
+                                size: 19,
                                 color: ep.isStarred
                                     ? theme.star.accent
                                     : theme.textSecondary,
@@ -3036,26 +3053,19 @@ class _RoundIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onTap,
     this.enabled = true,
-    this.active = false,
-    this.activeBg,
-    this.activeColor,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
   final bool enabled;
-  final bool active;
-  final Color? activeBg;
-  final Color? activeColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
-    final bg = active ? (activeBg ?? theme.brandSoftBg) : theme.bgSurface;
     final fg = !enabled
         ? theme.textTertiary.withValues(alpha: 0.4)
-        : (active ? (activeColor ?? theme.brandSoftText) : theme.textSecondary);
+        : theme.textSecondary;
 
     return Tooltip(
       message: tooltip,
@@ -3069,7 +3079,7 @@ class _RoundIconButton extends StatelessWidget {
           width: 42,
           height: 42,
           decoration: BoxDecoration(
-            color: bg,
+            color: theme.bgSurface,
             shape: BoxShape.circle,
             border: Border.all(color: theme.borderSubtle),
           ),

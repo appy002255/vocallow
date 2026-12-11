@@ -8,6 +8,7 @@ import '../../services/pronunciation_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/squishy_tap.dart';
+import '../../widgets/star_icon.dart';
 
 enum _LibrarySegment {
   levels('級數'),
@@ -400,8 +401,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
                                 if (filter == _StatusFilter.starred) ...<Widget>[
-                                  Icon(
-                                    Icons.star_rounded,
+                                  MarshmallowStarIcon(
+                                    filled: true,
                                     size: 14,
                                     color: selected
                                         ? theme.brandSoftText
@@ -749,11 +750,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                             .toggleStar(word.wordKey),
                         child: Padding(
                           padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            progress.isStarred
-                                ? Icons.star_rounded
-                                : Icons.star_outline_rounded,
-                            size: 20,
+                          child: MarshmallowStarIcon(
+                            filled: progress.isStarred,
+                            size: 19,
                             color: progress.isStarred
                                 ? theme.star.accent
                                 : theme.borderStrong,

@@ -12,6 +12,7 @@ import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
 import '../../utils/word_decomposition.dart';
 import '../../widgets/squishy_tap.dart';
+import '../../widgets/star_icon.dart';
 import '../quiz/random_quiz_screen.dart';
 
 /// Dedicated Lookup Mode screen (`/word/:key`) focused on deep word exploration,
@@ -333,11 +334,10 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         shape: BoxShape.circle,
                         border: Border.all(color: theme.borderSubtle),
                       ),
-                      child: Icon(
-                        progress.isStarred
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
-                        size: 20,
+                      alignment: Alignment.center,
+                      child: MarshmallowStarIcon(
+                        filled: progress.isStarred,
+                        size: 19,
                         color: progress.isStarred
                             ? theme.star.accent
                             : theme.textSecondary,
@@ -991,11 +991,9 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         },
                         child: Padding(
                           padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            ep.isStarred
-                                ? Icons.star_rounded
-                                : Icons.star_outline_rounded,
-                            size: 19,
+                          child: MarshmallowStarIcon(
+                            filled: ep.isStarred,
+                            size: 18,
                             color: ep.isStarred
                                 ? theme.star.accent
                                 : theme.textTertiary,
