@@ -392,22 +392,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                             decoration: BoxDecoration(
                               color: selected
                                   ? theme.brandSoftBg
-                                  : theme.bgSurface,
+                                  : theme.bgSurfaceSecondary,
                               borderRadius:
                                   BorderRadius.circular(MarshmallowRadii.pill),
-                              border: Border.all(
-                                color: selected
-                                    ? theme.brandPrimary
-                                    : theme.borderSubtle,
-                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
                                 if (filter == _StatusFilter.starred) ...<Widget>[
                                   Icon(
-                                    LucideIcons.star,
-                                    size: 13,
+                                    Icons.star_rounded,
+                                    size: 14,
                                     color: selected
                                         ? theme.brandSoftText
                                         : theme.star.accent,
@@ -755,8 +750,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Icon(
-                            LucideIcons.star,
-                            size: 18,
+                            progress.isStarred
+                                ? Icons.star_rounded
+                                : Icons.star_outline_rounded,
+                            size: 20,
                             color: progress.isStarred
                                 ? theme.star.accent
                                 : theme.borderStrong,
@@ -1011,27 +1008,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   Text(
                     cat.labelZh,
                     style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
                       color: theme.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    cat.subtitleZh,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: theme.textSecondary,
                     ),
                   ),
                   const Spacer(),
                   Text(
-                    '${catWords.length} 筆示範詞條',
+                    '${catWords.length} 詞',
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
                       color: palette.text,
                     ),
                   ),
@@ -1068,11 +1055,8 @@ class _LevelFilterChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? bg : theme.bgSurface,
+          color: selected ? bg : theme.bgSurfaceSecondary,
           borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-          border: Border.all(
-            color: selected ? textColor : theme.borderSubtle,
-          ),
         ),
         child: Text(
           label,

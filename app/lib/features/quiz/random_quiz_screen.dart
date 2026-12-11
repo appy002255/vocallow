@@ -11,11 +11,13 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/squishy_tap.dart';
 
-enum RandomQuizMode { pastExam, levelVocab }
+enum RandomQuizMode { pastExam, levelVocab, examVault }
 
 enum VocabQuizStyle { cloze, enToZh }
 
 enum ExamYearRange { all10, recent5, recent3 }
+
+enum ExamVaultFilter { all, starred, active, archived }
 
 @immutable
 class GeneratedQuizOption {
@@ -42,6 +44,7 @@ class GeneratedQuizQuestion {
     required this.answerLabel,
     required this.explanationZh,
     this.primaryWordKey,
+    this.examId,
   });
 
   final String badgeText;
@@ -51,6 +54,7 @@ class GeneratedQuizQuestion {
   final String answerLabel;
   final String explanationZh;
   final String? primaryWordKey;
+  final String? examId;
 }
 
 /// Looks up a [VocabWord] from [store] by exact match, variants/inflections,
@@ -108,11 +112,47 @@ VocabWord? lookupVocabWordBySurface(VocabStoreState store, String surface) {
   return null;
 }
 
+GeneratedQuizQuestion buildQuestionFromExam(
+  VocabStoreState store,
+  ExamQuestion q,
+) {
+  final opts = q.options.map((opt) {
+    final matched = lookupVocabWordBySurface(store, opt.word);
+    return GeneratedQuizOption(
+      label: opt.label,
+      primaryText: opt.word,
+      revealMeaning: matched?.zhMeaning,
+      linkedWord: matched,
+    );
+  }).toList(growable: false);
+
+  VocabWord? answerWord;
+  for (final o in opts) {
+    if (o.label == q.answerLabel) {
+      answerWord = o.linkedWord;
+      break;
+    }
+  }
+
+  return GeneratedQuizQuestion(
+    badgeText: '${q.examYear} 學測英文 · 第 ${q.questionNo} 題',
+    stemText: q.stemEn,
+    speakText: q.stemEn.replaceAll('______', 'blank'),
+    options: opts,
+    answerLabel: q.answerLabel,
+    explanationZh: q.explanationZh,
+    primaryWordKey: answerWord?.wordKey,
+    examId: q.examId,
+  );
+}
+
 /// Generates deduplicated official GSAT past-exam questions from [store].
 List<GeneratedQuizQuestion> generatePastExamQuiz({
   required VocabStoreState store,
   required ExamYearRange yearRange,
   required int count,
+  bool starredOnly = false,
+  bool excludeArchived = true,
   int? seed,
 }) {
   final minYear = switch (yearRange) {
@@ -121,47 +161,20 @@ List<GeneratedQuizQuestion> generatePastExamQuiz({
     ExamYearRange.recent3 => 113,
   };
 
-  final uniqueById = <String, ExamQuestion>{};
-  for (final w in store.words) {
-    for (final q in w.examQuestions) {
-      if (q.examYear < minYear || q.options.length < 4) continue;
-      final id = '${q.examYear}_${q.section}_${q.questionNo}';
-      uniqueById.putIfAbsent(id, () => q);
-    }
-  }
+  final pool = store.allUniqueExamQuestions.where((q) {
+    if (q.examYear < minYear) return false;
+    final p = store.examProgressFor(q.examId);
+    if (starredOnly && !p.isStarred) return false;
+    if (excludeArchived && p.isArchived) return false;
+    return true;
+  }).toList();
 
-  final pool = uniqueById.values.toList();
   pool.shuffle(math.Random(seed));
 
-  return pool.take(count).map((q) {
-    final opts = q.options.map((opt) {
-      final matched = lookupVocabWordBySurface(store, opt.word);
-      return GeneratedQuizOption(
-        label: opt.label,
-        primaryText: opt.word,
-        revealMeaning: matched?.zhMeaning,
-        linkedWord: matched,
-      );
-    }).toList(growable: false);
-
-    VocabWord? answerWord;
-    for (final o in opts) {
-      if (o.label == q.answerLabel) {
-        answerWord = o.linkedWord;
-        break;
-      }
-    }
-
-    return GeneratedQuizQuestion(
-      badgeText: '${q.examYear} 學測英文 · 第 ${q.questionNo} 題',
-      stemText: q.stemEn,
-      speakText: q.stemEn.replaceAll('______', 'blank'),
-      options: opts,
-      answerLabel: q.answerLabel,
-      explanationZh: q.explanationZh,
-      primaryWordKey: answerWord?.wordKey,
-    );
-  }).toList(growable: false);
+  return pool
+      .take(count)
+      .map((q) => buildQuestionFromExam(store, q))
+      .toList(growable: false);
 }
 
 /// Generates random multiple-choice vocabulary questions for selected [levels].
@@ -180,10 +193,12 @@ List<GeneratedQuizQuestion> generateLevelVocabQuiz({
 
   final candidates = style == VocabQuizStyle.cloze
       ? pool
-          .where((w) =>
-              w.exampleEn != null &&
-              w.exampleEn!.isNotEmpty &&
-              w.highlightTargets.isNotEmpty)
+          .where(
+            (w) =>
+                w.exampleEn != null &&
+                w.exampleEn!.isNotEmpty &&
+                w.highlightTargets.isNotEmpty,
+          )
           .toList()
       : List<VocabWord>.from(pool);
 
@@ -219,16 +234,19 @@ List<GeneratedQuizQuestion> generateLevelVocabQuiz({
       speakText = target.effectiveTtsText;
     }
 
-    // Pick 3 distractors preferring same level & same POS
     final sameLevelPos = pool
-        .where((w) =>
-            w.wordKey != target.wordKey &&
-            w.gsatLevel == target.gsatLevel &&
-            w.pos == target.pos)
+        .where(
+          (w) =>
+              w.wordKey != target.wordKey &&
+              w.gsatLevel == target.gsatLevel &&
+              w.pos == target.pos,
+        )
         .toList();
     final sameLevel = pool
-        .where((w) =>
-            w.wordKey != target.wordKey && w.gsatLevel == target.gsatLevel)
+        .where(
+          (w) =>
+              w.wordKey != target.wordKey && w.gsatLevel == target.gsatLevel,
+        )
         .toList();
 
     final distractors = <VocabWord>[];
@@ -312,9 +330,17 @@ class RandomQuizScreen extends ConsumerStatefulWidget {
 class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
   RandomQuizMode _mode = RandomQuizMode.pastExam;
   ExamYearRange _yearRange = ExamYearRange.all10;
+  bool _pastExamStarredOnly = false;
+  bool _pastExamExcludeArchived = true;
   VocabQuizStyle _vocabStyle = VocabQuizStyle.cloze;
   late Set<int> _selectedLevels;
   int _questionCount = 10;
+
+  // Exam Vault search & filter state
+  final TextEditingController _vaultSearchController = TextEditingController();
+  String _vaultQuery = '';
+  ExamVaultFilter _vaultFilter = ExamVaultFilter.all;
+  int? _vaultYear;
 
   List<GeneratedQuizQuestion>? _questions;
   int _currentIndex = 0;
@@ -330,6 +356,12 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     );
   }
 
+  @override
+  void dispose() {
+    _vaultSearchController.dispose();
+    super.dispose();
+  }
+
   void _toggleLevel(int lvl) {
     setState(() {
       if (_selectedLevels.contains(lvl)) {
@@ -341,21 +373,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     });
   }
 
-  void _startQuiz() {
-    final store = ref.read(vocabStoreProvider);
-    final generated = _mode == RandomQuizMode.pastExam
-        ? generatePastExamQuiz(
-            store: store,
-            yearRange: _yearRange,
-            count: _questionCount,
-          )
-        : generateLevelVocabQuiz(
-            store: store,
-            levels: _selectedLevels,
-            style: _vocabStyle,
-            count: _questionCount,
-          );
-
+  void _startQuizWithList(List<GeneratedQuizQuestion> generated) {
     if (generated.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('目前篩選範圍內沒有足夠題目，請放寬條件再試')),
@@ -373,10 +391,34 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     });
   }
 
+  void _startQuiz() {
+    final store = ref.read(vocabStoreProvider);
+    final generated = _mode == RandomQuizMode.pastExam
+        ? generatePastExamQuiz(
+            store: store,
+            yearRange: _yearRange,
+            count: _questionCount,
+            starredOnly: _pastExamStarredOnly,
+            excludeArchived: _pastExamExcludeArchived,
+          )
+        : generateLevelVocabQuiz(
+            store: store,
+            levels: _selectedLevels,
+            style: _vocabStyle,
+            count: _questionCount,
+          );
+    _startQuizWithList(generated);
+  }
+
   void _pickAnswer(GeneratedQuizQuestion q, String label) {
     if (_pickedLabel != null) return;
     HapticFeedback.selectionClick();
     final isRight = label == q.answerLabel;
+    if (q.examId != null) {
+      ref
+          .read(vocabStoreProvider.notifier)
+          .recordExamAnswer(q.examId!, isCorrect: isRight);
+    }
     setState(() {
       _pickedLabel = label;
       if (isRight) {
@@ -410,7 +452,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
       backgroundColor: theme.bgCanvas,
       body: SafeArea(
         child: questions == null
-            ? _buildSetupView(context)
+            ? _buildSetupOrVaultView(context)
             : isFinished
                 ? _buildResultView(context, questions.length)
                 : _buildActiveQuestionView(
@@ -422,76 +464,95 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     );
   }
 
-  Widget _buildSetupView(BuildContext context) {
+  Widget _buildSetupOrVaultView(BuildContext context) {
     final theme = context.marshmallow;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
+    return Column(
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            SquishyTap(
-              pressedScale: 0.90,
-              onTap: () => context.pop(),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: theme.bgSurface,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: theme.borderSubtle),
-                ),
-                child: Icon(
-                  LucideIcons.arrowLeft,
-                  size: 18,
-                  color: theme.textSecondary,
-                ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+          child: Column(
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  SquishyTap(
+                    pressedScale: 0.90,
+                    onTap: () => context.pop(),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: theme.bgSurface,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        LucideIcons.arrowLeft,
+                        size: 18,
+                        color: theme.textSecondary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    '考題測驗與題庫',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              '隨機考題測驗',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: theme.textPrimary,
+              const SizedBox(height: 16),
+              MarshmallowSlidingSegmented<RandomQuizMode>(
+                height: 44,
+                selectedValue: _mode,
+                items: const <({
+                  RandomQuizMode value,
+                  String label,
+                  IconData? icon
+                })>[
+                  (
+                    value: RandomQuizMode.pastExam,
+                    label: '歷屆真題',
+                    icon: LucideIcons.fileCheck2,
+                  ),
+                  (
+                    value: RandomQuizMode.levelVocab,
+                    label: '級數單字',
+                    icon: LucideIcons.layers,
+                  ),
+                  (
+                    value: RandomQuizMode.examVault,
+                    label: '題庫歸檔',
+                    icon: LucideIcons.archive,
+                  ),
+                ],
+                onSelected: (m) => setState(() => _mode = m),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-        const SizedBox(height: 20),
-
-        // Mode Switcher
-        MarshmallowSlidingSegmented<RandomQuizMode>(
-          height: 44,
-          selectedValue: _mode,
-          items: const <({RandomQuizMode value, String label, IconData? icon})>[
-            (
-              value: RandomQuizMode.pastExam,
-              label: '歷屆學測真題',
-              icon: LucideIcons.fileCheck2,
-            ),
-            (
-              value: RandomQuizMode.levelVocab,
-              label: '指定級數單字',
-              icon: LucideIcons.layers,
-            ),
-          ],
-          onSelected: (m) => setState(() {
-            _mode = m;
-            if (m == RandomQuizMode.levelVocab && _questionCount == 5) {
-              _questionCount = 10;
-            }
-          }),
+        Expanded(
+          child: _mode == RandomQuizMode.examVault
+              ? _buildExamVaultBody(context)
+              : _buildQuizSetupBody(context),
         ),
-        const SizedBox(height: 18),
+      ],
+    );
+  }
 
-        // Mode Config Card
+  Widget _buildQuizSetupBody(BuildContext context) {
+    final theme = context.marshmallow;
+    final store = ref.watch(vocabStoreProvider);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+      children: <Widget>[
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: theme.bgSurface,
             borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-            border: Border.all(color: theme.borderSubtle),
             boxShadow: theme.cardShadow,
           ),
           child: Column(
@@ -501,7 +562,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 Text(
                   '歷屆年份範圍',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: theme.textPrimary,
                   ),
@@ -534,11 +595,35 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    _buildChoicePill(
+                      context,
+                      label: '排除已歸檔（${store.totalArchivedExamCount}）',
+                      selected: _pastExamExcludeArchived,
+                      onTap: () => setState(
+                        () => _pastExamExcludeArchived =
+                            !_pastExamExcludeArchived,
+                      ),
+                    ),
+                    _buildChoicePill(
+                      context,
+                      label: '只刷收藏題（${store.totalStarredExamCount}）',
+                      selected: _pastExamStarredOnly,
+                      onTap: () => setState(
+                        () => _pastExamStarredOnly = !_pastExamStarredOnly,
+                      ),
+                    ),
+                  ],
+                ),
               ] else ...<Widget>[
                 Text(
-                  '選擇出題級數（可多選）',
+                  '選擇出題級數',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: theme.textPrimary,
                   ),
@@ -567,11 +652,6 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                               : theme.bgSurfaceSecondary,
                           borderRadius:
                               BorderRadius.circular(MarshmallowRadii.pill),
-                          border: Border.all(
-                            color: selected
-                                ? palette.text.withValues(alpha: 0.45)
-                                : theme.borderSubtle,
-                          ),
                         ),
                         child: Text(
                           'Lv.$lvl',
@@ -591,7 +671,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 Text(
                   '測驗題型',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: theme.textPrimary,
                   ),
@@ -622,35 +702,49 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
               const SizedBox(height: 18),
               Divider(color: theme.borderSubtle),
               const SizedBox(height: 14),
-              Text(
-                '題目數量',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: theme.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                children: (_mode == RandomQuizMode.pastExam
-                        ? const <int>[5, 10, 20]
-                        : const <int>[10, 20])
-                    .map(
-                      (cnt) => _buildChoicePill(
-                        context,
-                        label: '$cnt 題',
-                        selected: _questionCount == cnt,
-                        onTap: () => setState(() => _questionCount = cnt),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(
+                    '題目數量',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.brandSoftBg,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                    child: Text(
+                      '$_questionCount 題',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: theme.brandSoftText,
                       ),
-                    )
-                    .toList(),
+                    ),
+                  ),
+                ],
+              ),
+              Slider(
+                value: _questionCount.toDouble().clamp(5, 30),
+                min: 5,
+                max: 30,
+                divisions: 5,
+                onChanged: (v) => setState(() => _questionCount = v.round()),
               ),
             ],
           ),
         ),
         const SizedBox(height: 22),
-
         SizedBox(
           width: double.infinity,
           child: SquishyTap(
@@ -678,19 +772,360 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     );
   }
 
+  Widget _buildExamVaultBody(BuildContext context) {
+    final theme = context.marshmallow;
+    final store = ref.watch(vocabStoreProvider);
+    final notifier = ref.read(vocabStoreProvider.notifier);
+
+    final allExams = store.allUniqueExamQuestions;
+    final years = allExams.map((e) => e.examYear).toSet().toList()
+      ..sort((a, b) => b.compareTo(a));
+
+    final query = _vaultQuery.trim().toLowerCase();
+    final filtered = allExams.where((q) {
+      if (_vaultYear != null && q.examYear != _vaultYear) return false;
+      final p = store.examProgressFor(q.examId);
+      switch (_vaultFilter) {
+        case ExamVaultFilter.all:
+          break;
+        case ExamVaultFilter.starred:
+          if (!p.isStarred) return false;
+        case ExamVaultFilter.active:
+          if (p.isArchived) return false;
+        case ExamVaultFilter.archived:
+          if (!p.isArchived) return false;
+      }
+      if (query.isEmpty) return true;
+      if (q.stemEn.toLowerCase().contains(query)) return true;
+      if (q.examYear.toString().contains(query)) return true;
+      return q.options.any((o) => o.word.toLowerCase().contains(query));
+    }).toList();
+
+    return Stack(
+      children: <Widget>[
+        Column(
+          children: <Widget>[
+            // Search bar
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: TextField(
+                controller: _vaultSearchController,
+                onChanged: (v) => setState(() => _vaultQuery = v),
+                decoration: InputDecoration(
+                  hintText: '搜尋題幹、單字或年份（如 114）',
+                  prefixIcon: Icon(
+                    LucideIcons.search,
+                    size: 17,
+                    color: theme.textTertiary,
+                  ),
+                  suffixIcon: _vaultQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(LucideIcons.x, size: 16),
+                          onPressed: () {
+                            _vaultSearchController.clear();
+                            setState(() => _vaultQuery = '');
+                          },
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: theme.bgSurface,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+            ),
+
+            // Status filter pills (borderless)
+            SizedBox(
+              height: 36,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                children: <Widget>[
+                  _buildVaultFilterPill(
+                    context,
+                    label: '全部 (${allExams.length})',
+                    selected: _vaultFilter == ExamVaultFilter.all,
+                    onTap: () =>
+                        setState(() => _vaultFilter = ExamVaultFilter.all),
+                  ),
+                  const SizedBox(width: 8),
+                  _buildVaultFilterPill(
+                    context,
+                    label: '收藏 (${store.totalStarredExamCount})',
+                    icon: Icons.star_rounded,
+                    selected: _vaultFilter == ExamVaultFilter.starred,
+                    onTap: () =>
+                        setState(() => _vaultFilter = ExamVaultFilter.starred),
+                  ),
+                  const SizedBox(width: 8),
+                  _buildVaultFilterPill(
+                    context,
+                    label: '未歸檔',
+                    selected: _vaultFilter == ExamVaultFilter.active,
+                    onTap: () =>
+                        setState(() => _vaultFilter = ExamVaultFilter.active),
+                  ),
+                  const SizedBox(width: 8),
+                  _buildVaultFilterPill(
+                    context,
+                    label: '已歸檔 (${store.totalArchivedExamCount})',
+                    selected: _vaultFilter == ExamVaultFilter.archived,
+                    onTap: () =>
+                        setState(() => _vaultFilter = ExamVaultFilter.archived),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            // Year filter pills (borderless)
+            SizedBox(
+              height: 32,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                children: <Widget>[
+                  _buildChoicePill(
+                    context,
+                    label: '全部年份',
+                    selected: _vaultYear == null,
+                    compact: true,
+                    onTap: () => setState(() => _vaultYear = null),
+                  ),
+                  for (final y in years) ...<Widget>[
+                    const SizedBox(width: 6),
+                    _buildChoicePill(
+                      context,
+                      label: '$y 年',
+                      selected: _vaultYear == y,
+                      compact: true,
+                      onTap: () => setState(
+                        () => _vaultYear = (_vaultYear == y) ? null : y,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // Exam list
+            Expanded(
+              child: filtered.isEmpty
+                  ? Center(
+                      child: Text(
+                        '沒有符合條件的歷屆題目',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: theme.textTertiary,
+                        ),
+                      ),
+                    )
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 2, 20, 96),
+                      itemCount: filtered.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      itemBuilder: (context, idx) {
+                        final q = filtered[idx];
+                        final p = store.examProgressFor(q.examId);
+                        return SquishyTap(
+                          pressedScale: 0.98,
+                          onTap: () => _startQuizWithList(
+                            <GeneratedQuizQuestion>[
+                              buildQuestionFromExam(store, q),
+                            ],
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: theme.bgSurface,
+                              borderRadius:
+                                  BorderRadius.circular(MarshmallowRadii.item),
+                              boxShadow: theme.cardShadow,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Row(
+                                  children: <Widget>[
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 9,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: theme.brandSoftBg,
+                                        borderRadius: BorderRadius.circular(
+                                          MarshmallowRadii.pill,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        '${q.examYear} 學測 · 第 ${q.questionNo} 題',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                          color: theme.brandSoftText,
+                                        ),
+                                      ),
+                                    ),
+                                    if (p.isArchived) ...<Widget>[
+                                      const SizedBox(width: 6),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 3,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: theme.known.bg,
+                                          borderRadius: BorderRadius.circular(
+                                            MarshmallowRadii.pill,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          '已歸檔',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w800,
+                                            color: theme.known.text,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                    const Spacer(),
+                                    SquishyTap(
+                                      pressedScale: 0.85,
+                                      onTap: () {
+                                        HapticFeedback.selectionClick();
+                                        notifier.toggleExamStar(q.examId);
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(4),
+                                        child: Icon(
+                                          p.isStarred
+                                              ? Icons.star_rounded
+                                              : Icons.star_outline_rounded,
+                                          size: 20,
+                                          color: p.isStarred
+                                              ? theme.star.accent
+                                              : theme.textTertiary,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    SquishyTap(
+                                      pressedScale: 0.85,
+                                      onTap: () {
+                                        HapticFeedback.selectionClick();
+                                        notifier.toggleExamArchive(q.examId);
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(4),
+                                        child: Icon(
+                                          p.isArchived
+                                              ? LucideIcons.archiveRestore
+                                              : LucideIcons.archive,
+                                          size: 17,
+                                          color: p.isArchived
+                                              ? theme.known.text
+                                              : theme.textTertiary,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  q.stemEn,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: theme.textPrimary,
+                                    height: 1.45,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 4,
+                                  children: q.options
+                                      .map(
+                                        (o) => Text(
+                                          '(${o.label}) ${o.word}',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: theme.textTertiary,
+                                          ),
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+        if (filtered.isNotEmpty)
+          Positioned(
+            left: 20,
+            right: 20,
+            bottom: 14,
+            child: SquishyTap(
+              onTap: () {
+                final list = filtered
+                    .map((q) => buildQuestionFromExam(store, q))
+                    .toList();
+                _startQuizWithList(list);
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                decoration: BoxDecoration(
+                  color: theme.brandPrimary,
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  boxShadow: theme.ctaGlowShadow,
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  '刷這份篩選題單（${filtered.length} 題）',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: theme.brandOnPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget _buildActiveQuestionView(
     BuildContext context,
     GeneratedQuizQuestion q,
     int total,
   ) {
     final theme = context.marshmallow;
+    final store = ref.watch(vocabStoreProvider);
+    final notifier = ref.read(vocabStoreProvider.notifier);
     final tts = ref.read(pronunciationServiceProvider);
     final answered = _pickedLabel != null;
     final isCorrect = _pickedLabel == q.answerLabel;
+    final examProgress =
+        q.examId != null ? store.examProgressFor(q.examId!) : null;
 
     return Column(
       children: <Widget>[
-        // Top Progress Bar
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
           child: Row(
@@ -704,7 +1139,6 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                   decoration: BoxDecoration(
                     color: theme.bgSurface,
                     shape: BoxShape.circle,
-                    border: Border.all(color: theme.borderSubtle),
                   ),
                   child: Icon(
                     LucideIcons.x,
@@ -722,9 +1156,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
                         Text(
-                          _mode == RandomQuizMode.pastExam
-                              ? '歷屆學測真題'
-                              : '指定級數測驗',
+                          q.examId != null ? '歷屆學測真題' : '指定級數測驗',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -761,21 +1193,18 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             ],
           ),
         ),
-
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                // Question Card
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: theme.bgSurface,
                     borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                    border: Border.all(color: theme.borderSubtle),
                     boxShadow: theme.cardShadow,
                   ),
                   child: Column(
@@ -803,6 +1232,63 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                             ),
                           ),
                           const Spacer(),
+                          if (q.examId != null &&
+                              examProgress != null) ...<Widget>[
+                            SquishyTap(
+                              pressedScale: 0.88,
+                              onTap: () {
+                                HapticFeedback.selectionClick();
+                                notifier.toggleExamStar(q.examId!);
+                              },
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: examProgress.isStarred
+                                      ? theme.star.bg
+                                      : theme.bgSurfaceSecondary,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  examProgress.isStarred
+                                      ? Icons.star_rounded
+                                      : Icons.star_outline_rounded,
+                                  size: 18,
+                                  color: examProgress.isStarred
+                                      ? theme.star.accent
+                                      : theme.textSecondary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            SquishyTap(
+                              pressedScale: 0.88,
+                              onTap: () {
+                                HapticFeedback.selectionClick();
+                                notifier.toggleExamArchive(q.examId!);
+                              },
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: examProgress.isArchived
+                                      ? theme.known.bg
+                                      : theme.bgSurfaceSecondary,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  examProgress.isArchived
+                                      ? LucideIcons.archiveRestore
+                                      : LucideIcons.archive,
+                                  size: 15,
+                                  color: examProgress.isArchived
+                                      ? theme.known.text
+                                      : theme.textSecondary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
                           SquishyTap(
                             pressedScale: 0.90,
                             onTap: () => tts.speakText(q.speakText),
@@ -826,11 +1312,10 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                       Text(
                         q.stemText,
                         style: TextStyle(
-                          fontSize:
-                              _mode == RandomQuizMode.levelVocab &&
-                                      _vocabStyle == VocabQuizStyle.enToZh
-                                  ? 26
-                                  : 16,
+                          fontSize: _mode == RandomQuizMode.levelVocab &&
+                                  _vocabStyle == VocabQuizStyle.enToZh
+                              ? 26
+                              : 16,
                           fontWeight: FontWeight.w700,
                           color: theme.textPrimary,
                           height: 1.55,
@@ -841,24 +1326,21 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Options
+                // Options (borderless Marshmallow)
                 ...q.options.map((opt) {
                   final isPicked = _pickedLabel == opt.label;
                   final isRightOpt = opt.label == q.answerLabel;
                   Color bg = theme.bgSurface;
-                  Color border = theme.borderSubtle;
                   Color textCol = theme.textPrimary;
                   IconData? trailingIcon;
 
                   if (answered) {
                     if (isRightOpt) {
                       bg = theme.known.bg;
-                      border = theme.known.accent;
                       textCol = theme.known.text;
                       trailingIcon = LucideIcons.circleCheck;
                     } else if (isPicked && !isRightOpt) {
                       bg = theme.unknown.bg;
-                      border = theme.unknown.accent;
                       textCol = theme.unknown.text;
                       trailingIcon = LucideIcons.circleX;
                     }
@@ -886,7 +1368,6 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                           color: bg,
                           borderRadius:
                               BorderRadius.circular(MarshmallowRadii.item),
-                          border: Border.all(color: border, width: 1.3),
                         ),
                         child: Row(
                           children: <Widget>[
@@ -953,15 +1434,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 }),
 
                 if (answered) ...<Widget>[
-                  Text(
-                    '點任一選項可直接前往該單字卡介紹',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: theme.textTertiary,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 6),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
@@ -976,7 +1449,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                         Text(
                           isCorrect
                               ? '答對了！正解：(${q.answerLabel})'
-                              : '再看一下喔！正解：(${q.answerLabel})',
+                              : '正解：(${q.answerLabel})',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
@@ -1044,7 +1517,6 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
           decoration: BoxDecoration(
             color: theme.bgSurface,
             borderRadius: BorderRadius.circular(MarshmallowRadii.flashcard),
-            border: Border.all(color: theme.borderSubtle),
             boxShadow: theme.flashcardShadow,
           ),
           child: Column(
@@ -1130,7 +1602,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      '再測一輪',
+                      '返回題庫與設定',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -1162,9 +1634,10 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     );
   }
 
-  Widget _buildChoicePill(
+  Widget _buildVaultFilterPill(
     BuildContext context, {
     required String label,
+    IconData? icon,
     required bool selected,
     required VoidCallback onTap,
   }) {
@@ -1175,20 +1648,62 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
         curve: const Cubic(0.22, 1.0, 0.36, 1.0),
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
         decoration: BoxDecoration(
           color: selected ? theme.brandSoftBg : theme.bgSurfaceSecondary,
           borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-          border: Border.all(
-            color: selected
-                ? theme.brandPrimary.withValues(alpha: 0.5)
-                : theme.borderSubtle,
-          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            if (icon != null) ...<Widget>[
+              Icon(
+                icon,
+                size: 14,
+                color: selected ? theme.brandSoftText : theme.textSecondary,
+              ),
+              const SizedBox(width: 4),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: selected ? theme.brandSoftText : theme.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildChoicePill(
+    BuildContext context, {
+    required String label,
+    required bool selected,
+    bool compact = false,
+    required VoidCallback onTap,
+  }) {
+    final theme = context.marshmallow;
+    return SquishyTap(
+      pressedScale: 0.94,
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 11 : 13,
+          vertical: compact ? 5 : 8,
+        ),
+        decoration: BoxDecoration(
+          color: selected ? theme.brandSoftBg : theme.bgSurfaceSecondary,
+          borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
         ),
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 13,
+            fontSize: compact ? 12 : 13,
             fontWeight: FontWeight.w800,
             color: selected ? theme.brandSoftText : theme.textSecondary,
           ),

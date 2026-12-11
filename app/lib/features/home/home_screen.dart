@@ -50,35 +50,32 @@ class HomeScreen extends ConsumerWidget {
                       Text(
                         'GXTRO Vocallow',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: theme.textTertiary,
                           letterSpacing: 0.2,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 3),
                       Text(
                         _greetingByHour(),
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 28,
                           fontWeight: FontWeight.w800,
                           color: theme.textPrimary,
-                          height: 1.25,
+                          height: 1.2,
                         ),
                       ),
                     ],
                   ),
                 ),
-                // Streak Pill (Buttercream)
+                // Streak Pill (Buttercream, borderless)
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                   decoration: BoxDecoration(
                     color: theme.star.bg,
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    border: Border.all(
-                      color: theme.star.surface.withValues(alpha: 0.7),
-                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -126,8 +123,8 @@ class HomeScreen extends ConsumerWidget {
                       Text(
                         '今日目標進度',
                         style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
                           color: theme.textPrimary,
                         ),
                       ),
@@ -174,18 +171,9 @@ class HomeScreen extends ConsumerWidget {
                                   ? '還差 $remaining 字達成今日目標'
                                   : '今日目標已達標，繼續加碼複習吧',
                               style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
                                 color: theme.textPrimary,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              '依 FSRS 智慧間隔排程，優先複習快遺忘的學測核心字。',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: theme.textSecondary,
-                                height: 1.45,
                               ),
                             ),
                           ],
@@ -194,7 +182,7 @@ class HomeScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  // Daily Mix Level Selector (Lv.1 - Lv.6 multi-select)
+                  // Daily Mix Level Selector (Lv.1 - Lv.6 multi-select, borderless)
                   Row(
                     children: <Widget>[
                       Text(
@@ -224,8 +212,8 @@ class HomeScreen extends ConsumerWidget {
                                 duration: const Duration(milliseconds: 220),
                                 curve: const Cubic(0.22, 1.0, 0.36, 1.0),
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 9,
-                                  vertical: 4,
+                                  horizontal: 10,
+                                  vertical: 5,
                                 ),
                                 decoration: BoxDecoration(
                                   color: selected
@@ -233,11 +221,6 @@ class HomeScreen extends ConsumerWidget {
                                       : theme.bgSurfaceSecondary,
                                   borderRadius: BorderRadius.circular(
                                     MarshmallowRadii.pill,
-                                  ),
-                                  border: Border.all(
-                                    color: selected
-                                        ? palette.text.withValues(alpha: 0.45)
-                                        : theme.borderSubtle,
                                   ),
                                 ),
                                 child: Text(
@@ -313,8 +296,8 @@ class HomeScreen extends ConsumerWidget {
             Text(
               '快速複習入口',
               style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
                 color: theme.textPrimary,
               ),
             ),
@@ -323,11 +306,11 @@ class HomeScreen extends ConsumerWidget {
               children: <Widget>[
                 Expanded(
                   child: _BentoShortcutCard(
-                    icon: LucideIcons.star,
+                    icon: Icons.star_rounded,
                     title: '重點單字',
                     subtitle: '${store.totalStarredCount} 字待複習',
                     bgColor: theme.star.bg,
-                    borderColor: theme.star.surface.withValues(alpha: 0.6),
+                    borderColor: Colors.transparent,
                     accentColor: theme.star.text,
                     onTap: () {
                       final deck = notifier.buildStarredDeck();
@@ -346,7 +329,7 @@ class HomeScreen extends ConsumerWidget {
                     title: '未學與待加強',
                     subtitle: '${store.unlearnedAndLearningCount} 字',
                     bgColor: theme.unknown.bg,
-                    borderColor: theme.unknown.surface.withValues(alpha: 0.6),
+                    borderColor: Colors.transparent,
                     accentColor: theme.unknown.text,
                     onTap: () {
                       final deck = notifier.buildUnlearnedDeck();
@@ -361,7 +344,7 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 12),
-            // Random Quiz Entry Card (10-Year GSAT Past Exams + Level Vocab Quiz)
+            // Random Quiz & Exam Vault Entry Card (Borderless)
             SquishyTap(
               pressedScale: 0.97,
               onTap: () => context.push('/quiz'),
@@ -373,9 +356,6 @@ class HomeScreen extends ConsumerWidget {
                 decoration: BoxDecoration(
                   color: theme.brandSoftBg,
                   borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                  border: Border.all(
-                    color: theme.brandPrimary.withValues(alpha: 0.22),
-                  ),
                   boxShadow: theme.cardShadow,
                 ),
                 child: Row(
@@ -395,27 +375,13 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(width: 14),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            '隨機考題測驗',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: theme.brandSoftText,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '106–115 歷屆學測真題 · 指定級數四選一刷題',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: theme.brandSoftText.withValues(alpha: 0.8),
-                            ),
-                          ),
-                        ],
+                      child: Text(
+                        '考題測驗與題庫歸檔',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: theme.brandSoftText,
+                        ),
                       ),
                     ),
                     Icon(
@@ -437,8 +403,8 @@ class HomeScreen extends ConsumerWidget {
                 Text(
                   '學測級數進度',
                   style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
                     color: theme.textPrimary,
                   ),
                 ),

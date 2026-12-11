@@ -566,6 +566,52 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
+  void _showResetOrDevSheet(BuildContext context, WidgetRef ref) {
+    final theme = context.marshmallow;
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (_) => _ResetOrDevSheet(
+        onResetConfirmed: () {
+          ref.read(vocabStoreProvider.notifier).resetAllRecords();
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('已重置所有學習紀錄與統計')),
+            );
+          }
+        },
+        onOpenDeveloperMode: () {
+          if (context.mounted) {
+            _showDeveloperToolsSheet(context);
+          }
+        },
+      ),
+    );
+  }
+
+  void _showDeveloperToolsSheet(BuildContext context) {
+    final theme = context.marshmallow;
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (_) => const _DeveloperToolsSheet(),
+    );
+  }
+
   void _showStudyCalendarSheet(BuildContext context, VocabStoreState store) {
     final theme = context.marshmallow;
     showModalBottomSheet<void>(
@@ -1291,11 +1337,6 @@ class SettingsScreen extends ConsumerWidget {
                                 borderRadius: BorderRadius.circular(
                                   MarshmallowRadii.pill,
                                 ),
-                                border: Border.all(
-                                  color: selected
-                                      ? palette.text.withValues(alpha: 0.45)
-                                      : theme.borderSubtle,
-                                ),
                               ),
                               child: Text(
                                 'Lv.$lvl',
@@ -1418,6 +1459,12 @@ class SettingsScreen extends ConsumerWidget {
                     icon: LucideIcons.download,
                     title: '匯出學習紀錄備份 (JSON)',
                     onTap: () => _exportProgressBackup(context, ref),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  _SettingsTile(
+                    icon: LucideIcons.rotateCcw,
+                    title: '重置所有學習紀錄',
+                    onTap: () => _showResetOrDevSheet(context, ref),
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
@@ -1894,6 +1941,331 @@ class _SettingsTile extends StatelessWidget {
               color: theme.textTertiary,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ResetOrDevSheet extends StatefulWidget {
+  const _ResetOrDevSheet({
+    required this.onResetConfirmed,
+    required this.onOpenDeveloperMode,
+  });
+
+  final VoidCallback onResetConfirmed;
+  final VoidCallback onOpenDeveloperMode;
+
+  @override
+  State<_ResetOrDevSheet> createState() => _ResetOrDevSheetState();
+}
+
+class _ResetOrDevSheetState extends State<_ResetOrDevSheet> {
+  final TextEditingController _controller = TextEditingController();
+  String _input = '';
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool get _isDevCode => _input.trim() == '1222';
+  bool get _isResetMatch => _input.trim().toUpperCase() == 'RESET';
+
+  void _handleSubmit() {
+    if (_isDevCode) {
+      Navigator.of(context).pop();
+      widget.onOpenDeveloperMode();
+    } else if (_isResetMatch) {
+      Navigator.of(context).pop();
+      widget.onResetConfirmed();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final canAct = _isDevCode || _isResetMatch;
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(22, 14, 22, 24 + bottomInset),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: theme.borderStrong,
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              '重置所有學習紀錄',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '此操作會清空所有已學會單字、重點收藏、複習日曆與題目歸檔。請輸入 RESET 以解鎖確認按鈕。',
+              style: TextStyle(
+                fontSize: 13,
+                color: theme.textSecondary,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              onChanged: (v) => setState(() => _input = v),
+              onSubmitted: (_) => _handleSubmit(),
+              decoration: InputDecoration(
+                hintText: '請輸入 RESET',
+                filled: true,
+                fillColor: theme.bgSurfaceSecondary,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 13,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: SquishyTap(
+                enabled: canAct,
+                onTap: canAct ? _handleSubmit : null,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  decoration: BoxDecoration(
+                    color: _isDevCode
+                        ? theme.brandPrimary
+                        : (_isResetMatch
+                            ? theme.unknown.accent
+                            : theme.bgSurfaceSecondary),
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    _isDevCode ? '進入開發者模式' : '確認重置所有紀錄',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: canAct
+                          ? theme.brandOnPrimary
+                          : theme.textTertiary,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DeveloperToolsSheet extends ConsumerWidget {
+  const _DeveloperToolsSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.marshmallow;
+    final store = ref.watch(vocabStoreProvider);
+    final notifier = ref.read(vocabStoreProvider.notifier);
+    final tts = ref.read(pronunciationServiceProvider);
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: theme.borderStrong,
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.brandSoftBg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Text(
+                    'DEV 1222',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: theme.brandSoftText,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  '開發者測試面板',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: theme.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+
+            // Live Diagnostics
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: theme.bgSurfaceSecondary,
+                borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+              ),
+              child: Text(
+                '詞庫：${store.words.length} 詞 · 歷屆真題：${store.allUniqueExamQuestions.length} 題\n'
+                '已學：${store.totalLearnedCount} · 收藏字：${store.totalStarredCount} · 收藏題：${store.totalStarredExamCount}\n'
+                '今日：${store.todayReviewedCount} 字 · 連續：${store.streakDays} 天\n'
+                '聲線：${tts.activeWebVoiceName ?? '系統預設'}',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: theme.textSecondary,
+                  height: 1.55,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // Adjust Today's Reviewed Count
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Text(
+                  '調整今日複習數',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: theme.textPrimary,
+                  ),
+                ),
+                Text(
+                  '${store.todayReviewedCount} 字',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: theme.brandSoftText,
+                  ),
+                ),
+              ],
+            ),
+            Slider(
+              value: store.todayReviewedCount.toDouble().clamp(0, 60),
+              min: 0,
+              max: 60,
+              divisions: 12,
+              onChanged: (v) => notifier.devSetTodayReviewedCount(v.round()),
+            ),
+            const SizedBox(height: 10),
+
+            // Quick Simulation Actions
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                _devActionPill(
+                  context,
+                  label: '模擬 7 天打卡',
+                  onTap: () => notifier.devSeedStreakDays(7),
+                ),
+                _devActionPill(
+                  context,
+                  label: '模擬 30 天打卡',
+                  onTap: () => notifier.devSeedStreakDays(30),
+                ),
+                _devActionPill(
+                  context,
+                  label: '標記 30 個已學字',
+                  onTap: () =>
+                      notifier.devSeedSampleProgress(learnedCount: 30),
+                ),
+                _devActionPill(
+                  context,
+                  label: '隨機收藏 10 字',
+                  onTap: () =>
+                      notifier.devSeedSampleProgress(starredCount: 10),
+                ),
+                _devActionPill(
+                  context,
+                  label: '隨機收藏 5 題真題',
+                  onTap: () =>
+                      notifier.devSeedSampleProgress(starredExams: 5),
+                ),
+                _devActionPill(
+                  context,
+                  label: '全部歸零',
+                  isDanger: true,
+                  onTap: notifier.resetAllRecords,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _devActionPill(
+    BuildContext context, {
+    required String label,
+    required VoidCallback onTap,
+    bool isDanger = false,
+  }) {
+    final theme = context.marshmallow;
+    return SquishyTap(
+      pressedScale: 0.94,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+        decoration: BoxDecoration(
+          color: isDanger ? theme.unknown.bg : theme.brandSoftBg,
+          borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: isDanger ? theme.unknown.text : theme.brandSoftText,
+          ),
         ),
       ),
     );

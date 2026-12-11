@@ -21,6 +21,7 @@ class VocabRepository {
   static const String _progressStorageKey = 'gxtro_vocallow_progress_v1';
   static const String _dailyStatsStorageKey = 'gxtro_vocallow_daily_stats_v1';
   static const String _morphemeAnchorsKey = 'gxtro_vocallow_morpheme_anchors_v1';
+  static const String _examProgressKey = 'gxtro_vocallow_exam_progress_v1';
 
   final Map<String, WordProgress> _progressCache;
 
@@ -233,6 +234,50 @@ class VocabRepository {
   Future<void> saveMorphemeAnchors(Map<String, String> anchors) async {
     try {
       _lsSetItem(_morphemeAnchorsKey.toJS, jsonEncode(anchors).toJS);
+    } catch (_) {}
+  }
+
+  Future<Map<String, ExamQuestionProgress>> loadExamProgress() async {
+    try {
+      final raw = _lsGetItem(_examProgressKey.toJS)?.toDart;
+      if (raw == null || raw.isEmpty) return <String, ExamQuestionProgress>{};
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) {
+        return <String, ExamQuestionProgress>{};
+      }
+      final out = <String, ExamQuestionProgress>{};
+      for (final e in decoded.entries) {
+        if (e.value is Map<String, dynamic>) {
+          out[e.key] = ExamQuestionProgress.fromJson(
+            e.key,
+            e.value as Map<String, dynamic>,
+          );
+        }
+      }
+      return out;
+    } catch (_) {
+      return <String, ExamQuestionProgress>{};
+    }
+  }
+
+  Future<void> saveExamProgress(
+    Map<String, ExamQuestionProgress> map,
+  ) async {
+    try {
+      final encoded = <String, dynamic>{
+        for (final e in map.entries) e.key: e.value.toJson(),
+      };
+      _lsSetItem(_examProgressKey.toJS, jsonEncode(encoded).toJS);
+    } catch (_) {}
+  }
+
+  Future<void> clearAllUserData() async {
+    _progressCache.clear();
+    try {
+      _lsSetItem(_progressStorageKey.toJS, '{}'.toJS);
+      _lsSetItem(_dailyStatsStorageKey.toJS, '{}'.toJS);
+      _lsSetItem(_examProgressKey.toJS, '{}'.toJS);
+      _lsSetItem(_morphemeAnchorsKey.toJS, '{}'.toJS);
     } catch (_) {}
   }
 

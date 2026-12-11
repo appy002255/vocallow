@@ -212,6 +212,7 @@ class VocabStoreState {
     required this.weeklyReviewCounts,
     this.dailyCountsByDate = const <String, int>{},
     this.morphemeAnchorByKey = const <String, String>{},
+    this.examProgressById = const <String, ExamQuestionProgress>{},
     required this.vocabPackTitle,
     required this.vocabPackVersion,
   });
@@ -226,8 +227,11 @@ class VocabStoreState {
   final List<int> weeklyReviewCounts;
   final Map<String, int> dailyCountsByDate;
 
-  /// User-selected "My Anchor Word" (記憶救星) per morphemeKey.
+  /// User-selected anchor word per morphemeKey.
   final Map<String, String> morphemeAnchorByKey;
+
+  /// User-persisted bookmark/archive progress for CEEC past exam questions.
+  final Map<String, ExamQuestionProgress> examProgressById;
   final String vocabPackTitle;
   final String vocabPackVersion;
 
@@ -248,6 +252,33 @@ class VocabStoreState {
   WordProgress progressFor(String wordKey) {
     return progressByKey[wordKey] ?? WordProgress(wordKey: wordKey);
   }
+
+  ExamQuestionProgress examProgressFor(String examId) {
+    return examProgressById[examId] ?? ExamQuestionProgress(examId: examId);
+  }
+
+  List<ExamQuestion> get allUniqueExamQuestions {
+    final map = <String, ExamQuestion>{};
+    for (final w in words) {
+      for (final q in w.examQuestions) {
+        if (q.options.length < 4) continue;
+        map.putIfAbsent(q.examId, () => q);
+      }
+    }
+    final list = map.values.toList()
+      ..sort((a, b) {
+        final yc = b.examYear.compareTo(a.examYear);
+        if (yc != 0) return yc;
+        return a.questionNo.compareTo(b.questionNo);
+      });
+    return list;
+  }
+
+  int get totalStarredExamCount =>
+      examProgressById.values.where((e) => e.isStarred).length;
+
+  int get totalArchivedExamCount =>
+      examProgressById.values.where((e) => e.isArchived).length;
 
   List<VocabWord> get coreGsatWords =>
       words.where((w) => w.gsatLevel >= 1 && w.gsatLevel <= 6).toList();
@@ -298,6 +329,7 @@ class VocabStoreState {
     List<int>? weeklyReviewCounts,
     Map<String, int>? dailyCountsByDate,
     Map<String, String>? morphemeAnchorByKey,
+    Map<String, ExamQuestionProgress>? examProgressById,
     String? vocabPackTitle,
     String? vocabPackVersion,
   }) {
@@ -310,6 +342,7 @@ class VocabStoreState {
       weeklyReviewCounts: weeklyReviewCounts ?? this.weeklyReviewCounts,
       dailyCountsByDate: dailyCountsByDate ?? this.dailyCountsByDate,
       morphemeAnchorByKey: morphemeAnchorByKey ?? this.morphemeAnchorByKey,
+      examProgressById: examProgressById ?? this.examProgressById,
       vocabPackTitle: vocabPackTitle ?? this.vocabPackTitle,
       vocabPackVersion: vocabPackVersion ?? this.vocabPackVersion,
     );
@@ -345,6 +378,7 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
       final loaded = await repo.loadAll();
       final dailyCounts = await repo.loadDailyReviewCounts();
       final anchors = await repo.loadMorphemeAnchors();
+      final examProgress = await repo.loadExamProgress();
       if (!mounted || loaded.words.isEmpty) return;
 
       final stats = computeDailyStats(dailyCounts);
@@ -356,6 +390,7 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
         progressByKey: loaded.progressByKey,
         dailyCountsByDate: dailyCounts,
         morphemeAnchorByKey: anchors,
+        examProgressById: examProgress,
         todayReviewedCount: stats.todayCount,
         streakDays: stats.streakDays,
         weeklyReviewCounts: stats.weeklyCounts,
@@ -461,6 +496,155 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     }
     state = state.copyWith(morphemeAnchorByKey: next);
     unawaited(_repo?.saveMorphemeAnchors(next));
+  }
+
+  /// Toggles the starred bookmark on a CEEC past exam question.
+  void toggleExamStar(String examId) {
+    final current = state.examProgressFor(examId);
+    final updated = current.copyWith(
+      isStarred: !current.isStarred,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    final next = Map<String, ExamQuestionProgress>.from(state.examProgressById)
+      ..[examId] = updated;
+    state = state.copyWith(examProgressById: next);
+    unawaited(_repo?.saveExamProgress(next));
+  }
+
+  /// Toggles the archived (mastered) state on a CEEC past exam question.
+  void toggleExamArchive(String examId) {
+    final current = state.examProgressFor(examId);
+    final updated = current.copyWith(
+      isArchived: !current.isArchived,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    final next = Map<String, ExamQuestionProgress>.from(state.examProgressById)
+      ..[examId] = updated;
+    state = state.copyWith(examProgressById: next);
+    unawaited(_repo?.saveExamProgress(next));
+  }
+
+  /// Records a past exam attempt.
+  void recordExamAnswer(String examId, {required bool isCorrect}) {
+    final current = state.examProgressFor(examId);
+    final updated = current.copyWith(
+      attempts: current.attempts + 1,
+      correctCount: current.correctCount + (isCorrect ? 1 : 0),
+      updatedAt: DateTime.now().toUtc(),
+    );
+    final next = Map<String, ExamQuestionProgress>.from(state.examProgressById)
+      ..[examId] = updated;
+    state = state.copyWith(examProgressById: next);
+    unawaited(_repo?.saveExamProgress(next));
+  }
+
+  /// Resets all user progress, daily review counts, and exam bookmarks/archives.
+  void resetAllRecords() {
+    state = state.copyWith(
+      progressByKey: const <String, WordProgress>{},
+      dailyCountsByDate: const <String, int>{},
+      examProgressById: const <String, ExamQuestionProgress>{},
+      morphemeAnchorByKey: const <String, String>{},
+      todayReviewedCount: 0,
+      streakDays: 0,
+      weeklyReviewCounts: const <int>[0, 0, 0, 0, 0, 0, 0],
+    );
+    unawaited(_repo?.clearAllUserData());
+  }
+
+  /// Developer Mode helper: sets today's reviewed word count directly.
+  void devSetTodayReviewedCount(int count) {
+    final safe = count.clamp(0, 200);
+    final todayKey = formatLocalDateKey(DateTime.now());
+    final nextDaily = Map<String, int>.from(state.dailyCountsByDate);
+    if (safe == 0) {
+      nextDaily.remove(todayKey);
+    } else {
+      nextDaily[todayKey] = safe;
+    }
+    final stats = computeDailyStats(nextDaily);
+    state = state.copyWith(
+      dailyCountsByDate: nextDaily,
+      todayReviewedCount: stats.todayCount,
+      streakDays: stats.streakDays,
+      weeklyReviewCounts: stats.weeklyCounts,
+    );
+    unawaited(_repo?.saveDailyReviewCounts(nextDaily));
+  }
+
+  /// Developer Mode helper: seeds consecutive study days ending today.
+  void devSeedStreakDays(int days) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final rng = math.Random(1222 + days);
+    final nextDaily = Map<String, int>.from(state.dailyCountsByDate);
+    for (var i = 0; i < days; i++) {
+      final d = today.subtract(Duration(days: i));
+      nextDaily[formatLocalDateKey(d)] = 8 + rng.nextInt(28);
+    }
+    final stats = computeDailyStats(nextDaily);
+    state = state.copyWith(
+      dailyCountsByDate: nextDaily,
+      todayReviewedCount: stats.todayCount,
+      streakDays: stats.streakDays,
+      weeklyReviewCounts: stats.weeklyCounts,
+    );
+    unawaited(_repo?.saveDailyReviewCounts(nextDaily));
+  }
+
+  /// Developer Mode helper: marks sample learned/starred words and starred exams.
+  void devSeedSampleProgress({
+    int learnedCount = 0,
+    int starredCount = 0,
+    int starredExams = 0,
+  }) {
+    final now = DateTime.now().toUtc();
+    final nextWords = Map<String, WordProgress>.from(state.progressByKey);
+    final core = state.coreGsatWords;
+
+    if (learnedCount > 0 && core.isNotEmpty) {
+      for (final w in core.take(learnedCount)) {
+        final cur = nextWords[w.wordKey] ?? WordProgress(wordKey: w.wordKey);
+        final updated = cur.copyWith(
+          status: WordLearningStatus.learned,
+          knownCount: math.max(1, cur.knownCount),
+          learnedAt: cur.learnedAt ?? now,
+          updatedAt: now,
+        );
+        nextWords[w.wordKey] = updated;
+        unawaited(_repo?.saveProgress(updated));
+      }
+    }
+
+    if (starredCount > 0 && core.isNotEmpty) {
+      final shuffled = List<VocabWord>.from(core)..shuffle(math.Random(1222));
+      for (final w in shuffled.take(starredCount)) {
+        final cur = nextWords[w.wordKey] ?? WordProgress(wordKey: w.wordKey);
+        final updated = cur.copyWith(
+          isStarred: true,
+          starredAt: cur.starredAt ?? now,
+          updatedAt: now,
+        );
+        nextWords[w.wordKey] = updated;
+        unawaited(_repo?.saveProgress(updated));
+      }
+    }
+
+    final nextExams =
+        Map<String, ExamQuestionProgress>.from(state.examProgressById);
+    if (starredExams > 0) {
+      final allExams = state.allUniqueExamQuestions;
+      for (final q in allExams.take(starredExams)) {
+        final cur = nextExams[q.examId] ?? ExamQuestionProgress(examId: q.examId);
+        nextExams[q.examId] = cur.copyWith(isStarred: true, updatedAt: now);
+      }
+      unawaited(_repo?.saveExamProgress(nextExams));
+    }
+
+    state = state.copyWith(
+      progressByKey: nextWords,
+      examProgressById: nextExams,
+    );
   }
 
   /// Toggles the orthogonal Starred (重點) flag for [wordKey].

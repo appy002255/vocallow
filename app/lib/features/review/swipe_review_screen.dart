@@ -563,7 +563,9 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                   const SizedBox(width: 6),
                   if (activeWord != null && activeProgress != null)
                     _RoundIconButton(
-                      icon: LucideIcons.star,
+                      icon: activeProgress.isStarred
+                          ? Icons.star_rounded
+                          : Icons.star_outline_rounded,
                       tooltip: activeProgress.isStarred ? '移除重點' : '加入重點',
                       active: activeProgress.isStarred,
                       activeBg: theme.star.bg,
@@ -2502,15 +2504,66 @@ class _PastExamQuizSheetState extends ConsumerState<_PastExamQuizSheet> {
                     ),
                   ),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: () => widget.onSpeakText(
-                      q.stemEn.replaceAll('______', 'blank'),
-                    ),
-                    child: Icon(
-                      LucideIcons.volume2,
-                      size: 18,
-                      color: theme.textSecondary,
-                    ),
+                  Builder(
+                    builder: (context) {
+                      final ep = store.examProgressFor(q.examId);
+                      final notifier = ref.read(vocabStoreProvider.notifier);
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          SquishyTap(
+                            pressedScale: 0.85,
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              notifier.toggleExamStar(q.examId);
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                ep.isStarred
+                                    ? Icons.star_rounded
+                                    : Icons.star_outline_rounded,
+                                size: 20,
+                                color: ep.isStarred
+                                    ? theme.star.accent
+                                    : theme.textSecondary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          SquishyTap(
+                            pressedScale: 0.85,
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              notifier.toggleExamArchive(q.examId);
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                ep.isArchived
+                                    ? LucideIcons.archiveRestore
+                                    : LucideIcons.archive,
+                                size: 17,
+                                color: ep.isArchived
+                                    ? theme.known.text
+                                    : theme.textSecondary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          GestureDetector(
+                            onTap: () => widget.onSpeakText(
+                              q.stemEn.replaceAll('______', 'blank'),
+                            ),
+                            child: Icon(
+                              LucideIcons.volume2,
+                              size: 18,
+                              color: theme.textSecondary,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ],
               ),

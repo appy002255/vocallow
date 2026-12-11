@@ -334,8 +334,10 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         border: Border.all(color: theme.borderSubtle),
                       ),
                       child: Icon(
-                        LucideIcons.star,
-                        size: 17,
+                        progress.isStarred
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
+                        size: 20,
                         color: progress.isStarred
                             ? theme.star.accent
                             : theme.textSecondary,
@@ -974,21 +976,73 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                 ),
               ),
               const Spacer(),
-              if (questions.length > 1)
-                SquishyTap(
-                  onTap: () => setState(() {
-                    _examIdx = (safeIdx + 1) % questions.length;
-                    _pickedExamLabel = null;
-                  }),
-                  child: Text(
-                    '換下一題 (${safeIdx + 1}/${questions.length})',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: theme.brandSoftText,
-                    ),
-                  ),
-                ),
+              Builder(
+                builder: (context) {
+                  final ep = store.examProgressFor(q.examId);
+                  final notifier = ref.read(vocabStoreProvider.notifier);
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      SquishyTap(
+                        pressedScale: 0.85,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          notifier.toggleExamStar(q.examId);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            ep.isStarred
+                                ? Icons.star_rounded
+                                : Icons.star_outline_rounded,
+                            size: 19,
+                            color: ep.isStarred
+                                ? theme.star.accent
+                                : theme.textTertiary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      SquishyTap(
+                        pressedScale: 0.85,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          notifier.toggleExamArchive(q.examId);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            ep.isArchived
+                                ? LucideIcons.archiveRestore
+                                : LucideIcons.archive,
+                            size: 16,
+                            color: ep.isArchived
+                                ? theme.known.text
+                                : theme.textTertiary,
+                          ),
+                        ),
+                      ),
+                      if (questions.length > 1) ...<Widget>[
+                        const SizedBox(width: 8),
+                        SquishyTap(
+                          onTap: () => setState(() {
+                            _examIdx = (safeIdx + 1) % questions.length;
+                            _pickedExamLabel = null;
+                          }),
+                          child: Text(
+                            '換下一題 (${safeIdx + 1}/${questions.length})',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: theme.brandSoftText,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  );
+                },
+              ),
             ],
           ),
           const SizedBox(height: 12),

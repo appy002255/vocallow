@@ -319,4 +319,26 @@ void main() {
     expect(decomposeWordLayer(store, flourishWord), isEmpty);
     expect(decomposeWordLayer(store, manageWord), isEmpty);
   });
+
+  test('Exam star/archive, dev seeding, and resetAllRecords work atomically', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final notifier = container.read(vocabStoreProvider.notifier);
+    notifier.toggleExamStar('115_詞彙題_2');
+    notifier.toggleExamArchive('115_詞彙題_2');
+    notifier.devSeedStreakDays(7);
+
+    var state = container.read(vocabStoreProvider);
+    expect(state.examProgressFor('115_詞彙題_2').isStarred, isTrue);
+    expect(state.examProgressFor('115_詞彙題_2').isArchived, isTrue);
+    expect(state.streakDays, 7);
+
+    notifier.resetAllRecords();
+    state = container.read(vocabStoreProvider);
+    expect(state.totalStarredExamCount, 0);
+    expect(state.totalArchivedExamCount, 0);
+    expect(state.streakDays, 0);
+    expect(state.todayReviewedCount, 0);
+  });
 }

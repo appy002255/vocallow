@@ -21,6 +21,7 @@ class VocabRepository {
   static const String _mainDbFileName = 'vocallow_main.sqlite';
   static const String _dailyStatsFileName = 'vocallow_daily_stats.json';
   static const String _morphemeAnchorsFileName = 'vocallow_morpheme_anchors.json';
+  static const String _examProgressFileName = 'vocallow_exam_progress.json';
 
   /// Opens the local SQLite DB on native platforms (Android / iOS / Windows / macOS).
   /// Returns null on Web or during headless widget tests so the app falls back
@@ -334,6 +335,62 @@ class VocabRepository {
       final docsDir = await getApplicationDocumentsDirectory();
       final file = File(p.join(docsDir.path, _morphemeAnchorsFileName));
       await file.writeAsString(jsonEncode(anchors), flush: true);
+    } catch (_) {}
+  }
+
+  Future<Map<String, ExamQuestionProgress>> loadExamProgress() async {
+    try {
+      final docsDir = await getApplicationDocumentsDirectory();
+      final file = File(p.join(docsDir.path, _examProgressFileName));
+      if (!await file.exists()) return <String, ExamQuestionProgress>{};
+      final raw = await file.readAsString();
+      if (raw.trim().isEmpty) return <String, ExamQuestionProgress>{};
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) {
+        return <String, ExamQuestionProgress>{};
+      }
+      final out = <String, ExamQuestionProgress>{};
+      for (final e in decoded.entries) {
+        if (e.value is Map<String, dynamic>) {
+          out[e.key] = ExamQuestionProgress.fromJson(
+            e.key,
+            e.value as Map<String, dynamic>,
+          );
+        }
+      }
+      return out;
+    } catch (_) {
+      return <String, ExamQuestionProgress>{};
+    }
+  }
+
+  Future<void> saveExamProgress(
+    Map<String, ExamQuestionProgress> map,
+  ) async {
+    try {
+      final docsDir = await getApplicationDocumentsDirectory();
+      final file = File(p.join(docsDir.path, _examProgressFileName));
+      final encoded = <String, dynamic>{
+        for (final e in map.entries) e.key: e.value.toJson(),
+      };
+      await file.writeAsString(jsonEncode(encoded), flush: true);
+    } catch (_) {}
+  }
+
+  Future<void> clearAllUserData() async {
+    try {
+      await _db.customStatement('DELETE FROM user_word_progress;');
+      final docsDir = await getApplicationDocumentsDirectory();
+      for (final name in <String>[
+        _dailyStatsFileName,
+        _morphemeAnchorsFileName,
+        _examProgressFileName,
+      ]) {
+        final file = File(p.join(docsDir.path, name));
+        if (await file.exists()) {
+          await file.writeAsString('{}', flush: true);
+        }
+      }
     } catch (_) {}
   }
 

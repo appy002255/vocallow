@@ -236,7 +236,70 @@ class ExamQuestion {
   final String answerLabel;
   final String explanationZh;
 
+  String get examId => '${examYear}_${section}_$questionNo';
+
   String get shortLabel => '$examYear 學測第 $questionNo 題';
+}
+
+/// User-persisted bookmark, archive, and practice stats for an [ExamQuestion].
+@immutable
+class ExamQuestionProgress {
+  const ExamQuestionProgress({
+    required this.examId,
+    this.isStarred = false,
+    this.isArchived = false,
+    this.attempts = 0,
+    this.correctCount = 0,
+    this.updatedAt,
+  });
+
+  final String examId;
+  final bool isStarred;
+  final bool isArchived;
+  final int attempts;
+  final int correctCount;
+  final DateTime? updatedAt;
+
+  ExamQuestionProgress copyWith({
+    bool? isStarred,
+    bool? isArchived,
+    int? attempts,
+    int? correctCount,
+    DateTime? updatedAt,
+  }) {
+    return ExamQuestionProgress(
+      examId: examId,
+      isStarred: isStarred ?? this.isStarred,
+      isArchived: isArchived ?? this.isArchived,
+      attempts: attempts ?? this.attempts,
+      correctCount: correctCount ?? this.correctCount,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        if (isStarred) 'st': true,
+        if (isArchived) 'ar': true,
+        if (attempts > 0) 'at': attempts,
+        if (correctCount > 0) 'cc': correctCount,
+        if (updatedAt != null) 'ua': updatedAt!.millisecondsSinceEpoch,
+      };
+
+  factory ExamQuestionProgress.fromJson(
+    String examId,
+    Map<String, dynamic> j,
+  ) {
+    final ua = j['ua'];
+    return ExamQuestionProgress(
+      examId: examId,
+      isStarred: j['st'] == true,
+      isArchived: j['ar'] == true,
+      attempts: (j['at'] as num?)?.toInt() ?? 0,
+      correctCount: (j['cc'] as num?)?.toInt() ?? 0,
+      updatedAt:
+          ua is num ? DateTime.fromMillisecondsSinceEpoch(ua.toInt()) : null,
+    );
+  }
 }
 
 /// Core CEEC 111 vocabulary entry with structured compound headword fields.
