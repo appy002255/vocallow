@@ -549,12 +549,10 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         ),
                         const SizedBox(height: 14),
                         if (pieces.isNotEmpty) ...<Widget>[
-                          // Tree Branch Diagram
+                          // Recursive Multi-Layer Tree Branch Diagram
                           _WordTreeDiagram(
-                            headword: word.word,
-                            levelLabel: word.gsatLevel > 0
-                                ? 'Lv.${word.gsatLevel}'
-                                : '附錄',
+                            store: store,
+                            rootWord: word,
                             pieces: pieces,
                             colorForRole: (role) => _roleColors(theme, role),
                             onTapPiece: (piece) => _openDecompPiece(word, piece),
@@ -1110,154 +1108,227 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
   }
 }
 
-/// Visual branching tree diagram (`reverse` -> `re` / `vers (vert)`).
+/// Recursive multi-layer branching tree diagram
+/// (e.g. `convenience` -> `convenient` -> `convene` -> `con` / `ven`).
 class _WordTreeDiagram extends StatelessWidget {
   const _WordTreeDiagram({
-    required this.headword,
-    required this.levelLabel,
+    required this.store,
+    required this.rootWord,
     required this.pieces,
     required this.colorForRole,
     required this.onTapPiece,
   });
 
-  final String headword;
-  final String levelLabel;
+  final VocabStoreState store;
+  final VocabWord rootWord;
   final List<WordDecompPiece> pieces;
   final ({Color bg, Color text, Color accent}) Function(DecompRole role)
       colorForRole;
   final ValueChanged<WordDecompPiece> onTapPiece;
 
+  double _estimateSubtreeHeight(
+    WordDecompPiece piece,
+    int depth,
+    Set<String> visited,
+  ) {
+    final linked = piece.linkedWord;
+    if (linked == null || depth >= 3 || visited.contains(linked.wordKey)) {
+      return 38.0;
+    }
+    final nextVisited = <String>{...visited, linked.wordKey};
+    final children = decomposeWordLayer(store, linked);
+    if (children.isEmpty) return 38.0;
+    var sum = 0.0;
+    for (final c in children) {
+      sum += _estimateSubtreeHeight(c, depth + 1, nextVisited);
+    }
+    return math.max(38.0, sum);
+  }
+
+  Widget _buildPieceNode(
+    BuildContext context,
+    WordDecompPiece piece,
+    int depth,
+    Set<String> visited,
+  ) {
+    final theme = context.marshmallow;
+    final c = colorForRole(piece.role);
+    final canTap = piece.linkedWord != null || piece.morphemeKey != null;
+    final linkedLvl = piece.linkedWord?.gsatLevel ?? 0;
+    final lvlPalette = linkedLvl > 0 ? theme.levelPalette(linkedLvl) : null;
+
+    final pill = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: SquishyTap(
+        enabled: canTap,
+        pressedScale: 0.95,
+        onTap: canTap ? () => onTapPiece(piece) : null,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: theme.bgSurface.withValues(alpha: 0.78),
+            borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                piece.title,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: c.accent,
+                ),
+              ),
+              if (lvlPalette != null) ...<Widget>[
+                const SizedBox(width: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: lvlPalette.bg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Text(
+                    'Lv.$linkedLvl',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      color: lvlPalette.text,
+                    ),
+                  ),
+                ),
+              ],
+              if (canTap) ...<Widget>[
+                const SizedBox(width: 4),
+                Icon(
+                  LucideIcons.chevronRight,
+                  size: 13,
+                  color: c.accent.withValues(alpha: 0.7),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final linked = piece.linkedWord;
+    if (linked == null || depth >= 3 || visited.contains(linked.wordKey)) {
+      return pill;
+    }
+
+    final nextVisited = <String>{...visited, linked.wordKey};
+    final subPieces = decomposeWordLayer(store, linked);
+    if (subPieces.isEmpty) return pill;
+
+    final childHeights = subPieces
+        .map((sp) => _estimateSubtreeHeight(sp, depth + 1, nextVisited))
+        .toList();
+    final totalHeight = childHeights.fold<double>(0.0, (a, b) => a + b);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: <Widget>[
+        pill,
+        SizedBox(
+          width: 32,
+          height: math.max(44.0, totalHeight),
+          child: CustomPaint(
+            painter: _TreeBranchPainter(
+              childHeights: childHeights,
+              lineColor: theme.textTertiary.withValues(alpha: 0.42),
+            ),
+          ),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: subPieces
+              .map((sp) => _buildPieceNode(context, sp, depth + 1, nextVisited))
+              .toList(),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
+    final initialVisited = <String>{rootWord.wordKey};
+    final rootChildHeights = pieces
+        .map((p) => _estimateSubtreeHeight(p, 1, initialVisited))
+        .toList();
+    final totalHeight = rootChildHeights.fold<double>(0.0, (a, b) => a + b);
+    final levelLabel =
+        rootWord.gsatLevel > 0 ? 'Lv.${rootWord.gsatLevel}' : '附錄';
+
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       decoration: BoxDecoration(
         color: theme.bgSurfaceSecondary,
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Row(
-        children: <Widget>[
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                headword,
-                style: TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w800,
-                  color: theme.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 5),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: theme.bgSurface,
-                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                ),
-                child: Text(
-                  levelLabel,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  rootWord.word,
                   style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: theme.textSecondary,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: theme.textPrimary,
                   ),
                 ),
-              ),
-            ],
-          ),
-          SizedBox(
-            width: 44,
-            height: math.max(56.0, pieces.length * 38.0),
-            child: CustomPaint(
-              painter: _TreeBranchPainter(
-                branchCount: pieces.length,
-                lineColor: theme.textTertiary.withValues(alpha: 0.45),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: pieces.map((p) {
-                final c = colorForRole(p.role);
-                final canTap = p.linkedWord != null || p.morphemeKey != null;
-                final linkedLvl = p.linkedWord?.gsatLevel ?? 0;
-                final lvlPalette =
-                    linkedLvl > 0 ? theme.levelPalette(linkedLvl) : null;
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: SquishyTap(
-                    enabled: canTap,
-                    pressedScale: 0.95,
-                    onTap: canTap ? () => onTapPiece(p) : null,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: theme.bgSurface.withValues(alpha: 0.72),
-                        borderRadius:
-                            BorderRadius.circular(MarshmallowRadii.pill),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Flexible(
-                            child: Text(
-                              p.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                color: c.accent,
-                              ),
-                            ),
-                          ),
-                          if (lvlPalette != null) ...<Widget>[
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 1.5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: lvlPalette.bg,
-                                borderRadius: BorderRadius.circular(
-                                  MarshmallowRadii.pill,
-                                ),
-                              ),
-                              child: Text(
-                                'Lv.$linkedLvl',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                  color: lvlPalette.text,
-                                ),
-                              ),
-                            ),
-                          ],
-                          if (canTap) ...<Widget>[
-                            const SizedBox(width: 4),
-                            Icon(
-                              LucideIcons.chevronRight,
-                              size: 13,
-                              color: c.accent.withValues(alpha: 0.7),
-                            ),
-                          ],
-                        ],
-                      ),
+                const SizedBox(height: 5),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: theme.bgSurface,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Text(
+                    levelLabel,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: theme.textSecondary,
                     ),
                   ),
-                );
-              }).toList(),
+                ),
+              ],
             ),
-          ),
-        ],
+            SizedBox(
+              width: 36,
+              height: math.max(52.0, totalHeight),
+              child: CustomPaint(
+                painter: _TreeBranchPainter(
+                  childHeights: rootChildHeights,
+                  lineColor: theme.textTertiary.withValues(alpha: 0.45),
+                ),
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: pieces
+                  .map((p) => _buildPieceNode(context, p, 1, initialVisited))
+                  .toList(),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1265,16 +1336,16 @@ class _WordTreeDiagram extends StatelessWidget {
 
 class _TreeBranchPainter extends CustomPainter {
   const _TreeBranchPainter({
-    required this.branchCount,
+    required this.childHeights,
     required this.lineColor,
   });
 
-  final int branchCount;
+  final List<double> childHeights;
   final Color lineColor;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (branchCount <= 0) return;
+    if (childHeights.isEmpty) return;
     final paint = Paint()
       ..color = lineColor
       ..strokeWidth = 1.6
@@ -1282,10 +1353,13 @@ class _TreeBranchPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final startY = size.height / 2;
-    for (var i = 0; i < branchCount; i++) {
-      final targetY = branchCount == 1
+    final sumHeights = childHeights.fold<double>(0.0, (a, b) => a + b);
+    var acc = 0.0;
+    for (final h in childHeights) {
+      final targetY = sumHeights <= 0
           ? startY
-          : size.height * ((i + 0.5) / branchCount);
+          : ((acc + h / 2) / sumHeights) * size.height;
+      acc += h;
       final path = Path()
         ..moveTo(4, startY)
         ..cubicTo(
@@ -1302,6 +1376,6 @@ class _TreeBranchPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TreeBranchPainter oldDelegate) =>
-      oldDelegate.branchCount != branchCount ||
+      oldDelegate.childHeights.length != childHeights.length ||
       oldDelegate.lineColor != lineColor;
 }

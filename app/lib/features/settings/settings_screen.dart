@@ -1180,7 +1180,6 @@ class SettingsScreen extends ConsumerWidget {
                           _SettingsTile(
                             icon: LucideIcons.smartphone,
                             title: '安裝到手機桌面',
-                            subtitle: '全螢幕離線開啟，像原生 App 一樣順手',
                             onTap: () => PwaInstallBanner.showInstallGuideSheet(
                               context,
                               pwaInfo,
@@ -1194,21 +1193,18 @@ class SettingsScreen extends ConsumerWidget {
                   _SettingsTile(
                     icon: LucideIcons.upload,
                     title: '匯入 / 更新單字庫 (CSV / JSON)',
-                    subtitle: '${store.vocabPackTitle}（目前 ${store.words.length} 筆）',
                     onTap: () => _launchImportWizard(context, ref),
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
                     icon: LucideIcons.download,
                     title: '匯出學習紀錄備份 (JSON)',
-                    subtitle: '完整備份已學過、重點與 FSRS 排程狀態',
                     onTap: () => _exportProgressBackup(context, ref),
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
                     icon: LucideIcons.fileText,
                     title: '關於 GXTRO Vocallow 與詞彙表著作權聲明',
-                    subtitle: '財團法人大學入學考試中心基金會 111 詞彙表（非營利使用）',
                     onTap: () => _showAboutAttributionSheet(context),
                   ),
                 ],
@@ -1636,13 +1632,11 @@ class _SettingsTile extends StatelessWidget {
   const _SettingsTile({
     required this.icon,
     required this.title,
-    required this.subtitle,
     required this.onTap,
   });
 
   final IconData icon;
   final String title;
-  final String subtitle;
   final VoidCallback onTap;
 
   @override
@@ -1666,28 +1660,13 @@ class _SettingsTile extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: theme.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: theme.textSecondary,
-                    ),
-                  ),
-                ],
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: theme.textPrimary,
+                ),
               ),
             ),
             const SizedBox(width: 8),
