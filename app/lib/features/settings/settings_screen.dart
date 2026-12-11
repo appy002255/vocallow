@@ -422,6 +422,150 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _showVoicePickerSheet(BuildContext context, WidgetRef ref) async {
+    final theme = context.marshmallow;
+    final tts = ref.read(pronunciationServiceProvider);
+    final voices = await tts.listWebEnglishVoices();
+    if (!context.mounted) return;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (sheetCtx) {
+        final activeName = tts.activeWebVoiceName;
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.65,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(22, 14, 22, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: theme.borderStrong,
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    '選擇例句英文聲線',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  if (voices.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Text(
+                        '目前瀏覽器未提供可切換的英文聲線，將使用系統預設語音。',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: theme.textSecondary,
+                        ),
+                      ),
+                    )
+                  else
+                    Flexible(
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        itemCount: voices.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        itemBuilder: (_, idx) {
+                          final v = voices[idx];
+                          final selected = v.name == activeName;
+                          return SquishyTap(
+                            pressedScale: 0.98,
+                            onTap: () {
+                              tts.setPreferredWebVoice(v.name);
+                              Navigator.of(sheetCtx).pop();
+                              tts.speakText(
+                                'We should respect everyone\'s opinion during the group discussion.',
+                              );
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 12,
+                              ),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? theme.brandSoftBg
+                                    : theme.bgSurfaceSecondary,
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.item,
+                                ),
+                              ),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          v.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w700,
+                                            color: selected
+                                                ? theme.brandSoftText
+                                                : theme.textPrimary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          v.lang,
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: theme.textTertiary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  if (selected)
+                                    Icon(
+                                      LucideIcons.check,
+                                      size: 16,
+                                      color: theme.brandSoftText,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _showStudyCalendarSheet(BuildContext context, VocabStoreState store) {
     final theme = context.marshmallow;
     showModalBottomSheet<void>(
@@ -1030,6 +1174,80 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  if (ref
+                      .read(pronunciationServiceProvider)
+                      .supportsWebVoicePicker) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Divider(color: theme.borderSubtle),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            '例句語音聲線',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: theme.textPrimary,
+                            ),
+                          ),
+                        ),
+                        SquishyTap(
+                          pressedScale: 0.92,
+                          onTap: () => ref
+                              .read(pronunciationServiceProvider)
+                              .speakText(
+                                'We should respect everyone\'s opinion during the group discussion.',
+                              ),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.bgSurfaceSecondary,
+                              borderRadius: BorderRadius.circular(
+                                MarshmallowRadii.pill,
+                              ),
+                            ),
+                            child: Text(
+                              '試聽例句',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: theme.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        SquishyTap(
+                          pressedScale: 0.92,
+                          onTap: () => _showVoicePickerSheet(context, ref),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 11,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.brandSoftBg,
+                              borderRadius: BorderRadius.circular(
+                                MarshmallowRadii.pill,
+                              ),
+                            ),
+                            child: Text(
+                              '選聲線',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: theme.brandSoftText,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   Divider(color: theme.borderSubtle),
                   const SizedBox(height: 10),

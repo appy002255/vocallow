@@ -5,45 +5,50 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../data/models/vocab_models.dart';
 import 'web_audio_player.dart';
+import 'web_speech_engine.dart';
 
 /// Dual-layer pronunciation service:
-/// 1. On Web (when online & enabled), plays real studio American English word
-///    audio via browser `<audio>` so desktop Chrome/Edge never sounds robotic.
-/// 2. Falls back seamlessly to `flutter_tts` with async `getVoices` retry and
-///    ranked voice selection favoring Natural/Neural/Google US voices over
-///    legacy Windows SAPI voices (David/Zira/Mark).
+/// 1. On Web (when online & enabled), single words play real studio American
+///    English MP3 via browser `<audio>`.
+/// 2. Full sentences (and offline words) on Web use [WebSpeechEngine] directly
+///    against native `window.speechSynthesis` (bypassing `flutter_tts_web` voice
+///    bugs) with natural sentence cadence (`rate: 0.96`).
+/// 3. Native Android/iOS/Desktop uses `flutter_tts` with distinct word vs.
+///    sentence rates (`0.48` vs. `0.52`).
 class PronunciationService {
   PronunciationService()
       : _tts = FlutterTts(),
-        _webAudio = WebAudioPlayer();
+        _webAudio = WebAudioPlayer(),
+        _webSpeech = WebSpeechEngine();
 
   final FlutterTts _tts;
   final WebAudioPlayer _webAudio;
+  final WebSpeechEngine _webSpeech;
   final ValueNotifier<bool> isSpeaking = ValueNotifier<bool>(false);
   bool _initialized = false;
-  bool _voiceSelected = false;
   bool preferOnlineHumanVoice = true;
 
-  Future<void> _ensureInitialized() async {
-    if (_initialized) {
-      if (!_voiceSelected) {
-        await _selectPreferredEnglishVoice();
-      }
-      return;
-    }
+  bool get supportsWebVoicePicker => kIsWeb && _webSpeech.isSupported;
+  String? get activeWebVoiceName => _webSpeech.activeVoiceName;
+
+  Future<List<({String name, String lang})>> listWebEnglishVoices() =>
+      _webSpeech.listEnglishVoices();
+
+  void setPreferredWebVoice(String? voiceName) {
+    _webSpeech.setPreferredVoiceName(voiceName);
+  }
+
+  Future<void> _ensureNativeInitialized() async {
+    if (_initialized || kIsWeb) return;
     _initialized = true;
 
     try {
       await _tts.setLanguage('en-US');
-      // Web SpeechSynthesis uses 1.0 as normal speed (0.88 feels calm and natural),
-      // while native iOS/Android flutter_tts uses ~0.48 as normal speed.
-      await _tts.setSpeechRate(kIsWeb ? 0.88 : 0.48);
+      await _tts.setSpeechRate(0.48);
       await _tts.setPitch(1.0);
       await _tts.setVolume(1.0);
 
-      await _selectPreferredEnglishVoice();
-
-      if (!kIsWeb && Platform.isIOS) {
+      if (Platform.isIOS) {
         await _tts.setSharedInstance(true);
         await _tts.setIosAudioCategory(
           IosTextToSpeechAudioCategory.playback,
@@ -74,96 +79,6 @@ class PronunciationService {
     }
   }
 
-  int _scoreVoiceName(String lowerName) {
-    var score = 0;
-    if (lowerName.contains('natural') || lowerName.contains('neural')) {
-      score += 120;
-    }
-    if (lowerName.contains('google us english')) {
-      score += 110;
-    }
-    if (lowerName.contains('aria') ||
-        lowerName.contains('jenny') ||
-        lowerName.contains('guy')) {
-      score += 40;
-    }
-    if (lowerName.contains('samantha') ||
-        lowerName.contains('ava') ||
-        lowerName.contains('allison') ||
-        lowerName.contains('enhanced') ||
-        lowerName.contains('premium')) {
-      score += 75;
-    }
-    if (lowerName.contains('online')) {
-      score += 30;
-    }
-    // Penalize legacy robotic Windows SAPI desktop voices.
-    if (lowerName.contains('david') ||
-        lowerName.contains('zira') ||
-        lowerName.contains('mark') ||
-        lowerName.contains('desktop')) {
-      score -= 80;
-    }
-    return score;
-  }
-
-  Future<void> _selectPreferredEnglishVoice() async {
-    try {
-      List<dynamic> rawVoices = const <dynamic>[];
-      // Browsers populate speechSynthesis.getVoices() asynchronously.
-      final attempts = kIsWeb ? 5 : 1;
-      for (var i = 0; i < attempts; i++) {
-        final v = await _tts.getVoices;
-        if (v is List && v.isNotEmpty) {
-          rawVoices = v;
-          final hasHighQuality = rawVoices.any((item) {
-            if (item is! Map) return false;
-            final n = (item['name'] ?? '').toString().toLowerCase();
-            return n.contains('natural') ||
-                n.contains('neural') ||
-                n.contains('google us english');
-          });
-          if (hasHighQuality || !kIsWeb) break;
-        }
-        if (i + 1 < attempts) {
-          await Future<void>.delayed(const Duration(milliseconds: 220));
-        }
-      }
-
-      if (rawVoices.isEmpty) return;
-
-      final usVoices = <Map<String, String>>[];
-      final anyEnVoices = <Map<String, String>>[];
-      for (final item in rawVoices) {
-        if (item is! Map) continue;
-        final name = (item['name'] ?? '').toString();
-        final locale = (item['locale'] ?? '').toString();
-        if (name.isEmpty) continue;
-        final normLocale = locale.replaceAll('_', '-').toLowerCase();
-        final entry = <String, String>{'name': name, 'locale': locale};
-        if (normLocale == 'en-us' || normLocale.startsWith('en-us-')) {
-          usVoices.add(entry);
-        } else if (normLocale.startsWith('en-')) {
-          anyEnVoices.add(entry);
-        }
-      }
-
-      final pool = usVoices.isNotEmpty ? usVoices : anyEnVoices;
-      if (pool.isEmpty) return;
-
-      pool.sort((a, b) {
-        final sa = _scoreVoiceName(a['name']!.toLowerCase());
-        final sb = _scoreVoiceName(b['name']!.toLowerCase());
-        return sb.compareTo(sa);
-      });
-
-      await _tts.setVoice(pool.first);
-      _voiceSelected = true;
-    } catch (_) {
-      // Fall back silently to default en-US voice.
-    }
-  }
-
   bool _isShortWordQuery(String text) {
     if (text.length > 32) return false;
     if (text.contains('.') || text.contains(',') || text.contains('?')) {
@@ -177,29 +92,45 @@ class PronunciationService {
     await speakText(word.effectiveTtsText);
   }
 
-  /// Speaks arbitrary English text (e.g. derived forms, variants, or example sentences).
+  /// Speaks arbitrary English text (words, derived forms, or full example sentences).
   Future<void> speakText(String rawText) async {
     final normalized = rawText.replaceAll('\u2019', "'").trim();
     if (normalized.isEmpty) return;
 
     await stop();
+    final isShortWord = _isShortWordQuery(normalized);
 
-    // Layer 1 (Web): Real human studio US pronunciation for single words / short phrases.
-    if (kIsWeb && preferOnlineHumanVoice && _isShortWordQuery(normalized)) {
-      isSpeaking.value = true;
-      final url =
-          'https://dict.youdao.com/dictvoice?audio=${Uri.encodeComponent(normalized)}&type=2';
-      final played = await _webAudio.playUrl(url);
-      if (played) {
-        isSpeaking.value = false;
+    if (kIsWeb) {
+      // Layer 1 (Web single word): Real studio US human pronunciation MP3.
+      if (preferOnlineHumanVoice && isShortWord) {
+        isSpeaking.value = true;
+        final url =
+            'https://dict.youdao.com/dictvoice?audio=${Uri.encodeComponent(normalized)}&type=2';
+        final played = await _webAudio.playUrl(url);
+        if (played) {
+          isSpeaking.value = false;
+          return;
+        }
+      }
+
+      // Layer 2 (Web sentences & offline fallback): Direct native SpeechSynthesis.
+      if (_webSpeech.isSupported) {
+        isSpeaking.value = true;
+        await _webSpeech.speak(
+          normalized,
+          rate: isShortWord ? 0.90 : 0.96,
+          onStart: () => isSpeaking.value = true,
+          onDone: () => isSpeaking.value = false,
+        );
         return;
       }
     }
 
-    // Layer 2: Natural Web Speech API / Native OS TTS fallback.
-    await _ensureInitialized();
+    // Native Android / iOS / Desktop TTS
+    await _ensureNativeInitialized();
     try {
       await _tts.stop();
+      await _tts.setSpeechRate(isShortWord ? 0.48 : 0.52);
       isSpeaking.value = true;
       await _tts.speak(normalized);
     } catch (_) {
@@ -210,7 +141,10 @@ class PronunciationService {
   Future<void> stop() async {
     try {
       _webAudio.stop();
-      await _tts.stop();
+      _webSpeech.stop();
+      if (!kIsWeb) {
+        await _tts.stop();
+      }
     } finally {
       isSpeaking.value = false;
     }
@@ -218,7 +152,10 @@ class PronunciationService {
 
   void dispose() {
     _webAudio.stop();
-    _tts.stop();
+    _webSpeech.stop();
+    if (!kIsWeb) {
+      _tts.stop();
+    }
     isSpeaking.dispose();
   }
 }
