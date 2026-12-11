@@ -1,5 +1,6 @@
 import '../data/models/vocab_models.dart';
 import '../state/app_providers.dart';
+import 'verified_stem_map.dart';
 
 enum DecompRole { baseWord, prefix, root, suffix }
 
@@ -36,14 +37,24 @@ class WordDecompPiece {
 
 /// Formats a morpheme's display title like `vers (vert)` or `ible (able)`
 /// using the matched surface and canonical form.
-String _formatMorphemeTitle(MorphemeItem? item, String fallbackCanonical, String surface) {
+String _formatMorphemeTitle(
+  MorphemeItem? item,
+  String fallbackCanonical,
+  String surface,
+) {
   final cleanSurf = surface.replaceAll('-', '').trim();
-  final canon = (item?.canonicalForm ?? fallbackCanonical).replaceAll('-', '').trim();
+  final canon =
+      (item?.canonicalForm ?? fallbackCanonical).replaceAll('-', '').trim();
   if (canon.contains('/')) {
-    final parts = canon.split('/').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    final parts = canon
+        .split('/')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
     if (parts.length >= 2) {
       final primary = cleanSurf.isNotEmpty ? cleanSurf : parts.first;
-      final others = parts.where((p) => p.toLowerCase() != primary.toLowerCase()).toList();
+      final others =
+          parts.where((p) => p.toLowerCase() != primary.toLowerCase()).toList();
       if (others.isNotEmpty) {
         return '$primary (${others.first})';
       }
@@ -53,12 +64,33 @@ String _formatMorphemeTitle(MorphemeItem? item, String fallbackCanonical, String
   return cleanSurf.isNotEmpty ? cleanSurf : canon;
 }
 
+/// Transparent, low-ambiguity affixes allowed as a fallback for custom/imported
+/// words not covered by [verifiedStemMap]. High-ambiguity suffixes like `-ish`
+/// or `-age` are intentionally excluded to prevent false friends (`flourish`, `manage`).
+const Set<String> _safeFallbackSuffixKeys = <String>{
+  'suffix:-able',
+  'suffix:-ness',
+  'suffix:-less',
+  'suffix:-ful',
+  'suffix:-ment',
+  'suffix:-ly',
+};
+
+const Set<String> _safeFallbackPrefixKeys = <String>{
+  'prefix:un-',
+  'prefix:dis-',
+  'prefix:mis-',
+  'prefix:non-',
+  'prefix:re-',
+};
+
 /// Decomposes [word] by one recursive layer ("剝洋蔥"):
-/// 1. First checks if [word] is formed by a shorter real base word in [store]
-///    plus a prefix or suffix (e.g., `reversible` -> `[字] reverse` + `[尾] ible (able)`).
-/// 2. Otherwise falls back to its direct `[首] / [根] / [尾]` morphemes
-///    (e.g., `reverse` -> `[首] re` + `[根] vers (vert)`).
-/// 3. Returns an empty list for atomic base words without affixes (caller shows syllables).
+/// 1. Looks up [verifiedStemMap] (910 Princeton WordNet-verified parent stems
+///    across all 6,166 GSAT words, covering irregulars like `decision -> decide`
+///    and `convenient -> convene` while eliminating false friends like `flourish`).
+/// 2. Falls back to safe transparent prefix/suffix peeling for custom/imported words.
+/// 3. Otherwise returns the word's direct `[字首] / [字根] / [字尾]` morphemes.
+/// 4. Returns empty list for atomic base words (UI displays clean syllable breakdown).
 List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) {
   final clean = word.word
       .replaceAll(RegExp(r'\([^)]*\)'), '')
@@ -68,19 +100,52 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
   if (clean.length >= 5 && RegExp(r'^[a-z]+$').hasMatch(clean)) {
     final byLower = <String, VocabWord>{};
     for (final w in store.words) {
-      final lw = w.word.replaceAll(RegExp(r'\([^)]*\)'), '').trim().toLowerCase();
+      final lw =
+          w.word.replaceAll(RegExp(r'\([^)]*\)'), '').trim().toLowerCase();
       if (lw.isNotEmpty) {
         byLower.putIfAbsent(lw, () => w);
       }
     }
 
-    VocabWord? findBaseFromStem(String stem) {
-      if (stem.length < 3) return null;
+    // Tier 1: Princeton WordNet-verified parent stem map (O(1), zero false friends)
+    final verified = verifiedStemMap[clean];
+    if (verified != null) {
+      final base = byLower[verified.base];
+      if (base != null && base.wordKey != word.wordKey) {
+        final affixItem = store.morphemeByKey(verified.affixKey);
+        final basePiece = WordDecompPiece(
+          role: DecompRole.baseWord,
+          title: base.word,
+          meaningZh: '(${base.pos}) ${base.zhMeaning}',
+          linkedWord: base,
+        );
+        final affixPiece = WordDecompPiece(
+          role: verified.isPrefix ? DecompRole.prefix : DecompRole.suffix,
+          title: _formatMorphemeTitle(
+            affixItem,
+            affixItem?.canonicalForm ?? verified.affixSurface,
+            verified.affixSurface,
+          ),
+          meaningZh: affixItem?.meaningZh ??
+              (verified.isPrefix ? '字首構詞' : '字尾構詞'),
+          morphemeKey: affixItem != null ? verified.affixKey : null,
+        );
+        return verified.isPrefix
+            ? <WordDecompPiece>[affixPiece, basePiece]
+            : <WordDecompPiece>[basePiece, affixPiece];
+      }
+    }
+
+    // Tier 2: Safe transparent affix fallback (requires base word length >= 4)
+    VocabWord? findSafeBaseFromStem(String stem) {
+      if (stem.length < 4) return null;
       final candidates = <String>[
         stem,
         '${stem}e',
         if (stem.endsWith('i') && stem.length >= 4)
           '${stem.substring(0, stem.length - 1)}y',
+        if (stem.endsWith('i') && stem.length >= 4)
+          '${stem.substring(0, stem.length - 1)}e',
         if (stem.length >= 4 && stem[stem.length - 1] == stem[stem.length - 2])
           stem.substring(0, stem.length - 1),
       ];
@@ -94,18 +159,18 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
       return null;
     }
 
-    // 1A. Try peeling a suffix off to reveal a real base word (e.g. reversible -> reverse + ible)
-    final suffixMorphemes = store.morphemes
-        .where((m) => m.type == MorphemeType.suffix)
-        .toList();
-    for (final m in suffixMorphemes) {
+    for (final m in store.morphemes) {
+      if (m.type != MorphemeType.suffix ||
+          !_safeFallbackSuffixKeys.contains(m.morphemeKey)) {
+        continue;
+      }
       final variants = List<String>.from(m.variants)
         ..sort((a, b) => b.length.compareTo(a.length));
       for (final v in variants) {
         final vClean = v.replaceAll('-', '').toLowerCase();
         if (vClean.isEmpty || !clean.endsWith(vClean)) continue;
         final stem = clean.substring(0, clean.length - vClean.length);
-        final base = findBaseFromStem(stem);
+        final base = findSafeBaseFromStem(stem);
         if (base != null) {
           return <WordDecompPiece>[
             WordDecompPiece(
@@ -125,18 +190,18 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
       }
     }
 
-    // 1B. Try peeling a prefix off to reveal a real base word (e.g. unhappy -> un + happy)
-    final prefixMorphemes = store.morphemes
-        .where((m) => m.type == MorphemeType.prefix)
-        .toList();
-    for (final m in prefixMorphemes) {
+    for (final m in store.morphemes) {
+      if (m.type != MorphemeType.prefix ||
+          !_safeFallbackPrefixKeys.contains(m.morphemeKey)) {
+        continue;
+      }
       final variants = List<String>.from(m.variants)
         ..sort((a, b) => b.length.compareTo(a.length));
       for (final v in variants) {
         final vClean = v.replaceAll('-', '').toLowerCase();
         if (vClean.length < 2 || !clean.startsWith(vClean)) continue;
         final rem = clean.substring(vClean.length);
-        if (rem.length < 3 || rem == clean) continue;
+        if (rem.length < 4 || rem == clean) continue;
         final base = byLower[rem];
         if (base != null && base.wordKey != word.wordKey) {
           return <WordDecompPiece>[
@@ -158,7 +223,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
     }
   }
 
-  // 2. Direct morpheme breakdown from the 197-morpheme catalog (e.g. reverse -> re + vers)
+  // Tier 3: Direct morpheme breakdown from the 197-morpheme catalog
   if (word.morphemes.isNotEmpty) {
     return word.morphemes.map((chip) {
       final item = store.morphemeByKey(chip.morphemeKey);

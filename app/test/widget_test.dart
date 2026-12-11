@@ -219,4 +219,104 @@ void main() {
     expect(layer2.first.role, DecompRole.prefix);
     expect(layer2.last.role, DecompRole.root);
   });
+
+  test('WordNet-verified decomposition handles convenient->convene and blocks false friends', () {
+    const conveneWord = VocabWord(
+      wordKey: 'convene::v',
+      rawHeadword: 'convene',
+      word: 'convene',
+      pos: 'v.',
+      zhMeaning: '召集，集合',
+      gsatLevel: 6,
+    );
+    const convenientWord = VocabWord(
+      wordKey: 'convenient::adj',
+      rawHeadword: 'convenient',
+      word: 'convenient',
+      pos: 'adj.',
+      zhMeaning: '方便的',
+      gsatLevel: 1,
+    );
+    const flourWord = VocabWord(
+      wordKey: 'flour::n',
+      rawHeadword: 'flour',
+      word: 'flour',
+      pos: 'n.',
+      zhMeaning: '麵粉',
+      gsatLevel: 2,
+    );
+    const flourishWord = VocabWord(
+      wordKey: 'flourish::v',
+      rawHeadword: 'flourish',
+      word: 'flourish',
+      pos: 'v.',
+      zhMeaning: '繁榮',
+      gsatLevel: 6,
+    );
+    const manWord = VocabWord(
+      wordKey: 'man::n',
+      rawHeadword: 'man',
+      word: 'man',
+      pos: 'n.',
+      zhMeaning: '男人',
+      gsatLevel: 1,
+    );
+    const manageWord = VocabWord(
+      wordKey: 'manage::v',
+      rawHeadword: 'manage',
+      word: 'manage',
+      pos: 'v.',
+      zhMeaning: '管理',
+      gsatLevel: 3,
+    );
+
+    const store = VocabStoreState(
+      words: <VocabWord>[
+        conveneWord,
+        convenientWord,
+        flourWord,
+        flourishWord,
+        manWord,
+        manageWord,
+      ],
+      morphemes: <MorphemeItem>[
+        MorphemeItem(
+          morphemeKey: 'suffix:-ant',
+          type: MorphemeType.suffix,
+          canonicalForm: '-ant/-ent',
+          variants: <String>['ant', 'ent'],
+          meaningZh: '形容詞：呈現…狀態的',
+        ),
+        MorphemeItem(
+          morphemeKey: 'suffix:-ish',
+          type: MorphemeType.suffix,
+          canonicalForm: '-ish',
+          variants: <String>['ish'],
+          meaningZh: '形容詞：略帶…的',
+        ),
+        MorphemeItem(
+          morphemeKey: 'suffix:-age',
+          type: MorphemeType.suffix,
+          canonicalForm: '-age',
+          variants: <String>['age'],
+          meaningZh: '名詞：集合、過程',
+        ),
+      ],
+      progressByKey: <String, WordProgress>{},
+      todayReviewedCount: 0,
+      streakDays: 0,
+      weeklyReviewCounts: <int>[0, 0, 0, 0, 0, 0, 0],
+      vocabPackTitle: 'test',
+      vocabPackVersion: '1',
+    );
+
+    final convPieces = decomposeWordLayer(store, convenientWord);
+    expect(convPieces.length, 2);
+    expect(convPieces.first.role, DecompRole.baseWord);
+    expect(convPieces.first.linkedWord?.word, 'convene');
+
+    // False friends MUST NOT peel into flour or man
+    expect(decomposeWordLayer(store, flourishWord), isEmpty);
+    expect(decomposeWordLayer(store, manageWord), isEmpty);
+  });
 }

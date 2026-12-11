@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -421,6 +422,25 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  void _showStudyCalendarSheet(BuildContext context, VocabStoreState store) {
+    final theme = context.marshmallow;
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (_) => _StudyCalendarSheet(
+        dailyCountsByDate: store.dailyCountsByDate,
+        streakDays: store.streakDays,
+      ),
+    );
+  }
+
   void _showAboutAttributionSheet(BuildContext context) {
     final theme = context.marshmallow;
     showModalBottomSheet<void>(
@@ -592,23 +612,29 @@ class SettingsScreen extends ConsumerWidget {
                       label: '已學會',
                       value: '${store.totalLearnedCount} 字',
                       valueColor: theme.known.text,
+                      hint: '清單 ›',
+                      onTap: () => context.go('/library?status=learned'),
                     ),
                   ),
-                  Container(width: 1, height: 40, color: theme.borderSubtle),
+                  Container(width: 1, height: 44, color: theme.borderSubtle),
                   Expanded(
                     child: _StatColumn(
                       label: '重點收藏',
                       value: '${store.totalStarredCount} 字',
                       valueColor: theme.star.text,
+                      hint: '清單 ›',
+                      onTap: () => context.go('/library?status=starred'),
                     ),
                   ),
-                  Container(width: 1, height: 40, color: theme.borderSubtle),
+                  Container(width: 1, height: 44, color: theme.borderSubtle),
                   Expanded(
                     child: _StatColumn(
                       label: '連續天數',
                       value: '${store.streakDays} 天',
                       valueColor: theme.textPrimary,
                       inlineIcon: LucideIcons.flame,
+                      hint: '日曆 ›',
+                      onTap: () => _showStudyCalendarSheet(context, store),
                     ),
                   ),
                 ],
@@ -1201,17 +1227,21 @@ class _StatColumn extends StatelessWidget {
     required this.value,
     required this.valueColor,
     this.inlineIcon,
+    this.hint,
+    this.onTap,
   });
 
   final String label;
   final String value;
   final Color valueColor;
   final IconData? inlineIcon;
+  final String? hint;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
-    return Column(
+    final content = Column(
       children: <Widget>[
         Text(
           label,
@@ -1240,7 +1270,364 @@ class _StatColumn extends StatelessWidget {
             ),
           ],
         ),
+        if (hint != null) ...<Widget>[
+          const SizedBox(height: 4),
+          Text(
+            hint!,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: theme.textTertiary,
+            ),
+          ),
+        ],
       ],
+    );
+
+    if (onTap == null) return content;
+    return SquishyTap(
+      pressedScale: 0.94,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: content,
+      ),
+    );
+  }
+}
+
+class _StudyCalendarSheet extends StatefulWidget {
+  const _StudyCalendarSheet({
+    required this.dailyCountsByDate,
+    required this.streakDays,
+  });
+
+  final Map<String, int> dailyCountsByDate;
+  final int streakDays;
+
+  @override
+  State<_StudyCalendarSheet> createState() => _StudyCalendarSheetState();
+}
+
+class _StudyCalendarSheetState extends State<_StudyCalendarSheet> {
+  late DateTime _displayedMonth;
+  late DateTime _selectedDate;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _displayedMonth = DateTime(now.year, now.month, 1);
+    _selectedDate = DateTime(now.year, now.month, now.day);
+  }
+
+  void _shiftMonth(int delta) {
+    setState(() {
+      _displayedMonth = DateTime(
+        _displayedMonth.year,
+        _displayedMonth.month + delta,
+        1,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    final year = _displayedMonth.year;
+    final month = _displayedMonth.month;
+    final daysInMonth = DateTime(year, month + 1, 0).day;
+    // Monday = 1 .. Sunday = 7 -> leading blanks = weekday - 1
+    final leadingBlanks = DateTime(year, month, 1).weekday - 1;
+
+    var monthWordsTotal = 0;
+    var monthActiveDays = 0;
+    for (var d = 1; d <= daysInMonth; d++) {
+      final key = formatLocalDateKey(DateTime(year, month, d));
+      final cnt = widget.dailyCountsByDate[key] ?? 0;
+      if (cnt > 0) {
+        monthWordsTotal += cnt;
+        monthActiveDays++;
+      }
+    }
+
+    final totalActiveDays =
+        widget.dailyCountsByDate.values.where((v) => v > 0).length;
+    final selectedKey = formatLocalDateKey(_selectedDate);
+    final selectedCount = widget.dailyCountsByDate[selectedKey] ?? 0;
+
+    const weekdays = <String>['一', '二', '三', '四', '五', '六', '日'];
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: theme.borderStrong,
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: <Widget>[
+                Icon(
+                  LucideIcons.calendarDays,
+                  size: 19,
+                  color: theme.brandSoftText,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  '複習日曆',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: theme.textPrimary,
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.star.bg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(LucideIcons.flame, size: 13, color: theme.star.text),
+                      const SizedBox(width: 4),
+                      Text(
+                        '連續 ${widget.streakDays} 天 · 累計 $totalActiveDays 天',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: theme.star.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // Month Switcher Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                SquishyTap(
+                  pressedScale: 0.90,
+                  onTap: () => _shiftMonth(-1),
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: theme.bgSurfaceSecondary,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      LucideIcons.chevronLeft,
+                      size: 16,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                ),
+                Column(
+                  children: <Widget>[
+                    Text(
+                      '$year 年 $month 月',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: theme.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      '本月打卡 $monthActiveDays 天 · 共複習 $monthWordsTotal 字',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: theme.textTertiary,
+                      ),
+                    ),
+                  ],
+                ),
+                SquishyTap(
+                  pressedScale: 0.90,
+                  onTap: () => _shiftMonth(1),
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: theme.bgSurfaceSecondary,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      LucideIcons.chevronRight,
+                      size: 16,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+
+            // Weekday Header
+            Row(
+              children: weekdays
+                  .map(
+                    (w) => Expanded(
+                      child: Center(
+                        child: Text(
+                          w,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textTertiary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 8),
+
+            // Calendar Grid
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 7,
+                mainAxisSpacing: 6,
+                crossAxisSpacing: 6,
+                childAspectRatio: 1.05,
+              ),
+              itemCount: leadingBlanks + daysInMonth,
+              itemBuilder: (context, index) {
+                if (index < leadingBlanks) {
+                  return const SizedBox.shrink();
+                }
+                final day = index - leadingBlanks + 1;
+                final date = DateTime(year, month, day);
+                final key = formatLocalDateKey(date);
+                final count = widget.dailyCountsByDate[key] ?? 0;
+                final isToday = date == today;
+                final isSelected = date == _selectedDate;
+
+                Color bg = Colors.transparent;
+                Color fg = theme.textSecondary;
+                if (count >= 20) {
+                  bg = theme.brandPrimary;
+                  fg = theme.brandOnPrimary;
+                } else if (count > 0) {
+                  bg = theme.known.bg;
+                  fg = theme.known.text;
+                } else if (isToday) {
+                  bg = theme.bgSurfaceSecondary;
+                  fg = theme.textPrimary;
+                }
+
+                return SquishyTap(
+                  pressedScale: 0.90,
+                  onTap: () => setState(() => _selectedDate = date),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: bg,
+                      borderRadius: BorderRadius.circular(12),
+                      border: isSelected
+                          ? Border.all(color: theme.brandPrimary, width: 1.6)
+                          : (isToday && count == 0
+                              ? Border.all(color: theme.borderStrong)
+                              : null),
+                    ),
+                    alignment: Alignment.center,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          '$day',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: (count > 0 || isToday || isSelected)
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: fg,
+                          ),
+                        ),
+                        if (count > 0)
+                          Container(
+                            width: 4,
+                            height: 4,
+                            margin: const EdgeInsets.only(top: 1),
+                            decoration: BoxDecoration(
+                              color: count >= 20
+                                  ? theme.brandOnPrimary.withValues(alpha: 0.85)
+                                  : theme.known.accent,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 14),
+
+            // Selected Day Summary Bar
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: theme.bgSurfaceSecondary,
+                borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Icon(
+                    selectedCount > 0
+                        ? LucideIcons.circleCheck
+                        : LucideIcons.calendar,
+                    size: 16,
+                    color: selectedCount > 0
+                        ? theme.known.text
+                        : theme.textTertiary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      selectedCount > 0
+                          ? '${_selectedDate.year}/${_selectedDate.month}/${_selectedDate.day}：共複習 $selectedCount 字'
+                          : '${_selectedDate.year}/${_selectedDate.month}/${_selectedDate.day}：尚無複習紀錄',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: theme.textPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

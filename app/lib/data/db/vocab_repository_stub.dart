@@ -88,7 +88,12 @@ class VocabRepository {
 
     final rawWords = decoded['words'] as List<dynamic>? ?? const <dynamic>[];
     final words = <VocabWord>[];
-    for (final item in rawWords) {
+    for (var i = 0; i < rawWords.length; i++) {
+      // Yield to the browser event loop every 600 words so first-open animations stay smooth.
+      if (i > 0 && i % 600 == 0) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final item = rawWords[i];
       if (item is! Map<String, dynamic>) continue;
 
       final derivedRaw =

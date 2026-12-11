@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -154,48 +155,34 @@ class _VocallowShellScaffold extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color:
-                              theme.bgSurfaceElevated.withValues(alpha: 0.92),
-                          borderRadius:
-                              BorderRadius.circular(MarshmallowRadii.pill),
-                          border: Border.all(color: theme.borderSubtle),
-                        ),
-                        child: MarshmallowSlidingSegmented<int>(
-                          height: 44,
-                          padding: EdgeInsets.zero,
-                          trackColor: Colors.transparent,
-                          pillColor: theme.brandSoftBg,
-                          activeTextColor: theme.brandSoftText,
-                          inactiveTextColor: theme.textSecondary,
-                          pillShadow: const <BoxShadow>[],
-                          fontSize: 13,
-                          selectedValue: _currentIndex,
-                          items: const <({int value, String label, IconData? icon})>[
-                            (value: 0, label: '首頁', icon: LucideIcons.house),
-                            (
-                              value: 1,
-                              label: '單字庫',
-                              icon: LucideIcons.bookOpen,
+                    child: kIsWeb
+                        ? Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: theme.bgSurfaceElevated
+                                  .withValues(alpha: 0.96),
+                              borderRadius: BorderRadius.circular(
+                                MarshmallowRadii.pill,
+                              ),
+                              border: Border.all(color: theme.borderSubtle),
                             ),
-                            (
-                              value: 2,
-                              label: '進度',
-                              icon: LucideIcons.slidersHorizontal,
+                            child: _buildNavSegmented(context, theme),
+                          )
+                        : BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                            child: Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: theme.bgSurfaceElevated
+                                    .withValues(alpha: 0.92),
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.pill,
+                                ),
+                                border: Border.all(color: theme.borderSubtle),
+                              ),
+                              child: _buildNavSegmented(context, theme),
                             ),
-                          ],
-                          onSelected: (index) {
-                            if (index == 0) context.go('/home');
-                            if (index == 1) context.go('/library');
-                            if (index == 2) context.go('/settings');
-                          },
-                        ),
-                      ),
-                    ),
+                          ),
                   ),
                 ),
               ),
@@ -203,6 +190,38 @@ class _VocallowShellScaffold extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildNavSegmented(BuildContext context, MarshmallowTheme theme) {
+    return MarshmallowSlidingSegmented<int>(
+      height: 44,
+      padding: EdgeInsets.zero,
+      trackColor: Colors.transparent,
+      pillColor: theme.brandSoftBg,
+      activeTextColor: theme.brandSoftText,
+      inactiveTextColor: theme.textSecondary,
+      pillShadow: const <BoxShadow>[],
+      fontSize: 13,
+      selectedValue: _currentIndex,
+      items: const <({int value, String label, IconData? icon})>[
+        (value: 0, label: '首頁', icon: LucideIcons.house),
+        (
+          value: 1,
+          label: '單字庫',
+          icon: LucideIcons.bookOpen,
+        ),
+        (
+          value: 2,
+          label: '進度',
+          icon: LucideIcons.slidersHorizontal,
+        ),
+      ],
+      onSelected: (index) {
+        if (index == 0) context.go('/home');
+        if (index == 1) context.go('/library');
+        if (index == 2) context.go('/settings');
+      },
     );
   }
 }
