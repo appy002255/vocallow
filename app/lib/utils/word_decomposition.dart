@@ -1,5 +1,6 @@
 import '../data/models/vocab_models.dart';
 import '../state/app_providers.dart';
+import 'verified_compound_map.dart';
 import 'verified_stem_map.dart';
 
 enum DecompRole { baseWord, prefix, root, suffix }
@@ -105,6 +106,27 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
       if (lw.isNotEmpty) {
         byLower.putIfAbsent(lw, () => w);
       }
+    }
+
+    // Tier 0: Verified Compound Words (e.g. butterfly -> butter + fly)
+    final compoundParts = verifiedCompoundMap[clean];
+    if (compoundParts != null && compoundParts.length >= 2) {
+      return compoundParts.map((spec) {
+        final subWord = byLower[spec.word];
+        if (subWord != null && subWord.wordKey != word.wordKey) {
+          return WordDecompPiece(
+            role: DecompRole.baseWord,
+            title: subWord.word,
+            meaningZh: '(${subWord.pos}) ${subWord.zhMeaning}',
+            linkedWord: subWord,
+          );
+        }
+        return WordDecompPiece(
+          role: DecompRole.baseWord,
+          title: spec.word,
+          meaningZh: spec.zh.isNotEmpty ? spec.zh : '複合字詞幹',
+        );
+      }).toList();
     }
 
     // Tier 1: Princeton WordNet-verified parent stem map (O(1), zero false friends)
