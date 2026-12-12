@@ -1584,12 +1584,10 @@ class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
                     : 0.0;
 
                 return Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: SquishyTap(
+                    pressedScale: 0.88,
                     onTap: () {
-                      setState(() {
-                        _selectedIndex = isSelected ? null : i;
-                      });
+                      setState(() => _selectedIndex = i);
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -1601,31 +1599,36 @@ class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
                               opacity: isSelected ? 1.0 : 0.0,
                               duration: const Duration(milliseconds: 220),
                               curve: _curve,
-                              child: AnimatedSlide(
-                                offset: isSelected
-                                    ? Offset.zero
-                                    : const Offset(0, 0.28),
-                                duration: const Duration(milliseconds: 240),
-                                curve: _curve,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 7,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: theme.brandPrimary.withValues(
-                                      alpha: 0.16,
+                              child: AnimatedScale(
+                                scale: isSelected ? 1.0 : 0.7,
+                                duration: const Duration(milliseconds: 280),
+                                curve: const Cubic(0.22, 1.35, 0.36, 1.0),
+                                child: AnimatedSlide(
+                                  offset: isSelected
+                                      ? Offset.zero
+                                      : const Offset(0, 0.28),
+                                  duration: const Duration(milliseconds: 240),
+                                  curve: _curve,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 7,
+                                      vertical: 2,
                                     ),
-                                    borderRadius: BorderRadius.circular(
-                                      MarshmallowRadii.pill,
+                                    decoration: BoxDecoration(
+                                      color: theme.brandPrimary.withValues(
+                                        alpha: 0.16,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        MarshmallowRadii.pill,
+                                      ),
                                     ),
-                                  ),
-                                  child: Text(
-                                    '$count',
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w800,
-                                      color: theme.brandPrimary,
+                                    child: Text(
+                                      '$count',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        color: theme.brandPrimary,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -1640,7 +1643,7 @@ class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
                           curve: _curve,
                           builder: (context, h, child) => AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
-                            width: 24,
+                            width: isSelected ? 30 : 24,
                             height: h,
                             decoration: BoxDecoration(
                               color: isSelected || isToday

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/db/vocab_repository.dart';
 import '../data/models/vocab_models.dart';
@@ -92,7 +93,80 @@ class AppSettings {
 }
 
 class AppSettingsNotifier extends StateNotifier<AppSettings> {
-  AppSettingsNotifier() : super(const AppSettings());
+  AppSettingsNotifier({bool persist = true}) : super(const AppSettings()) {
+    if (persist) {
+      _restore();
+    }
+  }
+
+  static const String _prefix = 'settings.';
+
+  Future<void> _restore() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      const d = AppSettings();
+      final levels = (prefs.getStringList('${_prefix}dailyMixLevels') ?? const <String>[])
+          .map(int.tryParse)
+          .whereType<int>()
+          .where((l) => l >= 1 && l <= 6)
+          .toSet();
+      state = AppSettings(
+        dailyGoal: (prefs.getInt('${_prefix}dailyGoal') ?? d.dailyGoal).clamp(10, 100),
+        reverseSwipeDirection:
+            prefs.getBool('${_prefix}reverseSwipeDirection') ?? d.reverseSwipeDirection,
+        phoneticNotation: _enumByName(
+          PhoneticNotation.values,
+          prefs.getString('${_prefix}phoneticNotation'),
+          d.phoneticNotation,
+        ),
+        autoSpeakOnFlip: prefs.getBool('${_prefix}autoSpeakOnFlip') ?? d.autoSpeakOnFlip,
+        preferOnlineHumanVoice:
+            prefs.getBool('${_prefix}preferOnlineHumanVoice') ?? d.preferOnlineHumanVoice,
+        englishDefinitionFirst:
+            prefs.getBool('${_prefix}englishDefinitionFirst') ?? d.englishDefinitionFirst,
+        shuffleNewWords: prefs.getBool('${_prefix}shuffleNewWords') ?? d.shuffleNewWords,
+        dailyMixLevels: levels.isEmpty ? d.dailyMixLevels : levels,
+        themePreference: _enumByName(
+          VocallowThemePreference.values,
+          prefs.getString('${_prefix}themePreference'),
+          d.themePreference,
+        ),
+        desiredRetention: prefs.getDouble('${_prefix}desiredRetention') ?? d.desiredRetention,
+      );
+    } catch (_) {
+      // Storage unavailable (e.g. unit tests): keep defaults.
+    }
+    if (mounted) {
+      addListener(_persist, fireImmediately: false);
+    }
+  }
+
+  static T _enumByName<T extends Enum>(List<T> values, String? name, T fallback) {
+    for (final v in values) {
+      if (v.name == name) return v;
+    }
+    return fallback;
+  }
+
+  Future<void> _persist(AppSettings s) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('${_prefix}dailyGoal', s.dailyGoal);
+      await prefs.setBool('${_prefix}reverseSwipeDirection', s.reverseSwipeDirection);
+      await prefs.setString('${_prefix}phoneticNotation', s.phoneticNotation.name);
+      await prefs.setBool('${_prefix}autoSpeakOnFlip', s.autoSpeakOnFlip);
+      await prefs.setBool('${_prefix}preferOnlineHumanVoice', s.preferOnlineHumanVoice);
+      await prefs.setBool('${_prefix}englishDefinitionFirst', s.englishDefinitionFirst);
+      await prefs.setBool('${_prefix}shuffleNewWords', s.shuffleNewWords);
+      await prefs.setStringList(
+        '${_prefix}dailyMixLevels',
+        (s.dailyMixLevels.toList()..sort()).map((e) => '$e').toList(),
+      );
+      await prefs.setString('${_prefix}themePreference', s.themePreference.name);
+      await prefs.setDouble('${_prefix}desiredRetention', s.desiredRetention);
+    } catch (_) {}
+  }
 
   void setDailyGoal(int goal) =>
       state = state.copyWith(dailyGoal: goal.clamp(10, 100));

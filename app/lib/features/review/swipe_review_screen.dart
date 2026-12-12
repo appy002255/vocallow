@@ -2338,9 +2338,7 @@ class _CardBackFaceState extends ConsumerState<_CardBackFace> {
                 decoration: BoxDecoration(
                   color: theme.brandSoftBg,
                   borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-                  border: Border.all(
-                    color: theme.brandPrimary.withValues(alpha: 0.22),
-                  ),
+                  border: Border.all(color: Colors.transparent),
                 ),
                 child: Row(
                   children: <Widget>[
@@ -2640,19 +2638,16 @@ class _PastExamQuizSheetState extends ConsumerState<_PastExamQuizSheet> {
                 final matchedWord =
                     answered ? _lookupOptionWord(store, opt.word) : null;
                 Color bg = theme.bgSurface;
-                Color border = theme.borderSubtle;
                 Color textCol = theme.textPrimary;
                 IconData? trailingIcon;
 
                 if (answered) {
                   if (isRightOpt) {
                     bg = theme.known.bg;
-                    border = theme.known.accent;
                     textCol = theme.known.text;
                     trailingIcon = LucideIcons.circleCheck;
                   } else if (isPicked && !isRightOpt) {
                     bg = theme.unknown.bg;
-                    border = theme.unknown.accent;
                     textCol = theme.unknown.text;
                     trailingIcon = LucideIcons.circleX;
                   }
@@ -2679,7 +2674,7 @@ class _PastExamQuizSheetState extends ConsumerState<_PastExamQuizSheet> {
                         color: bg,
                         borderRadius:
                             BorderRadius.circular(MarshmallowRadii.item),
-                        border: Border.all(color: border, width: 1.3),
+                        border: Border.all(color: Colors.transparent, width: 1.3),
                       ),
                       child: Row(
                         children: <Widget>[
@@ -3009,11 +3004,7 @@ class _SpeakPillButton extends ConsumerWidget {
               decoration: BoxDecoration(
                 color: theme.brandSoftBg,
                 borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                border: Border.all(
-                  color: speaking
-                      ? theme.brandPrimary.withValues(alpha: 0.45)
-                      : Colors.transparent,
-                ),
+                border: Border.all(color: Colors.transparent),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

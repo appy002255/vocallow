@@ -294,8 +294,8 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
     bgSurface: Color(0xFF26201E),
     bgSurfaceSecondary: Color(0xFF322A27),
     bgSurfaceElevated: Color(0xFF3B322E),
-    borderSubtle: Color(0xFF473D39),
-    borderStrong: Color(0xFF5C4F4A),
+    borderSubtle: Color(0xFF2E2623),
+    borderStrong: Color(0xFF3A302C),
     textPrimary: Color(0xFFF7EFEA),
     textSecondary: Color(0xFFC9BCB5),
     textTertiary: Color(0xFFA3948D),
@@ -412,7 +412,7 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
               offset: Offset(0, 12),
             ),
           ],
-    rimHighlightColor: Color.fromRGBO(255, 245, 238, 0.08),
+    rimHighlightColor: Color(0x00000000),
   );
 
   /// Builds a complete Material 3 [ThemeData] backed by [MarshmallowTheme].
