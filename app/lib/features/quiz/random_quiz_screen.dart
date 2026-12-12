@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../data/models/vocab_models.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/particle_burst.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 
@@ -1526,17 +1527,20 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Container(
-                width: 66,
-                height: 66,
-                decoration: BoxDecoration(
-                  color: theme.known.bg,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Icon(
-                  LucideIcons.award,
-                  size: 32,
-                  color: theme.known.text,
+              MarshmallowBurst(
+                trigger: accuracy >= 80,
+                child: Container(
+                  width: 66,
+                  height: 66,
+                  decoration: BoxDecoration(
+                    color: theme.known.bg,
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Icon(
+                    LucideIcons.award,
+                    size: 32,
+                    color: theme.known.text,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),

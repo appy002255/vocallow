@@ -19,12 +19,24 @@ class MarshmallowStarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final star = SizedBox(
       width: size,
       height: size,
       child: CustomPaint(
         painter: _StarPainter(filled: filled, color: color),
       ),
+    );
+    if (reduceMotion) return star;
+
+    return TweenAnimationBuilder<double>(
+      key: ValueKey<bool>(filled),
+      tween: Tween<double>(begin: filled ? 0.78 : 1.0, end: 1.0),
+      duration: const Duration(milliseconds: 220),
+      curve: const Cubic(0.34, 1.56, 0.64, 1.0),
+      builder: (context, scale, child) =>
+          Transform.scale(scale: scale, child: child),
+      child: star,
     );
   }
 }

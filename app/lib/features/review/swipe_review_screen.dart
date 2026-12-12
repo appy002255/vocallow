@@ -15,6 +15,7 @@ import '../../domain/srs/fsrs_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
+import '../../widgets/particle_burst.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 
@@ -2840,17 +2841,19 @@ class _SessionCompleteView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(
-                  color: theme.known.bg,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Icon(
-                  LucideIcons.award,
-                  size: 34,
-                  color: theme.known.text,
+              MarshmallowBurst(
+                child: Container(
+                  width: 68,
+                  height: 68,
+                  decoration: BoxDecoration(
+                    color: theme.known.bg,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Icon(
+                    LucideIcons.award,
+                    size: 34,
+                    color: theme.known.text,
+                  ),
                 ),
               ),
               const SizedBox(height: 18),

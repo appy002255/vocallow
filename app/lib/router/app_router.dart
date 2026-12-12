@@ -262,24 +262,45 @@ CustomTransitionPage<void> _iosSlidePage({
   return CustomTransitionPage<void>(
     key: key,
     child: child,
-    transitionDuration: const Duration(milliseconds: 360),
-    reverseTransitionDuration: const Duration(milliseconds: 300),
+    transitionDuration: const Duration(milliseconds: 300),
+    reverseTransitionDuration: const Duration(milliseconds: 260),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final curved = CurvedAnimation(
+      final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (reduceMotion) {
+        return FadeTransition(opacity: animation, child: child);
+      }
+
+      // Color Stack bidirectional choreography:
+      // 1) Outgoing/underlying page subtly scales down (1.0 -> 0.965) and dims
+      //    as a child route pushes above it.
+      // 2) Incoming page glides in with a crisp ease-out-expo curve.
+      final incoming = CurvedAnimation(
         parent: animation,
         curve: const Cubic(0.22, 1.0, 0.36, 1.0),
-        reverseCurve: const Cubic(0.22, 1.0, 0.36, 1.0),
+        reverseCurve: Curves.easeOutCubic,
       );
-      return FadeTransition(
-        opacity: Tween<double>(begin: 0.0, end: 1.0).animate(curved),
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0.08, 0),
-            end: Offset.zero,
-          ).animate(curved),
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.985, end: 1.0).animate(curved),
-            child: child,
+      final outgoing = CurvedAnimation(
+        parent: secondaryAnimation,
+        curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+        reverseCurve: Curves.easeOutCubic,
+      );
+
+      return ScaleTransition(
+        scale: Tween<double>(begin: 1.0, end: 0.965).animate(outgoing),
+        child: FadeTransition(
+          opacity: Tween<double>(begin: 1.0, end: 0.88).animate(outgoing),
+          child: FadeTransition(
+            opacity: Tween<double>(begin: 0.0, end: 1.0).animate(incoming),
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0.08, 0),
+                end: Offset.zero,
+              ).animate(incoming),
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.985, end: 1.0).animate(incoming),
+                child: child,
+              ),
+            ),
           ),
         ),
       );

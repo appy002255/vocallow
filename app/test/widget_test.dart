@@ -10,6 +10,8 @@ import 'package:vocallow/state/app_providers.dart';
 import 'package:vocallow/theme/marshmallow_theme.dart';
 import 'package:vocallow/utils/syllable_splitter.dart';
 import 'package:vocallow/utils/word_decomposition.dart';
+import 'package:vocallow/widgets/animated_count_text.dart';
+import 'package:vocallow/widgets/particle_burst.dart';
 import 'package:vocallow/widgets/pwa_install_banner.dart';
 
 void main() {
@@ -340,5 +342,33 @@ void main() {
     expect(state.totalArchivedExamCount, 0);
     expect(state.streakDays, 0);
     expect(state.todayReviewedCount, 0);
+  });
+
+  testWidgets(
+      'AnimatedCountText & MarshmallowBurst respect disableAnimations gracefully',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MediaQuery(
+        data: MediaQueryData(disableAnimations: true),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: MarshmallowBurst(
+            child: AnimatedCountText(value: 42, suffix: ' 字'),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('42 字'), findsOneWidget);
+
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: MarshmallowBurst(
+          child: AnimatedCountText(value: 18, suffix: ' 天'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('18 天'), findsOneWidget);
   });
 }

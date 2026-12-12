@@ -47,6 +47,8 @@ class VocallowApp extends ConsumerWidget {
       themeMode: themeMode,
       theme: MarshmallowTheme.buildThemeData(MarshmallowTheme.light),
       darkTheme: MarshmallowTheme.buildThemeData(MarshmallowTheme.dark),
+      themeAnimationDuration: const Duration(milliseconds: 240),
+      themeAnimationCurve: Curves.easeOutCubic,
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

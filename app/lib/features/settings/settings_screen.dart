@@ -18,6 +18,7 @@ import '../../services/pwa_install_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/pwa_install_banner.dart';
+import '../../widgets/animated_count_text.dart';
 import '../../widgets/squishy_tap.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -801,6 +802,8 @@ class SettingsScreen extends ConsumerWidget {
                     child: _StatColumn(
                       label: '已學會',
                       value: '${store.totalLearnedCount} 字',
+                      numericValue: store.totalLearnedCount,
+                      valueSuffix: ' 字',
                       valueColor: theme.known.text,
                       hint: '清單 ›',
                       onTap: () => context.go('/library?status=learned'),
@@ -811,6 +814,8 @@ class SettingsScreen extends ConsumerWidget {
                     child: _StatColumn(
                       label: '重點收藏',
                       value: '${store.totalStarredCount} 字',
+                      numericValue: store.totalStarredCount,
+                      valueSuffix: ' 字',
                       valueColor: theme.star.text,
                       hint: '清單 ›',
                       onTap: () => context.go('/library?status=starred'),
@@ -821,6 +826,8 @@ class SettingsScreen extends ConsumerWidget {
                     child: _StatColumn(
                       label: '連續天數',
                       value: '${store.streakDays} 天',
+                      numericValue: store.streakDays,
+                      valueSuffix: ' 天',
                       valueColor: theme.textPrimary,
                       inlineIcon: LucideIcons.flame,
                       hint: '日曆 ›',
@@ -1487,6 +1494,8 @@ class _StatColumn extends StatelessWidget {
     required this.label,
     required this.value,
     required this.valueColor,
+    this.numericValue,
+    this.valueSuffix = '',
     this.inlineIcon,
     this.hint,
     this.onTap,
@@ -1495,6 +1504,8 @@ class _StatColumn extends StatelessWidget {
   final String label;
   final String value;
   final Color valueColor;
+  final int? numericValue;
+  final String valueSuffix;
   final IconData? inlineIcon;
   final String? hint;
   final VoidCallback? onTap;
@@ -1502,6 +1513,11 @@ class _StatColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
+    final valueStyle = TextStyle(
+      fontSize: 20,
+      fontWeight: FontWeight.w800,
+      color: valueColor,
+    );
     final content = Column(
       children: <Widget>[
         Text(
@@ -1521,14 +1537,14 @@ class _StatColumn extends StatelessWidget {
               Icon(inlineIcon, size: 17, color: valueColor),
               const SizedBox(width: 4),
             ],
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: valueColor,
-              ),
-            ),
+            if (numericValue != null)
+              AnimatedCountText(
+                value: numericValue!,
+                suffix: valueSuffix,
+                style: valueStyle,
+              )
+            else
+              Text(value, style: valueStyle),
           ],
         ),
         if (hint != null) ...<Widget>[

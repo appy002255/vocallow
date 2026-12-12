@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/animated_count_text.dart';
 import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
@@ -139,8 +140,9 @@ class HomeScreen extends ConsumerWidget {
                           borderRadius:
                               BorderRadius.circular(MarshmallowRadii.pill),
                         ),
-                        child: Text(
-                          '$todayDone / $dailyGoal 字',
+                        child: AnimatedCountText(
+                          value: todayDone,
+                          suffix: ' / $dailyGoal 字',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -658,33 +660,44 @@ class _ProgressRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: <Widget>[
-          SizedBox(
-            width: size,
-            height: size,
-            child: CircularProgressIndicator(
-              value: progress.clamp(0.0, 1.0),
-              strokeWidth: strokeWidth,
-              strokeCap: StrokeCap.round,
-              backgroundColor: trackColor,
-              valueColor: AlwaysStoppedAnimation<Color>(progressColor),
-            ),
+    final target = progress.clamp(0.0, 1.0);
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(end: target),
+      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 420),
+      curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+      builder: (context, animatedProgress, _) {
+        final pct = (animatedProgress * 100).round();
+        return SizedBox(
+          width: size,
+          height: size,
+          child: Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              SizedBox(
+                width: size,
+                height: size,
+                child: CircularProgressIndicator(
+                  value: animatedProgress,
+                  strokeWidth: strokeWidth,
+                  strokeCap: StrokeCap.round,
+                  backgroundColor: trackColor,
+                  valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+                ),
+              ),
+              Text(
+                '$pct%',
+                style: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w800,
+                  color: centerTextColor,
+                ),
+              ),
+            ],
           ),
-          Text(
-            centerText,
-            style: TextStyle(
-              fontSize: fontSize,
-              fontWeight: FontWeight.w800,
-              color: centerTextColor,
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
