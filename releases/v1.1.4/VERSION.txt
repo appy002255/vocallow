@@ -1,0 +1,8 @@
+App: GXTRO Vocallow
+Package: com.gxtro.vocallow
+Version: v1.1.4
+Build: 6
+APK: GXTRO_Vocallow_v1.1.4.apk
+Size: 67.21 MB (70469902 bytes)
+SHA-256: E98987F5978FF7D18A98CF5B7253ADF1AC123C26F6677AAE36573D86EC9D5B6B
+BuiltAt: 2026-12-12 21:53:58 +08:00
