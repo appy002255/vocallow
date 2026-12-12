@@ -1484,8 +1484,8 @@ class _StatColumn extends StatelessWidget {
                 value: numericValue!,
                 suffix: valueSuffix,
                 style: valueStyle,
-                delay: const Duration(milliseconds: 140),
-                duration: const Duration(milliseconds: 620),
+                delay: const Duration(milliseconds: 60),
+                duration: const Duration(milliseconds: 360),
               )
             else
               Text(value, style: valueStyle),
@@ -1542,7 +1542,7 @@ class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
   @override
   void initState() {
     super.initState();
-    _entryTimer = Timer(const Duration(milliseconds: 140), () {
+    _entryTimer = Timer(const Duration(milliseconds: 60), () {
       if (!mounted) return;
       setState(() => _entered = true);
     });
@@ -1639,7 +1639,7 @@ class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
                         const SizedBox(height: 4),
                         TweenAnimationBuilder<double>(
                           tween: Tween<double>(begin: 0.0, end: targetHeight),
-                          duration: Duration(milliseconds: 580 + i * 75),
+                          duration: Duration(milliseconds: 340 + i * 45),
                           curve: _curve,
                           builder: (context, h, child) => AnimatedContainer(
                             duration: const Duration(milliseconds: 200),

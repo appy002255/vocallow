@@ -537,16 +537,6 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                                 color: theme.textPrimary,
                               ),
                             ),
-                            const Spacer(),
-                            if (pieces.any((p) => p.role == DecompRole.baseWord))
-                              Text(
-                                '點「詞幹」或分支繼續往下拆',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: theme.textTertiary,
-                                ),
-                              ),
                           ],
                         ),
                         const SizedBox(height: 14),

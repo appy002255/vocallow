@@ -2,13 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-/// Smoothly animates integer transitions with an odometer rolling-digit effect.
+/// Smoothly animates integer transitions with a crisp, zero-ghosting odometer
+/// rolling-digit wheel.
 ///
-/// - When increasing (`newValue > oldValue`), only changed/carried digits roll
-///   upward (new digit enters from below, old digit exits upward).
-/// - When decreasing (`newValue < oldValue`), changed/borrowed digits roll in
-///   the opposite direction (new digit enters from above, old digit exits down).
-/// - Unchanged higher-place digits remain completely still.
+/// - On initial mount (`0 -> value`), even values ending in `0` (like `10` or
+///   `30`) spin the ones wheel through a full `0..9..0` cycle so every digit
+///   visibly rolls into place.
+/// - On live updates:
+///   - Addition (`newValue > oldValue`): changed/carried digits roll upward.
+///   - Subtraction (`newValue < oldValue`): changed/borrowed digits roll downward.
+///   - Unchanged higher digits stay completely still.
 class AnimatedCountText extends StatefulWidget {
   const AnimatedCountText({
     super.key,
@@ -16,7 +19,7 @@ class AnimatedCountText extends StatefulWidget {
     this.prefix = '',
     this.suffix = '',
     this.style,
-    this.duration = const Duration(milliseconds: 360),
+    this.duration = const Duration(milliseconds: 340),
     this.delay = Duration.zero,
   });
 
@@ -31,52 +34,67 @@ class AnimatedCountText extends StatefulWidget {
   State<AnimatedCountText> createState() => _AnimatedCountTextState();
 }
 
-class _AnimatedCountTextState extends State<AnimatedCountText> {
+class _AnimatedCountTextState extends State<AnimatedCountText>
+    with SingleTickerProviderStateMixin {
   static const Cubic _curve = Cubic(0.22, 1.0, 0.36, 1.0);
 
-  late int _displayValue;
-  int _direction = 1; // +1 = upward (addition), -1 = downward (subtraction)
+  late final AnimationController _controller;
+  late Animation<double> _curved;
   Timer? _delayTimer;
+
+  int _fromValue = 0;
+  int _toValue = 0;
+  int _direction = 1;
+  bool _isInitialMount = true;
 
   @override
   void initState() {
     super.initState();
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+    _curved = CurvedAnimation(parent: _controller, curve: _curve);
+
+    _fromValue = 0;
+    _toValue = widget.value;
+    _direction = widget.value >= 0 ? 1 : -1;
+
     if (widget.value == 0) {
-      _displayValue = 0;
+      _controller.value = 1.0;
+    } else if (widget.delay > Duration.zero) {
+      _controller.value = 0.0;
+      _delayTimer = Timer(widget.delay, () {
+        if (!mounted) return;
+        _controller.forward(from: 0.0);
+      });
     } else {
-      _displayValue = 0;
-      _direction = widget.value > 0 ? 1 : -1;
-      if (widget.delay > Duration.zero) {
-        _delayTimer = Timer(widget.delay, () {
-          if (!mounted) return;
-          setState(() {
-            _displayValue = widget.value;
-          });
-        });
-      } else {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
-          setState(() {
-            _displayValue = widget.value;
-          });
-        });
-      }
+      _controller.forward(from: 0.0);
     }
   }
 
   @override
   void didUpdateWidget(covariant AnimatedCountText oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.duration != oldWidget.duration) {
+      _controller.duration = widget.duration;
+    }
     if (widget.value != oldWidget.value) {
       _delayTimer?.cancel();
-      _direction = widget.value >= _displayValue ? 1 : -1;
-      _displayValue = widget.value;
+      _isInitialMount = false;
+      _fromValue = _controller.isAnimating ? _currentSteppedValue() : _toValue;
+      _toValue = widget.value;
+      _direction = _toValue >= _fromValue ? 1 : -1;
+      _controller.forward(from: 0.0);
     }
+  }
+
+  int _currentSteppedValue() {
+    final t = _curved.value;
+    return (_fromValue + (_toValue - _fromValue) * t).round();
   }
 
   @override
   void dispose() {
     _delayTimer?.cancel();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -85,100 +103,115 @@ class _AnimatedCountTextState extends State<AnimatedCountText> {
     final effectiveStyle = (widget.style ?? DefaultTextStyle.of(context).style)
         .copyWith(fontFeatures: const <FontFeature>[FontFeature.tabularFigures()]);
 
-    final absText = _displayValue.abs().toString();
-    final isNegative = _displayValue < 0;
-    final digitCount = absText.length;
+    final fromStr = _fromValue.abs().toString();
+    final toStr = _toValue.abs().toString();
+    final digitCount = toStr.length;
+    final isNegative = _toValue < 0;
 
     return Semantics(
-      label: '${widget.prefix}$_displayValue${widget.suffix}',
+      label: '${widget.prefix}${widget.value}${widget.suffix}',
       child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: <Widget>[
-            if (widget.prefix.isNotEmpty)
-              Text(widget.prefix, style: effectiveStyle),
-            if (isNegative) Text('-', style: effectiveStyle),
-            for (int i = 0; i < digitCount; i++)
-              _RollingDigitSlot(
-                placeFromRight: digitCount - 1 - i,
-                digit: absText[i],
-                direction: _direction,
-                duration: widget.duration,
-                curve: _curve,
-                style: effectiveStyle,
-              ),
-            if (widget.suffix.isNotEmpty)
-              Text(widget.suffix, style: effectiveStyle),
-          ],
+        child: AnimatedBuilder(
+          animation: _curved,
+          builder: (context, _) {
+            final t = _curved.value;
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: <Widget>[
+                if (widget.prefix.isNotEmpty)
+                  Text(widget.prefix, style: effectiveStyle),
+                if (isNegative) Text('-', style: effectiveStyle),
+                for (int i = 0; i < digitCount; i++)
+                  _buildDigitSlot(
+                    placeFromRight: digitCount - 1 - i,
+                    fromStr: fromStr,
+                    toStr: toStr,
+                    digitIndexInTo: i,
+                    t: t,
+                    style: effectiveStyle,
+                  ),
+                if (widget.suffix.isNotEmpty)
+                  Text(widget.suffix, style: effectiveStyle),
+              ],
+            );
+          },
         ),
       ),
     );
   }
-}
 
-class _RollingDigitSlot extends StatelessWidget {
-  const _RollingDigitSlot({
-    required this.placeFromRight,
-    required this.digit,
-    required this.direction,
-    required this.duration,
-    required this.curve,
-    required this.style,
-  });
+  Widget _buildDigitSlot({
+    required int placeFromRight,
+    required String fromStr,
+    required String toStr,
+    required int digitIndexInTo,
+    required double t,
+    required TextStyle style,
+  }) {
+    final targetDigit = int.parse(toStr[digitIndexInTo]);
+    final fromIdx = fromStr.length - 1 - placeFromRight;
+    final startDigit = fromIdx >= 0 ? int.parse(fromStr[fromIdx]) : 0;
 
-  final int placeFromRight;
-  final String digit;
-  final int direction;
-  final Duration duration;
-  final Curve curve;
-  final TextStyle style;
+    int steps;
+    if (_isInitialMount && _fromValue == 0 && _toValue != 0) {
+      // Ensure even numbers ending in 0 (e.g. 10, 30) spin the ones digit!
+      if (placeFromRight == 0 && _toValue.abs() >= 10) {
+        steps = 10 + targetDigit;
+      } else {
+        steps = targetDigit;
+      }
+    } else if (startDigit == targetDigit) {
+      steps = 0;
+    } else if (_direction > 0) {
+      steps = (targetDigit - startDigit + 10) % 10;
+    } else {
+      steps = (startDigit - targetDigit + 10) % 10;
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    // Stagger higher places slightly on carry/borrow for a crisp mechanical feel.
-    final slotDuration = Duration(
-      milliseconds: duration.inMilliseconds + placeFromRight * 45,
-    );
+    if (steps == 0 || t >= 1.0) {
+      return Text('$targetDigit', style: style);
+    }
+
+    final pos = _direction > 0
+        ? startDigit + t * steps
+        : startDigit - t * steps;
+
+    final int currentDigit;
+    final int nextDigit;
+    final double offsetCurrent;
+    final double offsetNext;
+
+    if (_direction > 0) {
+      final floorPos = pos.floor();
+      final frac = pos - floorPos;
+      currentDigit = ((floorPos % 10) + 10) % 10;
+      nextDigit = (currentDigit + 1) % 10;
+      offsetCurrent = -frac;
+      offsetNext = 1.0 - frac;
+    } else {
+      final ceilPos = pos.ceil();
+      final frac = ceilPos - pos;
+      currentDigit = ((ceilPos % 10) + 10) % 10;
+      nextDigit = (currentDigit - 1 + 10) % 10;
+      offsetCurrent = frac;
+      offsetNext = frac - 1.0;
+    }
 
     return ClipRect(
-      child: AnimatedSwitcher(
-        duration: slotDuration,
-        switchInCurve: curve,
-        switchOutCurve: curve,
-        layoutBuilder: (currentChild, previousChildren) {
-          return Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              ...previousChildren,
-              if (currentChild != null) currentChild,
-            ],
-          );
-        },
-        transitionBuilder: (child, animation) {
-          final isIncoming =
-              child.key == ValueKey<String>('$placeFromRight:$digit');
-          final beginOffset = isIncoming
-              ? Offset(0, direction > 0 ? 0.85 : -0.85)
-              : Offset(0, direction > 0 ? -0.85 : 0.85);
-
-          return SlideTransition(
-            position: Tween<Offset>(
-              begin: beginOffset,
-              end: Offset.zero,
-            ).animate(animation),
-            child: FadeTransition(
-              opacity: animation,
-              child: child,
-            ),
-          );
-        },
-        child: Text(
-          digit,
-          key: ValueKey<String>('$placeFromRight:$digit'),
-          style: style,
-        ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: <Widget>[
+          FractionalTranslation(
+            translation: Offset(0, offsetCurrent),
+            child: Text('$currentDigit', style: style),
+          ),
+          FractionalTranslation(
+            translation: Offset(0, offsetNext),
+            child: Text('$nextDigit', style: style),
+          ),
+        ],
       ),
     );
   }
