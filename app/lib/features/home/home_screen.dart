@@ -661,11 +661,10 @@ class _ProgressRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final target = progress.clamp(0.0, 1.0);
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: target),
-      duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 420),
+      tween: Tween<double>(begin: 0.0, end: target),
+      duration: const Duration(milliseconds: 520),
       curve: const Cubic(0.22, 1.0, 0.36, 1.0),
       builder: (context, animatedProgress, _) {
         final pct = (animatedProgress * 100).round();

@@ -358,6 +358,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
     expect(find.text('42 字'), findsOneWidget);
 
     await tester.pumpWidget(

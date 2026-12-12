@@ -520,11 +520,105 @@
         scroll-behavior: auto !important;
       }
       .squishy:active { transform: none; }
-      .seg-thumb, .modal-card { transition: none; }
       .exam-feedback.show { animation: fadeOnly 150ms ease both; }
       @keyframes fadeOnly {
         from { opacity: 0; }
         to { opacity: 1; }
+      }
+    }
+
+    /* Premium Feel Micro-Interactions & Living Data Motion */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    #themeToggle svg {
+      transition: transform 320ms var(--ease-squishy);
+    }
+    html.dark #themeToggle svg {
+      transform: rotate(-28deg) scale(1.06);
+    }
+
+    /* Non-flashing entrance (chega: 0.78 -> 1, 8px -> 0) */
+    @keyframes chega {
+      from { opacity: 0.78; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-copy > * {
+      animation: chega 280ms var(--ease-out-expo) backwards;
+    }
+    .hero-copy > *:nth-child(2) { animation-delay: 40ms; }
+    .hero-copy > *:nth-child(3) { animation-delay: 80ms; }
+    .hero-copy > *:nth-child(4) { animation-delay: 120ms; }
+    .exam-card {
+      position: relative;
+      overflow: hidden;
+      animation: chega 320ms var(--ease-out-expo) 60ms backwards;
+    }
+    /* Mouse spotlight overlay (desktop pointer only) */
+    .exam-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 240ms ease;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 12%, transparent), transparent 72%);
+    }
+    @media (hover: hover) {
+      .exam-card:hover::before { opacity: 1; }
+    }
+
+    /* Quiet Borderless 3-Number Strip (Option A) */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+    }
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric-item strong {
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-1);
+      line-height: 1.15;
+    }
+    .metric-item span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-3);
+    }
+
+    /* Lightweight particle burst dots on correct exam answer */
+    .burst-dot {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 999;
+      animation: burstFly 580ms var(--ease-out-expo) forwards;
+    }
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.35); }
+    }
+
+    @media (max-width: 640px) {
+      .metrics-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 22px 0;
       }
     }
   </style>
@@ -550,9 +644,9 @@
     <!-- Hero: Asymmetric Exam Spotlight -->
     <section class="hero">
       <div class="hero-copy">
-        <h1>背完單字，<br />直接寫學測真題。</h1>
+        <h1>拆解字根，輕鬆記住<br />6,166 個學測單字。</h1>
         <p>
-          收錄大考中心 111 詞彙表 6,166 個字與 106–115 學測 10 年歷屆試題。不用註冊、零廣告，放進手機桌面就能全螢幕離線複習。
+          收錄大考中心 111 詞彙表、WordNet 詞根樹狀拆解與 106–115 十年學測真題。免註冊、零廣告，放進手機就能離線複習。
         </p>
         <div class="hero-actions">
           <a class="btn-primary squishy" href="/app/">
@@ -580,6 +674,22 @@
         <p id="examStem" class="exam-stem"></p>
         <div id="examOptions" class="exam-options"></div>
         <div id="examFeedback" class="exam-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Quiet Borderless 3-Number Strip -->
+    <section id="metricsStrip" class="metrics-strip" aria-label="學測詞彙核心數據">
+      <div class="metric-item">
+        <strong data-count-to="6166" data-format="comma">0</strong>
+        <span>學測全級數離線詞彙（大考中心 111 版）</span>
+      </div>
+      <div class="metric-item">
+        <strong data-count-to="1224" data-format="comma">0</strong>
+        <span>組詞根詞素與 398 組可點擊複合字</span>
+      </div>
+      <div class="metric-item">
+        <strong data-count-to="124" data-suffix=" 題">0</strong>
+        <span>106–115 十年學測歷屆真題</span>
       </div>
     </section>
 
@@ -643,7 +753,7 @@
   <script>
     const APK_DOWNLOAD_URL = 'https://github.com/appy002255/vocallow/releases/download/v1.1.0/GXTRO_Vocallow_v1.1.0.apk';
 
-    // 1. Theme toggle
+    // 1. Animated Theme toggle (View Transitions circular reveal + icon morph)
     (function () {
       const root = document.documentElement;
       const btn = document.getElementById('themeToggle');
@@ -653,12 +763,115 @@
         root.classList.add('dark');
         label.textContent = '淺色';
       }
-      btn.addEventListener('click', function () {
+      function applyToggle() {
         const isDark = root.classList.toggle('dark');
         localStorage.setItem('vocallow_site_theme', isDark ? 'dark' : 'light');
         label.textContent = isDark ? '淺色' : '深色';
+      }
+      btn.addEventListener('click', function (e) {
+        if (!document.startViewTransition) {
+          applyToggle();
+          return;
+        }
+        const rect = btn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const vt = document.startViewTransition(applyToggle);
+        vt.ready.then(function () {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(function () {});
       });
     })();
+
+    // 1b. Living Data Motion (Count-up + Bar growth + Left-to-right curve) & Mouse Spotlight / Magnetic CTA
+    (function () {
+      const strip = document.getElementById('metricsStrip');
+
+      if (strip) {
+        const counters = Array.from(strip.querySelectorAll('[data-count-to]'));
+        let ran = false;
+
+        function playCounters() {
+          if (ran) return;
+          ran = true;
+          const start = performance.now();
+          const dur = 1150;
+          function frame(now) {
+            const ct = Math.min(1, (now - start) / dur);
+            const cEase = 1 - Math.pow(1 - ct, 3);
+            counters.forEach((el) => {
+              const target = parseInt(el.dataset.countTo || '0', 10);
+              const comma = el.dataset.format === 'comma';
+              const suffix = el.dataset.suffix || '';
+              const val = Math.round(target * cEase);
+              el.textContent = (comma ? val.toLocaleString('en-US') : String(val)) + suffix;
+            });
+            if (ct < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              setTimeout(playCounters, 160);
+              io.disconnect();
+            }
+          }, { threshold: 0.2 });
+          io.observe(strip);
+        } else {
+          playCounters();
+        }
+      }
+
+      // Mouse spotlight on exam card & subtle magnetic pull on primary CTA (desktop pointer)
+      if (window.matchMedia('(hover: hover)').matches) {
+        const examCard = document.querySelector('.exam-card');
+        if (examCard) {
+          examCard.addEventListener('pointermove', (e) => {
+            const r = examCard.getBoundingClientRect();
+            examCard.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            examCard.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        }
+        const magBtn = document.querySelector('.btn-primary');
+        if (magBtn) {
+          magBtn.addEventListener('pointermove', (e) => {
+            const r = magBtn.getBoundingClientRect();
+            const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4;
+            const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3;
+            magBtn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          magBtn.addEventListener('pointerleave', () => {
+            magBtn.style.transform = '';
+          });
+        }
+      }
+    })();
+
+    function spawnBurst(originEl) {
+      const r = originEl.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const colors = ['#6E58B8', '#4EB88E', '#F07590', '#D99B26'];
+      for (let i = 0; i < 12; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'burst-dot';
+        const ang = (i / 12) * Math.PI * 2 + (i % 2 ? 0.15 : -0.1);
+        const dist = 36 + (i % 3) * 18;
+        dot.style.left = cx + 'px';
+        dot.style.top = cy + 'px';
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--bx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        dot.style.setProperty('--by', (Math.sin(ang) * dist).toFixed(1) + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 600);
+      }
+    }
 
     // 2. Interactive GSAT Exam Demo Card
     (function () {
@@ -721,6 +934,8 @@
         optsEl.querySelectorAll('button').forEach(b => {
           b.addEventListener('click', function () {
             picked = this.dataset.label;
+            const clickedBtn = this;
+            if (picked === q.answer) spawnBurst(clickedBtn);
             renderQuestion();
             fbEl.textContent = picked === q.answer
               ? q.explain

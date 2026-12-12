@@ -585,7 +585,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              '滑動複習此篩選清單 (${filteredWords.length} 字)',
+                              '滑動複習此篩選清單',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

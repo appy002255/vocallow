@@ -20,13 +20,8 @@ class AnimatedCountText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (reduceMotion) {
-      return Text('$prefix$value$suffix', style: style);
-    }
-
     return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: value.toDouble()),
+      tween: Tween<double>(begin: 0.0, end: value.toDouble()),
       duration: duration,
       curve: const Cubic(0.22, 1.0, 0.36, 1.0),
       builder: (context, animatedValue, _) {

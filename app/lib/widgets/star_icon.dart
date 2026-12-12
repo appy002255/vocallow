@@ -19,7 +19,6 @@ class MarshmallowStarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final star = SizedBox(
       width: size,
       height: size,
@@ -27,7 +26,6 @@ class MarshmallowStarIcon extends StatelessWidget {
         painter: _StarPainter(filled: filled, color: color),
       ),
     );
-    if (reduceMotion) return star;
 
     return TweenAnimationBuilder<double>(
       key: ValueKey<bool>(filled),

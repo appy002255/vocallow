@@ -881,17 +881,20 @@ class SettingsScreen extends ConsumerWidget {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: <Widget>[
-                                AnimatedContainer(
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.easeOutCubic,
-                                  width: 24,
-                                  height: barHeight,
-                                  decoration: BoxDecoration(
-                                    color: isToday
-                                        ? theme.brandPrimary
-                                        : theme.known.surface,
-                                    borderRadius: BorderRadius.circular(
-                                      MarshmallowRadii.pill,
+                                TweenAnimationBuilder<double>(
+                                  tween: Tween<double>(begin: 0.0, end: barHeight),
+                                  duration: Duration(milliseconds: 340 + i * 60),
+                                  curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+                                  builder: (context, h, child) => Container(
+                                    width: 24,
+                                    height: h,
+                                    decoration: BoxDecoration(
+                                      color: isToday
+                                          ? theme.brandPrimary
+                                          : theme.known.surface,
+                                      borderRadius: BorderRadius.circular(
+                                        MarshmallowRadii.pill,
+                                      ),
                                     ),
                                   ),
                                 ),

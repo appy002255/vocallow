@@ -40,11 +40,7 @@ class _MarshmallowBurstState extends State<MarshmallowBurst>
     super.didChangeDependencies();
     if (!_hasTriggered && widget.trigger) {
       _hasTriggered = true;
-      final reduceMotion =
-          MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-      if (!reduceMotion) {
-        _controller.forward(from: 0);
-      }
+      _controller.forward(from: 0);
     }
   }
 
@@ -52,11 +48,7 @@ class _MarshmallowBurstState extends State<MarshmallowBurst>
   void didUpdateWidget(covariant MarshmallowBurst oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.trigger && !oldWidget.trigger) {
-      final reduceMotion =
-          MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-      if (!reduceMotion) {
-        _controller.forward(from: 0);
-      }
+      _controller.forward(from: 0);
     }
   }
 
