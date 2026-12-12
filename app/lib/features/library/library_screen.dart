@@ -300,7 +300,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       color: theme.textPrimary,
                     ),
                     decoration: InputDecoration(
-                      hintText: '搜尋英文、變體(ad)、重音(cafe)或中文釋義',
+                      hintText: '搜尋單字或中文',
                       hintStyle: TextStyle(
                         fontSize: 13,
                         color: theme.textTertiary,

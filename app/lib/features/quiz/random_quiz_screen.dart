@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../data/models/vocab_models.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/archive_icon.dart';
 import '../../widgets/particle_burst.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
@@ -814,7 +815,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 controller: _vaultSearchController,
                 onChanged: (v) => setState(() => _vaultQuery = v),
                 decoration: InputDecoration(
-                  hintText: '搜尋題幹、單字或年份（如 114）',
+                  hintText: '搜尋題目、單字或年份',
                   prefixIcon: Icon(
                     LucideIcons.search,
                     size: 17,
@@ -1030,10 +1031,8 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                                       },
                                       child: Padding(
                                         padding: const EdgeInsets.all(4),
-                                        child: Icon(
-                                          p.isArchived
-                                              ? LucideIcons.archiveRestore
-                                              : LucideIcons.archive,
+                                        child: MarshmallowArchiveIcon(
+                                          archived: p.isArchived,
                                           size: 17,
                                           color: p.isArchived
                                               ? theme.known.text
@@ -1102,7 +1101,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  '刷這份篩選題單（${filtered.length} 題）',
+                  '開始測驗（${filtered.length} 題）',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -1281,10 +1280,8 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                                       : theme.bgSurfaceSecondary,
                                   shape: BoxShape.circle,
                                 ),
-                                child: Icon(
-                                  examProgress.isArchived
-                                      ? LucideIcons.archiveRestore
-                                      : LucideIcons.archive,
+                                child: MarshmallowArchiveIcon(
+                                  archived: examProgress.isArchived,
                                   size: 15,
                                   color: examProgress.isArchived
                                       ? theme.known.text
