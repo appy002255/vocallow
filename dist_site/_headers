@@ -12,6 +12,9 @@
 /app/manifest.json
   Cache-Control: public, max-age=3600
 
+/app/assets/assets/db/*
+  Cache-Control: no-cache, must-revalidate
+
 /app/assets/*
   Cache-Control: public, max-age=300, must-revalidate
 
