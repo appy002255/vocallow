@@ -47,7 +47,8 @@ def load_audit() -> dict[str, dict[str, Any]]:
                 try:
                     obj = json.loads(line)
                     w = str(obj.get("word", "")).strip().lower()
-                    if w and (w not in records or records[w].get("kind") == "base"):
+                    if w:
+                        # Later lines in deep log (including lint repairs) override earlier entries
                         records[w] = obj
                 except json.JSONDecodeError:
                     continue
@@ -284,14 +285,38 @@ def apply_to_db(
                     has_root_or_word = True
                 cursor = max(cursor, e)
 
-        # Strict Zero-Hole Invariant:
-        # Never emit prefix+suffix without a root UNLESS the prefix+suffix literally cover the entire word
-        # (e.g. down+ward, out+ward, in+ner, out+er, post+age).
+        # Strict Zero-Hole & Quality Invariant:
+        # 1) Never emit prefix+suffix without a root unless prefix+suffix cover the whole word.
+        # 2) Never emit affix-only (NO_ROOT) unless coverage >= 75% (e.g. standalone stem handled by Dart).
+        # 3) Never emit assimilated prefix spelling violations (ac+t, af+non-f, ap+non-p, etc.).
+        assim_rules = {
+            "ac": {"c", "q"}, "af": {"f"}, "ag": {"g"}, "al": {"l"},
+            "ap": {"p"}, "ar": {"r"}, "as": {"s"}, "at": {"t"},
+            "im": {"b", "m", "p"}, "il": {"l"}, "ir": {"r"},
+            "com": {"b", "m", "p"}, "col": {"l"}, "cor": {"r"},
+            "ef": {"f"}, "op": {"p"}, "oc": {"c"},
+        }
+        violates_assim = False
+        for mkey, _canon, surf, _s, _e in hits:
+            if not mkey.startswith("prefix:"):
+                continue
+            allowed = assim_rules.get(surf)
+            if allowed and token.startswith(surf) and len(token) > len(surf):
+                if token[len(surf)] not in allowed:
+                    violates_assim = True
+                    break
+        if violates_assim:
+            continue
+
         has_p = any(h[0].startswith("prefix:") for h in hits)
         has_s = any(h[0].startswith("suffix:") for h in hits)
         has_r = any(h[0].startswith("root:") for h in hits)
         covered_len = sum(max(0, h[4] - h[3]) for h in hits)
-        if has_p and has_s and not has_r and covered_len < (len(token) - 1):
+        if not has_r:
+            continue
+        if len(hits) == 1 and covered_len / len(token) < 0.75:
+            continue
+        if len(hits) >= 2 and covered_len / len(token) < 0.60:
             continue
         if not hits:
             continue
