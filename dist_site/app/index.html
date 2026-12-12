@@ -227,11 +227,31 @@
         setTimeout(function () { el.remove(); }, 440);
       }
     });
-    // Ensure PWA Service Worker checks for updated vocab bundles promptly
+    // Auto-activate new Service Worker & purge stale vocab cache on version bump
     if ('serviceWorker' in navigator) {
+      var refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', function () {
         navigator.serviceWorker.getRegistrations().then(function (regs) {
-          regs.forEach(function (reg) { reg.update(); });
+          regs.forEach(function (reg) {
+            if (reg.waiting) {
+              reg.waiting.postMessage('skipWaiting');
+            }
+            reg.addEventListener('updatefound', function () {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  nw.postMessage('skipWaiting');
+                }
+              });
+            });
+            reg.update();
+          });
         }).catch(function () {});
       });
     }
