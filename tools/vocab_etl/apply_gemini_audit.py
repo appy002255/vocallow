@@ -18,6 +18,7 @@ import expand_morphemes as em  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT_JSONL = ROOT / "tools" / "vocab_etl" / "data" / "enriched" / "api_morpheme_audit.jsonl"
+DEEP_JSONL = ROOT / "tools" / "vocab_etl" / "data" / "enriched" / "api_morpheme_deep.jsonl"
 COMPOUND_DART = ROOT / "app" / "lib" / "utils" / "verified_compound_map.dart"
 
 
@@ -37,6 +38,19 @@ def load_audit() -> dict[str, dict[str, Any]]:
                     records[w] = obj
             except json.JSONDecodeError:
                 continue
+    if DEEP_JSONL.exists():
+        with DEEP_JSONL.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                    w = str(obj.get("word", "")).strip().lower()
+                    if w and (w not in records or records[w].get("kind") == "base"):
+                        records[w] = obj
+                except json.JSONDecodeError:
+                    continue
     return records
 
 

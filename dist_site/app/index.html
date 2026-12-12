@@ -9,12 +9,13 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="GXTRO Vocallow — 學測英文 6,166 詞彙離線刷卡複習（大考中心 111 詞彙表 × FSRS 智慧排程 × 歷屆學測真題）。">
-  <meta name="theme-color" content="#F6F2E7">
+  <meta name="theme-color" content="#F6F2E7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191513" media="(prefers-color-scheme: dark)">
 
   <!-- iOS PWA meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vocallow">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="preload" as="image" href="splash_card.webp" fetchpriority="high">
@@ -35,6 +36,14 @@
       background-color: #F6F2E7;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
       overflow: hidden;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html,
+      body {
+        background-color: #191513;
+        color-scheme: dark;
+      }
     }
 
     #vocallow-splash {
@@ -184,14 +193,17 @@
       };
       window.__vocallowSetThemeColor = function (hex) {
         try {
+          var isDark = hex.toUpperCase() !== '#FCF9F5' && hex.toUpperCase() !== '#F6F2E7';
           document.documentElement.style.backgroundColor = hex;
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
           if (document.body) {
             document.body.style.backgroundColor = hex;
           }
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) {
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          metas.forEach(function (meta) {
+            meta.removeAttribute('media');
             meta.setAttribute('content', hex);
-          }
+          });
         } catch (_) {}
       };
     })();
@@ -215,6 +227,14 @@
         setTimeout(function () { el.remove(); }, 440);
       }
     });
+    // Ensure PWA Service Worker checks for updated vocab bundles promptly
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (reg) { reg.update(); });
+        }).catch(function () {});
+      });
+    }
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
