@@ -345,7 +345,7 @@ void main() {
   });
 
   testWidgets(
-      'AnimatedCountText & MarshmallowBurst respect disableAnimations gracefully',
+      'AnimatedCountText rolls digits directionally & MarshmallowBurst settles cleanly',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const MediaQuery(
@@ -359,7 +359,38 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('42 字'), findsOneWidget);
+    expect(find.bySemanticsLabel('42 字'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text(' 字'), findsOneWidget);
+
+    // Verify carry (9 -> 10) and borrow (10 -> 9) transitions settle cleanly.
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: AnimatedCountText(value: 9, suffix: ' 字'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('9 字'), findsOneWidget);
+
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: AnimatedCountText(value: 10, suffix: ' 字'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('10 字'), findsOneWidget);
+
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: AnimatedCountText(value: 9, suffix: ' 字'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('9 字'), findsOneWidget);
 
     await tester.pumpWidget(
       const Directionality(
@@ -370,6 +401,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('18 天'), findsOneWidget);
+    expect(find.bySemanticsLabel('18 天'), findsOneWidget);
   });
 }

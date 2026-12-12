@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -853,72 +854,10 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 boxShadow: theme.cardShadow,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    '本週複習節奏（近 7 日）',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: theme.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    height: 108,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: List<Widget>.generate(
-                        store.weeklyReviewCounts.length,
-                        (i) {
-                          final count = store.weeklyReviewCounts[i];
-                          final isToday =
-                              i == store.weeklyReviewCounts.length - 1;
-                          final barHeight =
-                              math.max(24.0, (count / maxWeekly) * 78.0);
-                          return Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: <Widget>[
-                                TweenAnimationBuilder<double>(
-                                  tween: Tween<double>(begin: 0.0, end: barHeight),
-                                  duration: Duration(milliseconds: 340 + i * 60),
-                                  curve: const Cubic(0.22, 1.0, 0.36, 1.0),
-                                  builder: (context, h, child) => Container(
-                                    width: 24,
-                                    height: h,
-                                    decoration: BoxDecoration(
-                                      color: isToday
-                                          ? theme.brandPrimary
-                                          : theme.known.surface,
-                                      borderRadius: BorderRadius.circular(
-                                        MarshmallowRadii.pill,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  weekdayLabels[i % weekdayLabels.length],
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: isToday
-                                        ? FontWeight.w800
-                                        : FontWeight.w600,
-                                    color: isToday
-                                        ? theme.textPrimary
-                                        : theme.textTertiary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ],
+              child: _WeeklyReviewChart(
+                counts: store.weeklyReviewCounts,
+                maxWeekly: maxWeekly,
+                weekdayLabels: weekdayLabels,
               ),
             ),
 
@@ -1545,6 +1484,8 @@ class _StatColumn extends StatelessWidget {
                 value: numericValue!,
                 suffix: valueSuffix,
                 style: valueStyle,
+                delay: const Duration(milliseconds: 140),
+                duration: const Duration(milliseconds: 620),
               )
             else
               Text(value, style: valueStyle),
@@ -1572,6 +1513,169 @@ class _StatColumn extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: content,
       ),
+    );
+  }
+}
+
+class _WeeklyReviewChart extends StatefulWidget {
+  const _WeeklyReviewChart({
+    required this.counts,
+    required this.maxWeekly,
+    required this.weekdayLabels,
+  });
+
+  final List<int> counts;
+  final int maxWeekly;
+  final List<String> weekdayLabels;
+
+  @override
+  State<_WeeklyReviewChart> createState() => _WeeklyReviewChartState();
+}
+
+class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
+  static const Cubic _curve = Cubic(0.22, 1.0, 0.36, 1.0);
+
+  bool _entered = false;
+  int? _selectedIndex;
+  Timer? _entryTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _entryTimer = Timer(const Duration(milliseconds: 140), () {
+      if (!mounted) return;
+      setState(() => _entered = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _entryTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          '本週複習節奏',
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w800,
+            color: theme.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          height: 132,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: List<Widget>.generate(
+              widget.counts.length,
+              (i) {
+                final count = widget.counts[i];
+                final isToday = i == widget.counts.length - 1;
+                final isSelected = _selectedIndex == i;
+                final targetHeight = _entered
+                    ? math.max(24.0, (count / widget.maxWeekly) * 76.0)
+                    : 0.0;
+
+                return Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      setState(() {
+                        _selectedIndex = isSelected ? null : i;
+                      });
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: <Widget>[
+                        SizedBox(
+                          height: 24,
+                          child: Center(
+                            child: AnimatedOpacity(
+                              opacity: isSelected ? 1.0 : 0.0,
+                              duration: const Duration(milliseconds: 220),
+                              curve: _curve,
+                              child: AnimatedSlide(
+                                offset: isSelected
+                                    ? Offset.zero
+                                    : const Offset(0, 0.28),
+                                duration: const Duration(milliseconds: 240),
+                                curve: _curve,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: theme.brandPrimary.withValues(
+                                      alpha: 0.16,
+                                    ),
+                                    borderRadius: BorderRadius.circular(
+                                      MarshmallowRadii.pill,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '$count',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: theme.brandPrimary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween<double>(begin: 0.0, end: targetHeight),
+                          duration: Duration(milliseconds: 580 + i * 75),
+                          curve: _curve,
+                          builder: (context, h, child) => AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            width: 24,
+                            height: h,
+                            decoration: BoxDecoration(
+                              color: isSelected || isToday
+                                  ? theme.brandPrimary
+                                  : theme.known.surface,
+                              borderRadius: BorderRadius.circular(
+                                MarshmallowRadii.pill,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.weekdayLabels[i % widget.weekdayLabels.length],
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: isSelected || isToday
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: isSelected
+                                ? theme.brandPrimary
+                                : (isToday
+                                      ? theme.textPrimary
+                                      : theme.textTertiary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
