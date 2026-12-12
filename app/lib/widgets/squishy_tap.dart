@@ -54,7 +54,7 @@ class _SquishyTapState extends State<SquishyTap> {
             curve: _isPressed
                 ? Curves.easeOut
                 : const Cubic(0.22, 1.35, 0.36, 1.0),
-            child: widget.child,
+            child: RepaintBoundary(child: widget.child),
           ),
         ),
       ),

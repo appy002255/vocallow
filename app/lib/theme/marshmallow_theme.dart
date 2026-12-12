@@ -1,6 +1,7 @@
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 /// Semantic color group used across the Marshmallow Modern Minimalist system.
@@ -209,48 +210,80 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
       LevelBadgePalette(bg: Color(0xFFFDEBF0), text: Color(0xFFA82848)),
       LevelBadgePalette(bg: Color(0xFFF2EEFE), text: Color(0xFF563D9E)),
     ],
-    cardShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(92, 68, 56, 0.10),
-        blurRadius: 24,
-        spreadRadius: -2,
-        offset: Offset(0, 8),
-      ),
-      BoxShadow(
-        color: Color.fromRGBO(92, 68, 56, 0.05),
-        blurRadius: 8,
-        offset: Offset(0, 2),
-      ),
-    ],
-    flashcardShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(92, 68, 56, 0.15),
-        blurRadius: 38,
-        spreadRadius: -4,
-        offset: Offset(0, 16),
-      ),
-      BoxShadow(
-        color: Color.fromRGBO(92, 68, 56, 0.06),
-        blurRadius: 12,
-        offset: Offset(0, 4),
-      ),
-    ],
-    ctaGlowShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(110, 88, 184, 0.28),
-        blurRadius: 24,
-        spreadRadius: -4,
-        offset: Offset(0, 10),
-      ),
-    ],
-    navFloatShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(92, 68, 56, 0.12),
-        blurRadius: 32,
-        spreadRadius: -4,
-        offset: Offset(0, 12),
-      ),
-    ],
+    cardShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.09),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.10),
+              blurRadius: 24,
+              spreadRadius: -2,
+              offset: Offset(0, 8),
+            ),
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.05),
+              blurRadius: 8,
+              offset: Offset(0, 2),
+            ),
+          ],
+    flashcardShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.13),
+              blurRadius: 18,
+              offset: Offset(0, 8),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.15),
+              blurRadius: 38,
+              spreadRadius: -4,
+              offset: Offset(0, 16),
+            ),
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.06),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ],
+    ctaGlowShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(110, 88, 184, 0.22),
+              blurRadius: 14,
+              offset: Offset(0, 6),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(110, 88, 184, 0.28),
+              blurRadius: 24,
+              spreadRadius: -4,
+              offset: Offset(0, 10),
+            ),
+          ],
+    navFloatShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.11),
+              blurRadius: 16,
+              offset: Offset(0, 6),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(92, 68, 56, 0.12),
+              blurRadius: 32,
+              spreadRadius: -4,
+              offset: Offset(0, 12),
+            ),
+          ],
     rimHighlightColor: Color(0xFFEAE1D8),
   );
 
@@ -318,35 +351,67 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
       LevelBadgePalette(bg: Color(0xFF3A2229), text: Color(0xFFFFC2D0)),
       LevelBadgePalette(bg: Color(0xFF2D2640), text: Color(0xFFDFD5FC)),
     ],
-    cardShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(10, 7, 6, 0.45),
-        blurRadius: 24,
-        offset: Offset(0, 8),
-      ),
-    ],
-    flashcardShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(8, 5, 4, 0.60),
-        blurRadius: 44,
-        offset: Offset(0, 18),
-      ),
-    ],
-    ctaGlowShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(195, 178, 247, 0.22),
-        blurRadius: 26,
-        spreadRadius: -4,
-        offset: Offset(0, 10),
-      ),
-    ],
-    navFloatShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(0, 0, 0, 0.55),
-        blurRadius: 32,
-        offset: Offset(0, 12),
-      ),
-    ],
+    cardShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(10, 7, 6, 0.35),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(10, 7, 6, 0.45),
+              blurRadius: 24,
+              offset: Offset(0, 8),
+            ),
+          ],
+    flashcardShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(8, 5, 4, 0.45),
+              blurRadius: 18,
+              offset: Offset(0, 8),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(8, 5, 4, 0.60),
+              blurRadius: 44,
+              offset: Offset(0, 18),
+            ),
+          ],
+    ctaGlowShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(195, 178, 247, 0.18),
+              blurRadius: 14,
+              offset: Offset(0, 6),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(195, 178, 247, 0.22),
+              blurRadius: 26,
+              spreadRadius: -4,
+              offset: Offset(0, 10),
+            ),
+          ],
+    navFloatShadow: kIsWeb
+        ? <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(0, 0, 0, 0.40),
+              blurRadius: 16,
+              offset: Offset(0, 6),
+            ),
+          ]
+        : <BoxShadow>[
+            BoxShadow(
+              color: Color.fromRGBO(0, 0, 0, 0.55),
+              blurRadius: 32,
+              offset: Offset(0, 12),
+            ),
+          ],
     rimHighlightColor: Color.fromRGBO(255, 245, 238, 0.08),
   );
 

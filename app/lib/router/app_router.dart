@@ -285,6 +285,20 @@ CustomTransitionPage<void> _iosSlidePage({
         reverseCurve: Curves.easeOutCubic,
       );
 
+      if (kIsWeb) {
+        // Avoid full-screen FadeTransition saveLayer passes on mobile WebGL.
+        return ScaleTransition(
+          scale: Tween<double>(begin: 1.0, end: 0.975).animate(outgoing),
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.14, 0),
+              end: Offset.zero,
+            ).animate(incoming),
+            child: child,
+          ),
+        );
+      }
+
       return ScaleTransition(
         scale: Tween<double>(begin: 1.0, end: 0.965).animate(outgoing),
         child: FadeTransition(

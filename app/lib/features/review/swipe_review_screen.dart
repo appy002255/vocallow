@@ -653,8 +653,9 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                                 : swipingRight;
                           }
 
-                          return _FlippableFlashcard(
-                            key: ValueKey<String>(slot.slotId),
+                          return RepaintBoundary(
+                            child: _FlippableFlashcard(
+                              key: ValueKey<String>(slot.slotId),
                             word: word,
                             progress: progress,
                             isRequeueAttempt: slot.isRequeueAttempt,
@@ -684,6 +685,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                               });
                             },
                             onTapMorpheme: _openMorphemePreviewSheet,
+                          ),
                           );
                         },
                       ),
