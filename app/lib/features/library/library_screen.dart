@@ -432,31 +432,31 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 // Level Quick Selector Chips (only in Levels segment)
                 if (_segment == _LibrarySegment.levels) ...<Widget>[
                   const SizedBox(height: 10),
-                  SizedBox(
-                    height: 34,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      children: <Widget>[
-                        _LevelFilterChip(
-                          label: '全部級數',
-                          selected: _selectedLevel == null,
-                          bg: theme.bgSurfaceSecondary,
-                          textColor: theme.textPrimary,
-                          onTap: () => setState(() => _selectedLevel = null),
-                        ),
-                        const SizedBox(width: 8),
-                        for (int lv = 1; lv <= 6; lv++) ...<Widget>[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: <Widget>[
                           _LevelFilterChip(
-                            label: 'Lv.$lv',
-                            selected: _selectedLevel == lv,
-                            bg: theme.levelPalette(lv).bg,
-                            textColor: theme.levelPalette(lv).text,
-                            onTap: () => setState(() => _selectedLevel = lv),
+                            label: '全部級數',
+                            selected: _selectedLevel == null,
+                            bg: theme.bgSurfaceSecondary,
+                            textColor: theme.textPrimary,
+                            onTap: () => setState(() => _selectedLevel = null),
                           ),
-                          if (lv < 6) const SizedBox(width: 8),
+                          for (int lv = 1; lv <= 6; lv++)
+                            _LevelFilterChip(
+                              label: 'Lv.$lv',
+                              selected: _selectedLevel == lv,
+                              bg: theme.levelPalette(lv).bg,
+                              textColor: theme.levelPalette(lv).text,
+                              onTap: () => setState(() => _selectedLevel = lv),
+                            ),
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -1049,7 +1049,8 @@ class _LevelFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
-    return GestureDetector(
+    return SquishyTap(
+      pressedScale: 0.94,
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
