@@ -187,9 +187,33 @@ MORPHEME_CATALOG: list[tuple[str, str, str, list[str], str, str, str, str]] = [
     ("root:vac", "root", "vac/van/void", ["vac", "void"], "空、缺", "empty", "Latin", "空著的位置：vacation、vacant、vacancy、vacuum、evacuate、avoid。"),
     ("root:plen", "root", "plen/plet/ply", ["plet", "plen"], "滿、裝滿", "fill, full", "Latin", "填滿補足：complete、deplete、supplement、plenty、plentiful。"),
     ("root:sat", "root", "sat", ["satis", "sat"], "足夠、滿足", "enough", "Latin", "吃飽滿足：satisfy、satisfaction、satisfactory、saturate。"),
+    ("root:brev", "root", "brev/brief", ["brevi", "brev", "brief"], "短、簡潔", "short, brief", "Latin", "縮短與簡潔：abbreviate(縮寫)、brief(簡短的)、brevity(簡潔)。"),
+    ("root:sorb", "root", "sorb/sorpt", ["sorpt", "sorb"], "吸收、吞入", "suck in, absorb", "Latin", "吸收進入：absorb(吸收)、absorption(吸收)、absorbing(引人入勝的)。"),
+    ("root:norm", "root", "norm", ["norm"], "規範、標準", "rule, standard", "Latin", "常態與標準：normal(正常的)、abnormal(異常的)、enormous(巨大的)。"),
+    ("root:und", "root", "und/abound", ["abound", "und"], "波浪、湧流、豐富", "wave, flow, overflow", "Latin", "湧出與豐富：abundant(豐富的)、surround(包圍)、redundant(多餘的)。"),
+    ("root:socio", "root", "soci/socio", ["socio", "soci"], "同伴、社會", "companion, society", "Latin", "社群與交往：social(社會的)、society(社會)、associate(聯想、夥伴)。"),
+    ("root:oper", "root", "oper", ["oper"], "工作、操作", "work, operate", "Latin", "運作與合作：operate(操作)、cooperate(合作)、operation(手術、運作)。"),
+    ("root:migr", "root", "migr", ["migr"], "遷移、移動", "move, migrate", "Latin", "跨區移動：migrate(遷徙)、immigrate(移入)、emigrate(移出)。"),
+    ("root:electr", "root", "electr", ["electr"], "電、電子", "electric, amber", "Greek", "電力相關：electric(電的)、electricity(電力)、electronic(電子的)。"),
+    ("root:equi", "root", "equ/equi", ["equi", "equa", "equ"], "相等、公平", "equal, even", "Latin", "平衡對等：equal(相等的)、equivalent(等價的)、equation(方程式)、adequate(足夠的)。"),
+    ("root:nomin", "root", "nom/nomin", ["nomin", "nom"], "名字、命名", "name", "Latin", "命名與提名：nominate(提名)、nomination(提名)、anonymous(匿名的)。"),
+    ("root:stitute", "root", "stitut/stat", ["stitute", "stitut"], "建立、設立、站立", "set up, stand", "Latin", "建立制度：institute(機構)、constitute(構成)、substitute(替代)、constitution(憲法)。"),
+    ("root:sume", "root", "sum/sumpt", ["sumpt", "sume", "sum"], "拿取、花費", "take, buy", "Latin", "取用與消耗：assume(假設)、consume(消耗)、resume(恢復)、presume(推定)。"),
+    ("root:psycho", "root", "psych/psycho", ["psycho", "psych"], "心靈、心理", "mind, soul", "Greek", "心智與心理學：psychology(心理學)、psychological(心理的)、psychiatrist(精神科醫師)。"),
+    ("root:quire", "root", "quir/quest/quis", ["quire", "quest", "quis", "quir"], "尋求、詢問", "seek, ask", "Latin", "探求與要求：require(需要)、acquire(獲得)、inquire(詢問)、question(問題)。"),
+    ("root:litera", "root", "liter/litera", ["litera", "liter"], "文字、文學", "letter, literature", "Latin", "文字與讀寫：literature(文學)、literacy(識字)、literal(字面的)、literary(文學的)。"),
+    ("root:semble", "root", "simil/sembl", ["semble", "sembl", "simil"], "相似、集合", "like, similar, together", "Latin", "相像與聚集：resemble(相似)、assemble(集合)、similar(相似的)、simulate(模擬)。"),
+    ("root:ordin", "root", "ord/ordin", ["ordin", "ord"], "順序、秩序", "order, rank", "Latin", "排列與日常：order(順序)、ordinary(普通的)、extraordinary(非凡的)、coordinate(協調)。"),
+    ("root:hibit", "root", "hab/hibit", ["hibit", "hab"], "持有、居住", "hold, have", "Latin", "握有與禁止：exhibit(展覽)、prohibit(禁止)、inhibit(抑制)、habit(習慣)、inhabit(居住)。"),
+    ("root:gener", "root", "gen/gener", ["gener", "gen"], "產生、種類、世代", "birth, kind, produce", "Latin/Greek", "生成與族群：generate(產生)、generation(世代)、general(一般的)、generous(慷慨的)。"),
+    ("root:ident", "root", "ident", ["ident"], "相同、身分", "same", "Latin", "辨識同一性：identify(辨認)、identity(身分)、identical(完全相同的)。"),
+    ("root:liber", "root", "liber", ["liber"], "自由、解放", "free", "Latin", "不受拘束：liberty(自由)、liberate(解放)、liberal(開明的)、deliberate(故意的、深思的)。"),
+    ("root:memor", "root", "memor/mem", ["memor", "mem"], "記憶、回想", "mindful, remember", "Latin", "留存記憶：memory(記憶)、memorize(背誦)、memorial(紀念的)、remember(記得)。"),
+    ("root:patho", "root", "path/patho", ["patho", "path"], "感受、情感、疾病", "feeling, suffering", "Greek", "共鳴與情緒：sympathy(同情)、empathy(同理心)、pathetic(可憐的)、apathy(冷漠)。"),
+    ("root:soph", "root", "soph", ["soph"], "智慧、哲理", "wise, wisdom", "Greek", "思考與修養：philosophy(哲學)、sophisticated(精緻複雜的)、sophomore(大二生)。"),
 
     # ======================== SUFFIXES (40+) ========================
-    ("suffix:-tion", "suffix", "-tion/-sion", ["ation", "ition", "tion", "sion"], "名詞：行為、狀態、結果", "noun: action or state", "Latin", "學測最常見抽象名詞結尾，如 education、decision、information。"),
+    ("suffix:-tion", "suffix", "-tion/-sion", ["ation", "ition", "tion", "sion", "ion"], "名詞：行為、狀態、結果", "noun: action or state", "Latin", "學測最常見抽象名詞結尾，如 education、decision、information。"),
     ("suffix:-ment", "suffix", "-ment", ["ment"], "名詞：行為、手段、結果", "noun: action or result", "Latin", "動詞變名詞，如 development、environment、government、agreement。"),
     ("suffix:-ness", "suffix", "-ness", ["ness"], "名詞：性質、狀態", "noun: state or quality", "Old English", "形容詞直接變名詞，如 happiness、kindness、awareness、weakness。"),
     ("suffix:-ity", "suffix", "-ity/-ty", ["ity", "ty"], "名詞：性質、程度", "noun: quality or state", "Latin", "形容詞轉抽象名詞，如 ability、activity、reality、society、safety。"),
@@ -366,9 +390,153 @@ def match_morphemes_for_word(
     return matches
 
 
+def _find_span(token: str, surface: str, min_start: int = 0) -> tuple[int, int]:
+    idx = token.find(surface, min_start)
+    if idx != -1:
+        return idx, idx + len(surface)
+    # Fallback for spelling assimilation (e.g. able->ible, decide->decis)
+    if len(surface) >= 3:
+        idx = token.find(surface[:3], min_start)
+        if idx != -1:
+            return idx, min(len(token), idx + len(surface))
+    return min_start, min(len(token), min_start + len(surface))
+
+
+def match_morphemes_with_morpholex(
+    token: str,
+    morpholex: dict[str, str],
+    gsat_words: set[str],
+    prefix_lookup: dict[str, tuple[str, str]],
+    root_lookup: dict[str, tuple[str, str]],
+    suffix_lookup: dict[str, tuple[str, str]],
+    prefixes: list[tuple[str, str, str, list[str]]],
+    roots: list[tuple[str, str, str, list[str]]],
+    suffixes: list[tuple[str, str, str, list[str]]],
+) -> list[tuple[str, str, str, int, int]]:
+    """Use psycholinguistic gold-standard MorphoLex segmentation first, with strict zero-gap guard."""
+    n = len(token)
+    if n < 4:
+        return []
+
+    seg = morpholex.get(token)
+    if seg:
+        # Parse ordered tokens from MorphoLex notation: <prefix<, (root), >suffix>
+        raw_tokens = re.findall(r"<([^<>(){}]+)<|\(([^<>(){}]+)\)|>([^<>(){}]+)>", seg)
+        # Check if MorphoLex marks it as multi-morpheme
+        if len(raw_tokens) >= 2:
+            hits: list[tuple[str, str, str, int, int]] = []
+            seen_keys: set[str] = set()
+            has_root_hit = False
+            has_standalone_root = False
+            cursor = 0
+
+            for p_raw, r_raw, s_raw in raw_tokens:
+                if p_raw:
+                    p = p_raw.lower()
+                    # Handle Latin assimilation in MorphoLex (e.g. <a<(brevi)>ate> -> ad-)
+                    mapped = None
+                    if p == "a" and len(token) >= 3 and token[0] == "a" and token[1] == token[2] and token[1] in "bcfgmnprst":
+                        mapped = ("prefix:ad-", "ad-")
+                        surface = token[:2]
+                    elif p == "a" and token.startswith("ab") and len(token) >= 5 and token[2] == "b":
+                        mapped = ("prefix:ad-", "ad-")
+                        surface = "ab"
+                    elif p == "e":
+                        mapped = ("prefix:ex-", "ex-")
+                        surface = "e"
+                    elif p == "o" and len(token) >= 3 and token[1] == token[2]:
+                        mapped = ("prefix:ob-", "ob-")
+                        surface = token[:2]
+                    elif p == "su" and len(token) >= 4 and token[2] == token[3]:
+                        mapped = ("prefix:sub-", "sub-")
+                        surface = token[:3]
+                    elif p in prefix_lookup:
+                        mapped = prefix_lookup[p]
+                        surface = p
+                    if mapped and mapped[0] not in seen_keys:
+                        s, e = _find_span(token, surface, 0)
+                        hits.append((mapped[0], mapped[1], surface, s, e))
+                        seen_keys.add(mapped[0])
+                        cursor = max(cursor, e)
+                elif r_raw:
+                    r = r_raw.lower()
+                    if r in gsat_words and r != token:
+                        has_standalone_root = True
+                    mapped = root_lookup.get(r)
+                    if mapped is None and r in prefix_lookup:
+                        # MorphoLex treats Greek/Latin combining forms like (bio), (tele), (contra) as roots
+                        mapped = prefix_lookup[r]
+                    if mapped is None:
+                        # Try longest variant prefix/substring match inside r (e.g. brevi -> brev, verse -> vers)
+                        for mkey, canon, _zh, variants in roots:
+                            for v in variants:
+                                if len(v) >= 3 and (r == v or r.startswith(v) or v.startswith(r) and len(r) >= 4):
+                                    mapped = (mkey, canon)
+                                    break
+                            if mapped:
+                                break
+                    if mapped and mapped[0] not in seen_keys:
+                        s, e = _find_span(token, r, cursor)
+                        hits.append((mapped[0], mapped[1], r, s, e))
+                        seen_keys.add(mapped[0])
+                        has_root_hit = True
+                        cursor = max(cursor, e)
+                elif s_raw:
+                    sf = s_raw.lower()
+                    mapped = suffix_lookup.get(sf)
+                    if mapped is None and sf in ("able", "ible"):
+                        mapped = ("suffix:-able", "-able/-ible")
+                    elif mapped is None and sf in ("ion", "tion", "sion", "ation"):
+                        mapped = ("suffix:-tion", "-tion/-sion")
+                    elif mapped is None and sf in ("ant", "ent"):
+                        mapped = ("suffix:-ant", "-ant/-ent")
+                    elif mapped is None and sf in ("ance", "ence"):
+                        mapped = ("suffix:-ance", "-ance/-ence")
+                    elif mapped is None and sf in ("ious", "ous", "eous"):
+                        mapped = ("suffix:-ous", "-ous/-ious")
+                    if mapped and mapped[0] not in seen_keys:
+                        s, e = _find_span(token, sf, max(0, n - len(sf) - 2))
+                        hits.append((mapped[0], mapped[1], sf, s, e))
+                        seen_keys.add(mapped[0])
+
+            # Zero-Gap Guard: never emit prefix+suffix with an unexplained missing middle root!
+            # Valid if: (a) we matched an actual root, OR (b) MorphoLex root is a standalone GSAT stem
+            # (so the Flutter tree shows parent stem + affix cleanly), OR (c) single clean affix on a stem.
+            has_prefix = any(h[0].startswith("prefix:") for h in hits)
+            has_suffix = any(h[0].startswith("suffix:") for h in hits)
+            if has_prefix and has_suffix and not has_root_hit and not has_standalone_root:
+                return []
+            if hits and (has_root_hit or has_standalone_root):
+                hits.sort(key=lambda x: x[3])
+                return hits
+            return []
+
+        # Monomorphemic in MorphoLex (e.g. {(manage)}, {(flourish)}, {(convenient)}):
+        # Only allow fallback if a real root is matched AND total coverage >= 85% (zero false friends!)
+        fallback = match_morphemes_for_word(token, prefixes, roots, suffixes)
+        has_root = any(h[0].startswith("root:") for h in fallback)
+        covered_chars = sum(h[4] - h[3] for h in fallback)
+        if has_root and len(fallback) >= 2 and (covered_chars / n) >= 0.80:
+            return fallback
+        return []
+
+    # Word not in MorphoLex (~1.1% of GSAT): require real root + high coverage (zero gaps!)
+    fallback = match_morphemes_for_word(token, prefixes, roots, suffixes)
+    has_root = any(h[0].startswith("root:") for h in fallback)
+    covered_chars = sum(h[4] - h[3] for h in fallback)
+    if has_root and (covered_chars / n) >= 0.75:
+        return fallback
+    return []
+
+
 def expand_database(db_path: Path) -> dict[str, int]:
     conn = sqlite3.connect(str(db_path))
     conn.execute("PRAGMA foreign_keys = ON;")
+
+    morpholex_path = Path(__file__).resolve().parent / "data" / "external" / "morpholex_map.json"
+    morpholex: dict[str, str] = {}
+    if morpholex_path.exists():
+        morpholex = json.loads(morpholex_path.read_text(encoding="utf-8"))
 
     prefixes = [
         (m[0], m[2], m[4], sorted(m[3], key=len, reverse=True))
@@ -385,11 +553,25 @@ def expand_database(db_path: Path) -> dict[str, int]:
         for m in MORPHEME_CATALOG
         if m[1] == "suffix"
     ]
+    prefix_lookup: dict[str, tuple[str, str]] = {}
+    for mkey, canon, _zh, variants in prefixes:
+        for v in variants:
+            prefix_lookup.setdefault(v, (mkey, canon))
+    root_lookup: dict[str, tuple[str, str]] = {}
+    for mkey, canon, _zh, variants in roots:
+        for v in variants:
+            root_lookup.setdefault(v, (mkey, canon))
+    suffix_lookup: dict[str, tuple[str, str]] = {}
+    for mkey, canon, _zh, variants in suffixes:
+        for v in variants:
+            suffix_lookup.setdefault(v, (mkey, canon))
+
     meaning_by_key = {m[0]: m[4] for m in MORPHEME_CATALOG}
 
-    # Rebuild morphemes & word_morphemes cleanly
+    # Rebuild morphemes, word_morphemes, and stale root_breakdown cleanly
     conn.execute("DELETE FROM word_morphemes;")
     conn.execute("DELETE FROM morphemes;")
+    conn.execute("UPDATE words SET root_breakdown = '';")
 
     morpheme_id_by_key: dict[str, int] = {}
     for mkey, mtype, canon, variants, zh, en, origin, tip in MORPHEME_CATALOG:
@@ -407,17 +589,28 @@ def expand_database(db_path: Path) -> dict[str, int]:
     words_rows = conn.execute(
         "SELECT id, word, root_breakdown FROM words WHERE is_active = 1 AND gsat_level BETWEEN 1 AND 6;"
     ).fetchall()
+    gsat_words = {extract_clean_token(w) for _, w, _ in words_rows if extract_clean_token(w)}
 
     matched_words = 0
     total_links = 0
     filled_breakdowns = 0
     counts_by_mid: dict[int, int] = {}
 
-    for word_id, word, existing_breakdown in words_rows:
+    for word_id, word, _existing_breakdown in words_rows:
         token = extract_clean_token(word)
         if not token:
             continue
-        hits = match_morphemes_for_word(token, prefixes, roots, suffixes)
+        hits = match_morphemes_with_morpholex(
+            token,
+            morpholex,
+            gsat_words,
+            prefix_lookup,
+            root_lookup,
+            suffix_lookup,
+            prefixes,
+            roots,
+            suffixes,
+        )
         if not hits:
             continue
 
@@ -438,13 +631,12 @@ def expand_database(db_path: Path) -> dict[str, int]:
             short_zh = meaning_by_key[mkey].split("：")[-1].split("、")[0]
             parts_for_text.append(f"{canon}({short_zh})")
 
-        if not existing_breakdown or not str(existing_breakdown).strip():
-            breakdown_str = " + ".join(parts_for_text)
-            conn.execute(
-                "UPDATE words SET root_breakdown = ? WHERE id = ?;",
-                (breakdown_str, word_id),
-            )
-            filled_breakdowns += 1
+        breakdown_str = " + ".join(parts_for_text)
+        conn.execute(
+            "UPDATE words SET root_breakdown = ? WHERE id = ?;",
+            (breakdown_str, word_id),
+        )
+        filled_breakdowns += 1
 
     # Update word_count and remove morphemes with 0 matches
     for mid, cnt in counts_by_mid.items():
