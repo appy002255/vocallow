@@ -1,0 +1,2113 @@
+{
+  "metadata": {
+    "title": "學測 7000 單核心拉丁字根家族對照表",
+    "version": "1.0.0",
+    "total_roots": 124,
+    "description": "針對台灣高中／學測 7000 單字整理之高頻拉丁語字根，已將同源變體歸併為單一字根家族 ID。"
+  },
+  "roots": [
+    {
+      "id": "root_act",
+      "category": "動作、製造與操作",
+      "display": "act / ag",
+      "variants": [
+        "act",
+        "ag"
+      ],
+      "meaning": "做、驅動",
+      "examples": [
+        "action",
+        "active",
+        "agent",
+        "agenda",
+        "react",
+        "exact"
+      ]
+    },
+    {
+      "id": "root_cap",
+      "category": "動作、製造與操作",
+      "display": "cap / capt / cept / cip / ceive",
+      "variants": [
+        "cap",
+        "capt",
+        "cept",
+        "cip",
+        "ceive"
+      ],
+      "meaning": "拿、抓、取得",
+      "examples": [
+        "capture",
+        "capable",
+        "accept",
+        "concept",
+        "receive",
+        "participate"
+      ]
+    },
+    {
+      "id": "root_cid_cut",
+      "category": "動作、製造與操作",
+      "display": "cid / cis",
+      "variants": [
+        "cid",
+        "cis"
+      ],
+      "meaning": "切、殺",
+      "examples": [
+        "decide",
+        "precise",
+        "concise",
+        "suicide",
+        "pesticide"
+      ]
+    },
+    {
+      "id": "root_clud",
+      "category": "動作、製造與操作",
+      "display": "clud / clus / clos",
+      "variants": [
+        "clud",
+        "clus",
+        "clos"
+      ],
+      "meaning": "關閉",
+      "examples": [
+        "include",
+        "exclude",
+        "conclude",
+        "close",
+        "enclose",
+        "disclose"
+      ]
+    },
+    {
+      "id": "root_fac",
+      "category": "動作、製造與操作",
+      "display": "fac / fact / fect / fic / fy",
+      "variants": [
+        "fac",
+        "fact",
+        "fect",
+        "fic",
+        "fy"
+      ],
+      "meaning": "做、製造",
+      "examples": [
+        "factory",
+        "affect",
+        "effect",
+        "efficient",
+        "beneficial",
+        "satisfy"
+      ]
+    },
+    {
+      "id": "root_flect",
+      "category": "動作、製造與操作",
+      "display": "flect / flex",
+      "variants": [
+        "flect",
+        "flex"
+      ],
+      "meaning": "彎曲",
+      "examples": [
+        "reflect",
+        "flexible",
+        "deflect"
+      ]
+    },
+    {
+      "id": "root_form",
+      "category": "動作、製造與操作",
+      "display": "form",
+      "variants": [
+        "form"
+      ],
+      "meaning": "形狀、形成",
+      "examples": [
+        "inform",
+        "reform",
+        "transform",
+        "perform",
+        "uniform",
+        "conform"
+      ]
+    },
+    {
+      "id": "root_frag",
+      "category": "動作、製造與操作",
+      "display": "frag / fract",
+      "variants": [
+        "frag",
+        "fract"
+      ],
+      "meaning": "打破、碎裂",
+      "examples": [
+        "fragile",
+        "fragment",
+        "fraction",
+        "fracture"
+      ]
+    },
+    {
+      "id": "root_fus",
+      "category": "動作、製造與操作",
+      "display": "fus / found",
+      "variants": [
+        "fus",
+        "found"
+      ],
+      "meaning": "傾倒、融化",
+      "examples": [
+        "confuse",
+        "refuse",
+        "diffuse",
+        "refund",
+        "infuse"
+      ]
+    },
+    {
+      "id": "root_hab",
+      "category": "動作、製造與操作",
+      "display": "hab / hib / abil",
+      "variants": [
+        "hab",
+        "hib",
+        "abil"
+      ],
+      "meaning": "擁有、握持",
+      "examples": [
+        "ability",
+        "able",
+        "habit",
+        "exhibit",
+        "prohibit",
+        "inhabit"
+      ]
+    },
+    {
+      "id": "root_jac",
+      "category": "動作、製造與操作",
+      "display": "jac / ject",
+      "variants": [
+        "jac",
+        "ject"
+      ],
+      "meaning": "投擲、拋",
+      "examples": [
+        "project",
+        "reject",
+        "object",
+        "subject",
+        "inject",
+        "adjacent"
+      ]
+    },
+    {
+      "id": "root_junct",
+      "category": "動作、製造與操作",
+      "display": "junct / join",
+      "variants": [
+        "junct",
+        "join"
+      ],
+      "meaning": "連接",
+      "examples": [
+        "join",
+        "joint",
+        "junction",
+        "conjunction"
+      ]
+    },
+    {
+      "id": "root_man",
+      "category": "動作、製造與操作",
+      "display": "man / manu",
+      "variants": [
+        "man",
+        "manu"
+      ],
+      "meaning": "手、操作",
+      "examples": [
+        "manual",
+        "manufacture",
+        "manage",
+        "manipulate",
+        "maintain"
+      ]
+    },
+    {
+      "id": "root_par_prepare",
+      "category": "動作、製造與操作",
+      "display": "par",
+      "variants": [
+        "par"
+      ],
+      "meaning": "準備、修整",
+      "examples": [
+        "prepare",
+        "repair",
+        "separate",
+        "apparatus"
+      ]
+    },
+    {
+      "id": "root_pend",
+      "category": "動作、製造與操作",
+      "display": "pend / pens",
+      "variants": [
+        "pend",
+        "pens"
+      ],
+      "meaning": "懸掛、稱重、支付",
+      "examples": [
+        "depend",
+        "independent",
+        "suspend",
+        "spend",
+        "expense",
+        "compensate"
+      ]
+    },
+    {
+      "id": "root_plic",
+      "category": "動作、製造與操作",
+      "display": "plic / plex / ply",
+      "variants": [
+        "plic",
+        "plex",
+        "ply"
+      ],
+      "meaning": "折疊",
+      "examples": [
+        "apply",
+        "imply",
+        "reply",
+        "complicate",
+        "duplicate",
+        "complex"
+      ]
+    },
+    {
+      "id": "root_pon",
+      "category": "動作、製造與操作",
+      "display": "pon / pos / pound",
+      "variants": [
+        "pon",
+        "pos",
+        "pound"
+      ],
+      "meaning": "放置",
+      "examples": [
+        "compose",
+        "expose",
+        "impose",
+        "oppose",
+        "propose",
+        "deposit",
+        "compound"
+      ]
+    },
+    {
+      "id": "root_prehend",
+      "category": "動作、製造與操作",
+      "display": "prehend / pris",
+      "variants": [
+        "prehend",
+        "pris"
+      ],
+      "meaning": "抓住、掌握",
+      "examples": [
+        "comprehend",
+        "apprehend",
+        "prison",
+        "enterprise",
+        "surprise"
+      ]
+    },
+    {
+      "id": "root_press",
+      "category": "動作、製造與操作",
+      "display": "press",
+      "variants": [
+        "press"
+      ],
+      "meaning": "壓、按",
+      "examples": [
+        "press",
+        "express",
+        "impress",
+        "depress",
+        "oppress",
+        "suppress"
+      ]
+    },
+    {
+      "id": "root_rupt",
+      "category": "動作、製造與操作",
+      "display": "rupt",
+      "variants": [
+        "rupt"
+      ],
+      "meaning": "破裂、打斷",
+      "examples": [
+        "interrupt",
+        "disrupt",
+        "erupt",
+        "corrupt",
+        "bankrupt",
+        "abrupt"
+      ]
+    },
+    {
+      "id": "root_sec",
+      "category": "動作、製造與操作",
+      "display": "sec / sect",
+      "variants": [
+        "sec",
+        "sect"
+      ],
+      "meaning": "切割",
+      "examples": [
+        "section",
+        "sector",
+        "insect",
+        "intersect",
+        "dissect"
+      ]
+    },
+    {
+      "id": "root_serv",
+      "category": "動作、製造與操作",
+      "display": "serv",
+      "variants": [
+        "serv"
+      ],
+      "meaning": "保留、守望",
+      "examples": [
+        "preserve",
+        "conserve",
+        "observe",
+        "reserve"
+      ]
+    },
+    {
+      "id": "root_solv",
+      "category": "動作、製造與操作",
+      "display": "solv / solut",
+      "variants": [
+        "solv",
+        "solut"
+      ],
+      "meaning": "解開、鬆開",
+      "examples": [
+        "solve",
+        "resolve",
+        "dissolve",
+        "absolute",
+        "solution"
+      ]
+    },
+    {
+      "id": "root_strict",
+      "category": "動作、製造與操作",
+      "display": "strict / string / strain",
+      "variants": [
+        "strict",
+        "string",
+        "strain"
+      ],
+      "meaning": "拉緊、束縛",
+      "examples": [
+        "strict",
+        "restrict",
+        "district",
+        "strain",
+        "restrain",
+        "constrain"
+      ]
+    },
+    {
+      "id": "root_struct",
+      "category": "動作、製造與操作",
+      "display": "stru / struct",
+      "variants": [
+        "stru",
+        "struct"
+      ],
+      "meaning": "建造、堆疊",
+      "examples": [
+        "structure",
+        "construct",
+        "destruct",
+        "instruct",
+        "obstruct"
+      ]
+    },
+    {
+      "id": "root_sum",
+      "category": "動作、製造與操作",
+      "display": "sum / sumpt",
+      "variants": [
+        "sum",
+        "sumpt"
+      ],
+      "meaning": "拿取、消耗",
+      "examples": [
+        "assume",
+        "consume",
+        "presume",
+        "resume",
+        "consumption"
+      ]
+    },
+    {
+      "id": "root_tact",
+      "category": "動作、製造與操作",
+      "display": "tact / tang / tag",
+      "variants": [
+        "tact",
+        "tang",
+        "tag"
+      ],
+      "meaning": "接觸、碰觸",
+      "examples": [
+        "contact",
+        "intact",
+        "tangible",
+        "contagious"
+      ]
+    },
+    {
+      "id": "root_tain",
+      "category": "動作、製造與操作",
+      "display": "tain / ten / tin",
+      "variants": [
+        "tain",
+        "ten",
+        "tin"
+      ],
+      "meaning": "握住、保持",
+      "examples": [
+        "contain",
+        "maintain",
+        "obtain",
+        "retain",
+        "sustain",
+        "continue"
+      ]
+    },
+    {
+      "id": "root_tend",
+      "category": "動作、製造與操作",
+      "display": "tend / tens / tent",
+      "variants": [
+        "tend",
+        "tens",
+        "tent"
+      ],
+      "meaning": "伸展、趨向",
+      "examples": [
+        "attend",
+        "extend",
+        "intend",
+        "pretend",
+        "tension",
+        "intense"
+      ]
+    },
+    {
+      "id": "root_text",
+      "category": "動作、製造與操作",
+      "display": "text",
+      "variants": [
+        "text"
+      ],
+      "meaning": "編織",
+      "examples": [
+        "text",
+        "textile",
+        "context",
+        "pretext",
+        "texture"
+      ]
+    },
+    {
+      "id": "root_tort",
+      "category": "動作、製造與操作",
+      "display": "tort",
+      "variants": [
+        "tort"
+      ],
+      "meaning": "扭曲",
+      "examples": [
+        "torture",
+        "distort",
+        "extort",
+        "retort"
+      ]
+    },
+    {
+      "id": "root_tract",
+      "category": "動作、製造與操作",
+      "display": "tract",
+      "variants": [
+        "tract"
+      ],
+      "meaning": "拉、拖",
+      "examples": [
+        "attract",
+        "contract",
+        "distract",
+        "extract",
+        "subtract",
+        "abstract"
+      ]
+    },
+    {
+      "id": "root_tribut",
+      "category": "動作、製造與操作",
+      "display": "tribut",
+      "variants": [
+        "tribut"
+      ],
+      "meaning": "給予、分配",
+      "examples": [
+        "contribute",
+        "distribute",
+        "attribute",
+        "tribute"
+      ]
+    },
+    {
+      "id": "root_us",
+      "category": "動作、製造與操作",
+      "display": "us / ut / util",
+      "variants": [
+        "us",
+        "ut",
+        "util"
+      ],
+      "meaning": "使用",
+      "examples": [
+        "use",
+        "abuse",
+        "usual",
+        "utility",
+        "utilize"
+      ]
+    },
+    {
+      "id": "root_ced",
+      "category": "移動、方向與位置",
+      "display": "ced / ceed / cess",
+      "variants": [
+        "ced",
+        "ceed",
+        "cess"
+      ],
+      "meaning": "走、退讓",
+      "examples": [
+        "precede",
+        "proceed",
+        "succeed",
+        "access",
+        "process",
+        "necessary"
+      ]
+    },
+    {
+      "id": "root_cid_fall",
+      "category": "移動、方向與位置",
+      "display": "cid / cas / cad",
+      "variants": [
+        "cid",
+        "cas",
+        "cad"
+      ],
+      "meaning": "落下、發生",
+      "examples": [
+        "accident",
+        "incident",
+        "casual",
+        "occasion",
+        "decay"
+      ]
+    },
+    {
+      "id": "root_cur",
+      "category": "移動、方向與位置",
+      "display": "cur / curr / curs / cours",
+      "variants": [
+        "cur",
+        "curr",
+        "curs",
+        "cours"
+      ],
+      "meaning": "跑、流動",
+      "examples": [
+        "current",
+        "occur",
+        "curriculum",
+        "excursion",
+        "course"
+      ]
+    },
+    {
+      "id": "root_duc",
+      "category": "移動、方向與位置",
+      "display": "duc / duct",
+      "variants": [
+        "duc",
+        "duct"
+      ],
+      "meaning": "引導",
+      "examples": [
+        "educate",
+        "produce",
+        "reduce",
+        "introduce",
+        "conduct"
+      ]
+    },
+    {
+      "id": "root_fer",
+      "category": "移動、方向與位置",
+      "display": "fer",
+      "variants": [
+        "fer"
+      ],
+      "meaning": "攜帶、承載",
+      "examples": [
+        "transfer",
+        "prefer",
+        "refer",
+        "offer",
+        "suffer",
+        "differ"
+      ]
+    },
+    {
+      "id": "root_flu",
+      "category": "移動、方向與位置",
+      "display": "flu / flux",
+      "variants": [
+        "flu",
+        "flux"
+      ],
+      "meaning": "流動",
+      "examples": [
+        "fluent",
+        "influence",
+        "fluid",
+        "fluctuate"
+      ]
+    },
+    {
+      "id": "root_grad",
+      "category": "移動、方向與位置",
+      "display": "grad / gress",
+      "variants": [
+        "grad",
+        "gress"
+      ],
+      "meaning": "步、走",
+      "examples": [
+        "grade",
+        "gradual",
+        "graduate",
+        "progress",
+        "aggressive",
+        "congress"
+      ]
+    },
+    {
+      "id": "root_lat",
+      "category": "移動、方向與位置",
+      "display": "lat",
+      "variants": [
+        "lat"
+      ],
+      "meaning": "搬運、帶",
+      "examples": [
+        "relate",
+        "translate",
+        "legislate"
+      ]
+    },
+    {
+      "id": "root_loc",
+      "category": "移動、方向與位置",
+      "display": "loc",
+      "variants": [
+        "loc"
+      ],
+      "meaning": "地方、位置",
+      "examples": [
+        "local",
+        "locate",
+        "allocate",
+        "relocate"
+      ]
+    },
+    {
+      "id": "root_migr",
+      "category": "移動、方向與位置",
+      "display": "migr",
+      "variants": [
+        "migr"
+      ],
+      "meaning": "遷移",
+      "examples": [
+        "migrate",
+        "immigrate",
+        "emigrate",
+        "migrant"
+      ]
+    },
+    {
+      "id": "root_mit",
+      "category": "移動、方向與位置",
+      "display": "mit / miss",
+      "variants": [
+        "mit",
+        "miss"
+      ],
+      "meaning": "送、派遣",
+      "examples": [
+        "admit",
+        "commit",
+        "permit",
+        "submit",
+        "transmit",
+        "mission",
+        "dismiss"
+      ]
+    },
+    {
+      "id": "root_mob",
+      "category": "移動、方向與位置",
+      "display": "mob / mot / mov",
+      "variants": [
+        "mob",
+        "mot",
+        "mov"
+      ],
+      "meaning": "移動",
+      "examples": [
+        "mobile",
+        "motion",
+        "motive",
+        "emotion",
+        "promote",
+        "remote",
+        "remove"
+      ]
+    },
+    {
+      "id": "root_ped",
+      "category": "移動、方向與位置",
+      "display": "ped",
+      "variants": [
+        "ped"
+      ],
+      "meaning": "腳、步行",
+      "examples": [
+        "pedal",
+        "pedestrian",
+        "expedition",
+        "impede"
+      ]
+    },
+    {
+      "id": "root_pel",
+      "category": "移動、方向與位置",
+      "display": "pel / puls",
+      "variants": [
+        "pel",
+        "puls"
+      ],
+      "meaning": "推動、驅趕",
+      "examples": [
+        "compel",
+        "expel",
+        "propel",
+        "repel",
+        "impulse",
+        "compulsory"
+      ]
+    },
+    {
+      "id": "root_port",
+      "category": "移動、方向與位置",
+      "display": "port",
+      "variants": [
+        "port"
+      ],
+      "meaning": "搬運、攜帶",
+      "examples": [
+        "import",
+        "export",
+        "transport",
+        "support",
+        "report",
+        "portable"
+      ]
+    },
+    {
+      "id": "root_sed",
+      "category": "移動、方向與位置",
+      "display": "sed / sid / sess",
+      "variants": [
+        "sed",
+        "sid",
+        "sess"
+      ],
+      "meaning": "坐、安頓",
+      "examples": [
+        "president",
+        "resident",
+        "consider",
+        "session",
+        "obsess",
+        "assess"
+      ]
+    },
+    {
+      "id": "root_sequ",
+      "category": "移動、方向與位置",
+      "display": "sequ / secut / su",
+      "variants": [
+        "sequ",
+        "secut",
+        "su"
+      ],
+      "meaning": "跟隨",
+      "examples": [
+        "sequence",
+        "consequence",
+        "subsequent",
+        "execute",
+        "pursue"
+      ]
+    },
+    {
+      "id": "root_sist",
+      "category": "移動、方向與位置",
+      "display": "sist / sta / stat / stit",
+      "variants": [
+        "sist",
+        "sta",
+        "stat",
+        "stit"
+      ],
+      "meaning": "站立、設立",
+      "examples": [
+        "assist",
+        "consist",
+        "exist",
+        "insist",
+        "resist",
+        "state",
+        "stable",
+        "institute"
+      ]
+    },
+    {
+      "id": "root_trud",
+      "category": "移動、方向與位置",
+      "display": "trud / trus",
+      "variants": [
+        "trud",
+        "trus"
+      ],
+      "meaning": "推擠、闖入",
+      "examples": [
+        "intrude",
+        "protrude",
+        "intrusive"
+      ]
+    },
+    {
+      "id": "root_vad",
+      "category": "移動、方向與位置",
+      "display": "vad / vas",
+      "variants": [
+        "vad",
+        "vas"
+      ],
+      "meaning": "走、進入",
+      "examples": [
+        "invade",
+        "evade",
+        "pervade",
+        "invasion"
+      ]
+    },
+    {
+      "id": "root_ven",
+      "category": "移動、方向與位置",
+      "display": "ven / vent",
+      "variants": [
+        "ven",
+        "vent"
+      ],
+      "meaning": "來",
+      "examples": [
+        "event",
+        "invent",
+        "prevent",
+        "adventure",
+        "convenient",
+        "intervene"
+      ]
+    },
+    {
+      "id": "root_vert",
+      "category": "移動、方向與位置",
+      "display": "vert / vers",
+      "variants": [
+        "vert",
+        "vers"
+      ],
+      "meaning": "轉動、轉向",
+      "examples": [
+        "convert",
+        "divert",
+        "reverse",
+        "diverse",
+        "universe",
+        "advertise"
+      ]
+    },
+    {
+      "id": "root_vi",
+      "category": "移動、方向與位置",
+      "display": "vi / via / vey",
+      "variants": [
+        "vi",
+        "via",
+        "vey"
+      ],
+      "meaning": "道路、途徑",
+      "examples": [
+        "via",
+        "obvious",
+        "previous",
+        "deviate",
+        "convey",
+        "survey",
+        "voyage"
+      ]
+    },
+    {
+      "id": "root_volv",
+      "category": "移動、方向與位置",
+      "display": "volv / volut",
+      "variants": [
+        "volv",
+        "volut"
+      ],
+      "meaning": "滾動、捲動",
+      "examples": [
+        "involve",
+        "evolve",
+        "revolve",
+        "revolution",
+        "volume"
+      ]
+    },
+    {
+      "id": "root_aud",
+      "category": "感知、思考與認知",
+      "display": "aud / audit",
+      "variants": [
+        "aud",
+        "audit"
+      ],
+      "meaning": "聽",
+      "examples": [
+        "audio",
+        "audience",
+        "audible",
+        "audit"
+      ]
+    },
+    {
+      "id": "root_cred",
+      "category": "感知、思考與認知",
+      "display": "cred / credit",
+      "variants": [
+        "cred",
+        "credit"
+      ],
+      "meaning": "相信、信任",
+      "examples": [
+        "credit",
+        "credible",
+        "incredible",
+        "creed"
+      ]
+    },
+    {
+      "id": "root_fid",
+      "category": "感知、思考與認知",
+      "display": "fid",
+      "variants": [
+        "fid"
+      ],
+      "meaning": "信任、忠誠",
+      "examples": [
+        "confident",
+        "confide",
+        "fidelity",
+        "defy"
+      ]
+    },
+    {
+      "id": "root_lect",
+      "category": "感知、思考與認知",
+      "display": "lect / leg / lig",
+      "variants": [
+        "lect",
+        "leg",
+        "lig"
+      ],
+      "meaning": "選擇、收集、閱讀",
+      "examples": [
+        "collect",
+        "select",
+        "elect",
+        "neglect",
+        "lecture",
+        "intelligent"
+      ]
+    },
+    {
+      "id": "root_mem",
+      "category": "感知、思考與認知",
+      "display": "mem / memor",
+      "variants": [
+        "mem",
+        "memor"
+      ],
+      "meaning": "記憶",
+      "examples": [
+        "memory",
+        "memorial",
+        "memorize",
+        "commemorate",
+        "remember"
+      ]
+    },
+    {
+      "id": "root_mir",
+      "category": "感知、思考與認知",
+      "display": "mir",
+      "variants": [
+        "mir"
+      ],
+      "meaning": "驚奇、看",
+      "examples": [
+        "miracle",
+        "admire",
+        "mirror",
+        "marvel"
+      ]
+    },
+    {
+      "id": "root_not",
+      "category": "感知、思考與認知",
+      "display": "not / cogn / gnos",
+      "variants": [
+        "not",
+        "cogn",
+        "gnos"
+      ],
+      "meaning": "知道、標記",
+      "examples": [
+        "note",
+        "notice",
+        "notify",
+        "notorious",
+        "recognize",
+        "ignore"
+      ]
+    },
+    {
+      "id": "root_pass",
+      "category": "感知、思考與認知",
+      "display": "pass / pat / pati",
+      "variants": [
+        "pass",
+        "pat",
+        "pati"
+      ],
+      "meaning": "承受、感受",
+      "examples": [
+        "patient",
+        "passion",
+        "compassion",
+        "passive",
+        "compatible"
+      ]
+    },
+    {
+      "id": "root_pet",
+      "category": "感知、思考與認知",
+      "display": "pet / peat",
+      "variants": [
+        "pet",
+        "peat"
+      ],
+      "meaning": "尋求、追求",
+      "examples": [
+        "compete",
+        "petition",
+        "appetite",
+        "repeat",
+        "perpetual"
+      ]
+    },
+    {
+      "id": "root_prob",
+      "category": "感知、思考與認知",
+      "display": "prob / prov",
+      "variants": [
+        "prob",
+        "prov"
+      ],
+      "meaning": "測試、證明",
+      "examples": [
+        "prove",
+        "approve",
+        "improve",
+        "probable",
+        "probe"
+      ]
+    },
+    {
+      "id": "root_put",
+      "category": "感知、思考與認知",
+      "display": "put",
+      "variants": [
+        "put"
+      ],
+      "meaning": "思考、計算",
+      "examples": [
+        "compute",
+        "dispute",
+        "reputation",
+        "deputy"
+      ]
+    },
+    {
+      "id": "root_quir",
+      "category": "感知、思考與認知",
+      "display": "quir / quest / quis / quer",
+      "variants": [
+        "quir",
+        "quest",
+        "quis",
+        "quer"
+      ],
+      "meaning": "尋求、詢問",
+      "examples": [
+        "require",
+        "acquire",
+        "inquire",
+        "question",
+        "request",
+        "conquer"
+      ]
+    },
+    {
+      "id": "root_sci",
+      "category": "感知、思考與認知",
+      "display": "sci",
+      "variants": [
+        "sci"
+      ],
+      "meaning": "知道",
+      "examples": [
+        "science",
+        "conscious",
+        "conscience",
+        "unconscious"
+      ]
+    },
+    {
+      "id": "root_sens",
+      "category": "感知、思考與認知",
+      "display": "sens / sent",
+      "variants": [
+        "sens",
+        "sent"
+      ],
+      "meaning": "感覺、思考",
+      "examples": [
+        "sense",
+        "sensitive",
+        "sentiment",
+        "consent",
+        "resent",
+        "sentence"
+      ]
+    },
+    {
+      "id": "root_spec",
+      "category": "感知、思考與認知",
+      "display": "spec / spect / spic",
+      "variants": [
+        "spec",
+        "spect",
+        "spic"
+      ],
+      "meaning": "看、觀察",
+      "examples": [
+        "inspect",
+        "respect",
+        "expect",
+        "suspect",
+        "aspect",
+        "perspective"
+      ]
+    },
+    {
+      "id": "root_vid",
+      "category": "感知、思考與認知",
+      "display": "vid / vis",
+      "variants": [
+        "vid",
+        "vis"
+      ],
+      "meaning": "看見",
+      "examples": [
+        "video",
+        "evident",
+        "provide",
+        "vision",
+        "visit",
+        "visible",
+        "revise"
+      ]
+    },
+    {
+      "id": "root_claim",
+      "category": "語言、溝通與紀錄",
+      "display": "claim / clam",
+      "variants": [
+        "claim",
+        "clam"
+      ],
+      "meaning": "喊叫、宣稱",
+      "examples": [
+        "claim",
+        "exclaim",
+        "proclaim",
+        "reclaim"
+      ]
+    },
+    {
+      "id": "root_dic",
+      "category": "語言、溝通與紀錄",
+      "display": "dic / dict",
+      "variants": [
+        "dic",
+        "dict"
+      ],
+      "meaning": "說、宣告",
+      "examples": [
+        "dictate",
+        "predict",
+        "indicate",
+        "contradict",
+        "dictionary"
+      ]
+    },
+    {
+      "id": "root_loqu",
+      "category": "語言、溝通與紀錄",
+      "display": "loqu / locut",
+      "variants": [
+        "loqu",
+        "locut"
+      ],
+      "meaning": "說話",
+      "examples": [
+        "eloquent",
+        "colloquial"
+      ]
+    },
+    {
+      "id": "root_mand",
+      "category": "語言、溝通與紀錄",
+      "display": "mand / mend",
+      "variants": [
+        "mand",
+        "mend"
+      ],
+      "meaning": "命令、委託",
+      "examples": [
+        "command",
+        "demand",
+        "recommend",
+        "mandatory"
+      ]
+    },
+    {
+      "id": "root_neg",
+      "category": "語言、溝通與紀錄",
+      "display": "neg",
+      "variants": [
+        "neg"
+      ],
+      "meaning": "否定、拒絕",
+      "examples": [
+        "negative",
+        "neglect",
+        "negotiate",
+        "deny"
+      ]
+    },
+    {
+      "id": "root_nom",
+      "category": "語言、溝通與紀錄",
+      "display": "nom / nomin",
+      "variants": [
+        "nom",
+        "nomin"
+      ],
+      "meaning": "名字",
+      "examples": [
+        "nominate",
+        "nominal",
+        "denomination",
+        "noun"
+      ]
+    },
+    {
+      "id": "root_scrib",
+      "category": "語言、溝通與紀錄",
+      "display": "scrib / script",
+      "variants": [
+        "scrib",
+        "script"
+      ],
+      "meaning": "書寫",
+      "examples": [
+        "describe",
+        "prescribe",
+        "subscribe",
+        "script",
+        "manuscript"
+      ]
+    },
+    {
+      "id": "root_sign",
+      "category": "語言、溝通與紀錄",
+      "display": "sign",
+      "variants": [
+        "sign"
+      ],
+      "meaning": "記號、標誌",
+      "examples": [
+        "sign",
+        "signal",
+        "signature",
+        "significant",
+        "assign",
+        "design",
+        "resign"
+      ]
+    },
+    {
+      "id": "root_son",
+      "category": "語言、溝通與紀錄",
+      "display": "son",
+      "variants": [
+        "son"
+      ],
+      "meaning": "聲音",
+      "examples": [
+        "sound",
+        "sonic",
+        "consonant",
+        "resonate"
+      ]
+    },
+    {
+      "id": "root_spond",
+      "category": "語言、溝通與紀錄",
+      "display": "spond / spons",
+      "variants": [
+        "spond",
+        "spons"
+      ],
+      "meaning": "承諾、回應",
+      "examples": [
+        "respond",
+        "responsible",
+        "correspond",
+        "sponsor"
+      ]
+    },
+    {
+      "id": "root_test",
+      "category": "語言、溝通與紀錄",
+      "display": "test",
+      "variants": [
+        "test"
+      ],
+      "meaning": "見證、證明",
+      "examples": [
+        "test",
+        "testify",
+        "testimony",
+        "contest",
+        "protest",
+        "detest"
+      ]
+    },
+    {
+      "id": "root_voc",
+      "category": "語言、溝通與紀錄",
+      "display": "voc / vok",
+      "variants": [
+        "voc",
+        "vok"
+      ],
+      "meaning": "呼喚、聲音",
+      "examples": [
+        "vocal",
+        "vocabulary",
+        "advocate",
+        "provoke",
+        "evoke",
+        "vocation"
+      ]
+    },
+    {
+      "id": "root_fin",
+      "category": "生命、自然與時間空間",
+      "display": "fin",
+      "variants": [
+        "fin"
+      ],
+      "meaning": "結束、界線",
+      "examples": [
+        "final",
+        "finish",
+        "define",
+        "infinite",
+        "confine",
+        "refine"
+      ]
+    },
+    {
+      "id": "root_gen",
+      "category": "生命、自然與時間空間",
+      "display": "gen / gener",
+      "variants": [
+        "gen",
+        "gener"
+      ],
+      "meaning": "出生、種類、產生",
+      "examples": [
+        "generate",
+        "generation",
+        "general",
+        "generous",
+        "genuine"
+      ]
+    },
+    {
+      "id": "root_luc",
+      "category": "生命、自然與時間空間",
+      "display": "luc / lum / lus",
+      "variants": [
+        "luc",
+        "lum",
+        "lus"
+      ],
+      "meaning": "光、明亮",
+      "examples": [
+        "illustrate",
+        "illuminate",
+        "lucid",
+        "translucent"
+      ]
+    },
+    {
+      "id": "root_mort",
+      "category": "生命、自然與時間空間",
+      "display": "mort",
+      "variants": [
+        "mort"
+      ],
+      "meaning": "死亡",
+      "examples": [
+        "mortal",
+        "immortal",
+        "mortality",
+        "mortgage"
+      ]
+    },
+    {
+      "id": "root_nat",
+      "category": "生命、自然與時間空間",
+      "display": "nat / nasc",
+      "variants": [
+        "nat",
+        "nasc"
+      ],
+      "meaning": "出生",
+      "examples": [
+        "native",
+        "nation",
+        "nature",
+        "innate"
+      ]
+    },
+    {
+      "id": "root_ori",
+      "category": "生命、自然與時間空間",
+      "display": "ori",
+      "variants": [
+        "ori"
+      ],
+      "meaning": "升起、起源",
+      "examples": [
+        "origin",
+        "original",
+        "orient",
+        "orientation"
+      ]
+    },
+    {
+      "id": "root_spir",
+      "category": "生命、自然與時間空間",
+      "display": "spir",
+      "variants": [
+        "spir"
+      ],
+      "meaning": "呼吸、精神",
+      "examples": [
+        "spirit",
+        "inspire",
+        "expire",
+        "aspire",
+        "conspire",
+        "respiration"
+      ]
+    },
+    {
+      "id": "root_temp",
+      "category": "生命、自然與時間空間",
+      "display": "temp / tempor",
+      "variants": [
+        "temp",
+        "tempor"
+      ],
+      "meaning": "時間",
+      "examples": [
+        "temporary",
+        "contemporary",
+        "tempo"
+      ]
+    },
+    {
+      "id": "root_term",
+      "category": "生命、自然與時間空間",
+      "display": "term / termin",
+      "variants": [
+        "term",
+        "termin"
+      ],
+      "meaning": "邊界、終點",
+      "examples": [
+        "term",
+        "terminal",
+        "terminate",
+        "determine"
+      ]
+    },
+    {
+      "id": "root_terr",
+      "category": "生命、自然與時間空間",
+      "display": "terr",
+      "variants": [
+        "terr"
+      ],
+      "meaning": "土地、地球",
+      "examples": [
+        "territory",
+        "terrain",
+        "terrace",
+        "Mediterranean"
+      ]
+    },
+    {
+      "id": "root_viv",
+      "category": "生命、自然與時間空間",
+      "display": "viv / vit",
+      "variants": [
+        "viv",
+        "vit"
+      ],
+      "meaning": "生命、活著",
+      "examples": [
+        "vivid",
+        "survive",
+        "revive",
+        "vital",
+        "vitamin"
+      ]
+    },
+    {
+      "id": "root_fort",
+      "category": "狀態、性質、數量與社會",
+      "display": "fort",
+      "variants": [
+        "fort"
+      ],
+      "meaning": "強壯、力量",
+      "examples": [
+        "effort",
+        "comfort",
+        "fortress",
+        "reinforce"
+      ]
+    },
+    {
+      "id": "root_grat",
+      "category": "狀態、性質、數量與社會",
+      "display": "grat / grac",
+      "variants": [
+        "grat",
+        "grac"
+      ],
+      "meaning": "感激、討喜",
+      "examples": [
+        "grateful",
+        "gratitude",
+        "congratulate",
+        "grace",
+        "agree"
+      ]
+    },
+    {
+      "id": "root_jur",
+      "category": "狀態、性質、數量與社會",
+      "display": "jur / jus / jud",
+      "variants": [
+        "jur",
+        "jus",
+        "jud"
+      ],
+      "meaning": "法律、公正、判斷",
+      "examples": [
+        "jury",
+        "justice",
+        "justify",
+        "judge",
+        "prejudice",
+        "injure"
+      ]
+    },
+    {
+      "id": "root_leg_law",
+      "category": "狀態、性質、數量與社會",
+      "display": "leg",
+      "variants": [
+        "leg"
+      ],
+      "meaning": "法律",
+      "examples": [
+        "legal",
+        "illegal",
+        "legislate",
+        "legitimate",
+        "privilege"
+      ]
+    },
+    {
+      "id": "root_med",
+      "category": "狀態、性質、數量與社會",
+      "display": "med / mid",
+      "variants": [
+        "med",
+        "mid"
+      ],
+      "meaning": "中間",
+      "examples": [
+        "medium",
+        "media",
+        "immediate",
+        "intermediate",
+        "medieval"
+      ]
+    },
+    {
+      "id": "root_min",
+      "category": "狀態、性質、數量與社會",
+      "display": "min",
+      "variants": [
+        "min"
+      ],
+      "meaning": "小、少",
+      "examples": [
+        "minor",
+        "minimum",
+        "diminish",
+        "miniature",
+        "minus"
+      ]
+    },
+    {
+      "id": "root_mod",
+      "category": "狀態、性質、數量與社會",
+      "display": "mod",
+      "variants": [
+        "mod"
+      ],
+      "meaning": "模式、節度",
+      "examples": [
+        "mode",
+        "model",
+        "modern",
+        "moderate",
+        "modest",
+        "modify",
+        "accommodate"
+      ]
+    },
+    {
+      "id": "root_mut",
+      "category": "狀態、性質、數量與社會",
+      "display": "mut",
+      "variants": [
+        "mut"
+      ],
+      "meaning": "改變",
+      "examples": [
+        "mutual",
+        "commute",
+        "mutate"
+      ]
+    },
+    {
+      "id": "root_nov",
+      "category": "狀態、性質、數量與社會",
+      "display": "nov",
+      "variants": [
+        "nov"
+      ],
+      "meaning": "新",
+      "examples": [
+        "novel",
+        "novice",
+        "innovate",
+        "renovate"
+      ]
+    },
+    {
+      "id": "root_numer",
+      "category": "狀態、性質、數量與社會",
+      "display": "numer",
+      "variants": [
+        "numer"
+      ],
+      "meaning": "數字",
+      "examples": [
+        "number",
+        "numerous",
+        "numeral",
+        "innumerable"
+      ]
+    },
+    {
+      "id": "root_ord",
+      "category": "狀態、性質、數量與社會",
+      "display": "ord / ordin",
+      "variants": [
+        "ord",
+        "ordin"
+      ],
+      "meaning": "順序、等級",
+      "examples": [
+        "order",
+        "ordinary",
+        "extraordinary",
+        "coordinate",
+        "subordinate"
+      ]
+    },
+    {
+      "id": "root_par_equal",
+      "category": "狀態、性質、數量與社會",
+      "display": "par / peer",
+      "variants": [
+        "par",
+        "peer"
+      ],
+      "meaning": "相等",
+      "examples": [
+        "compare",
+        "pair",
+        "peer",
+        "disparity"
+      ]
+    },
+    {
+      "id": "root_part",
+      "category": "狀態、性質、數量與社會",
+      "display": "part",
+      "variants": [
+        "part"
+      ],
+      "meaning": "部分、分開",
+      "examples": [
+        "part",
+        "apart",
+        "depart",
+        "department",
+        "participate",
+        "partial"
+      ]
+    },
+    {
+      "id": "root_pop",
+      "category": "狀態、性質、數量與社會",
+      "display": "pop / popul",
+      "variants": [
+        "pop",
+        "popul"
+      ],
+      "meaning": "人民、大眾",
+      "examples": [
+        "popular",
+        "population",
+        "public",
+        "republic"
+      ]
+    },
+    {
+      "id": "root_pot",
+      "category": "狀態、性質、數量與社會",
+      "display": "pot / poss",
+      "variants": [
+        "pot",
+        "poss"
+      ],
+      "meaning": "能夠、力量",
+      "examples": [
+        "possible",
+        "potential",
+        "potent",
+        "possess"
+      ]
+    },
+    {
+      "id": "root_prec",
+      "category": "狀態、性質、數量與社會",
+      "display": "prec / prais / pric",
+      "variants": [
+        "prec",
+        "prais",
+        "pric"
+      ],
+      "meaning": "價值、價格",
+      "examples": [
+        "precious",
+        "appreciate",
+        "praise",
+        "price"
+      ]
+    },
+    {
+      "id": "root_prim",
+      "category": "狀態、性質、數量與社會",
+      "display": "prim / prin",
+      "variants": [
+        "prim",
+        "prin"
+      ],
+      "meaning": "第一、首要",
+      "examples": [
+        "primary",
+        "prime",
+        "primitive",
+        "principal",
+        "principle"
+      ]
+    },
+    {
+      "id": "root_priv",
+      "category": "狀態、性質、數量與社會",
+      "display": "priv",
+      "variants": [
+        "priv"
+      ],
+      "meaning": "私人、單獨",
+      "examples": [
+        "private",
+        "privacy",
+        "privilege",
+        "deprive"
+      ]
+    },
+    {
+      "id": "root_rect",
+      "category": "狀態、性質、數量與社會",
+      "display": "rect / reg",
+      "variants": [
+        "rect",
+        "reg"
+      ],
+      "meaning": "直、統治、規範",
+      "examples": [
+        "direct",
+        "correct",
+        "erect",
+        "regular",
+        "regulate",
+        "region",
+        "regime"
+      ]
+    },
+    {
+      "id": "root_simil",
+      "category": "狀態、性質、數量與社會",
+      "display": "simil / simul / sembl",
+      "variants": [
+        "simil",
+        "simul",
+        "sembl"
+      ],
+      "meaning": "相似、相同",
+      "examples": [
+        "similar",
+        "simulate",
+        "simultaneous",
+        "assemble",
+        "resemble"
+      ]
+    },
+    {
+      "id": "root_sol",
+      "category": "狀態、性質、數量與社會",
+      "display": "sol",
+      "variants": [
+        "sol"
+      ],
+      "meaning": "單獨",
+      "examples": [
+        "solo",
+        "sole",
+        "solitary",
+        "isolate",
+        "desolate"
+      ]
+    },
+    {
+      "id": "root_urb",
+      "category": "狀態、性質、數量與社會",
+      "display": "urb",
+      "variants": [
+        "urb"
+      ],
+      "meaning": "城市",
+      "examples": [
+        "urban",
+        "suburb",
+        "suburban"
+      ]
+    },
+    {
+      "id": "root_vac",
+      "category": "狀態、性質、數量與社會",
+      "display": "vac / van / void",
+      "variants": [
+        "vac",
+        "van",
+        "void"
+      ],
+      "meaning": "空的",
+      "examples": [
+        "vacant",
+        "vacation",
+        "vacuum",
+        "evacuate",
+        "vanish",
+        "avoid"
+      ]
+    },
+    {
+      "id": "root_val",
+      "category": "狀態、性質、數量與社會",
+      "display": "val / vail",
+      "variants": [
+        "val",
+        "vail"
+      ],
+      "meaning": "強壯、價值",
+      "examples": [
+        "value",
+        "valid",
+        "evaluate",
+        "available",
+        "prevail",
+        "equivalent"
+      ]
+    },
+    {
+      "id": "root_var",
+      "category": "狀態、性質、數量與社會",
+      "display": "var / vari",
+      "variants": [
+        "var",
+        "vari"
+      ],
+      "meaning": "變化、多樣",
+      "examples": [
+        "vary",
+        "various",
+        "variety",
+        "variable"
+      ]
+    },
+    {
+      "id": "root_ver",
+      "category": "狀態、性質、數量與社會",
+      "display": "ver",
+      "variants": [
+        "ver"
+      ],
+      "meaning": "真實",
+      "examples": [
+        "verify",
+        "verdict",
+        "very"
+      ]
+    },
+    {
+      "id": "root_vinc",
+      "category": "狀態、性質、數量與社會",
+      "display": "vinc / vict",
+      "variants": [
+        "vinc",
+        "vict"
+      ],
+      "meaning": "征服、勝利",
+      "examples": [
+        "convince",
+        "victory",
+        "convict",
+        "invincible",
+        "province"
+      ]
+    }
+  ]
+}

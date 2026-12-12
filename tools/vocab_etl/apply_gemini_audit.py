@@ -19,7 +19,22 @@ import expand_morphemes as em  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT_JSONL = ROOT / "tools" / "vocab_etl" / "data" / "enriched" / "api_morpheme_audit.jsonl"
 DEEP_JSONL = ROOT / "tools" / "vocab_etl" / "data" / "enriched" / "api_morpheme_deep.jsonl"
+LATIN_ROOTS_JSON = ROOT / "latin_roots_7000.json"
 COMPOUND_DART = ROOT / "app" / "lib" / "utils" / "verified_compound_map.dart"
+
+
+def load_latin_roots_7000() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    if not LATIN_ROOTS_JSON.exists():
+        return [], {}
+    data = json.loads(LATIN_ROOTS_JSON.read_text(encoding="utf-8"))
+    roots = data.get("roots") or []
+    example_to_family: dict[str, dict[str, Any]] = {}
+    for r in roots:
+        for ex in r.get("examples") or []:
+            w = str(ex).strip().lower()
+            if w:
+                example_to_family.setdefault(w, r)
+    return roots, example_to_family
 
 
 def load_audit() -> dict[str, dict[str, Any]]:
@@ -59,15 +74,59 @@ def norm_form(s: str) -> str:
     return re.sub(r"[^a-z]", "", s.lower())
 
 
-def build_catalog_lookups() -> tuple[
+def build_catalog_lookups(
+    latin_roots: list[dict[str, Any]] | None = None,
+) -> tuple[
     dict[str, tuple[str, str, str]],
     dict[str, tuple[str, str, str]],
     dict[str, tuple[str, str, str]],
+    list[tuple[str, str, str, list[str], str, str, str, str]],
 ]:
     p_map: dict[str, tuple[str, str, str]] = {}
     r_map: dict[str, tuple[str, str, str]] = {}
     s_map: dict[str, tuple[str, str, str]] = {}
-    for mkey, mtype, canon, variants, zh, _en, _orig, _tip in em.MORPHEME_CATALOG:
+
+    catalog = [list(item) for item in em.MORPHEME_CATALOG]
+    variant_to_idx: dict[str, int] = {}
+    for idx, item in enumerate(catalog):
+        if item[1] != "root":
+            continue
+        for f in [norm_form(c) for c in item[2].split("/")] + [norm_form(v) for v in item[3]]:
+            if f:
+                variant_to_idx.setdefault(f, idx)
+
+    # Unify & enrich MORPHEME_CATALOG with the 124 curated families from latin_roots_7000.json
+    extra_families: list[tuple[str, str, str, list[str], str, str, str, str]] = []
+    for lr in (latin_roots or []):
+        variants = [norm_form(v) for v in (lr.get("variants") or []) if norm_form(v)]
+        if not variants:
+            continue
+        display = "/".join(v.strip() for v in str(lr.get("display", "")).split("/") if v.strip())
+        meaning = str(lr.get("meaning", "")).strip()
+        cat = str(lr.get("category", "")).strip()
+        examples = ", ".join((lr.get("examples") or [])[:5])
+        matched_idx = None
+        for v in variants:
+            if v in variant_to_idx:
+                matched_idx = variant_to_idx[v]
+                break
+        if matched_idx is not None:
+            existing = catalog[matched_idx]
+            merged_variants = list(dict.fromkeys([norm_form(x) for x in existing[3]] + variants))
+            existing[2] = display or existing[2]
+            existing[3] = merged_variants
+            if meaning and len(meaning) > len(existing[4]):
+                existing[4] = meaning
+            for v in merged_variants:
+                variant_to_idx.setdefault(v, matched_idx)
+        else:
+            mkey = "root:" + str(lr.get("id", variants[0])).replace("root_", "")
+            tip = f"{cat}：{examples}" if cat and examples else f"拉丁字根家族：{examples}"
+            extra_families.append((mkey, "root", display or "/".join(variants), variants, meaning, "", "Latin", tip))
+
+    unified_catalog = [tuple(x) for x in catalog] + extra_families
+
+    for mkey, mtype, canon, variants, zh, _en, _orig, _tip in unified_catalog:
         entry = (mkey, canon, zh)
         all_forms = [norm_form(c) for c in canon.split("/")] + [norm_form(v) for v in variants]
         for form in all_forms:
@@ -79,7 +138,7 @@ def build_catalog_lookups() -> tuple[
                 r_map.setdefault(form, entry)
             elif mtype == "suffix":
                 s_map.setdefault(form, entry)
-    return p_map, r_map, s_map
+    return p_map, r_map, s_map, unified_catalog  # type: ignore[return-value]
 
 
 def match_part_to_catalog(
@@ -147,7 +206,8 @@ def apply_to_db(
     conn = sqlite3.connect(str(db_path))
     conn.execute("PRAGMA foreign_keys = ON;")
 
-    p_map, r_map, s_map = build_catalog_lookups()
+    latin_roots, example_to_family = load_latin_roots_7000()
+    p_map, r_map, s_map, unified_catalog = build_catalog_lookups(latin_roots)
 
     # Count unmapped roots from Gemini audit that appear in >= 2 words so we can promote them to real morphemes
     extra_root_counts: Counter[str] = Counter()
@@ -176,7 +236,7 @@ def apply_to_db(
     morpheme_id_by_key: dict[str, int] = {}
     meaning_by_key: dict[str, str] = {}
 
-    for mkey, mtype, canon, variants, zh, en, origin, tip in em.MORPHEME_CATALOG:
+    for mkey, mtype, canon, variants, zh, en, origin, tip in unified_catalog:
         cur = conn.execute(
             """
             INSERT INTO morphemes (
@@ -232,6 +292,25 @@ def apply_to_db(
         if not token:
             continue
         rec = audit.get(token)
+
+        # Fallback: if missing or base in audit, check curated latin_roots_7000.json examples
+        if (not rec or rec.get("kind") == "base") and token in example_to_family:
+            fam = example_to_family[token]
+            variants = sorted([norm_form(v) for v in (fam.get("variants") or []) if norm_form(v)], key=len, reverse=True)
+            matched_v = next((v for v in variants if v in token and len(v) >= 3 and v != token), None)
+            if matched_v:
+                idx = token.find(matched_v)
+                prefix_str = token[:idx]
+                suffix_str = token[idx + len(matched_v) :]
+                syn_parts: list[dict[str, str]] = []
+                if prefix_str and prefix_str in p_map:
+                    syn_parts.append({"type": "prefix", "form": prefix_str, "surface": prefix_str, "zh": ""})
+                syn_parts.append({"type": "root", "form": matched_v, "surface": matched_v, "zh": str(fam.get("meaning", ""))})
+                if suffix_str and suffix_str in s_map:
+                    syn_parts.append({"type": "suffix", "form": suffix_str, "surface": suffix_str, "zh": ""})
+                if len(syn_parts) >= 2 or len(matched_v) / len(token) >= 0.75:
+                    rec = {"word": token, "kind": "affixed", "parent_stem": None, "parts": syn_parts}
+
         if not rec:
             continue
 
