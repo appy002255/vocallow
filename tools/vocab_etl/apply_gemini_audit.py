@@ -114,13 +114,13 @@ def match_part_to_catalog(
         for c in candidates:
             if c in r_map:
                 return r_map[c]
-            if c in p_map:
+            if c in ("bio", "geo", "eco", "tele", "auto", "micro", "macro", "photo", "hydro", "thermo", "contra", "counter", "multi", "poly", "mono", "semi", "self") and c in p_map:
                 return p_map[c]
         # Prefix-stem match for roots (e.g. brevi -> brev, scope -> scop, vene -> ven)
         for c in candidates:
             if len(c) >= 4:
                 for rk, entry in r_map.items():
-                    if len(rk) >= 3 and (c.startswith(rk) or rk.startswith(c)):
+                    if len(rk) >= 4 and (c.startswith(rk) or rk.startswith(c)):
                         return entry
     return None
 
@@ -174,10 +174,10 @@ def apply_to_db(
         morpheme_id_by_key[mkey] = cur.lastrowid
         meaning_by_key[mkey] = zh
 
-    # Insert promoted Gemini-verified roots (>= 2 GSAT words)
+    # Insert ALL promoted Gemini-verified roots (cnt >= 1) so no word ever loses its middle root
     promoted_roots = 0
     for nf, cnt in extra_root_counts.items():
-        if cnt < 2:
+        if cnt < 1 or len(nf) < 3:
             continue
         mkey = f"root:{nf}"
         if mkey in morpheme_id_by_key:
@@ -270,13 +270,14 @@ def apply_to_db(
                     has_root_or_word = True
                 cursor = max(cursor, e)
 
-        parent_stem = rec.get("parent_stem")
-        has_valid_parent = isinstance(parent_stem, str) and norm_form(parent_stem) in gsat_tokens and norm_form(parent_stem) != token
-
-        # Zero-Gap Guard: never emit prefix+suffix without root or valid parent stem
+        # Strict Zero-Hole Invariant:
+        # Never emit prefix+suffix without a root UNLESS the prefix+suffix literally cover the entire word
+        # (e.g. down+ward, out+ward, in+ner, out+er, post+age).
         has_p = any(h[0].startswith("prefix:") for h in hits)
         has_s = any(h[0].startswith("suffix:") for h in hits)
-        if has_p and has_s and not has_root_or_word and not has_valid_parent:
+        has_r = any(h[0].startswith("root:") for h in hits)
+        covered_len = sum(max(0, h[4] - h[3]) for h in hits)
+        if has_p and has_s and not has_r and covered_len < (len(token) - 1):
             continue
         if not hits:
             continue
