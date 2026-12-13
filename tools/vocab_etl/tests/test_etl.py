@@ -203,7 +203,7 @@ class TestEnrichmentAndSpanValidator(unittest.TestCase):
         self.assertEqual(kk, "[prɪˈdɪkt]")
 
     def test_taiwan_traditional_and_quote_normalization(self) -> None:
-        tw = to_taiwan_traditional("这个软件可以处理信息和土豆数据")
+        tw = to_taiwan_traditional("這個軟件可以處理信息和土豆")
         self.assertIn("軟體", tw)
         self.assertIn("資訊", tw)
         self.assertIn("馬鈴薯", tw)

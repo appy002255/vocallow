@@ -3,8 +3,8 @@
 
 Enriches raw CEEC 111 parsed entries (word, pos, gsat_level) with:
   1. US IPA & Taiwan KK phonetics via `ipa-dict` (MIT) and `CMUdict` ARPAbet conversion
-  2. Taiwan Traditional Chinese meanings via `ECDICT` (MIT) + `OpenCC` (`s2twp`, Apache-2.0)
-     with Taiwan vocabulary post-normalization (e.g. 信息 -> 資訊, 土豆 -> 馬鈴薯)
+  2. Taiwan Traditional Chinese meanings via `ECDICT` (MIT)
+     with explicit Taiwan term mapping (e.g. 信息 -> 資訊, 土豆 -> 馬鈴薯)
   3. Curated Prefix / Root / Suffix matching + `MorphoLex-en` candidate loading +
      deterministic `[span_start, span_end)` alignment & strict validator
   4. Pluggable Batch LLM Structured JSON Enrichment interface (with checkpoint resume,
@@ -184,7 +184,7 @@ def arpabet_to_kk(arpabet: str) -> str:
 
 
 # =============================================================================
-# 2. Taiwan Traditional Chinese Normalization (OpenCC s2twp + Term Guard)
+# 2. Taiwan Traditional Chinese Term Guard
 # =============================================================================
 
 _TAIWAN_TERM_MAP: dict[str, str] = {
@@ -195,14 +195,11 @@ _TAIWAN_TERM_MAP: dict[str, str] = {
     "西紅柿": "番茄",
     "程序員": "程式設計師",
     "網絡": "網路",
-    "數據": "資料",
     "打印": "列印",
-    "質量": "品質",
     "視頻": "影片",
     "博客": "部落格",
     "出租車": "計程車",
     "公共汽車": "公車",
-    "冰箱": "電冰箱",
     "激光": "雷射",
 }
 
@@ -210,25 +207,9 @@ _TAIWAN_TERM_MAP: dict[str, str] = {
 _SIMPLIFIED_SENTINEL_RE = re.compile(r"[发台体国学书车马电语说请让给这还进过时实对为与无东两关开听问间门]")
 
 
-_OPENCC_S2TWP: Any = None
-_OPENCC_INIT_TRIED = False
-
-
 def to_taiwan_traditional(text: str) -> str:
-    """Convert Simplified Chinese text to Taiwan Traditional Chinese using OpenCC s2twp if available."""
-    global _OPENCC_S2TWP, _OPENCC_INIT_TRIED
+    """Normalize explicit Mainland Chinese terms to Taiwan Traditional Chinese."""
     converted = text
-    if not _OPENCC_INIT_TRIED:
-        _OPENCC_INIT_TRIED = True
-        try:
-            from opencc import OpenCC  # type: ignore[import-not-found]
-
-            _OPENCC_S2TWP = OpenCC("s2twp")
-        except Exception:
-            _OPENCC_S2TWP = None
-    if _OPENCC_S2TWP is not None:
-        converted = _OPENCC_S2TWP.convert(converted)
-
     for mainland, taiwan in _TAIWAN_TERM_MAP.items():
         converted = converted.replace(mainland, taiwan)
     return converted
