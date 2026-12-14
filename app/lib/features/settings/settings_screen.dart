@@ -1493,6 +1493,10 @@ class SettingsScreen extends ConsumerWidget {
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
                     icon: LucideIcons.qrCode,
+                    iconWidget: MarshmallowQrIcon(
+                      color: theme.brandSoftText,
+                      size: 18,
+                    ),
                     title: '分享',
                     onTap: () => _showShareQrSheet(context),
                   ),
@@ -2092,9 +2096,11 @@ class _SettingsTile extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.onTap,
+    this.iconWidget,
   });
 
   final IconData icon;
+  final Widget? iconWidget;
   final String title;
   final VoidCallback onTap;
 
@@ -2111,11 +2117,13 @@ class _SettingsTile extends StatelessWidget {
             Container(
               width: 38,
               height: 38,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: theme.bgSurfaceSecondary,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, size: 18, color: theme.brandSoftText),
+              child: iconWidget ??
+                  Icon(icon, size: 18, color: theme.brandSoftText),
             ),
             const SizedBox(width: 12),
             Expanded(

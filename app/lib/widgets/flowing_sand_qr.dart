@@ -74,7 +74,7 @@ class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
     final data = isApk ? FlowingSandQrCode.apkUrl : FlowingSandQrCode.webUrl;
     final qr = QrCode(
       payload: QrPayload.fromString(data),
-      errorCorrectLevel: QrErrorCorrectLevel.high,
+      errorCorrectLevel: QrErrorCorrectLevel.quartile,
     );
     final img = QrImage(qr);
     final n = img.moduleCount;
@@ -218,8 +218,13 @@ class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
     _controller.forward(from: 0.0);
   }
 
-  static double _easeSand(double t) =>
-      t < 0.5 ? 16 * t * t * t * t * t : 1 - math.pow(-2 * t + 2, 5) / 2;
+  static double _easeSand(double t) {
+    if (t < 0.5) {
+      return 16 * t * t * t * t * t;
+    }
+    final u = -2 * t + 2;
+    return 1 - (u * u * u * u * u) / 2;
+  }
 
   static ({double x, double y, double r, double scale}) _evalGrain(
     _SandGrain g,
@@ -341,14 +346,52 @@ class _FlowingSandQrPainter extends CustomPainter {
     drawFinder(pad + (finderModules - 7) * cell, pad);
     drawFinder(pad, pad + (finderModules - 7) * cell);
 
-    for (final g in grains) {
-      final eval = _FlowingSandQrCodeState._evalGrain(g, progress);
-      if (eval.scale <= 0.03) continue;
-      canvas.drawCircle(
-        Offset(eval.x, eval.y),
-        eval.r * eval.scale,
-        fillPaint,
-      );
+    // Batch all dots into at most 3 drawPoints calls (1 call when settled) for 120fps on Android.
+    if (progress >= 0.999) {
+      final pts = <Offset>[];
+      double dotDiameter = 4.0;
+      for (final g in grains) {
+        if (g.tScale <= 0.03) continue;
+        pts.add(Offset(g.tx, g.ty));
+        dotDiameter = g.tr * 2.0;
+      }
+      if (pts.isNotEmpty) {
+        final pointPaint = Paint()
+          ..shader = shader
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = dotDiameter;
+        canvas.drawPoints(ui.PointMode.points, pts, pointPaint);
+      }
+    } else {
+      final largePts = <Offset>[];
+      final midPts = <Offset>[];
+      final smallPts = <Offset>[];
+      double baseR = 2.0;
+      for (final g in grains) {
+        final eval = _FlowingSandQrCodeState._evalGrain(g, progress);
+        if (eval.scale <= 0.06) continue;
+        baseR = eval.r;
+        final pos = Offset(eval.x, eval.y);
+        if (eval.scale >= 0.82) {
+          largePts.add(pos);
+        } else if (eval.scale >= 0.48) {
+          midPts.add(pos);
+        } else {
+          smallPts.add(pos);
+        }
+      }
+      void drawBucket(List<Offset> pts, double scale) {
+        if (pts.isEmpty) return;
+        final p = Paint()
+          ..shader = shader
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = (baseR * 2.0 * scale).clamp(1.2, 16.0);
+        canvas.drawPoints(ui.PointMode.points, pts, p);
+      }
+
+      drawBucket(largePts, 0.95);
+      drawBucket(midPts, 0.66);
+      drawBucket(smallPts, 0.34);
     }
 
     final textPainter = TextPainter(
@@ -379,4 +422,69 @@ class _FlowingSandQrPainter extends CustomPainter {
       oldDelegate.isApk != isApk ||
       oldDelegate.finderModules != finderModules ||
       oldDelegate.grains != grains;
+}
+
+/// Pure vector Marshmallow QR icon for Settings tiles (immune to icon font issues).
+class MarshmallowQrIcon extends StatelessWidget {
+  const MarshmallowQrIcon({
+    super.key,
+    required this.color,
+    this.size = 18,
+  });
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(painter: _QrIconPainter(color: color)),
+    );
+  }
+}
+
+class _QrIconPainter extends CustomPainter {
+  const _QrIconPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (w * 0.105).clamp(1.4, 2.1)
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()..color = color;
+
+    void drawCorner(double x, double y) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x, y, w * 0.30, h * 0.30),
+          Radius.circular(w * 0.06),
+        ),
+        stroke,
+      );
+    }
+
+    drawCorner(w * 0.10, h * 0.10);
+    drawCorner(w * 0.60, h * 0.10);
+    drawCorner(w * 0.10, h * 0.60);
+
+    // Bottom-right data dots
+    final dotR = (w * 0.065).clamp(0.9, 1.5);
+    canvas.drawCircle(Offset(w * 0.64, h * 0.64), dotR, fill);
+    canvas.drawCircle(Offset(w * 0.84, h * 0.64), dotR, fill);
+    canvas.drawCircle(Offset(w * 0.64, h * 0.84), dotR, fill);
+    canvas.drawCircle(Offset(w * 0.84, h * 0.84), dotR, fill);
+  }
+
+  @override
+  bool shouldRepaint(covariant _QrIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
