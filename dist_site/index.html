@@ -6181,16 +6181,64 @@
         }
       }
 
+      let smoothP = 0;
+      let plateScrollIdleTimer = 0;
+      let isAutoSnappingPlate = false;
+
+      window.addEventListener('scroll', () => {
+        if (isAutoSnappingPlate || !platesTrack || REDUCED) return;
+        clearTimeout(plateScrollIdleTimer);
+        plateScrollIdleTimer = setTimeout(() => {
+          const r = platesTrack.getBoundingClientRect();
+          const span = Math.max(1, r.height - innerHeight);
+          const rawP = clamp(-r.top / span, 0, 1);
+          if (rawP <= 0.03 || rawP >= 0.97) return;
+          const p = rawP * platesEls.length;
+          let targetP = 0;
+          for (let k = 1; k < platesEls.length; k++) {
+            targetP += plateEase(clamp((p - k + 0.84 / 2) / 0.84, 0, 1));
+          }
+          const nearest = clamp(Math.round(targetP), 0, platesEls.length - 1);
+          if (Math.abs(targetP - nearest) > 0.04) {
+            const snapRawP = nearest / (platesEls.length - 1);
+            const targetTop = Math.max(0, window.scrollY + r.top + snapRawP * span);
+            if (Math.abs(targetTop - window.scrollY) > 6) {
+              isAutoSnappingPlate = true;
+              window.scrollTo({ top: targetTop, behavior: 'smooth' });
+              setTimeout(() => { isAutoSnappingPlate = false; }, 520);
+            }
+          }
+        }, 180);
+      }, { passive: true });
+
+      plateDots.forEach((dot, i) => {
+        dot.style.cursor = 'pointer';
+        dot.addEventListener('click', () => {
+          if (!platesTrack) return;
+          const r = platesTrack.getBoundingClientRect();
+          const span = Math.max(1, r.height - innerHeight);
+          const snapRawP = i / Math.max(1, platesEls.length - 1);
+          const targetTop = Math.max(0, window.scrollY + r.top + snapRawP * span);
+          isAutoSnappingPlate = true;
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+          setTimeout(() => { isAutoSnappingPlate = false; }, 520);
+        });
+      });
+
       function tickPlates(dt, elapsed) {
         const r = platesTrack.getBoundingClientRect();
         const span = Math.max(1, r.height - innerHeight);
         const rawP = clamp(-r.top / span, 0, 1);
         const p = rawP * platesEls.length;
         const W_WIN = 0.84;
-        let P = 0;
+        let targetP = 0;
         for (let k = 1; k < platesEls.length; k++) {
-          P += REDUCED ? (p >= k ? 1 : 0) : plateEase(clamp((p - k + W_WIN / 2) / W_WIN, 0, 1));
+          targetP += REDUCED ? (p >= k ? 1 : 0) : plateEase(clamp((p - k + W_WIN / 2) / W_WIN, 0, 1));
         }
+        smoothP = REDUCED
+          ? targetP
+          : smoothP + (targetP - smoothP) * (1 - Math.exp(-(dt || 0.016) * 14));
+        const P = Math.abs(targetP - smoothP) < 0.0005 ? targetP : smoothP;
         const activePlate = clamp(Math.round(P), 0, platesEls.length - 1);
         if (activePlate !== currentActivePlate) {
           currentActivePlate = activePlate;
