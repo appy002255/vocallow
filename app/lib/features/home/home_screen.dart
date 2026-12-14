@@ -71,32 +71,43 @@ class HomeScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                // Streak Pill (Buttercream, borderless)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                  decoration: BoxDecoration(
-                    color: theme.star.bg,
-                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                // Streak Pill (Buttercream, borderless, tappable for big-number popup)
+                SquishyTap(
+                  pressedScale: 0.96,
+                  onTap: () => _showStreakDialog(
+                    context,
+                    streak: store.streakDays,
+                    counts: store.weeklyReviewCounts,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Icon(
-                        LucideIcons.flame,
-                        size: 16,
-                        color: theme.star.text,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        '${store.streakDays} 天',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.star.bg,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Icon(
+                          LucideIcons.flame,
+                          size: 16,
                           color: theme.star.text,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 6),
+                        Text(
+                          '${store.streakDays} 天',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: theme.star.text,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -881,4 +892,183 @@ class _ProgressRing extends StatelessWidget {
       },
     );
   }
+}
+
+void _showStreakDialog(
+  BuildContext context, {
+  required int streak,
+  required List<int> counts,
+}) {
+  const milestones = <int>[7, 14, 30, 60, 100, 180, 365];
+  final nextMilestone = milestones.firstWhere(
+    (m) => m > streak,
+    orElse: () => ((streak ~/ 100) + 1) * 100,
+  );
+  final remainingDays = nextMilestone - streak;
+  const weekdayLabels = <String>['一', '二', '三', '四', '五', '六', '日'];
+
+  showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    barrierColor: Colors.black.withValues(alpha: 0.50),
+    elevation: 0,
+    builder: (sheetContext) {
+      final theme = sheetContext.marshmallow;
+      return SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: StudioGlassCard(
+                borderRadius: MarshmallowRadii.sheet,
+                padding: const EdgeInsets.fromLTRB(22, 12, 22, 22),
+                fallbackColor: theme.bgSurfaceElevated,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: theme.borderStrong,
+                        borderRadius: BorderRadius.circular(
+                          MarshmallowRadii.pill,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: <Widget>[
+                        Text(
+                          '$streak',
+                          style: TextStyle(
+                            fontSize: 56,
+                            height: 1.1,
+                            letterSpacing: -1.1,
+                            fontWeight: FontWeight.w800,
+                            fontFeatures: const <FontFeature>[
+                              FontFeature.tabularFigures(),
+                            ],
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '天',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '距離下一里程碑「$nextMilestone 天」還差 $remainingDays 天',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: theme.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Row(
+                      children: List<Widget>.generate(7, (i) {
+                        final studied = i < counts.length && counts[i] > 0;
+                        final isToday = i == 6;
+                        return Expanded(
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                width: 32,
+                                height: 32,
+                                decoration: BoxDecoration(
+                                  color: studied
+                                      ? theme.known.accent
+                                      : (isToday
+                                          ? theme.star.bg
+                                          : theme.bgSurfaceSecondary),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                alignment: Alignment.center,
+                                child: studied
+                                    ? Icon(
+                                        LucideIcons.check,
+                                        size: 16,
+                                        color: theme.textInverse,
+                                      )
+                                    : Text(
+                                        isToday ? '今' : '·',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                          color: isToday
+                                              ? theme.star.text
+                                              : theme.textTertiary,
+                                        ),
+                                      ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                weekdayLabels[i],
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: isToday
+                                      ? FontWeight.w800
+                                      : FontWeight.w600,
+                                  color: isToday
+                                      ? theme.textPrimary
+                                      : theme.textTertiary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }),
+                    ),
+                    const SizedBox(height: 22),
+                    SizedBox(
+                      width: double.infinity,
+                      child: SquishyTap(
+                        pressedScale: 0.96,
+                        onTap: () => Navigator.of(sheetContext).pop(),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          decoration: BoxDecoration(
+                            color: theme.brandPrimary,
+                            borderRadius: BorderRadius.circular(
+                              MarshmallowRadii.pill,
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '繼續保持',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                              color: theme.brandOnPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }

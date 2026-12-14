@@ -1,0 +1,382 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:qr/qr.dart';
+
+/// Flowing-sand dot-matrix QR Code that morphs between Web App and Android APK.
+///
+/// Uses Error Correction Level H (~30%) with a clean center cutout for the
+/// seamless `WEB` / `APK` label so mobile cameras scan reliably.
+class FlowingSandQrCode extends StatefulWidget {
+  const FlowingSandQrCode({
+    super.key,
+    required this.isApk,
+    required this.onToggle,
+    this.size = 188,
+  });
+
+  final bool isApk;
+  final VoidCallback onToggle;
+  final double size;
+
+  static const String webUrl = 'https://vocallow.appy002255.workers.dev/app/';
+  static const String apkUrl =
+      'https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk';
+
+  @override
+  State<FlowingSandQrCode> createState() => _FlowingSandQrCodeState();
+}
+
+class _SandGrain {
+  _SandGrain({
+    required this.sx,
+    required this.sy,
+    required this.tx,
+    required this.ty,
+    required this.cx,
+    required this.cy,
+    required this.sr,
+    required this.tr,
+    required this.sScale,
+    required this.tScale,
+    required this.delayFrac,
+    required this.durFrac,
+  });
+
+  final double sx;
+  final double sy;
+  final double tx;
+  final double ty;
+  final double cx;
+  final double cy;
+  final double sr;
+  final double tr;
+  final double sScale;
+  final double tScale;
+  final double delayFrac;
+  final double durFrac;
+}
+
+class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late List<_SandGrain> _grains;
+  late int _finderModules;
+
+  static final Map<bool, ({int n, List<Offset> pts, double rDot})> _cache = {};
+
+  ({int n, List<Offset> pts, double rDot}) _getLayout(bool isApk) {
+    final existing = _cache[isApk];
+    if (existing != null) return existing;
+
+    final data = isApk ? FlowingSandQrCode.apkUrl : FlowingSandQrCode.webUrl;
+    final qr = QrCode(
+      payload: QrPayload.fromString(data),
+      errorCorrectLevel: QrErrorCorrectLevel.high,
+    );
+    final img = QrImage(qr);
+    final n = img.moduleCount;
+    const pad = 10.0;
+    final cell = (widget.size - pad * 2) / n;
+    final mid = (n - 1) / 2.0;
+    final halfW = n * 0.145;
+    final halfH = n * 0.085;
+
+    final raw = <({Offset pos, double order})>[];
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (!img.isDark(r, c)) continue;
+        final inFinder =
+            (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+        if (inFinder) continue;
+        if ((r - mid).abs() <= halfH && (c - mid).abs() <= halfW) continue;
+
+        final x = pad + (c + 0.5) * cell;
+        final y = pad + (r + 0.5) * cell;
+        final jitter = math.sin(r * 12.9898 + c * 78.233) * 0.035;
+        raw.add((pos: Offset(x, y), order: (r + c) / (n * 2) + jitter));
+      }
+    }
+    raw.sort((a, b) => a.order.compareTo(b.order));
+    final layout = (
+      n: n,
+      pts: raw.map((e) => e.pos).toList(growable: false),
+      rDot: cell * 0.40,
+    );
+    _cache[isApk] = layout;
+    return layout;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 980),
+    )..addStatusListener((status) {
+        if (status == AnimationStatus.completed && mounted) {
+          setState(() {
+            _grains = _grains.where((g) => g.tScale > 0).toList(growable: false);
+          });
+        }
+      });
+
+    final initial = _getLayout(widget.isApk);
+    _finderModules = initial.n;
+    _grains = initial.pts
+        .map(
+          (p) => _SandGrain(
+            sx: p.dx,
+            sy: p.dy,
+            tx: p.dx,
+            ty: p.dy,
+            cx: p.dx,
+            cy: p.dy,
+            sr: initial.rDot,
+            tr: initial.rDot,
+            sScale: 1.0,
+            tScale: 1.0,
+            delayFrac: 0.0,
+            durFrac: 1.0,
+          ),
+        )
+        .toList(growable: false);
+    _controller.value = 1.0;
+  }
+
+  @override
+  void didUpdateWidget(covariant FlowingSandQrCode oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isApk != widget.isApk) {
+      _morphTo(widget.isApk);
+    }
+  }
+
+  void _morphTo(bool nextIsApk) {
+    final target = _getLayout(nextIsApk);
+    final progress = _controller.value;
+    final currentPts = <({double x, double y, double r, double scale})>[];
+    for (final g in _grains) {
+      final eval = _evalGrain(g, progress);
+      if (eval.scale > 0.05) {
+        currentPts.add(eval);
+      }
+    }
+
+    final count = math.max(currentPts.length, target.pts.length);
+    final nextGrains = <_SandGrain>[];
+    for (var i = 0; i < count; i++) {
+      final hasSrc = i < currentPts.length;
+      final hasDst = i < target.pts.length;
+      final src = hasSrc
+          ? currentPts[i]
+          : (
+              x: target.pts[i % target.pts.length].dx,
+              y: target.pts[i % target.pts.length].dy,
+              r: target.rDot,
+              scale: 0.0,
+            );
+      final dst = hasDst
+          ? target.pts[i]
+          : Offset(currentPts[i % currentPts.length].x,
+              currentPts[i % currentPts.length].y);
+
+      final mx = (src.x + dst.dx) * 0.5;
+      final my = (src.y + dst.dy) * 0.5;
+      final dx = dst.dx - src.x;
+      final dy = dst.dy - src.y;
+      final dist = math.sqrt(dx * dx + dy * dy);
+      final curl = ((i % 7) - 3) * 4.5 + math.min(24.0, dist * 0.24);
+      final nx = dist > 1 ? -dy / dist : 0.7;
+      final ny = dist > 1 ? dx / dist : 0.7;
+      final sweep = (src.x + src.y) / (widget.size * 2);
+
+      nextGrains.add(
+        _SandGrain(
+          sx: src.x,
+          sy: src.y,
+          tx: dst.dx,
+          ty: dst.dy,
+          cx: mx + nx * curl + 8,
+          cy: my + ny * curl + 10,
+          sr: src.r,
+          tr: target.rDot,
+          sScale: hasSrc ? src.scale : 0.0,
+          tScale: hasDst ? 1.0 : 0.0,
+          delayFrac: (sweep * 0.28 + (i % 5) * 0.015).clamp(0.0, 0.36),
+          durFrac: (0.62 + (i % 4) * 0.05).clamp(0.5, 0.85),
+        ),
+      );
+    }
+
+    setState(() {
+      _finderModules = target.n;
+      _grains = nextGrains;
+    });
+    _controller.forward(from: 0.0);
+  }
+
+  static double _easeSand(double t) =>
+      t < 0.5 ? 16 * t * t * t * t * t : 1 - math.pow(-2 * t + 2, 5) / 2;
+
+  static ({double x, double y, double r, double scale}) _evalGrain(
+    _SandGrain g,
+    double rawProgress,
+  ) {
+    final local = ((rawProgress - g.delayFrac) / g.durFrac).clamp(0.0, 1.0);
+    if (local <= 0.0) {
+      return (x: g.sx, y: g.sy, r: g.sr, scale: g.sScale);
+    }
+    if (local >= 1.0) {
+      return (x: g.tx, y: g.ty, r: g.tr, scale: g.tScale);
+    }
+    final t = _easeSand(local);
+    final inv = 1.0 - t;
+    final x = inv * inv * g.sx + 2 * inv * t * g.cx + t * t * g.tx;
+    final y = inv * inv * g.sy + 2 * inv * t * g.cy + t * t * g.ty;
+    final r = g.sr + (g.tr - g.sr) * t;
+    final midDip = 1.0 - 0.34 * math.sin(t * math.pi);
+    final scale = (g.sScale + (g.tScale - g.sScale) * t) * midDip;
+    return (x: x, y: y, r: r, scale: scale);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        widget.onToggle();
+      },
+      child: SizedBox(
+        width: widget.size,
+        height: widget.size,
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) {
+            return CustomPaint(
+              size: Size.square(widget.size),
+              painter: _FlowingSandQrPainter(
+                grains: _grains,
+                progress: _controller.value,
+                finderModules: _finderModules,
+                isApk: widget.isApk,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _FlowingSandQrPainter extends CustomPainter {
+  const _FlowingSandQrPainter({
+    required this.grains,
+    required this.progress,
+    required this.finderModules,
+    required this.isApk,
+  });
+
+  final List<_SandGrain> grains;
+  final double progress;
+  final int finderModules;
+  final bool isApk;
+
+  static const List<Color> _mistColors = <Color>[
+    Color(0xFFC3B2F7),
+    Color(0xFF8FD0F5),
+    Color(0xFF72D6B8),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const pad = 10.0;
+    final cell = (size.width - pad * 2) / finderModules;
+    final shader = ui.Gradient.linear(
+      Offset.zero,
+      Offset(size.width, size.height),
+      _mistColors,
+      const <double>[0.0, 0.52, 1.0],
+    );
+
+    final fillPaint = Paint()..shader = shader;
+    final strokePaint = Paint()
+      ..shader = shader
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = cell * 0.96;
+
+    void drawFinder(double ox, double oy) {
+      final s = cell * 7;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+            ox + cell * 0.48,
+            oy + cell * 0.48,
+            s - cell * 0.96,
+            s - cell * 0.96,
+          ),
+          Radius.circular(cell * 1.5),
+        ),
+        strokePaint,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(ox + cell * 2, oy + cell * 2, cell * 3, cell * 3),
+          Radius.circular(cell * 0.85),
+        ),
+        fillPaint,
+      );
+    }
+
+    drawFinder(pad, pad);
+    drawFinder(pad + (finderModules - 7) * cell, pad);
+    drawFinder(pad, pad + (finderModules - 7) * cell);
+
+    for (final g in grains) {
+      final eval = _FlowingSandQrCodeState._evalGrain(g, progress);
+      if (eval.scale <= 0.03) continue;
+      canvas.drawCircle(
+        Offset(eval.x, eval.y),
+        eval.r * eval.scale,
+        fillPaint,
+      );
+    }
+
+    final textPainter = TextPainter(
+      text: TextSpan(
+        text: isApk ? 'APK' : 'WEB',
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.8,
+          foreground: Paint()..shader = shader,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+
+    textPainter.paint(
+      canvas,
+      Offset(
+        (size.width - textPainter.width) / 2,
+        (size.height - textPainter.height) / 2,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _FlowingSandQrPainter oldDelegate) =>
+      oldDelegate.progress != progress ||
+      oldDelegate.isApk != isApk ||
+      oldDelegate.finderModules != finderModules ||
+      oldDelegate.grains != grains;
+}

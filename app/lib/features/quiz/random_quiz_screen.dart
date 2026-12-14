@@ -1280,6 +1280,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                                       : theme.bgSurfaceSecondary,
                                   shape: BoxShape.circle,
                                 ),
+                                alignment: Alignment.center,
                                 child: MarshmallowArchiveIcon(
                                   archived: examProgress.isArchived,
                                   size: 15,

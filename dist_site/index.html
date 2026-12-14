@@ -1599,20 +1599,19 @@
       max-width: 100%;
       box-sizing: border-box;
       height: 600px;
-      border-radius: 28px;
       overflow: hidden;
       perspective: 1400px;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 50% 42%, #151822 0%, #090a0e 82%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: transparent;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
     }
 
-    [data-theme="light"] .vec-stage-outer {
-      background: radial-gradient(circle at 50% 42%, #f1f2f5 0%, #dfe1e6 85%);
-      border-color: rgba(0, 0, 0, 0.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    .phone-tilt-rig {
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
     .phone-3d {
@@ -1621,7 +1620,7 @@
       aspect-ratio: 9 / 19.2;
       transform-style: preserve-3d;
       transform: translate3d(0px, 0px, 0px) rotateY(-14deg) rotateX(7deg) rotateZ(0deg) scale(1);
-      transition: transform 820ms var(--ease-expo);
+      transition: transform 1350ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
@@ -3127,10 +3126,58 @@
       z-index: 2;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 28px;
-      margin-bottom: clamp(40px, 7vh, 80px);
+      gap: 32px;
+      margin-bottom: clamp(32px, 5vh, 64px);
+    }
+
+    .closing-main {
+      flex: 1 1 400px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .closing-qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .closing-qr-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: block;
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .closing-qr-btn:hover {
+      transform: scale(1.025);
+    }
+
+    .closing-qr-btn:active {
+      transform: scale(0.975);
+    }
+
+    .closing-qr-canvas {
+      display: block;
+      width: 168px;
+      height: 168px;
+    }
+
+    .closing-qr-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(244, 243, 240, 0.64);
+      letter-spacing: 0.02em;
+      user-select: none;
     }
 
     .closing-copy h2 {
@@ -3275,7 +3322,13 @@
         touch-action: pan-y;
       }
 
-      .phone-3d {
+      .phone-tilt-rig {
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .phone-3d {
         width: min(290px, 82vw);
       }
 
@@ -3343,19 +3396,19 @@
       }
 
       .demos-section {
-        padding: 64px 14px 48px;
+        padding: 80px 20px 64px;
       }
 
       .demos-inner {
-        gap: 18px;
+        gap: 28px;
       }
 
       .demo-tabs {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
+        gap: 10px;
         width: 100%;
-        margin-top: 16px !important;
+        margin-top: 24px !important;
       }
 
       .demo-indicator,
@@ -3365,7 +3418,7 @@
 
       .demo-tab {
         min-width: 0;
-        padding: 8px 4px;
+        padding: 10px 4px;
         border-radius: 0;
         text-align: center;
         background: transparent;
@@ -3376,23 +3429,29 @@
       }
 
       .demo-tab-title {
-        font-size: 11px;
+        font-size: 12px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       .demo-tab-bar {
-        margin-top: 7px;
+        margin-top: 8px;
       }
 
       .vec-stage-outer {
-        height: 460px;
+        height: 500px;
         border-radius: 22px;
       }
 
-      .phone-3d {
-        width: 300px;
+      .phone-tilt-rig {
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .phone-3d {
+        width: 246px;
       }
 
       .p-view {
@@ -3437,14 +3496,31 @@
       }
 
       .closing-panel {
-        padding: 28px 20px 22px;
+        min-height: 0;
+        gap: 36px;
+        padding: 32px 22px 24px;
         border-radius: 22px;
       }
 
       .closing-top {
         flex-direction: column;
         align-items: stretch;
+        gap: 24px;
+        margin-bottom: 0;
+      }
+
+      .closing-main {
+        flex: none;
         gap: 20px;
+      }
+
+      .closing-qr-wrap {
+        align-self: center;
+      }
+
+      .closing-qr-canvas {
+        width: 148px;
+        height: 148px;
       }
 
       .closing-actions {
@@ -3515,7 +3591,73 @@
       border: 1px solid rgba(255, 255, 255, 0.10);
       background: #101114;
       aspect-ratio: 3 / 4;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: zoom-in;
+      opacity: 0;
+      transform: translateY(32px) scale(0.96);
+      transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 680ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--pd, 140ms), var(--pd, 140ms), 0ms;
+    }
+    .posters-band.in .poster-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .posters-band.in .poster-card.is-zoomed {
+      opacity: 0;
+      transition-delay: 0ms;
+    }
+    .poster-lightbox[hidden] {
+      display: none;
+    }
+    .poster-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overscroll-behavior: contain;
+      touch-action: none;
+      pointer-events: none;
+      cursor: zoom-out;
+    }
+    html.lb-locked,
+    body.lb-locked {
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+    .poster-lightbox-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: rgba(6, 7, 10, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      opacity: 0;
+      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .poster-lightbox.open {
+      pointer-events: auto;
+    }
+    .poster-lightbox.open .poster-lightbox-bg {
+      opacity: 1;
+    }
+    .poster-lightbox img {
+      position: relative;
+      z-index: 1;
+      max-width: min(90vw, 620px);
+      max-height: 86dvh;
+      width: auto;
+      height: auto;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .poster-card.is-zoomed {
+      opacity: 0;
     }
     [data-theme="light"] .poster-card {
       border-color: rgba(0, 0, 0, 0.08);
@@ -3535,7 +3677,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .poster-card {
+      .poster-card,
+      .poster-lightbox-bg,
+      .poster-lightbox img {
+        opacity: 1 !important;
         transition: none !important;
         transform: none !important;
       }
@@ -3626,7 +3771,6 @@
   <header id="site-header">
     <div class="header-pill">
       <a class="brand" href="#hero">
-        <span class="brand-mark">V</span>
         <span>Vocallow</span>
       </a>
       <nav class="header-nav" aria-label="主要導覽">
@@ -3793,7 +3937,8 @@
       </div>
 
       <div class="vec-stage-outer stage-enter" style="--sd:380ms">
-        <div class="phone-3d" id="phone-3d">
+        <div class="phone-tilt-rig" id="phone-tilt-rig">
+          <div class="phone-3d" id="phone-3d">
           <span class="phone-btn-r" aria-hidden="true"></span>
           <span class="phone-btn-l1" aria-hidden="true"></span>
           <span class="phone-btn-l2" aria-hidden="true"></span>
@@ -4098,6 +4243,7 @@
               <div class="phone-homebar" aria-hidden="true"></div>
             </div>
           </div>
+          </div>
         </div>
       </div>
     </div>
@@ -4161,23 +4307,24 @@
   </section>
 
   <!-- VISUAL EDITIONS: POSTERS -->
-  <section class="posters-band" id="posters" aria-label="Vocallow Visual Editions">
+  <section class="posters-band reveal" id="posters" aria-label="Vocallow Visual Editions">
     <div class="posters-head">
-      <div>
-        <div class="posters-eyebrow">GXTRO STUDIO · VISUAL EDITIONS</div>
-        <h2>棉花糖單字宇宙</h2>
-      </div>
-      <p class="posters-sub">6,166 個學測單字，用詞根邏輯拆解記憶。</p>
+      <h2 aria-label="棉花糖單字宇宙"><span class="wipe-line" style="--wd:0ms">棉花糖單字宇宙</span></h2>
     </div>
     <div class="posters-grid">
-      <figure class="poster-card">
+      <figure class="poster-card" style="--pd:140ms" role="button" tabindex="0" aria-label="放大檢視 Decode Every Word 海報">
         <img src="./posters/poster-orange.webp" alt="GXTRO Vocallow — Decode Every Word 視覺海報" loading="lazy" />
       </figure>
-      <figure class="poster-card">
+      <figure class="poster-card" style="--pd:260ms" role="button" tabindex="0" aria-label="放大檢視 6,166 GSAT Vocabulary 海報">
         <img src="./posters/poster-blue.webp" alt="GXTRO Vocallow — 6,166 GSAT Vocabulary 視覺海報" loading="lazy" />
       </figure>
     </div>
   </section>
+
+  <div class="poster-lightbox" id="poster-lightbox" role="dialog" aria-modal="true" aria-label="海報放大檢視" hidden>
+    <div class="poster-lightbox-bg" aria-hidden="true"></div>
+    <img id="poster-lightbox-img" src="" alt="" />
+  </div>
 
   <!-- ACT 5: DROP A LINE CLOSING BAND (WebGL2 Flowing Light + Exact Fitted Wordmark) -->
   <footer class="closing-section" id="download">
@@ -4185,30 +4332,38 @@
       <canvas id="mist-canvas" aria-hidden="true"></canvas>
 
       <div class="closing-top">
-        <div class="closing-copy">
-          <h2 aria-label="放進手機桌面，離線就能開始背。">
-            <span class="wipe-line" style="--wd:0ms">放進手機桌面，</span>
-            <span class="wipe-line" style="--wd:140ms">離線就能開始背。</span>
-          </h2>
-          <p class="txt-rise" style="--td:240ms">iOS 加入主畫面即用，Android 原生 APK 直接下載。</p>
+        <div class="closing-main">
+          <div class="closing-copy">
+            <h2 aria-label="放進手機桌面，離線就能開始背。">
+              <span class="wipe-line" style="--wd:0ms">放進手機桌面，</span>
+              <span class="wipe-line" style="--wd:140ms">離線就能開始背。</span>
+            </h2>
+            <p class="txt-rise" style="--td:240ms">iOS 加入主畫面即用，Android 原生 APK 直接下載。</p>
+          </div>
+          <div class="closing-actions">
+            <a class="pill-btn pill-primary magnetic reveal-fade" style="--fd:340ms" href="/app/">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+              開啟 Web App
+            </a>
+            <a class="pill-btn pill-glass magnetic reveal-fade" style="--fd:420ms"
+              href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              下載 Android APK (v1.2.0)
+            </a>
+          </div>
         </div>
-        <div class="closing-actions">
-          <a class="pill-btn pill-primary magnetic reveal-fade" style="--fd:340ms" href="/app/">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5.14v14l11-7-11-7z" />
-            </svg>
-            開啟 Web App
-          </a>
-          <a class="pill-btn pill-glass magnetic reveal-fade" style="--fd:420ms"
-            href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            下載 Android APK (v1.2.0)
-          </a>
+        <div class="closing-qr-wrap reveal-fade" style="--fd:480ms">
+          <button class="closing-qr-btn" id="closing-qr-btn" type="button" aria-label="點擊 QR 切換 WEB / APK">
+            <canvas class="closing-qr-canvas" id="closing-qr-canvas" width="336" height="336"></canvas>
+          </button>
+          <span class="closing-qr-hint">點擊 QR 切換 WEB / APK</span>
         </div>
       </div>
 
@@ -4338,6 +4493,17 @@
         });
       }, { threshold: 0.36 });
       document.querySelectorAll('.reveal, #plates .stick').forEach(el => revObs.observe(el));
+
+      // Reset #posters and #closing-panel once completely off-screen so re-entering replays their entrance
+      const resetObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) en.target.classList.remove('in');
+        });
+      }, { threshold: 0 });
+      ['posters', 'closing-panel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) resetObs.observe(el);
+      });
 
       /* ======================================================================
          2. FREE DAMPED SCROLL + GENTLE PROXIMITY STICKY SETTLE
@@ -5010,7 +5176,7 @@
             const mainSize = Math.min(rW * 0.064, 66 * rDpr);
             rCtx.fillStyle = light ? '#0d0f14' : '#F4F3F0';
             rCtx.font = `900 ${mainSize}px "Noto Sans TC", "Inter", system-ui, sans-serif`;
-            rCtx.fillText('記住 100 個字根', 0, -24 * rDpr * mobileFit);
+            rCtx.fillText('詞根拼圖記憶法', 0, -24 * rDpr * mobileFit);
 
             // Live root-equation ticker cycling every 2.4s with smooth vertical slide
             const eqDur = 2400;
@@ -5151,17 +5317,26 @@
         applyPhonePose();
       }
 
-      if (!REDUCED && FINE_POINTER && phone3d) {
-        phone3d.addEventListener('pointermove', (e) => {
-          const r = phone3d.getBoundingClientRect();
-          hoverPose.ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
-          hoverPose.rx = (0.5 - (e.clientY - r.top) / r.height) * 8;
-          applyPhonePose();
-        });
-        phone3d.addEventListener('pointerleave', () => {
-          hoverPose = { ry: 0, rx: 0 };
-          applyPhonePose();
-        });
+      const phoneTiltRig = document.getElementById('phone-tilt-rig');
+      const demosSec = document.getElementById('demos');
+      if (!REDUCED && phoneTiltRig && demosSec) {
+        const updateTilt = (e) => {
+          const r = demosSec.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const nx = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5);
+          const ny = clamp(0.5 - (e.clientY - r.top) / r.height, -0.5, 0.5);
+          const ry = (nx * 14).toFixed(2);
+          const rx = (ny * 10).toFixed(2);
+          phoneTiltRig.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
+        };
+        const resetTilt = () => {
+          phoneTiltRig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        };
+        demosSec.addEventListener('pointerdown', updateTilt, { passive: true });
+        demosSec.addEventListener('pointermove', updateTilt, { passive: true });
+        demosSec.addEventListener('pointerup', resetTilt, { passive: true });
+        demosSec.addEventListener('pointercancel', resetTilt, { passive: true });
+        demosSec.addEventListener('pointerleave', resetTilt, { passive: true });
       }
 
       function setCamera(scale, xPx, yPx, dimOn, fx, fy) {
@@ -5170,9 +5345,9 @@
         const isMob = window.innerWidth <= 640;
         const effScale = REDUCED
           ? (isMob ? 0.68 : 0.86)
-          : (isMob ? +(0.68 + Math.max(0, scale - 0.86) * 0.58).toFixed(3) : scale);
-        const effX = REDUCED ? 0 : (isMob ? clamp(Math.round(xPx * 0.55), -44, 44) : xPx);
-        const effY = REDUCED ? 0 : (isMob ? clamp(Math.round(yPx * 0.65), -82, 82) : yPx);
+          : (isMob ? Math.min(1.16, +(0.68 + Math.max(0, scale - 0.86) * 0.68).toFixed(3)) : scale);
+        const effX = REDUCED ? 0 : (isMob ? clamp(Math.round(xPx * 0.45), -38, 38) : xPx);
+        const effY = REDUCED ? 0 : (isMob ? clamp(Math.round(yPx * 0.55), -72, 72) : yPx);
         basePose.sc = effScale;
         basePose.tx = effX;
         basePose.ty = effY;
@@ -5238,7 +5413,7 @@
 
       let demoTimers = [];
       let currentDemoIdx = 0;
-      const CHAPTER_DUR = 6200;
+      const CHAPTER_DUR = 7400;
 
       function syncDemoIndicator(idx) {
         const tab = demoTabs[idx];
@@ -5321,7 +5496,7 @@
 
         demoTimers.push(setTimeout(() => {
           glideToEl(homeCard, 560);
-          focusOnEl(homeCard, 1.38, true, -9, 5, 0);
+          focusOnEl(homeCard, 1.32, true, -7, 4, 0);
         }, 120));
 
         // Step 2 (760ms): Tap the Home card -> Zoom-expand into the feature sub-screen!
@@ -5344,7 +5519,7 @@
 
           demoTimers.push(setTimeout(() => {
             glideToEl(frontCard, 480, -14, 10);
-            focusOnEl(frontCard, 1.34, false, -3, 2, 0);
+            focusOnEl(frontCard, 1.28, false, -3, 2, 0);
           }, 1420));
 
           demoTimers.push(setTimeout(() => {
@@ -5362,7 +5537,7 @@
             frontCard.classList.add('gone');
             document.getElementById('s0-back').classList.add('promote');
             // Whole 3D phone zooms & pans to top progress bar (1 -> 2 / 1002)
-            focusOnEl(progAnchor, 1.52, true, -10, 8, 0);
+            focusOnEl(progAnchor, 1.42, true, -7, 5, 0);
             document.getElementById('s0-prog-fill').classList.add('bump');
             document.getElementById('s0-odo-unit').classList.add('bump');
             ['ph-ring', 'ph-odo-unit'].forEach(id => document.getElementById(id).classList.add('bump'));
@@ -5390,7 +5565,7 @@
 
           demoTimers.push(setTimeout(() => {
             glideToEl(n0, 520);
-            focusOnEl(n0, 1.44, true, 6, 4, 0);
+            focusOnEl(n0, 1.36, true, 5, 3, 0);
           }, 1920));
 
           demoTimers.push(setTimeout(() => {
@@ -5400,7 +5575,7 @@
           }, 2560));
 
           demoTimers.push(setTimeout(() => {
-            focusOnEl(d1, 1.46, true, -7, 5, 0);
+            focusOnEl(d1, 1.38, true, -5, 4, 0);
           }, 3120));
 
           demoTimers.push(setTimeout(() => {
@@ -5416,7 +5591,7 @@
 
           demoTimers.push(setTimeout(() => {
             glideToEl(optB, 540);
-            focusOnEl(optB, 1.44, true, 6, 5, 0);
+            focusOnEl(optB, 1.34, true, 5, 3, 0);
           }, 1520));
 
           demoTimers.push(setTimeout(() => {
@@ -5427,7 +5602,7 @@
 
           demoTimers.push(setTimeout(() => {
             document.getElementById('s2-star').classList.add('lit');
-            focusOnEl(fb, 1.46, true, -8, 4, 0);
+            focusOnEl(fb, 1.38, true, -6, 3, 0);
           }, 2880));
 
           demoTimers.push(setTimeout(() => {
@@ -6293,6 +6468,273 @@
       // Initial first paint of mist so it's ready before scroll arrives
       tickMist(0.016, 0);
       requestAnimationFrame(masterLoop);
+
+      // Closing Panel Flowing-Sand Mist Dot-Matrix QR (WEB <-> APK, Error Correction H)
+      const qrCanvas = document.getElementById('closing-qr-canvas');
+      const qrBtn = document.getElementById('closing-qr-btn');
+      if (qrCanvas && qrBtn) {
+        const QR_DATA = {
+          web: {
+            n: 37,
+            rows: '1111111011010000011100110010101111111,1000001010010101001101010111101000001,1011101010111110110000100011001011101,1011101000010111101111101111001011101,1011101000111101010100110000001011101,1000001010101101001100111001101000001,1111111010101010101010101010101111111,0000000011011111011000010010100000000,0011101011101001111011011110011100111,0101110100100110100110011110100101010,0100111001111111110010001111101001101,1010110101010011010101110010101100001,0101011110011011011001000110111110101,0100010011100001111011111010110001100,0000101010101000110101010001010011011,1100100110101100101110100000110000010,0000111110110101000111111110011010101,0101000110101111110010011110110101000,0001001100011101011010001111011000011,1011000010101111100101100010111110001,1000111110100010011100010110001111110,0011010110000101010101110010010101010,0110111001001111111100001001011001011,1111100000011011110010000000011101011,1100001001110000111101001110011010111,1000100111001101000110001010010101010,1010101010001101111111000111001010101,1000110001111100010000010000110111011,1000001111001101101000111111111111100,0000000010010101110000010001100010000,1111111001011111001001000000101011011,1000001001001100000111011001100010010,1011101011000101100101111111111110110,1011101010101000000001111010001110100,1011101011101111111010101100010001001,1000001001010101011011001001111010001,1111111000000010111010101111010001111'.split(',')
+          },
+          apk: {
+            n: 53,
+            rows: '11111110001110100110110100101111100111001110001111111,10000010000101111101000010110000010100011011001000001,10111010010000101111111101001000101001010001001011101,10111010001100101110101011010110110101000110101011101,10111010100000010010110111111101001111110010001011101,10000010011111011001100110001111110110101010001000001,11111110101010101010101010101010101010101010101111111,00000000100101010100010110001000101111101001000000000,00110011111110000010100111111010010001011100111010000,11100001000110111110100011110111011010001010000011101,01101111110101000101000000001001010100011111001010100,01100000010110100110000111011110011010101101000010001,11100111110001000111101100101001111111101111001010110,10111100010001000100101100011010110011101000100101011,10110111001101100001110111000110010110010010001000111,01110101011100111011001011110111111001111100000101010,01111011011110011010011111010000000100000101100000001,01000000000111010101000100110001101101011100011111000,11110110110110110101011011011101111011110001101100100,00011101000100000011010000100101001000100111111110110,10101110110101001100011000100111000000011000000001100,11110101011101010010000000101110000110011111000100011,00011110100011001010000111111100110101100001001001110,00001000011100010100000011011111111110000110001110000,00101111111001110010111111111101110011100100111110101,10001000110100111101001110001011100111110001100010101,00011010101010000100010010101111001111101110101010011,00011000101010011011111010001011011000011100100011001,01101111100001100101000111111001010000110110111111000,00000101001110011001100010010100011010011110100001110,01100111010010011101010010010011000111100011010000010,00101000111011100101010010100000100010101111011101101,01111111011000010110011100110000110000111011010010110,01100000010101101011101111010001001001011011001011011,00010111010111000000001011101101111000010110010111100,10100000011001001010111110111011000111000110010000010,01010010100010101001000000111010101111100110100100110,01000101101001000010001001111111100001111100011000101,10101111110111011001011011010010101101110011011001011,01010000001101000010111101010100011001111101111110010,01001011100101111101101101011111010001000010011111011,10010100111001100100001000101111010100010100010100110,11011111110110010000101110011011100011101100100011110,01100001011001010110010011110000100011010011000101110,00010010010101110010001011111011100100101001111110100,00000000100110010111111010001000110011000110100011011,11111110101111111011011010101001111101100110101010110,10000010011111111111011110001110111111010111100010001,10111010000101111010101011111100000110110100111110100,10111010101010110011011100101101000000101000111111010,10111010111100100101101011011111110011111010110101111,10000010010011100011111000011101000011100110100010010,11111110010110100110111111010101000010010101011011010'.split(',')
+          }
+        };
+
+        const ctx = qrCanvas.getContext('2d');
+        const size = qrCanvas.width;
+        const pad = 12;
+        let qrMode = 'web';
+        let finderN = QR_DATA.web.n;
+
+        const isFinder = (r, c, n) =>
+          (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+
+        function getDotCoords(mode) {
+          const { n, rows } = QR_DATA[mode];
+          const cell = (size - pad * 2) / n;
+          const pts = [];
+          const mid = (n - 1) / 2;
+          const halfW = n * 0.145;
+          const halfH = n * 0.085;
+          for (let r = 0; r < n; r++) {
+            const row = rows[r];
+            for (let c = 0; c < n; c++) {
+              if (row[c] !== '1' || isFinder(r, c, n)) continue;
+              if (Math.abs(r - mid) <= halfH && Math.abs(c - mid) <= halfW) continue;
+              pts.push({
+                x: pad + (c + 0.5) * cell,
+                y: pad + (r + 0.5) * cell,
+                rDot: cell * 0.40,
+                order: (r + c) / (n * 2) + Math.sin(r * 12.9898 + c * 78.233) * 0.035
+              });
+            }
+          }
+          pts.sort((a, b) => a.order - b.order);
+          return pts;
+        }
+
+        let grains = getDotCoords('web').map((pt) => ({
+          sx: pt.x, sy: pt.y, tx: pt.x, ty: pt.y, x: pt.x, y: pt.y, cx: pt.x, cy: pt.y,
+          sr: pt.rDot, tr: pt.rDot, r: pt.rDot, sScale: 1, tScale: 1, scale: 1, delay: 0, dur: 700
+        }));
+        let animStart = 0;
+        let rafId = null;
+
+        function drawFinder(ox, oy, cell, fill) {
+          const s = cell * 7;
+          ctx.strokeStyle = fill;
+          ctx.lineWidth = cell * 0.96;
+          ctx.beginPath();
+          ctx.roundRect(ox + cell * 0.48, oy + cell * 0.48, s - cell * 0.96, s - cell * 0.96, cell * 1.5);
+          ctx.stroke();
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.roundRect(ox + cell * 2, oy + cell * 2, cell * 3, cell * 3, cell * 0.85);
+          ctx.fill();
+        }
+
+        function drawQr() {
+          ctx.clearRect(0, 0, size, size);
+          const mistGrad = ctx.createLinearGradient(0, 0, size, size);
+          mistGrad.addColorStop(0.0, '#C3B2F7');
+          mistGrad.addColorStop(0.52, '#8FD0F5');
+          mistGrad.addColorStop(1.0, '#72D6B8');
+
+          const cell = (size - pad * 2) / finderN;
+          drawFinder(pad, pad, cell, mistGrad);
+          drawFinder(pad + (finderN - 7) * cell, pad, cell, mistGrad);
+          drawFinder(pad, pad + (finderN - 7) * cell, cell, mistGrad);
+
+          ctx.fillStyle = mistGrad;
+          for (const g of grains) {
+            if (g.scale <= 0.03) continue;
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, g.r * g.scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = mistGrad;
+          ctx.font = '800 32px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.globalAlpha = qrMode === 'apk' ? 1.0 : 0.92;
+          ctx.fillText(qrMode === 'apk' ? 'APK' : 'WEB', size / 2, size / 2 + 1);
+          ctx.globalAlpha = 1.0;
+        }
+
+        const easeSand = (t) => t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+
+        function stepQr(now) {
+          const elapsed = now - animStart;
+          let running = false;
+          for (const g of grains) {
+            const local = (elapsed - g.delay) / g.dur;
+            if (local <= 0) {
+              g.x = g.sx; g.y = g.sy; g.r = g.sr; g.scale = g.sScale;
+              running = true;
+            } else if (local >= 1) {
+              g.x = g.tx; g.y = g.ty; g.r = g.tr; g.scale = g.tScale;
+            } else {
+              running = true;
+              const t = easeSand(local);
+              const inv = 1 - t;
+              g.x = inv * inv * g.sx + 2 * inv * t * g.cx + t * t * g.tx;
+              g.y = inv * inv * g.sy + 2 * inv * t * g.cy + t * t * g.ty;
+              g.r = g.sr + (g.tr - g.sr) * t;
+              const midDip = 1 - 0.34 * Math.sin(t * Math.PI);
+              g.scale = (g.sScale + (g.tScale - g.sScale) * t) * midDip;
+            }
+          }
+          drawQr();
+          if (running) {
+            rafId = requestAnimationFrame(stepQr);
+          } else {
+            rafId = null;
+            grains = grains.filter((g) => g.tScale > 0);
+            drawQr();
+          }
+        }
+
+        qrBtn.addEventListener('click', () => {
+          qrMode = qrMode === 'web' ? 'apk' : 'web';
+          finderN = QR_DATA[qrMode].n;
+          const targetPts = getDotCoords(qrMode);
+          const sourcePts = grains.filter((g) => g.scale > 0.05).map((g) => ({ x: g.x, y: g.y, r: g.r, scale: g.scale }));
+          const count = Math.max(sourcePts.length, targetPts.length);
+          const next = [];
+          for (let i = 0; i < count; i++) {
+            const hasSrc = i < sourcePts.length;
+            const hasDst = i < targetPts.length;
+            const src = hasSrc ? sourcePts[i] : targetPts[i % targetPts.length];
+            const dst = hasDst ? targetPts[i] : sourcePts[i % sourcePts.length];
+            const mx = (src.x + dst.x) * 0.5;
+            const my = (src.y + dst.y) * 0.5;
+            const dx = dst.x - src.x;
+            const dy = dst.y - src.y;
+            const dist = Math.hypot(dx, dy);
+            const curl = ((i % 7) - 3) * 6.5 + Math.min(38, dist * 0.25);
+            const nx = dist > 1 ? -dy / dist : 0.7;
+            const ny = dist > 1 ? dx / dist : 0.7;
+            const sweep = (src.x + src.y) / (size * 2);
+            next.push({
+              sx: src.x, sy: src.y, tx: dst.x, ty: dst.y, x: src.x, y: src.y,
+              cx: mx + nx * curl + 12, cy: my + ny * curl + 14,
+              sr: hasSrc ? src.r : dst.rDot, tr: hasDst ? dst.rDot : src.r, r: hasSrc ? src.r : dst.rDot,
+              sScale: hasSrc ? src.scale : 0, tScale: hasDst ? 1 : 0, scale: hasSrc ? src.scale : 0,
+              delay: REDUCED ? 0 : sweep * 260 + (i % 5) * 14,
+              dur: REDUCED ? 0 : 680 + (i % 4) * 55
+            });
+          }
+          grains = next;
+          animStart = performance.now();
+          if (REDUCED) {
+            grains.forEach((g) => { g.x = g.tx; g.y = g.ty; g.r = g.tr; g.scale = g.tScale; });
+            grains = grains.filter((g) => g.tScale > 0);
+            drawQr();
+            return;
+          }
+          if (!rafId) rafId = requestAnimationFrame(stepQr);
+        });
+
+        drawQr();
+      }
+
+      // Poster Lightbox (FLIP shared-element zoom from clicked card)
+      const posterLb = document.getElementById('poster-lightbox');
+      const posterLbImg = document.getElementById('poster-lightbox-img');
+      if (posterLb && posterLbImg) {
+        let activeCard = null;
+        let closeTimer = null;
+
+        const computeFlip = (card) => {
+          const srcRect = card.getBoundingClientRect();
+          const dstRect = posterLbImg.getBoundingClientRect();
+          if (!dstRect.width || !srcRect.width) return 'translate3d(0, 0, 0) scale(0.92)';
+          const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+          const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+          const scale = srcRect.width / dstRect.width;
+          return `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        };
+
+        const lockScroll = () => {
+          document.documentElement.classList.add('lb-locked');
+          document.body.classList.add('lb-locked');
+        };
+        const unlockScroll = () => {
+          document.documentElement.classList.remove('lb-locked');
+          document.body.classList.remove('lb-locked');
+        };
+
+        const closePosterLb = () => {
+          if (!posterLb.classList.contains('open')) return;
+          posterLb.classList.remove('open');
+          unlockScroll();
+          if (REDUCED || !activeCard) {
+            posterLb.hidden = true;
+            if (activeCard) activeCard.classList.remove('is-zoomed');
+            activeCard = null;
+            return;
+          }
+          posterLbImg.style.transform = computeFlip(activeCard);
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(() => {
+            if (activeCard) activeCard.classList.remove('is-zoomed');
+            posterLb.hidden = true;
+            posterLbImg.style.transform = '';
+            activeCard = null;
+          }, 620);
+        };
+
+        const openPosterLb = (card, img) => {
+          if (!img) return;
+          clearTimeout(closeTimer);
+          if (activeCard) activeCard.classList.remove('is-zoomed');
+          activeCard = card;
+          posterLbImg.src = img.currentSrc || img.src;
+          posterLbImg.alt = img.alt || '';
+          posterLb.hidden = false;
+          lockScroll();
+
+          if (REDUCED) {
+            posterLbImg.style.transform = 'none';
+            posterLb.classList.add('open');
+            return;
+          }
+
+          posterLbImg.style.transition = 'none';
+          posterLbImg.style.transform = 'none';
+          const initialFlip = computeFlip(card);
+          posterLbImg.style.transform = initialFlip;
+          void posterLbImg.offsetWidth;
+          posterLbImg.style.transition = '';
+          card.classList.add('is-zoomed');
+          requestAnimationFrame(() => {
+            posterLb.classList.add('open');
+            posterLbImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          });
+        };
+
+        document.querySelectorAll('.poster-card').forEach((card) => {
+          const img = card.querySelector('img');
+          card.addEventListener('click', () => openPosterLb(card, img));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openPosterLb(card, img);
+            }
+          });
+        });
+        posterLb.addEventListener('click', closePosterLb);
+        posterLb.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+        posterLb.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && posterLb.classList.contains('open')) closePosterLb();
+        });
+      }
     })();
   </script>
 </body>

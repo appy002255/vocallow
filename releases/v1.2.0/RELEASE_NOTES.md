@@ -1,10 +1,10 @@
-# GXTRO Vocallow v1.2.0 (Build 9)
+# GXTRO Vocallow v1.2.0 (Build 10)
 
-> 建置時間：2026-12-14 18:05:41 +08:00  
-> 安裝檔：`GXTRO_Vocallow_v1.2.0.apk`（66.86 MB）
+> 建置時間：2026-12-14 20:11:15 +08:00  
+> 安裝檔：`GXTRO_Vocallow_v1.2.0.apk`（67.02 MB）
 
 ## 版本摘要
-新增 App 開場畫面三張海報（原版＋橘黑＋藍粉）輪流顯示，並納入 Studio Glass 開發者主題、真實學習數據快照還原與官網海報展示。
+新增霧感流沙點點 QR 分享彈窗、Studio Glass 玻璃擬態主題與開發者數據快照、反轉滑卡與歸檔圖示對齊優化、底部導覽列淡出收尾與左右滑動切換分頁
 
 ## 安裝方式（Android）
 1. 下載 `GXTRO_Vocallow_v1.2.0.apk`
@@ -13,8 +13,8 @@
 ## 檔案資訊與校驗
 | 項目 | 內容 |
 | :--- | :--- |
-| 版本號 | `v1.2.0+9` |
+| 版本號 | `v1.2.0+10` |
 | 檔名 | `GXTRO_Vocallow_v1.2.0.apk` |
-| 檔案大小 | 66.86 MB |
-| SHA-256 | `5BD92596B2795C4EED0310BEDAEE86B6B7D88D93F86B509EFE769C97CF39F68A` |
+| 檔案大小 | 67.02 MB |
+| SHA-256 | `F8A6AAC0A4BA2F4D1858779186A2349B05148EDCD19D648F4072034C253BC893` |
 | GitHub Release Tag | `v1.2.0` |

@@ -77,6 +77,16 @@
           -webkit-mask-image: radial-gradient(ellipse 88% 90% at 50% 50%, #000 76%, transparent 100%);
           mask-image: radial-gradient(ellipse 88% 90% at 50% 50%, #000 76%, transparent 100%);
         }
+        #vocallow-splash .art-wrap img.is-poster {
+          width: auto;
+          height: auto;
+          max-width: min(92vw, 460px);
+          max-height: min(82vh, 620px);
+          border-radius: 24px;
+          box-shadow: 0 24px 60px rgba(58, 46, 37, 0.14);
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
 
 
           #vocallow-splash .dots {
@@ -213,13 +223,26 @@
 <body>
   <div id="vocallow-splash" aria-label="載入 GXTRO Vocallow">
     <div class="art-wrap">
-      <img src="splash_card.webp" alt="GXTRO Vocallow" decoding="async" />
+      <img id="vocallow-splash-img" src="splash_card.webp" alt="GXTRO Vocallow" decoding="async" />
     </div>
     <div class="dots" aria-hidden="true">
       <span></span><span></span><span></span>
     </div>
   </div>
   <script>
+    (function () {
+      var list = ['splash_card.webp', 'poster_orange.webp', 'poster_blue.webp'];
+      var idx = 0;
+      try {
+        idx = (parseInt(localStorage.getItem('vocallow_web_splash_idx') || '0', 10) || 0) % list.length;
+        localStorage.setItem('vocallow_web_splash_idx', String((idx + 1) % list.length));
+      } catch (_) {}
+      var img = document.getElementById('vocallow-splash-img');
+      if (img) {
+        img.src = list[idx];
+        if (idx > 0) img.classList.add('is-poster');
+      }
+    })();
     window.addEventListener('flutter-first-frame', function () {
       var el = document.getElementById('vocallow-splash');
       if (el) {

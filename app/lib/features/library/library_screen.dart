@@ -252,39 +252,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           color: theme.textPrimary,
                         ),
                       ),
-                      SquishyTap(
-                        onTap: () => context.go('/settings'),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.brandSoftBg,
-                            borderRadius:
-                                BorderRadius.circular(MarshmallowRadii.pill),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Icon(
-                                LucideIcons.download,
-                                size: 14,
-                                color: theme.brandSoftText,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '匯入字庫',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                  color: theme.brandSoftText,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),

@@ -644,10 +644,12 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                           final isTopCard = index == _currentIndex;
 
                           final bool? swipingKnown;
+                          final bool? swipingRight;
                           if (swipeRatio.abs() < 0.08) {
                             swipingKnown = null;
+                            swipingRight = null;
                           } else {
-                            final swipingRight = swipeRatio > 0;
+                            swipingRight = swipeRatio > 0;
                             swipingKnown = settings.reverseSwipeDirection
                                 ? !swipingRight
                                 : swipingRight;
@@ -666,6 +668,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                             phoneticNotation: settings.phoneticNotation,
                             swipeProgress: swipeRatio.abs(),
                             swipingKnown: swipingKnown,
+                            swipingRight: swipingRight,
                             onTapCard: () {
                               if (isTopCard) _triggerFlip(word);
                             },
@@ -702,8 +705,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
                     child: Row(
-                      children: <Widget>[
-                        Expanded(
+                      children: () {
+                        final unknownBtn = Expanded(
                           child: _SwipeActionButton(
                             icon: LucideIcons.rotateCcw,
                             label: '不會・再複習',
@@ -720,9 +723,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                               );
                             },
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
+                        );
+                        final knownBtn = Expanded(
                           child: _SwipeActionButton(
                             icon: LucideIcons.check,
                             label: '學會了',
@@ -739,8 +741,11 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                               );
                             },
                           ),
-                        ),
-                      ],
+                        );
+                        return settings.reverseSwipeDirection
+                            ? <Widget>[knownBtn, const SizedBox(width: 14), unknownBtn]
+                            : <Widget>[unknownBtn, const SizedBox(width: 14), knownBtn];
+                      }(),
                     ),
                   ),
                 ),
@@ -1068,6 +1073,7 @@ class _FlippableFlashcard extends StatefulWidget {
     required this.phoneticNotation,
     required this.swipeProgress,
     required this.swipingKnown,
+    required this.swipingRight,
     required this.onTapCard,
     required this.onSpeakWord,
     required this.onSpeakText,
@@ -1085,6 +1091,7 @@ class _FlippableFlashcard extends StatefulWidget {
   final PhoneticNotation phoneticNotation;
   final double swipeProgress;
   final bool? swipingKnown;
+  final bool? swipingRight;
   final VoidCallback onTapCard;
   final VoidCallback onSpeakWord;
   final ValueChanged<String> onSpeakText;
@@ -1195,6 +1202,7 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
     final theme = context.marshmallow;
     final swipeProgress = widget.swipeProgress;
     final swipingKnown = widget.swipingKnown;
+    final swipingRight = widget.swipingRight ?? (swipingKnown ?? true);
     final tintOpacity = (swipeProgress * 0.72).clamp(0.0, 0.72);
     final overlayColor = swipingKnown == null
         ? Colors.transparent
@@ -1242,11 +1250,11 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
                   child: Container(
                     color: overlayColor,
                     padding: const EdgeInsets.all(24),
-                    alignment: swipingKnown
+                    alignment: swipingRight
                         ? Alignment.topLeft
                         : Alignment.topRight,
                     child: Transform.rotate(
-                      angle: swipingKnown ? -0.21 : 0.21,
+                      angle: swipingRight ? -0.21 : 0.21,
                       child: Transform.scale(
                         scale: 0.90 + (0.16 * swipeProgress),
                         child: Container(

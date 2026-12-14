@@ -18,6 +18,7 @@ import '../../data/models/vocab_models.dart';
 import '../../services/pwa_install_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/flowing_sand_qr.dart';
 import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/animated_count_text.dart';
 import '../../widgets/squishy_tap.dart';
@@ -568,6 +569,99 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _showShareQrSheet(BuildContext context) async {
+    final theme = context.marshmallow;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheetCtx) {
+        var isApk = false;
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            return SafeArea(
+              top: false,
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
+                decoration: BoxDecoration(
+                  color: theme.isGlass
+                      ? (theme.isDark
+                          ? const Color(0xF01C1D20)
+                          : const Color(0xF2F7F8FA))
+                      : theme.bgSurface,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: theme.borderSubtle),
+                  boxShadow: theme.navFloatShadow,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Container(
+                      width: 36,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: theme.borderStrong,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          '分享 Vocallow',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                        SquishyTap(
+                          pressedScale: 0.92,
+                          onTap: () => Navigator.of(sheetCtx).pop(),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 4,
+                            ),
+                            child: Text(
+                              '完成',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: theme.brandSoftText,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    FlowingSandQrCode(
+                      isApk: isApk,
+                      size: 196,
+                      onToggle: () => setSheetState(() => isApk = !isApk),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      '點擊 QR 切換 WEB / APK',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: theme.textTertiary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _showResetOrDevSheet(BuildContext context, WidgetRef ref) {
     final theme = context.marshmallow;
     showModalBottomSheet<void>(
@@ -796,7 +890,6 @@ class SettingsScreen extends ConsumerWidget {
                       numericValue: store.totalLearnedCount,
                       valueSuffix: ' 字',
                       valueColor: theme.known.text,
-                      hint: '清單 ›',
                       onTap: () => context.go('/library?status=learned'),
                     ),
                   ),
@@ -808,7 +901,6 @@ class SettingsScreen extends ConsumerWidget {
                       numericValue: store.totalStarredCount,
                       valueSuffix: ' 字',
                       valueColor: theme.star.text,
-                      hint: '清單 ›',
                       onTap: () => context.go('/library?status=starred'),
                     ),
                   ),
@@ -821,7 +913,6 @@ class SettingsScreen extends ConsumerWidget {
                       valueSuffix: ' 天',
                       valueColor: theme.textPrimary,
                       inlineIcon: LucideIcons.flame,
-                      hint: '日曆 ›',
                       onTap: () => _showStudyCalendarSheet(context, store),
                     ),
                   ),
@@ -1401,6 +1492,12 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
+                    icon: LucideIcons.qrCode,
+                    title: '分享',
+                    onTap: () => _showShareQrSheet(context),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  _SettingsTile(
                     icon: LucideIcons.fileText,
                     title: '關於 GXTRO Vocallow 與詞彙表著作權聲明',
                     onTap: () => _showAboutAttributionSheet(context),
@@ -1423,7 +1520,6 @@ class _StatColumn extends StatelessWidget {
     this.numericValue,
     this.valueSuffix = '',
     this.inlineIcon,
-    this.hint,
     this.onTap,
   });
 
@@ -1433,7 +1529,6 @@ class _StatColumn extends StatelessWidget {
   final int? numericValue;
   final String valueSuffix;
   final IconData? inlineIcon;
-  final String? hint;
   final VoidCallback? onTap;
 
   @override
@@ -1475,17 +1570,6 @@ class _StatColumn extends StatelessWidget {
               Text(value, style: valueStyle),
           ],
         ),
-        if (hint != null) ...<Widget>[
-          const SizedBox(height: 4),
-          Text(
-            hint!,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: theme.textTertiary,
-            ),
-          ),
-        ],
       ],
     );
 

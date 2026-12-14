@@ -105,7 +105,6 @@ class VocallowApp extends ConsumerWidget {
                 children: <Widget>[
                   StudioBrushedBackdrop(isDark: theme.isDark),
                   child,
-                  StudioQuadroFrame(isDark: theme.isDark),
                 ],
               )
             : child;
@@ -178,24 +177,12 @@ class _NativeWatercolorSplashGate extends ConsumerStatefulWidget {
 class _NativeWatercolorSplashGateState
     extends ConsumerState<_NativeWatercolorSplashGate>
     with SingleTickerProviderStateMixin {
-  static const List<({String asset, Color bg, Color dot})> _splashThemes =
-      <({String asset, Color bg, Color dot})>[
-    (
-      asset: 'assets/images/splash_card.webp',
-      bg: Color(0xFFF6F2E7),
-      dot: Color(0xFF9E8FA8),
-    ),
-    (
-      asset: 'assets/images/poster_orange.webp',
-      bg: Color(0xFFF63110),
-      dot: Color(0xFFFFFFFF),
-    ),
-    (
-      asset: 'assets/images/poster_blue.webp',
-      bg: Color(0xFF1740D6),
-      dot: Color(0xFFFFFFFF),
-    ),
+  static const List<String> _splashAssets = <String>[
+    'assets/images/splash_card.webp',
+    'assets/images/poster_orange.webp',
+    'assets/images/poster_blue.webp',
   ];
+  static const Color _paperColor = Color(0xFFF6F2E7);
 
   bool _visible = true;
   bool _fadingOut = false;
@@ -260,7 +247,9 @@ class _NativeWatercolorSplashGateState
       WidgetsBinding.instance.addPostFrameCallback((_) => _tryDismiss());
     }
 
-    final splash = _splashThemes[widget.splashIndex % _splashThemes.length];
+    final idx = widget.splashIndex % _splashAssets.length;
+    final asset = _splashAssets[idx];
+    final isPoster = idx > 0;
 
     return Stack(
       children: <Widget>[
@@ -273,21 +262,46 @@ class _NativeWatercolorSplashGateState
               duration: const Duration(milliseconds: 420),
               curve: Curves.easeOutCubic,
               child: ColoredBox(
-                color: splash.bg,
+                color: _paperColor,
                 child: SafeArea(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Expanded(
                         child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              maxWidth: 480,
-                              maxHeight: 640,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isPoster ? 14 : 24,
                             ),
-                            child: Image.asset(
-                              splash.asset,
-                              fit: BoxFit.contain,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: isPoster ? 460 : 480,
+                                maxHeight: isPoster ? 620 : 640,
+                              ),
+                              child: isPoster
+                                  ? Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(22),
+                                        boxShadow: const <BoxShadow>[
+                                          BoxShadow(
+                                            color: Color.fromRGBO(58, 46, 37, 0.14),
+                                            blurRadius: 40,
+                                            offset: Offset(0, 16),
+                                          ),
+                                        ],
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(22),
+                                        child: Image.asset(
+                                          asset,
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+                                    )
+                                  : Image.asset(
+                                      asset,
+                                      fit: BoxFit.contain,
+                                    ),
                             ),
                           ),
                         ),
@@ -315,7 +329,7 @@ class _NativeWatercolorSplashGateState
                                     horizontal: 3.5,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: splash.dot.withValues(
+                                    color: const Color(0xFF9E8FA8).withValues(
                                       alpha: 0.25 + pulse * 0.60,
                                     ),
                                     shape: BoxShape.circle,
