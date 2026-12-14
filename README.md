@@ -6,6 +6,12 @@
 - **網頁版 App（支援離線安裝 PWA）**：https://vocallow.appy002255.workers.dev/app/
 - **Android APK 下載**：[Releases v1.2.0](https://github.com/appy002255/vocallow/releases/tag/v1.2.0)
 
+<p align="center">
+  <img src="app/web/splash_card.webp" alt="GXTRO Vocallow Visual Card" width="240" />
+  <img src="site/posters/poster-orange.webp" alt="GXTRO Vocallow — Decode Every Word" width="240" />
+  <img src="site/posters/poster-blue.webp" alt="GXTRO Vocallow — 6,166 GSAT Vocabulary" width="240" />
+</p>
+
 ---
 
 ## 核心功能
