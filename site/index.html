@@ -62,6 +62,450 @@
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
+    /* ======================================================================
+       LIGHT MODE (Editorial Crisp Paper + Authentic Vocallow Marshmallow Light)
+       ====================================================================== */
+    html[data-theme="light"] {
+      --bg: #f6f6f8;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #ebedf2;
+      --hairline: rgba(13, 15, 20, 0.08);
+      --text-1: #0d0f14;
+      --text-2: rgba(13, 15, 20, 0.64);
+      --text-3: rgba(13, 15, 20, 0.44);
+
+      --lav: #7c66dc;
+      --lav-ink: #ffffff;
+      --lav-soft: #f2eefe;
+      --lav-text: #563d9e;
+
+      --mint: #1b6b4d;
+      --mint-soft: #e3f7ee;
+      --mint-text: #1b6b4d;
+
+      --sky: #4fa3d9;
+      --sky-soft: #e8f6fe;
+      --sky-text: #1a5f8a;
+
+      --peach: #e88d5a;
+      --peach-soft: #fff0e6;
+      --peach-text: #9e471c;
+
+      --gold: #e8a825;
+      --gold-soft: #fff6da;
+      --gold-text: #855600;
+
+      --rose-soft: #fdebf0;
+      --rose-text: #a82848;
+    }
+
+    html[data-theme="light"] #page-curtain {
+      background: rgba(246, 246, 248, 0.94);
+    }
+
+    html[data-theme="light"] .rail-dot::before {
+      background: rgba(13, 15, 20, 0.24);
+    }
+
+    html[data-theme="light"] .rail-dot.active::before {
+      background: #0d0f14;
+    }
+
+    html[data-theme="light"] .rail-dot::after {
+      background: #0d0f14;
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] header.scrolled .header-pill {
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 36px rgba(13, 15, 20, 0.10);
+    }
+
+    html[data-theme="light"] .brand-mark {
+      background: rgba(13, 15, 20, 0.08);
+    }
+
+    html[data-theme="light"] .header-nav a:hover,
+    html[data-theme="light"] .header-nav a.active {
+      color: #0d0f14;
+    }
+
+    html[data-theme="light"] .header-nav a::after {
+      background: #0d0f14;
+    }
+
+    html[data-theme="light"] .theme-toggle {
+      background: rgba(13, 15, 20, 0.06);
+      color: #0d0f14;
+    }
+
+    html[data-theme="light"] .theme-toggle:hover {
+      background: rgba(13, 15, 20, 0.12);
+    }
+
+    html[data-theme="light"] .hero-watermark {
+      color: rgba(13, 15, 20, 0.055);
+    }
+
+    html[data-theme="light"] .hero h1 .sub-line,
+    html[data-theme="light"] #hero-num {
+      color: #0d0f14;
+    }
+
+    html[data-theme="light"] .pill-primary {
+      background: linear-gradient(180deg, #1b1e28 0%, #0d0f14 100%);
+      color: #ffffff;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 10px 24px rgba(13, 15, 20, 0.18);
+    }
+
+    html[data-theme="light"] .pill-primary:hover {
+      background: linear-gradient(180deg, #252936 0%, #12151d 100%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 16px 32px rgba(13, 15, 20, 0.24);
+    }
+
+    html[data-theme="light"] .pill-ghost {
+      background: #ffffff;
+      color: #0d0f14;
+      box-shadow: 0 2px 10px rgba(13, 15, 20, 0.07);
+    }
+
+    html[data-theme="light"] .pill-ghost:hover {
+      background: #eceef3;
+    }
+
+    html[data-theme="light"] .velocity-band {
+      border-color: rgba(13, 15, 20, 0.06);
+    }
+
+    html[data-theme="light"] .vel-track span {
+      color: rgba(13, 15, 20, 0.14);
+    }
+
+    html[data-theme="light"] .vel-track span.hi {
+      color: rgba(13, 15, 20, 0.44);
+    }
+
+    html[data-theme="light"] .demo-indicator {
+      display: none;
+    }
+
+    html[data-theme="light"] .demo-tab {
+      background: transparent;
+    }
+
+    html[data-theme="light"] .demo-tab-bar {
+      background: rgba(13, 15, 20, 0.10);
+    }
+
+    html[data-theme="light"] .demo-tab-bar i {
+      background: #0d0f14;
+    }
+
+    html[data-theme="light"] .plate-dot {
+      background: rgba(13, 15, 20, 0.16);
+    }
+
+    html[data-theme="light"] .plate-dot.active {
+      background: #0d0f14;
+    }
+
+    /* Light Mode 3D Silver Titanium Smartphone + Authentic Vocallow Light Marshmallow App UI */
+    html[data-theme="light"] .phone-3d::before {
+      background: linear-gradient(145deg, #e4e7f0 0%, #c6cbd9 48%, #dde1ec 100%);
+      box-shadow: 0 34px 76px rgba(13, 15, 20, 0.18), 0 0 0 1px rgba(13, 15, 20, 0.08);
+    }
+
+    html[data-theme="light"] .phone-chassis {
+      background: linear-gradient(145deg, #eff1f7 0%, #d4d8e4 46%, #e7eaf2 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 2px rgba(13, 15, 20, 0.16), 0 0 0 1px rgba(13, 15, 20, 0.10);
+    }
+
+    html[data-theme="light"] .phone-btn-r,
+    html[data-theme="light"] .phone-btn-l1,
+    html[data-theme="light"] .phone-btn-l2 {
+      background: linear-gradient(180deg, #dcdfe9, #b8becf);
+    }
+
+    html[data-theme="light"] .phone-screen,
+    html[data-theme="light"] .p-view {
+      background: #FBF8F6;
+    }
+
+    html[data-theme="light"] .phone-status {
+      color: #2D2321;
+    }
+
+    html[data-theme="light"] .phone-homebar {
+      background: rgba(45, 35, 33, 0.28);
+    }
+
+    html[data-theme="light"] .touch-orb .orb-core {
+      background: rgba(13, 15, 20, 0.18);
+      border-color: rgba(13, 15, 20, 0.72);
+      box-shadow: 0 4px 14px rgba(13, 15, 20, 0.18);
+    }
+
+    html[data-theme="light"] .touch-orb .orb-ripple {
+      border-color: rgba(13, 15, 20, 0.56);
+    }
+
+    html[data-theme="light"] .cam-dim {
+      background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), transparent 28%, rgba(45, 35, 33, 0.14) 78%);
+    }
+
+    html[data-theme="light"] .ph-brand,
+    html[data-theme="light"] .ph-lv-lbl,
+    html[data-theme="light"] .s0-ipa,
+    html[data-theme="light"] .s1-w-ipa,
+    html[data-theme="light"] .s1-ex-lbl,
+    html[data-theme="light"] .s1-ex-zh {
+      color: #8A7A73;
+    }
+
+    html[data-theme="light"] .ph-greet,
+    html[data-theme="light"] .ph-goal-t,
+    html[data-theme="light"] .ph-goal-rem,
+    html[data-theme="light"] .ph-sec-t,
+    html[data-theme="light"] .s0-word,
+    html[data-theme="light"] .s1-nav-title,
+    html[data-theme="light"] .s1-w-word,
+    html[data-theme="light"] .s1-w-zh,
+    html[data-theme="light"] .s1-t-root b,
+    html[data-theme="light"] .s1-ex-en,
+    html[data-theme="light"] .s2-stem,
+    html[data-theme="light"] .s2-opt {
+      color: #2D2321;
+    }
+
+    html[data-theme="light"] .ph-streak {
+      background: #FFF6DA;
+      color: #855600;
+    }
+
+    html[data-theme="light"] .ph-goal-card,
+    html[data-theme="light"] .s0-front-card,
+    html[data-theme="light"] .s1-word-card,
+    html[data-theme="light"] .s1-tree-card,
+    html[data-theme="light"] .s1-ex-card,
+    html[data-theme="light"] .s2-card-wrap,
+    html[data-theme="light"] .ph-nav {
+      background: #FFFFFF;
+      border-color: #EFE8E3;
+      box-shadow: 0 6px 18px rgba(92, 68, 56, 0.07);
+    }
+
+    html[data-theme="light"] .s0-back-card {
+      background: #F5EFEA;
+      border-color: #EAE1D8;
+    }
+
+    html[data-theme="light"] .s0-front-card.swiping {
+      background: #EBF9F2;
+    }
+
+    html[data-theme="light"] .ph-goal-pill,
+    html[data-theme="light"] .s0-status-pill,
+    html[data-theme="light"] .s0-pos,
+    html[data-theme="light"] .s0-hint-pill,
+    html[data-theme="light"] .s1-tree-box,
+    html[data-theme="light"] .s2-stem,
+    html[data-theme="light"] .s2-opt {
+      background: #F4EFEA;
+      border-color: #EAE1D8;
+      color: #5C4E49;
+    }
+
+    html[data-theme="light"] .s2-stem,
+    html[data-theme="light"] .s2-opt {
+      color: #2D2321;
+    }
+
+    html[data-theme="light"] .ph-ring-pct {
+      color: #1B6B4D;
+    }
+
+    html[data-theme="light"] .ph-ring-track {
+      stroke: #EFE8E3;
+    }
+
+    html[data-theme="light"] .ph-lv-1 {
+      background: #E3F7EE !important;
+      color: #1B6B4D !important;
+    }
+
+    html[data-theme="light"] .ph-lv-2 {
+      background: #E8F6FE !important;
+      color: #1A5F8A !important;
+    }
+
+    html[data-theme="light"] .ph-lv-3 {
+      background: #FFF6DA !important;
+      color: #855600 !important;
+    }
+
+    html[data-theme="light"] .ph-lv-4 {
+      background: #FFF0E6 !important;
+      color: #9E471C !important;
+    }
+
+    html[data-theme="light"] .ph-lv-5 {
+      background: #FDEBF0 !important;
+      color: #A82848 !important;
+    }
+
+    html[data-theme="light"] .ph-lv-6 {
+      background: #F4EFEA !important;
+      color: #8A7A73 !important;
+    }
+
+    html[data-theme="light"] .ph-bento-star {
+      background: #FFF6DA !important;
+      color: #855600 !important;
+    }
+
+    html[data-theme="light"] .ph-bento-weak {
+      background: #FDEBF0 !important;
+      color: #A82848 !important;
+    }
+
+    html[data-theme="light"] .s0-lv {
+      background: #FFF0E6;
+      color: #9E471C;
+    }
+
+    html[data-theme="light"] .s1-w-audio {
+      background: #F2EEFE !important;
+      color: #563D9E !important;
+    }
+
+    html[data-theme="light"] .s1-t-root small {
+      background: #FFF6DA;
+      color: #855600;
+    }
+
+    html[data-theme="light"] .s1-pill-sky {
+      color: #1A5F8A !important;
+    }
+
+    html[data-theme="light"] .s1-pill-peach {
+      color: #9E471C !important;
+    }
+
+    html[data-theme="light"] .s1-pill-lav {
+      color: #563D9E !important;
+    }
+
+    html[data-theme="light"] .s1-dc-stem {
+      background: #E8F6FE !important;
+      color: #1A5F8A !important;
+    }
+
+    html[data-theme="light"] .s1-dc-suf {
+      background: #FFF0E6 !important;
+      color: #9E471C !important;
+    }
+
+    html[data-theme="light"] .s1-dc-tag {
+      background: rgba(13, 15, 20, 0.08);
+    }
+
+    html[data-theme="light"] .ph-cta {
+      background: #7C66DC;
+      color: #FFFFFF;
+    }
+
+    html[data-theme="light"] .ph-quiz-card,
+    html[data-theme="light"] .s0-audio-btn,
+    html[data-theme="light"] .s1-mode-pill,
+    html[data-theme="light"] .s2-badge,
+    html[data-theme="light"] .ph-nav-item.active {
+      background: #F2EEFE;
+      color: #563D9E;
+    }
+
+    html[data-theme="light"] .ph-quiz-ic {
+      background: #FFFFFF;
+      color: #563D9E;
+    }
+
+    html[data-theme="light"] .p-icon-btn,
+    html[data-theme="light"] .s2-star {
+      background: #FFFFFF;
+      border-color: #EAE1D8;
+      color: #5C4E49;
+    }
+
+    html[data-theme="light"] .s0-act-no {
+      background: #FDEBF0;
+      color: #A82848;
+    }
+
+    html[data-theme="light"] .s0-act-yes,
+    html[data-theme="light"] .s0-status-pill.known,
+    html[data-theme="light"] .s2-opt.hit,
+    html[data-theme="light"] .s2-fb {
+      background: #E3F7EE;
+      color: #1B6B4D;
+    }
+
+    html[data-theme="light"] .s1-seg {
+      background: #F4EFEA;
+    }
+
+    html[data-theme="light"] .s1-seg span.on {
+      background: #F2EEFE;
+      color: #563D9E;
+    }
+
+    html[data-theme="light"] .s1-t-pill {
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(92, 68, 56, 0.08);
+    }
+
+    html[data-theme="light"] .s1-ex-en mark {
+      background: #F2EEFE;
+      color: #563D9E;
+    }
+
+    html[data-theme="light"] .closing-panel {
+      color: #f4f3f0;
+      box-shadow: 0 28px 72px rgba(13, 15, 20, 0.16);
+    }
+
+    html[data-theme="light"] .closing-panel .closing-copy h2 {
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .closing-panel .closing-copy p {
+      color: rgba(244, 243, 240, 0.78);
+    }
+
+    html[data-theme="light"] .closing-panel .pill-primary {
+      background: #f4f3f0;
+      color: #06070a;
+    }
+
+    html[data-theme="light"] .closing-panel .pill-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* Circular View Transition Theme Switch Animation */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -270,28 +714,49 @@
       transform: translateY(-50%) translateX(0);
     }
 
-    /* Frameless Editorial Header */
+    /* Dynamic Converging Floating Pill Header */
     header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 50;
-      height: 64px;
-      padding: 0 clamp(20px, 4vw, 48px);
+      padding: 8px clamp(16px, 4vw, 44px) 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .header-pill {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1240px;
+      height: 52px;
+      padding: 0 12px;
+      border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: transparent;
-      border-bottom: 1px solid transparent;
-      transition: background 260ms var(--ease-out), border-color 260ms ease, backdrop-filter 260ms ease;
+      background: rgba(14, 16, 22, 0);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0), 0 16px 38px rgba(0, 0, 0, 0);
+      transform: translateY(0);
+      transition:
+        max-width 620ms var(--ease-expo),
+        padding 520ms var(--ease-expo),
+        transform 520ms var(--ease-expo),
+        background 420ms ease,
+        box-shadow 420ms ease,
+        backdrop-filter 420ms ease;
     }
 
-    header.scrolled {
-      background: rgba(6, 7, 10, 0.74);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom-color: rgba(244, 243, 240, 0.06);
+    header.scrolled .header-pill {
+      max-width: 560px;
+      padding: 0 7px 0 16px;
+      transform: translateY(8px);
+      background: rgba(14, 16, 22, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 18px 44px rgba(0, 0, 0, 0.62);
     }
 
     .brand {
@@ -302,6 +767,12 @@
       color: var(--text-1);
       font: 800 15px/1 var(--sans);
       letter-spacing: -0.02em;
+      transition: transform 720ms var(--ease-expo), opacity 520ms ease;
+    }
+
+    html.js header:not(.ready) .brand {
+      opacity: 0;
+      transform: translate3d(-26px, 0, 0);
     }
 
     .brand-mark {
@@ -319,20 +790,113 @@
       display: flex;
       align-items: center;
       gap: 28px;
+      transition: gap 520ms var(--ease-expo);
+    }
+
+    header.scrolled .header-nav {
+      gap: 20px;
     }
 
     .header-nav a {
+      position: relative;
       color: var(--text-2);
       text-decoration: none;
       font: 600 13px/1 var(--sans);
-      transition: color 180ms ease;
+      padding: 6px 2px;
+      transition: color 200ms ease, transform 680ms var(--ease-expo), opacity 480ms ease;
+      transition-delay: var(--nd, 0ms);
     }
 
-    .header-nav a:hover {
+    html.js header:not(.ready) .header-nav a {
+      opacity: 0;
+      transform: translate3d(0, -14px, 0);
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: #ffffff;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #ffffff;
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+      transition: transform 260ms var(--ease-squish), opacity 220ms ease;
+    }
+
+    .header-nav a.active::after {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+    }
+
+    .header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      background: rgba(244, 243, 240, 0.08);
       color: var(--text-1);
+      display: grid;
+      place-items: center;
+      transition: transform 240ms var(--ease-squish), background 180ms ease, color 180ms ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(244, 243, 240, 0.16);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.90);
+    }
+
+    /* better-motion exact icon cross-fade: scale 0.25->1, opacity 0->1, blur 4px->0 over 300ms */
+    .theme-toggle svg {
+      position: absolute;
+      transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), opacity 300ms cubic-bezier(0.2, 0, 0, 1), filter 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .theme-toggle .ic-sun {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0px);
+    }
+
+    .theme-toggle .ic-moon {
+      opacity: 0;
+      transform: scale(0.25) rotate(-45deg);
+      filter: blur(4px);
+    }
+
+    html[data-theme="light"] .theme-toggle .ic-sun {
+      opacity: 0;
+      transform: scale(0.25) rotate(45deg);
+      filter: blur(4px);
+    }
+
+    html[data-theme="light"] .theme-toggle .ic-moon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0px);
     }
 
     .header-cta {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -342,20 +906,33 @@
       color: var(--bg);
       text-decoration: none;
       font: 800 12.5px/1 var(--sans);
-      transition: transform 240ms var(--ease-squish), background 180ms ease;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1);
+      transition: transform 280ms var(--ease-squish), opacity 520ms ease, background 180ms ease, box-shadow 240ms ease;
+    }
+
+    html.js header:not(.ready) .header-cta {
+      opacity: 0;
+      transform: translate3d(26px, 0, 0);
+    }
+
+    header.scrolled .header-cta {
+      padding: 8px 14px;
     }
 
     .header-cta:hover {
-      background: #ffffff;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
 
     .header-cta:active {
-      transform: scale(0.94);
-      transition: transform 90ms ease-out;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.96);
+      transition: transform 150ms ease-out;
     }
 
-    /* Shared Buttons */
+    /* Shared Tactile Buttons (better-motion: 0.96 / 150ms ease-out + subtle magnetic & spotlight) */
     .pill-btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -366,25 +943,69 @@
       cursor: pointer;
       font: 800 14px/1 var(--sans);
       text-decoration: none;
-      transition: transform 260ms var(--ease-squish), background 180ms ease;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+      transition: transform 150ms ease-out, background 180ms ease, box-shadow 220ms ease;
       will-change: transform;
     }
 
+    .pill-btn::before,
+    .header-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(110px circle at var(--bx, 50%) var(--by, 50%), rgba(255, 255, 255, 0.24), transparent 65%);
+      transition: opacity 150ms ease-out;
+    }
+
+    .pill-primary::before {
+      background: radial-gradient(110px circle at var(--bx, 50%) var(--by, 50%), rgba(255, 255, 255, 0.55), transparent 65%);
+    }
+
+    .pill-btn::after,
+    .header-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 85%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 520ms var(--ease-out);
+    }
+
+    .pill-btn:hover::before,
+    .header-cta:hover::before {
+      opacity: 1;
+    }
+
+    .pill-btn:hover::after,
+    .header-cta:hover::after {
+      left: 145%;
+    }
+
+    .pill-btn:hover {
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+    }
+
     .pill-btn:active {
-      transform: scale(0.95);
-      transition: transform 90ms ease-out;
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.96);
+      transition: transform 150ms ease-out;
     }
 
     .pill-primary {
-      position: relative;
       background: linear-gradient(180deg, #faf9f6 0%, #e7e6e1 100%);
       color: #06070a;
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     .pill-primary:hover {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f0ec 100%);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 14px 34px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #ffffff 0%, #f3f2ee 100%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.98) inset, 0 14px 34px rgba(0, 0, 0, 0.54);
     }
 
     .pill-ghost {
@@ -393,24 +1014,31 @@
     }
 
     .pill-ghost:hover {
-      background: #242834;
+      background: #262b38;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
 
     .pill-glass {
-      background: rgba(244, 243, 240, 0.10);
+      background: rgba(244, 243, 240, 0.12);
       color: var(--text-1);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
     .pill-glass:hover {
-      background: rgba(244, 243, 240, 0.16);
+      background: rgba(244, 243, 240, 0.20);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
     }
 
     .pill-btn svg {
       width: 15px;
       height: 15px;
       flex: 0 0 auto;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .pill-btn:hover svg {
+      transform: translateX(2.5px);
     }
 
     /* Section Choreography Trigger (Text First -> Elements One-by-One) */
@@ -475,7 +1103,7 @@
       display: flex;
       justify-content: center;
       font-weight: 900;
-      font-size: clamp(92px, 18.4vw, 310px);
+      font-size: clamp(44px, 15.8vw, 310px);
       letter-spacing: -0.055em;
       color: rgba(244, 243, 240, 0.085);
       white-space: nowrap;
@@ -904,21 +1532,7 @@
     }
 
     .demo-indicator {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 88px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.055);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 16px 36px rgba(0, 0, 0, 0.38);
-      pointer-events: none;
-      z-index: 0;
-      transition: transform 340ms var(--ease-out), height 340ms var(--ease-out);
-      will-change: transform, height;
+      display: none;
     }
 
     .demo-tab {
@@ -928,16 +1542,16 @@
       text-align: left;
       border: none;
       cursor: pointer;
-      padding: 18px 22px;
-      border-radius: 20px;
+      padding: 14px 4px;
+      border-radius: 0;
       background: transparent;
-      opacity: 0.52;
-      transition: opacity 200ms ease, background 160ms ease;
+      opacity: 0.44;
+      transition: opacity 220ms ease;
     }
 
     .demo-tab:hover {
-      opacity: 0.88;
-      background: rgba(255, 255, 255, 0.025);
+      opacity: 0.84;
+      background: transparent;
     }
 
     .demo-tab:active {
@@ -977,46 +1591,148 @@
       color: var(--text-2);
     }
 
-    /* 3D Perspective Vector Stage */
+    /* 3D Smartphone One-Take Product Reel */
     .vec-stage-outer {
       position: relative;
       perspective: 1400px;
       display: grid;
       place-items: center;
+      padding: 18px 0;
     }
 
-    .vec-device {
+    .phone-3d {
       position: relative;
-      width: 100%;
-      max-width: 520px;
-      aspect-ratio: 16 / 11;
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      transform: rotateY(-8deg) rotateX(5deg);
+      width: 300px;
+      aspect-ratio: 9 / 19.2;
       transform-style: preserve-3d;
-      transition: transform 560ms var(--ease-out);
+      transform: translate3d(0px, 0px, 0px) rotateY(-14deg) rotateX(7deg) rotateZ(0deg) scale(1);
+      transition: transform 820ms var(--ease-expo);
+      will-change: transform;
     }
 
-    .vec-viewport {
+    /* Extruded 3D titanium back slab for real depth when rotating */
+    .phone-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 46px;
+      background: linear-gradient(145deg, #2a2d38 0%, #11131a 48%, #20232e 100%);
+      transform: translateZ(-10px);
+      box-shadow: 0 42px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    /* Side hardware buttons */
+    .phone-btn-r,
+    .phone-btn-l1,
+    .phone-btn-l2 {
+      position: absolute;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #3c404f, #1c1e27);
+      transform: translateZ(-5px);
+      pointer-events: none;
+    }
+
+    .phone-btn-r {
+      right: -3px;
+      top: 158px;
+      height: 54px;
+    }
+
+    .phone-btn-l1 {
+      left: -3px;
+      top: 132px;
+      height: 36px;
+    }
+
+    .phone-btn-l2 {
+      left: -3px;
+      top: 178px;
+      height: 36px;
+    }
+
+    .phone-chassis {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 24px;
-      overflow: hidden;
-      background: rgba(15, 18, 28, 0.80);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 36px 84px rgba(0, 0, 0, 0.68);
+      padding: 9px;
+      border-radius: 46px;
+      background: linear-gradient(145deg, #272a35 0%, #0e1017 42%, #1d202a 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transform: translateZ(0);
     }
 
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #1A1514;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      text-align: left;
+      user-select: none;
+    }
+
+    /* Subtle glass reflection sheen across phone screen */
+    .phone-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: linear-gradient(118deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 32%, transparent 52%);
+    }
+
+    /* Status bar & Dynamic Island */
+    .phone-status {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 38px;
+      padding: 10px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 26;
+      pointer-events: none;
+      font: 700 11px/1 var(--sans);
+      color: rgba(244, 243, 240, 0.86);
+    }
+
+    .phone-island {
+      position: absolute;
+      left: 50%;
+      top: 9px;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #020305;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-homebar {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(244, 243, 240, 0.34);
+      z-index: 26;
+      pointer-events: none;
+    }
+
+    /* Inner Multi-Point Pan & Zoom Camera Rig */
     .cam-rig {
       position: absolute;
       inset: 0;
       transform-origin: center center;
       transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(var(--cs, 1));
-      transition: transform 760ms var(--ease-out);
+      transition: transform 740ms var(--ease-expo);
       will-change: transform;
     }
 
@@ -1024,476 +1740,983 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 15;
-      background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), transparent 24%, rgba(6, 7, 10, 0.56) 76%);
+      z-index: 20;
+      background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), transparent 26%, rgba(4, 5, 8, 0.52) 78%);
       opacity: 0;
-      transition: opacity 500ms var(--ease-out);
+      transition: opacity 480ms var(--ease-out);
     }
 
     .cam-dim.on {
       opacity: 1;
     }
 
-    .vec-cursor {
+    /* Pure White Touch Orb Pointer */
+    .touch-orb {
       position: absolute;
       left: 0;
       top: 0;
-      z-index: 22;
+      width: 26px;
+      height: 26px;
+      margin: -13px 0 0 -13px;
+      z-index: 28;
       pointer-events: none;
-      transform: translate3d(var(--mx, 240px), var(--my, 200px), 0);
-      transition: transform 520ms var(--ease-out), opacity 240ms ease;
+      transform: translate3d(var(--mx, 140px), var(--my, 380px), 0) scale(1);
+      transition: transform var(--orb-dur, 560ms) var(--ease-expo), opacity 240ms ease;
       opacity: 0;
     }
 
-    .vec-cursor.show {
+    .touch-orb.show {
       opacity: 1;
     }
 
-    .vec-cursor .ripple {
+    .touch-orb .orb-core {
       position: absolute;
-      left: -12px;
-      top: -12px;
-      width: 28px;
-      height: 28px;
+      inset: 0;
       border-radius: 9999px;
-      background: rgba(195, 178, 247, 0.44);
-      transform: scale(0);
+      background: rgba(255, 255, 255, 0.30);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 180ms var(--ease-squish), background 180ms ease;
+    }
+
+    .touch-orb.press .orb-core {
+      transform: scale(0.74);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .touch-orb .orb-ripple {
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      transform: scale(0.4);
       opacity: 0;
     }
 
-    .vec-cursor.tap .ripple {
-      animation: cursorTap 440ms var(--ease-out) forwards;
+    .touch-orb.tap .orb-ripple {
+      animation: orbTap 520ms var(--ease-out) forwards;
     }
 
-    @keyframes cursorTap {
+    @keyframes orbTap {
       0% {
-        transform: scale(0.2);
-        opacity: 0.85;
+        transform: scale(0.45);
+        opacity: 0.92;
       }
 
       100% {
-        transform: scale(2.1);
+        transform: scale(2.15);
         opacity: 0;
       }
     }
 
-    .vec-scene {
+    /* Phone Screens (Authentic Vocallow Toasted Marshmallow #1A1514 UI) */
+    .p-view {
       position: absolute;
       inset: 0;
-      padding: 22px 26px;
+      padding: 42px 14px 26px;
       display: flex;
       flex-direction: column;
+      background: #1A1514;
+      will-change: transform, opacity;
+    }
+
+    .p-home {
+      z-index: 2;
+      transition: transform 520ms var(--ease-expo), opacity 420ms ease;
+    }
+
+    .p-home.recede {
+      transform: scale(0.92);
+      opacity: 0.25;
+    }
+
+    .ph-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .ph-brand {
+      font: 700 9.5px/1.1 var(--sans);
+      color: #A3948D;
+      letter-spacing: 0.02em;
+    }
+
+    .ph-greet {
+      margin-top: 2px;
+      font: 800 16.5px/1.2 var(--sans);
+      color: #F7EFEA;
+      letter-spacing: -0.02em;
+    }
+
+    .ph-streak {
+      padding: 5px 9px;
+      border-radius: 9999px;
+      background: #382E1C;
+      color: #FFE7A3;
+      font: 700 10px/1 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Daily Goal Card (#26201E) */
+    .ph-goal-card {
+      padding: 13px 13px 12px;
+      border-radius: 20px;
+      background: #26201E;
+      border: 1px solid #2E2623;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(10, 7, 6, 0.4);
+    }
+
+    .ph-goal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .ph-goal-t {
+      font: 800 12.5px/1 var(--sans);
+      color: #F7EFEA;
+    }
+
+    .ph-goal-pill {
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: #322A27;
+      color: #C9BCB5;
+      font: 700 9.5px/1 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .ph-goal-mid {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .ph-ring-box {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .ph-ring-pct {
+      position: absolute;
+      font: 800 11px/1 var(--sans);
+      color: #AEEBD1;
+    }
+
+    .ph-ring-fg {
+      stroke-dasharray: 88;
+      stroke-dashoffset: 31.7;
+      transition: stroke-dashoffset 680ms var(--ease-expo);
+    }
+
+    .ph-ring-fg.bump {
+      stroke-dashoffset: 29.9;
+    }
+
+    .ph-goal-rem {
+      font: 800 12px/1.35 var(--sans);
+      color: #F7EFEA;
+    }
+
+    .ph-lv-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ph-lv-lbl {
+      font: 700 9px/1 var(--sans);
+      color: #A3948D;
+      margin-right: 2px;
+    }
+
+    .ph-lv-pill {
+      padding: 3px 6px;
+      border-radius: 9999px;
+      font: 800 8.5px/1 var(--sans);
+    }
+
+    .ph-cta {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9999px;
+      background: #C3B2F7;
+      color: #1A1514;
+      font: 800 11.5px/1 var(--sans);
+      display: flex;
+      align-items: center;
       justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(195, 178, 247, 0.22);
+      transition: transform 220ms var(--ease-squish), filter 200ms ease;
+    }
+
+    .ph-cta.is-pressed {
+      transform: scale(0.95);
+      filter: brightness(0.92);
+    }
+
+    .ph-sec-t {
+      font: 800 13px/1 var(--sans);
+      color: #F7EFEA;
+      margin-bottom: 8px;
+    }
+
+    .ph-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ph-bento-card {
+      padding: 10px 11px;
+      border-radius: 17px;
+      transition: transform 220ms var(--ease-squish);
+    }
+
+    .ph-bento-card.is-pressed {
+      transform: scale(0.95);
+    }
+
+    .ph-bento-t {
+      margin-top: 6px;
+      font: 800 11.5px/1.2 var(--sans);
+    }
+
+    .ph-bento-s {
+      margin-top: 2px;
+      font: 700 9.5px/1.2 var(--sans);
+      opacity: 0.78;
+    }
+
+    .ph-quiz-card {
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: #2D2640;
+      color: #DFD5FC;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 220ms var(--ease-squish), background 200ms ease;
+    }
+
+    .ph-quiz-card.is-pressed {
+      transform: scale(0.95);
+      background: #382f50;
+    }
+
+    .ph-quiz-ic {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #26201E;
+      color: #DFD5FC;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ph-quiz-t {
+      flex: 1;
+      font: 800 12px/1.2 var(--sans);
+    }
+
+    /* Floating Marshmallow Bottom Nav Bar */
+    .ph-nav {
+      margin-top: auto;
+      padding: 6px;
+      border-radius: 9999px;
+      background: #26201E;
+      border: 1px solid #2E2623;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .ph-nav-item {
+      padding: 6px 4px;
+      border-radius: 9999px;
+      text-align: center;
+      font: 800 10px/1 var(--sans);
+      color: #A3948D;
+      transition: transform 200ms var(--ease-squish), background 200ms ease, color 200ms ease;
+    }
+
+    .ph-nav-item.active {
+      background: #2D2640;
+      color: #DFD5FC;
+    }
+
+    .ph-nav-item.is-pressed {
+      transform: scale(0.92);
+      background: #2D2640;
+      color: #DFD5FC;
+    }
+
+    /* Sub-screens that zoom-expand from tapped Home card */
+    .p-sub {
+      z-index: 6;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 340ms ease;
+      transform-origin: 50% var(--origin-y, 50%);
+      transform: scale(0.84) translateY(22px);
+      transition: transform 520ms var(--ease-expo), opacity 360ms ease;
     }
 
-    .vec-scene.active {
+    .p-sub.open {
       opacity: 1;
-      pointer-events: auto;
+      transform: scale(1) translateY(0);
     }
 
-    /* Scene 0: Swipe Review + Odometer Counter */
-    .s0-top {
+    .p-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
     }
 
-    .s0-label {
-      font: 800 12px/1 var(--sans);
-      color: var(--text-3);
+    .p-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px 6px 7px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f4f3f0;
+      font: 700 11px/1 var(--sans);
+      transition: transform 200ms var(--ease-squish), background 200ms ease;
     }
 
-    .s0-ring-wrap {
+    .p-back.is-pressed {
+      transform: scale(0.90);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Scene 0: Authentic Swipe Review Screen (Screenshot 2) */
+    .p-top-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .p-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #26201E;
+      border: 1px solid #322A27;
+      color: #C9BCB5;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font: 700 12px/1 var(--sans);
+      transition: transform 200ms var(--ease-squish), background 200ms ease;
+    }
+
+    .p-icon-btn.is-pressed {
+      transform: scale(0.88);
+      background: #3B322E;
+      color: #F7EFEA;
+    }
+
+    .s0-prog-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .s0-prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 9.5px/1 var(--sans);
+      color: #C9BCB5;
+      margin-bottom: 5px;
+    }
+
+    .s0-prog-bar {
+      height: 4px;
+      border-radius: 9999px;
+      background: #2E2623;
+      overflow: hidden;
+    }
+
+    .s0-prog-fill {
+      height: 100%;
+      width: 14%;
+      border-radius: 9999px;
+      background: #7CD9B4;
+      transition: width 540ms var(--ease-expo);
+    }
+
+    .s0-prog-fill.bump {
+      width: 28%;
     }
 
     .s0-odo {
       display: inline-flex;
-      align-items: flex-start;
-      height: 18px;
+      align-items: center;
+      height: 12px;
       overflow: hidden;
-      font: 800 14px/18px var(--mono);
-      color: var(--mint-text);
+      font: 700 9.5px/12px var(--sans);
+      color: #C9BCB5;
       font-variant-numeric: tabular-nums;
     }
 
     .s0-odo-col {
       display: flex;
       flex-direction: column;
-      transition: transform 420ms var(--ease-out);
+      height: 12px;
+      transform: translateY(0);
+      transition: transform 520ms var(--ease-expo);
     }
 
     .s0-odo-col span {
-      height: 18px;
-      line-height: 18px;
       display: block;
+      height: 12px;
+      line-height: 12px;
     }
 
     .s0-odo-col.bump {
-      transform: translateY(-18px);
-    }
-
-    .s0-ring-bg {
-      stroke: rgba(255, 255, 255, 0.08);
-    }
-
-    .s0-ring-fg {
-      stroke: var(--mint);
-      stroke-dasharray: 88;
-      stroke-dashoffset: 34;
-      transition: stroke-dashoffset 680ms var(--ease-out);
-    }
-
-    .s0-ring-fg.bump {
-      stroke-dashoffset: 12;
-    }
-
-    .s0-ring-mid {
-      stroke: var(--lav);
-      stroke-dasharray: 63;
-      stroke-dashoffset: 26;
-      transition: stroke-dashoffset 740ms var(--ease-out) 60ms;
-    }
-
-    .s0-ring-mid.bump {
-      stroke-dashoffset: 10;
-    }
-
-    .s0-ring-in {
-      stroke: var(--sky);
-      stroke-dasharray: 38;
-      stroke-dashoffset: 16;
-      transition: stroke-dashoffset 780ms var(--ease-out) 120ms;
-    }
-
-    .s0-ring-in.bump {
-      stroke-dashoffset: 4;
+      transform: translateY(-12px);
     }
 
     .s0-deck {
       position: relative;
-      height: 236px;
+      flex: 1;
+      margin: 6px 2px 14px;
+    }
+
+    .s0-back-card,
+    .s0-front-card {
+      position: absolute;
+      inset: 4px 0;
+      border-radius: 26px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
     }
 
     .s0-back-card {
-      position: absolute;
-      inset: 8px 14px 0;
-      border-radius: 24px;
-      padding: 22px 24px;
-      background: #1c1816;
-      transform: scale(0.94) translateY(10px);
-      transition: transform 540ms var(--ease-out), opacity 400ms ease, inset 540ms var(--ease-out);
-      opacity: 0.72;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: #211B19;
+      border: 1px solid #2E2623;
+      transform: scale(0.93) translateY(10px);
+      opacity: 0.65;
+      transition: transform 560ms var(--ease-expo), opacity 420ms ease;
     }
 
     .s0-back-card.promote {
-      inset: 0;
       transform: scale(1) translateY(0);
       opacity: 1;
     }
 
     .s0-front-card {
-      position: relative;
-      height: 100%;
-      border-radius: 24px;
-      padding: 22px 24px;
-      background: #221d1b;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      transform: translate3d(0, 0, 0) rotate(0deg);
-      transition: transform 620ms var(--ease-out), opacity 400ms ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: #26201E;
+      border: 1px solid #322A27;
+      box-shadow: 0 18px 40px rgba(8, 5, 4, 0.62);
+      transition: transform 620ms var(--ease-expo), opacity 420ms ease, background 320ms ease;
     }
 
     .s0-front-card.swiping {
-      transform: translate3d(58px, -10px, 0) rotate(8deg);
+      transform: translate3d(84px, -10px, 0) rotate(10deg);
+      background: #1E2C27;
     }
 
     .s0-front-card.gone {
-      transform: translate3d(260px, -24px, 0) rotate(16deg);
+      transform: translate3d(260px, -28px, 0) rotate(22deg);
       opacity: 0;
     }
 
-    .s0-stamp {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      background: var(--mint-soft);
-      color: var(--mint-text);
-      font: 900 13px/1 var(--sans);
-      transform: scale(0.6) rotate(-6deg);
-      opacity: 0;
-      transition: transform 400ms var(--ease-squish), opacity 220ms ease;
-    }
-
-    .s0-stamp.show {
-      transform: scale(1) rotate(-4deg);
-      opacity: 1;
+    .s0-card-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .s0-lv {
-      display: inline-block;
-      padding: 5px 11px;
+      padding: 4px 9px;
       border-radius: 9999px;
-      background: var(--lav-soft);
-      color: var(--lav-text);
-      font: 800 11px/1 var(--sans);
-      width: fit-content;
+      background: #3B2920;
+      color: #FFD9C2;
+      font: 800 9.5px/1 var(--sans);
+    }
+
+    .s0-status-pill {
+      padding: 4px 9px;
+      border-radius: 9999px;
+      background: #322A27;
+      color: #C9BCB5;
+      font: 700 9.5px/1 var(--sans);
+      transition: background 240ms ease, color 240ms ease;
+    }
+
+    .s0-status-pill.known {
+      background: #1E332B;
+      color: #AEEBD1;
+    }
+
+    .s0-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
 
     .s0-word {
-      font: 900 40px/1.12 var(--sans);
-      letter-spacing: -0.025em;
-      color: #f7efea;
+      font: 900 28px/1.1 var(--sans);
+      letter-spacing: -0.02em;
+      color: #F7EFEA;
     }
 
-    .s0-zh {
-      font: 700 16px/1.35 var(--sans);
-      color: var(--mint-text);
-      margin-top: 6px;
-    }
-
-    .s0-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .s0-chip {
-      padding: 6px 11px;
-      border-radius: 10px;
-      font: 700 12px/1 var(--sans);
-    }
-
-    .s0-particles {
-      position: absolute;
-      top: 32px;
-      right: 56px;
-      pointer-events: none;
-    }
-
-    .s0-p {
-      position: absolute;
-      width: 7px;
-      height: 7px;
+    .s0-pos {
+      padding: 3px 8px;
       border-radius: 9999px;
-      opacity: 0;
+      background: #322A27;
+      color: #A3948D;
+      font: 700 9.5px/1 var(--sans);
     }
 
-    .s0-particles.burst .s0-p {
-      animation: pBurst 640ms var(--ease-out) forwards;
+    .s0-ipa {
+      font: 500 10.5px/1 var(--sans);
+      color: #A3948D;
     }
 
-    @keyframes pBurst {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-      }
-
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(0.2);
-      }
-    }
-
-    /* Scene 1: Morpheme Tree (Clean 3-Column Layout — Zero Text Overlap) */
-    .s1-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: 0.88fr 44px 1.22fr;
+    .s0-audio-btn {
+      margin-top: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: #2D2640;
+      color: #DFD5FC;
+      font: 700 10.5px/1 var(--sans);
+      display: inline-flex;
       align-items: center;
-      gap: 0;
+      gap: 5px;
     }
 
-    .s1-root-box {
-      padding: 18px 14px;
-      border-radius: 20px;
-      background: #221d1b;
+    .s0-hint-pill {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: #322A27;
+      color: #C9BCB5;
+      font: 700 9.5px/1 var(--sans);
+    }
+
+    .s0-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .s0-act-btn {
+      padding: 10px 8px;
+      border-radius: 9999px;
+      font: 800 10.5px/1 var(--sans);
       text-align: center;
-      position: relative;
-      z-index: 2;
+      transition: transform 220ms var(--ease-squish), background 200ms ease;
     }
 
-    .s1-root-word {
-      font: 900 21px/1.2 var(--sans);
-      color: #f7efea;
+    .s0-act-no {
+      background: #3A2229;
+      color: #FFC2D0;
+    }
+
+    .s0-act-yes {
+      background: #1E332B;
+      color: #AEEBD1;
+    }
+
+    .s0-act-yes.hit {
+      transform: scale(0.95);
+      background: #29473C;
+    }
+
+    /* Scene 1: Authentic Query Mode & Morpheme Tree (Screenshot 4) */
+    .s1-nav-title {
+      font: 800 12px/1 var(--sans);
+      color: #F7EFEA;
+      margin-right: auto;
+    }
+
+    .s1-mode-pill {
+      padding: 5px 9px;
+      border-radius: 9999px;
+      background: #2D2640;
+      color: #DFD5FC;
+      font: 700 9.5px/1 var(--sans);
+    }
+
+    .s1-word-card {
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: #26201E;
+      border: 1px solid #2E2623;
+      margin-bottom: 9px;
+    }
+
+    .s1-w-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .s1-w-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font: 700 9.5px/1 var(--sans);
+      color: #A3948D;
+    }
+
+    .s1-w-word {
+      font: 900 20px/1.15 var(--sans);
+      color: #F7EFEA;
+    }
+
+    .s1-w-ipa {
+      font: 500 9.5px/1.2 var(--sans);
+      color: #A3948D;
+      margin-bottom: 7px;
+    }
+
+    .s1-seg {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 9999px;
+      background: #1A1514;
       margin-bottom: 6px;
     }
 
-    .s1-root-zh {
-      font: 700 12px/1.3 var(--sans);
-      color: var(--mint-text);
+    .s1-seg span {
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font: 700 9px/1 var(--sans);
+      color: #A3948D;
     }
 
-    .s1-svg-lines {
-      width: 100%;
-      height: 138px;
-      display: block;
+    .s1-seg span.on {
+      background: #2D2640;
+      color: #DFD5FC;
+    }
+
+    .s1-w-zh {
+      font: 800 11.5px/1.3 var(--sans);
+      color: #F7EFEA;
+    }
+
+    .s1-tree-card {
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: #26201E;
+      border: 1px solid #2E2623;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .s1-tree-lbl {
+      font: 700 10px/1 var(--sans);
+      color: #C9BCB5;
+    }
+
+    .s1-tree-box {
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: #1F1A18;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+    }
+
+    .s1-tree-svg {
+      width: 18px;
+      height: 44px;
+      flex-shrink: 0;
       overflow: visible;
     }
 
-    .s1-path {
+    .s1-tree-svg path {
       fill: none;
-      stroke: rgba(244, 243, 240, 0.24);
-      stroke-width: 2;
+      stroke: rgba(201, 188, 181, 0.36);
+      stroke-width: 1.5;
       stroke-linecap: round;
-      stroke-dasharray: 160;
-      stroke-dashoffset: 160;
-      transition: stroke-dashoffset 660ms var(--ease-out), stroke 300ms ease;
     }
 
-    .s1-path.draw {
-      stroke-dashoffset: 0;
+    .s1-t-root {
+      text-align: center;
+      flex-shrink: 0;
     }
 
-    .s1-path.hi {
-      stroke: var(--sky);
+    .s1-t-root b {
+      display: block;
+      font: 800 10.5px/1.2 var(--sans);
+      color: #F7EFEA;
     }
 
-    .s1-nodes {
+    .s1-t-root small {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 5px;
+      border-radius: 9999px;
+      background: #382E1C;
+      color: #FFE7A3;
+      font: 800 8px/1 var(--sans);
+    }
+
+    .s1-t-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      position: relative;
-      z-index: 2;
+      gap: 6px;
     }
 
-    .s1-node {
+    .s1-t-pill {
+      padding: 4px 7px;
+      border-radius: 9999px;
+      background: #2A2321;
+      font: 800 9px/1 var(--sans);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: transform 380ms var(--ease-expo), opacity 300ms ease, background 220ms ease;
+    }
+
+    .s1-t-pill.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .s1-t-pill.focus {
+      background: #2B4659;
+      transform: scale(1.05);
+    }
+
+    .s1-detail-card {
+      padding: 9px 11px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 14px;
-      transform: translateX(12px);
       opacity: 0;
-      transition: transform 460ms var(--ease-out), opacity 360ms ease;
+      transform: translateY(8px);
+      transition: transform 420ms var(--ease-expo), opacity 320ms ease, filter 240ms ease;
     }
 
-    .s1-node.show {
-      transform: translateX(0);
+    .s1-detail-card.show {
       opacity: 1;
+      transform: translateY(0);
     }
 
-    .s1-node b {
-      font: 800 14px/1 var(--sans);
+    .s1-detail-card.focus {
+      filter: brightness(1.18);
+      transform: scale(1.02);
     }
 
-    .s1-node span {
-      font: 600 12px/1 var(--sans);
+    .s1-ex-card {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #26201E;
+      border: 1px solid #2E2623;
+      margin-top: auto;
+    }
+
+    .s1-ex-lbl {
+      font: 700 9.5px/1 var(--sans);
+      color: #A3948D;
+      margin-bottom: 6px;
+    }
+
+    .s1-ex-en {
+      font: 700 10.5px/1.45 var(--sans);
+      color: #F7EFEA;
+      margin-bottom: 4px;
+    }
+
+    .s1-ex-en mark {
+      background: #2D2640;
+      color: #DFD5FC;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .s1-ex-zh {
+      font: 600 9.5px/1.35 var(--sans);
+      color: #A3948D;
+    }
+
+    .s1-dc-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font: 800 10.5px/1 var(--sans);
+      margin-bottom: 3px;
+    }
+
+    .s1-dc-tag {
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.10);
+      font: 800 8.5px/1 var(--sans);
+    }
+
+    .s1-dc-sub {
+      font: 600 9.5px/1.3 var(--sans);
       opacity: 0.85;
     }
 
-    .s1-node.focus {
-      transform: scale(1.04);
-    }
-
-    .s1-tip {
-      margin-top: 14px;
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: var(--gold-soft);
-      color: var(--gold-text);
-      font: 700 12.5px/1.55 var(--sans);
-      transform: translateY(10px);
-      opacity: 0;
-      transition: transform 440ms var(--ease-squish), opacity 300ms ease;
-    }
-
-    .s1-tip.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    /* Scene 2: GSAT Exam */
-    .s2-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
+    /* Scene 2: Authentic GSAT Exam Card (Screenshot 4 bottom) */
     .s2-badge {
-      padding: 6px 12px;
+      padding: 4px 9px;
       border-radius: 9999px;
-      background: var(--lav-soft);
-      color: var(--lav-text);
-      font: 800 11px/1 var(--sans);
+      background: #2D2640;
+      color: #DFD5FC;
+      font: 800 9.5px/1 var(--sans);
     }
 
     .s2-star {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-3);
+      background: #26201E;
+      border: 1px solid #322A27;
+      color: #A3948D;
       display: grid;
       place-items: center;
       transition: transform 400ms var(--ease-squish), background 220ms ease, color 220ms ease;
     }
 
     .s2-star.lit {
-      background: var(--gold-soft);
-      color: var(--gold);
-      transform: scale(1.22);
+      background: #382E1C;
+      color: #F7CF65;
+      transform: scale(1.18);
     }
 
-    .s2-stem {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: #1d1917;
-      font: 600 13.5px/1.6 var(--sans);
-      color: #f7efea;
+    .s2-card-wrap {
+      padding: 12px;
+      border-radius: 20px;
+      background: #26201E;
+      border: 1px solid #2E2623;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s2-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
     }
 
+    .s2-stem {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #1F1A18;
+      font: 600 11px/1.55 var(--sans);
+      color: #F7EFEA;
+      margin-bottom: 9px;
+    }
+
     .s2-opts {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .s2-opt {
-      padding: 11px 12px;
-      border-radius: 13px;
-      background: #26211f;
-      font: 700 12.5px/1.2 var(--sans);
-      color: var(--text-1);
-      transition: transform 260ms var(--ease-squish), background 200ms ease, color 200ms ease;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #1F1A18;
+      border: 1px solid #2E2623;
+      font: 700 11px/1.2 var(--sans);
+      color: #F7EFEA;
+      transition: transform 240ms var(--ease-squish), background 220ms ease, color 220ms ease;
     }
 
     .s2-opt.hit {
-      background: var(--mint-soft);
-      color: var(--mint-text);
+      background: #1E332B;
+      border-color: transparent;
+      color: #AEEBD1;
       transform: scale(0.97);
     }
 
     .s2-fb {
-      margin-top: 10px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: var(--mint-soft);
-      color: var(--mint-text);
-      font: 700 12px/1.55 var(--sans);
+      margin-top: auto;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #1E332B;
+      color: #AEEBD1;
+      font: 700 10px/1.5 var(--sans);
       transform: translateY(8px);
       opacity: 0;
-      transition: transform 400ms var(--ease-out), opacity 280ms ease;
+      transition: transform 440ms var(--ease-expo), opacity 320ms ease;
     }
 
     .s2-fb.show {
       transform: translateY(0);
       opacity: 1;
+    }
+
+    /* Demo tab pure-white progress hairline */
+    .demo-tab-bar {
+      margin-top: 10px;
+      height: 2px;
+      width: 100%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 240ms ease;
+    }
+
+    .demo-tab.active .demo-tab-bar {
+      opacity: 1;
+    }
+
+    .demo-tab-bar i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 9999px;
+    }
+
+    .demo-tab.active .demo-tab-bar i {
+      animation: tabBarFill 6200ms linear forwards;
+    }
+
+    @keyframes tabBarFill {
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
     }
 
     /* ======================================================================
@@ -2037,8 +3260,8 @@
         touch-action: pan-y;
       }
 
-      .vec-device {
-        transform: none;
+      .phone-3d {
+        width: min(290px, 82vw);
       }
 
       .demo-tab {
@@ -2105,15 +3328,88 @@
       }
 
       .demos-section {
-        padding: 64px 16px;
+        padding: 64px 14px 48px;
       }
 
-      .vec-device {
-        aspect-ratio: 4 / 3;
+      .demos-inner {
+        gap: 18px;
       }
 
-      .vec-viewport {
-        border-radius: 18px;
+      .demo-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        margin-top: 16px !important;
+      }
+
+      .demo-indicator,
+      .demo-tab-desc-wrap {
+        display: none !important;
+      }
+
+      .demo-tab {
+        min-width: 0;
+        padding: 8px 4px;
+        border-radius: 0;
+        text-align: center;
+        background: transparent;
+      }
+
+      .demo-tab.active {
+        background: transparent;
+      }
+
+      .demo-tab-title {
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .demo-tab-bar {
+        margin-top: 7px;
+      }
+
+      .vec-stage-outer {
+        padding: 26px 0 16px;
+      }
+
+      .phone-3d {
+        width: min(268px, 78vw);
+      }
+
+      .p-view {
+        padding: 38px 12px 22px;
+      }
+
+      .ph-head {
+        margin-bottom: 8px;
+      }
+
+      .ph-greet {
+        font-size: 14.5px;
+      }
+
+      .ph-goal-card {
+        padding: 10px 11px;
+        margin-bottom: 9px;
+      }
+
+      .ph-goal-mid {
+        margin-bottom: 8px;
+      }
+
+      .ph-lv-row {
+        margin-bottom: 8px;
+      }
+
+      .ph-sec-t {
+        margin-bottom: 6px;
+      }
+
+      .ph-bento {
+        margin-bottom: 6px;
       }
 
       .plate-copy h2 {
@@ -2180,8 +3476,41 @@
 
       .cam-rig,
       .s0-front-card,
-      .vec-cursor {
-        transition: none !important;
+      .phone-3d,
+      .touch-orb,
+      .p-home,
+      .p-sub,
+      .header-pill,
+      .brand,
+      .header-nav a,
+      html.js header:not(.ready) .brand,
+      html.js header:not(.ready) .header-nav a,
+      html.js header:not(.ready) .header-cta {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: opacity 150ms ease, background-color 150ms ease !important;
+      }
+
+      .p-sub:not(.open) {
+        opacity: 0 !important;
+      }
+
+      .pill-btn,
+      .pill-btn:hover,
+      .pill-btn:active,
+      .header-cta,
+      .header-cta:hover,
+      .header-cta:active,
+      .theme-toggle,
+      .theme-toggle:active {
+        transform: none !important;
+        scale: none !important;
+        transition: opacity 150ms ease, background-color 150ms ease !important;
+      }
+
+      .pill-btn::after,
+      .header-cta::after {
+        display: none !important;
       }
     }
   </style>
@@ -2205,16 +3534,38 @@
   </aside>
 
   <header id="site-header">
-    <a class="brand" href="#hero">
-      <span class="brand-mark">V</span>
-      <span>Vocallow</span>
-    </a>
-    <nav class="header-nav" aria-label="主要導覽">
-      <a href="#ring">字根圖譜</a>
-      <a href="#demos">操作示範</a>
-      <a href="#plates">字庫規模</a>
-    </nav>
-    <a class="header-cta" href="/app/">開啟 App</a>
+    <div class="header-pill">
+      <a class="brand" href="#hero">
+        <span class="brand-mark">V</span>
+        <span>Vocallow</span>
+      </a>
+      <nav class="header-nav" aria-label="主要導覽">
+        <a href="#ring" style="--nd:80ms">字根圖譜</a>
+        <a href="#demos" style="--nd:140ms">操作示範</a>
+        <a href="#plates" style="--nd:200ms">字庫規模</a>
+      </nav>
+      <div class="header-right">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色模式">
+          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <a class="header-cta" href="/app/">開啟 App</a>
+      </div>
+    </div>
   </header>
 
   <!-- ACT 1: HERO -->
@@ -2315,7 +3666,7 @@
     </div>
   </div>
 
-  <!-- ACT 3: 3D VECTOR OPERATIONS SHOWCASE (with Spotlight Focus Zoom) -->
+  <!-- ACT 3: 3D SMARTPHONE ONE-TAKE OPERATIONS REEL -->
   <section class="demos-section" id="demos">
     <div class="demos-inner reveal">
       <div>
@@ -2329,142 +3680,333 @@
           <div class="demo-indicator" id="demo-indicator" aria-hidden="true"></div>
           <button class="demo-tab active stagger-item" style="--id:280ms" data-demo="0">
             <div class="demo-tab-title">滑動記憶字卡</div>
+            <div class="demo-tab-desc-wrap">
+              <div class="demo-tab-desc">右滑記住了、左滑排入 FSRS 智慧複習曲線。</div>
+            </div>
+            <div class="demo-tab-bar"><i></i></div>
           </button>
           <button class="demo-tab stagger-item" style="--id:370ms" data-demo="1">
             <div class="demo-tab-title">詞根樹狀拆解</div>
+            <div class="demo-tab-desc-wrap">
+              <div class="demo-tab-desc">點開任一字根立即展開高頻詞源口訣。</div>
+            </div>
+            <div class="demo-tab-bar"><i></i></div>
           </button>
           <button class="demo-tab stagger-item" style="--id:460ms" data-demo="2">
             <div class="demo-tab-title">十年學測真題實戰</div>
+            <div class="demo-tab-desc-wrap">
+              <div class="demo-tab-desc">106–115 歷屆精選題組，作答即時詳解與收藏。</div>
+            </div>
+            <div class="demo-tab-bar"><i></i></div>
           </button>
         </div>
       </div>
 
       <div class="vec-stage-outer stage-enter" style="--sd:380ms">
-        <div class="vec-device" id="vec-device">
-          <div class="vec-viewport">
-            <div class="cam-rig" id="cam-rig">
-              <!-- Scene 0: Swipe Review -->
-              <div class="vec-scene active" data-scene="0">
-                <div class="s0-top">
-                  <span class="s0-label">今日複習進度</span>
-                  <div class="s0-ring-wrap">
-                    <svg width="34" height="34" viewBox="0 0 36 36">
-                      <circle class="s0-ring-bg" cx="18" cy="18" r="14" fill="none" stroke-width="2.6" />
-                      <circle class="s0-ring-fg" id="s0-ring" cx="18" cy="18" r="14" fill="none" stroke-width="2.6"
-                        stroke-linecap="round" transform="rotate(-90 18 18)" />
-                      <circle class="s0-ring-bg" cx="18" cy="18" r="10" fill="none" stroke-width="2.6" />
-                      <circle class="s0-ring-mid" id="s0-ring-mid" cx="18" cy="18" r="10" fill="none" stroke-width="2.6"
-                        stroke-linecap="round" transform="rotate(-90 18 18)" />
-                      <circle class="s0-ring-bg" cx="18" cy="18" r="6" fill="none" stroke-width="2.6" />
-                      <circle class="s0-ring-in" id="s0-ring-in" cx="18" cy="18" r="6" fill="none" stroke-width="2.6"
-                        stroke-linecap="round" transform="rotate(-90 18 18)" />
-                    </svg>
-                    <div class="s0-odo" aria-label="32">
-                      <span>3</span>
-                      <span class="s0-odo-col" id="s0-odo-unit"><span>2</span><span>3</span></span>
-                    </div>
-                  </div>
-                </div>
-                <div class="s0-deck">
-                  <div class="s0-back-card" id="s0-back">
-                    <span class="s0-lv">Lv.5 · 高頻形容詞</span>
+        <div class="phone-3d" id="phone-3d">
+          <span class="phone-btn-r" aria-hidden="true"></span>
+          <span class="phone-btn-l1" aria-hidden="true"></span>
+          <span class="phone-btn-l2" aria-hidden="true"></span>
+          <div class="phone-chassis">
+            <div class="phone-screen" id="phone-screen">
+              <div class="phone-status" aria-hidden="true">
+                <span>9:41</span>
+                <div class="phone-island"></div>
+                <span>5G · 100%</span>
+              </div>
+
+              <div class="cam-rig" id="cam-rig">
+                <!-- Authentic Vocallow App Home Dashboard (home_screen.dart) -->
+                <div class="p-view p-home" id="p-home">
+                  <div class="ph-head">
                     <div>
-                      <div class="s0-word">resilient</div>
-                      <div class="s0-zh">adj. 有韌性的、能復原的</div>
+                      <div class="ph-brand">GXTRO Vocallow</div>
+                      <div class="ph-greet">早安，準備衝學測</div>
                     </div>
-                    <div class="s0-chips">
-                      <span class="s0-chip" style="background:var(--lav-soft);color:var(--lav-text)">字首 re- 回</span>
-                      <span class="s0-chip" style="background:var(--sky-soft);color:var(--sky-text)">字根 sil 跳</span>
-                    </div>
-                  </div>
-                  <div class="s0-front-card" id="s0-front">
-                    <div class="s0-stamp" id="s0-stamp">記住了</div>
-                    <div class="s0-particles" id="s0-particles">
-                      <span class="s0-p" style="background:var(--mint);--tx:-34px;--ty:-28px"></span>
-                      <span class="s0-p" style="background:var(--lav);--tx:28px;--ty:-34px"></span>
-                      <span class="s0-p" style="background:var(--sky);--tx:44px;--ty:-8px"></span>
-                      <span class="s0-p" style="background:var(--gold);--tx:32px;--ty:26px"></span>
-                      <span class="s0-p" style="background:var(--mint);--tx:-20px;--ty:30px"></span>
-                      <span class="s0-p" style="background:var(--peach);--tx:-42px;--ty:4px"></span>
-                    </div>
-                    <span class="s0-lv">Lv.5 · 115 學測真題字</span>
-                    <div>
-                      <div class="s0-word">vacancy</div>
-                      <div class="s0-zh">n. 空房、空缺</div>
-                    </div>
-                    <div class="s0-chips">
-                      <span class="s0-chip" style="background:var(--sky-soft);color:var(--sky-text)">字根 vac 空</span>
-                      <span class="s0-chip" style="background:var(--peach-soft);color:var(--peach-text)">字尾 -ancy
-                        狀態</span>
+                    <div class="ph-streak">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 2c.7 3.2-1.5 5.4-1.5 7.5 0 1.4 1 2.5 2.5 2.5 1.8 0 3-1.6 3-3.5 2.2 1.8 3.5 4.2 3.5 6.8A7.5 7.5 0 0 1 4.5 15.3c0-4.3 3.2-7.8 7.5-13.3z" />
+                      </svg>
+                      7 天
                     </div>
                   </div>
+
+                  <!-- Hero Daily Goal Card -->
+                  <div class="ph-goal-card">
+                    <div class="ph-goal-top">
+                      <span class="ph-goal-t">今日目標進度</span>
+                      <span class="ph-goal-pill">
+                        <span class="s0-odo" style="height:12px;font-size:9.5px;line-height:12px;color:#C9BCB5">
+                          <span>3</span>
+                          <span class="s0-odo-col" id="ph-odo-unit" style="height:12px"><span
+                              style="height:12px;line-height:12px">2</span><span
+                              style="height:12px;line-height:12px">3</span></span>
+                        </span>
+                        / 50 字
+                      </span>
+                    </div>
+                    <div class="ph-goal-mid">
+                      <div class="ph-ring-box">
+                        <svg width="48" height="48" viewBox="0 0 36 36">
+                          <circle class="ph-ring-track" cx="18" cy="18" r="14" fill="none" stroke="#322A27"
+                            stroke-width="3.6" />
+                          <circle class="ph-ring-fg" id="ph-ring" cx="18" cy="18" r="14" fill="none" stroke="#7CD9B4"
+                            stroke-width="3.6" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                        </svg>
+                        <span class="ph-ring-pct" id="ph-ring-pct">64%</span>
+                      </div>
+                      <div class="ph-goal-rem" id="ph-goal-rem">還差 18 字達成今日目標</div>
+                    </div>
+                    <div class="ph-lv-row">
+                      <span class="ph-lv-lbl">複習級數</span>
+                      <span class="ph-lv-pill ph-lv-1" style="background:#1E332B;color:#AEEBD1">Lv.1</span>
+                      <span class="ph-lv-pill ph-lv-2" style="background:#1E303D;color:#C4E7FC">Lv.2</span>
+                      <span class="ph-lv-pill ph-lv-3" style="background:#382E1C;color:#FFE7A3">Lv.3</span>
+                      <span class="ph-lv-pill ph-lv-4" style="background:#3B2920;color:#FFD9C2">Lv.4</span>
+                      <span class="ph-lv-pill ph-lv-5" style="background:#3A2229;color:#FFC2D0">Lv.5</span>
+                      <span class="ph-lv-pill ph-lv-6" style="background:#322A27;color:#A3948D">Lv.6</span>
+                    </div>
+                    <div class="ph-cta" id="ph-card-0">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                      繼續複習今日牌組
+                    </div>
+                  </div>
+
+                  <!-- Quick Review Bento Row -->
+                  <div class="ph-sec-t">快速複習入口</div>
+                  <div class="ph-bento">
+                    <div class="ph-bento-card ph-bento-star" style="background:#382E1C;color:#FFE7A3">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      <div class="ph-bento-t">重點單字</div>
+                      <div class="ph-bento-s">18 字待複習</div>
+                    </div>
+                    <div class="ph-bento-card ph-bento-weak" style="background:#3A2229;color:#FFC2D0">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      <div class="ph-bento-t">未學與待加強</div>
+                      <div class="ph-bento-s">142 字</div>
+                    </div>
+                  </div>
+
+                  <!-- Random Quiz & Exam Vault Card -->
+                  <div class="ph-quiz-card" id="ph-card-2">
+                    <div class="ph-quiz-ic">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <path d="m9 15 2 2 4-4" />
+                      </svg>
+                    </div>
+                    <div class="ph-quiz-t">考題測驗與題庫歸檔</div>
+                    <span>›</span>
+                  </div>
+
+                  <!-- Bottom Floating Pill Navigation -->
+                  <div class="ph-nav">
+                    <div class="ph-nav-item active">首頁</div>
+                    <div class="ph-nav-item" id="ph-card-1">字庫</div>
+                    <div class="ph-nav-item">設定</div>
+                  </div>
+                </div>
+
+                <!-- Sub-Screen 0: Authentic Swipe Review Screen (Screenshot 2) -->
+                <div class="p-view p-sub" id="p-sub-0" style="--origin-y:46%">
+                  <div class="p-top-row">
+                    <div class="p-icon-btn" id="s0-back-btn">×</div>
+                    <div class="s0-prog-wrap" id="s0-ring-anchor">
+                      <div class="s0-prog-meta">
+                        <span>學測 Level 4</span>
+                        <span>
+                          <span class="s0-odo"><span class="s0-odo-col"
+                              id="s0-odo-unit"><span>1</span><span>2</span></span></span> / 1002
+                        </span>
+                      </div>
+                      <div class="s0-prog-bar">
+                        <div class="s0-prog-fill" id="s0-prog-fill"></div>
+                      </div>
+                    </div>
+                    <div class="p-icon-btn">↺</div>
+                    <div class="p-icon-btn">☆</div>
+                  </div>
+
+                  <div class="s0-deck">
+                    <div class="s0-back-card" id="s0-back">
+                      <div class="s0-card-head">
+                        <span class="s0-lv" style="background:#382E1C;color:#FFE7A3">Lv.3</span>
+                        <span class="s0-status-pill">• 未學</span>
+                      </div>
+                      <div class="s0-center">
+                        <div class="s0-word">slippery</div>
+                        <span class="s0-pos">adj.</span>
+                        <div class="s0-ipa">[ˈslɪpəi]</div>
+                        <div class="s0-audio-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          </svg>聆聽發音</div>
+                      </div>
+                      <div class="s0-hint-pill">提示：顯示字根結構</div>
+                    </div>
+
+                    <div class="s0-front-card" id="s0-front">
+                      <div class="s0-card-head">
+                        <span class="s0-lv">Lv.4</span>
+                        <span class="s0-status-pill" id="s0-stamp">• 未學</span>
+                      </div>
+                      <div class="s0-center">
+                        <div class="s0-word">margin</div>
+                        <span class="s0-pos">n.</span>
+                        <div class="s0-ipa">[ˈmɑrdʒən]</div>
+                        <div class="s0-audio-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          </svg>聆聽發音</div>
+                      </div>
+                      <div class="s0-hint-pill">提示：顯示字根結構</div>
+                    </div>
+                  </div>
+
+                  <div class="s0-actions">
+                    <div class="s0-act-btn s0-act-no">↺ 不會・再複習</div>
+                    <div class="s0-act-btn s0-act-yes" id="s0-act-yes">✓ 學會了</div>
+                  </div>
+                </div>
+
+                <!-- Sub-Screen 1: Authentic Query Mode & Morpheme Tree (Screenshot 4) -->
+                <div class="p-view p-sub" id="p-sub-1" style="--origin-y:88%">
+                  <div class="p-top-row">
+                    <div class="p-icon-btn" id="s1-back-btn">←</div>
+                    <span class="s1-nav-title">查詢模式</span>
+                    <span class="s1-mode-pill">字卡模式</span>
+                    <div class="p-icon-btn">☆</div>
+                  </div>
+
+                  <div class="s1-word-card">
+                    <div class="s1-w-top">
+                      <div class="s1-w-meta">
+                        <span class="s0-lv ph-lv-3" style="background:#382E1C;color:#FFE7A3">Lv.3</span>
+                        <span>n.</span>
+                      </div>
+                      <div class="p-icon-btn s1-w-audio" style="background:#2D2640;color:#DFD5FC;border:none"><svg
+                          width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        </svg></div>
+                    </div>
+                    <div class="s1-w-word">definition</div>
+                    <div class="s1-w-ipa">[ˌdɛfəˈnɪʃən]</div>
+                    <div class="s1-seg"><span class="on">繁中</span><span>英英</span></div>
+                    <div class="s1-w-zh">[n.] 定義，清晰度</div>
+                  </div>
+
+                  <div class="s1-tree-card">
+                    <div class="s1-tree-lbl">單字拆解</div>
+                    <div class="s1-tree-box">
+                      <div class="s1-t-root"><b>definition</b><small>Lv.3</small></div>
+                      <svg class="s1-tree-svg" viewBox="0 0 18 44">
+                        <path d="M 0 22 C 9 22, 9 10, 18 10" />
+                        <path d="M 0 22 C 9 22, 9 34, 18 34" />
+                      </svg>
+                      <div class="s1-t-col">
+                        <div class="s1-t-pill s1-pill-sky" id="s1-n0" style="color:#C4E7FC">define <span
+                            style="color:#1B6B4D">Lv.1</span> ›</div>
+                        <div class="s1-t-pill s1-pill-peach" id="s1-n2" style="color:#FFD9C2">ition (tion) ›</div>
+                      </div>
+                      <svg class="s1-tree-svg" viewBox="0 0 18 44">
+                        <path d="M 0 10 C 9 10, 9 10, 18 10" />
+                        <path d="M 0 10 C 9 10, 9 34, 18 34" />
+                      </svg>
+                      <div class="s1-t-col">
+                        <div class="s1-t-pill s1-pill-lav" id="s1-n1" style="color:#DFD5FC">de ›</div>
+                        <div class="s1-t-pill s1-pill-sky" id="s1-n1b" style="color:#C4E7FC">fin ›</div>
+                      </div>
+                    </div>
+
+                    <div class="s1-detail-card s1-dc-stem" id="s1-d0" style="background:#1E303D;color:#C4E7FC">
+                      <div>
+                        <div class="s1-dc-top"><span class="s1-dc-tag">詞幹</span> define <span
+                            style="color:#1B6B4D;font-size:8.5px">Lv.1</span></div>
+                        <div class="s1-dc-sub">(v.) [v.] 定義，解釋，使明確</div>
+                      </div>
+                      <span>›</span>
+                    </div>
+
+                    <div class="s1-detail-card s1-dc-suf" id="s1-d1" style="background:#3B2920;color:#FFD9C2">
+                      <div>
+                        <div class="s1-dc-top"><span class="s1-dc-tag">字尾</span> ition (tion)</div>
+                        <div class="s1-dc-sub">名詞：行為、狀態、結果</div>
+                      </div>
+                      <span>›</span>
+                    </div>
+                  </div>
+
+                  <div class="s1-ex-card">
+                    <div class="s1-ex-lbl">學測情境例句</div>
+                    <div class="s1-ex-en">Please check the dictionary for the clear <mark>definition</mark> of this
+                      term.</div>
+                    <div class="s1-ex-zh">請查閱字典以瞭解這個術語的清晰定義。</div>
+                  </div>
+                </div>
+
+                <!-- Sub-Screen 2: Authentic GSAT Exam Card (Screenshot 4 bottom) -->
+                <div class="p-view p-sub" id="p-sub-2" style="--origin-y:74%">
+                  <div class="p-top-row">
+                    <div class="p-icon-btn" id="s2-back-btn">←</div>
+                    <span class="s1-nav-title">考題測驗與題庫歸檔</span>
+                  </div>
+
+                  <div class="s2-card-wrap">
+                    <div class="s2-card-top">
+                      <span class="s2-badge">109 學測・第 1 題</span>
+                      <div class="s2-star" id="s2-star">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="s2-stem">
+                      After hours of discussion, our class finally reached the ______ that we would go to Hualien for
+                      our graduation trip.
+                    </div>
+
+                    <div class="s2-opts">
+                      <div class="s2-opt">(A) balance</div>
+                      <div class="s2-opt" id="s2-opt-b">(B) conclusion</div>
+                      <div class="s2-opt">(C) definition</div>
+                      <div class="s2-opt">(D) harmony</div>
+                    </div>
+
+                    <div class="s2-fb" id="s2-fb">
+                      ✓ 答對了！reach the conclusion（達成結論）為學測高頻搭配，符合討論後做決定的語意。
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Pure-White Touch Orb -->
+                <div class="touch-orb" id="touch-orb" aria-hidden="true">
+                  <div class="orb-ripple"></div>
+                  <div class="orb-core"></div>
                 </div>
               </div>
 
-              <!-- Scene 1: Morpheme Tree -->
-              <div class="vec-scene" data-scene="1">
-                <div class="s1-grid">
-                  <div class="s1-root-box">
-                    <div class="s1-root-word">advantage</div>
-                    <div class="s1-root-zh">n. 優勢、有利條件</div>
-                  </div>
-                  <svg class="s1-svg-lines" viewBox="0 0 44 138" preserveAspectRatio="none">
-                    <path class="s1-path" id="s1-p0" d="M 0 69 C 22 69, 22 20, 44 20" />
-                    <path class="s1-path" id="s1-p1" d="M 0 69 L 44 69" />
-                    <path class="s1-path" id="s1-p2" d="M 0 69 C 22 69, 22 118, 44 118" />
-                  </svg>
-                  <div class="s1-nodes">
-                    <div class="s1-node" id="s1-n0" style="background:var(--lav-soft);color:var(--lav-text)">
-                      <b>ad-</b><span>朝向、加強</span>
-                    </div>
-                    <div class="s1-node" id="s1-n1" style="background:var(--sky-soft);color:var(--sky-text)">
-                      <b>vant</b><span>在前、前進</span>
-                    </div>
-                    <div class="s1-node" id="s1-n2" style="background:var(--peach-soft);color:var(--peach-text)">
-                      <b>-age</b><span>名詞狀態</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="s1-tip" id="s1-tip">
-                  記憶口訣：走到別人「前面（vant）」就是擁有優勢（advantage）。
-                </div>
-              </div>
-
-              <!-- Scene 2: GSAT Exam -->
-              <div class="vec-scene" data-scene="2">
-                <div class="s2-head">
-                  <span class="s2-badge">115 學測英文 · 第 2 題</span>
-                  <div class="s2-star" id="s2-star">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                      <path
-                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="s2-stem">
-                  Because of the long weekend, we called several hotels and finally found one that still had a ______
-                  for three nights.
-                </div>
-                <div class="s2-opts">
-                  <div class="s2-opt" id="s2-opt-a">(A) vacancy 空房</div>
-                  <div class="s2-opt">(B) capacity 容量</div>
-                  <div class="s2-opt">(C) currency 貨幣</div>
-                  <div class="s2-opt">(D) privacy 隱私</div>
-                </div>
-                <div class="s2-fb" id="s2-fb">
-                  答對了！vacancy 意為「空房、空缺」（Lv.5），正是訂房情境的學測關鍵字。
-                </div>
-              </div>
-
-              <div class="vec-cursor" id="vec-cursor">
-                <div class="ripple"></div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 3L19 12.2L12.1 13.7L9.3 20.3L5 3Z" fill="#ffffff" stroke="#06070a" stroke-width="1.6"
-                    stroke-linejoin="round" />
-                </svg>
-              </div>
+              <div class="cam-dim" id="cam-dim"></div>
+              <div class="phone-sheen" aria-hidden="true"></div>
+              <div class="phone-homebar" aria-hidden="true"></div>
             </div>
-            <div class="cam-dim" id="cam-dim"></div>
           </div>
         </div>
       </div>
@@ -2608,14 +4150,24 @@
       })();
 
       if (!REDUCED && FINE_POINTER) {
-        document.querySelectorAll('.magnetic').forEach(btn => {
+        document.querySelectorAll('.pill-btn, .header-cta').forEach(btn => {
           btn.addEventListener('pointermove', (e) => {
             const r = btn.getBoundingClientRect();
-            const dx = clamp((e.clientX - (r.left + r.width / 2)) * 0.14, -5, 5);
-            const dy = clamp((e.clientY - (r.top + r.height / 2)) * 0.18, -4, 4);
-            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            const rx = e.clientX - r.left;
+            const ry = e.clientY - r.top;
+            btn.style.setProperty('--bx', rx.toFixed(1) + 'px');
+            btn.style.setProperty('--by', ry.toFixed(1) + 'px');
+            if (btn.classList.contains('magnetic')) {
+              const dx = clamp((rx - r.width / 2) * 0.10, -4, 4);
+              const dy = clamp((ry - r.height / 2) * 0.14, -3, 3);
+              btn.style.setProperty('--tx', dx.toFixed(1) + 'px');
+              btn.style.setProperty('--ty', dy.toFixed(1) + 'px');
+            }
           });
-          btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.setProperty('--tx', '0px');
+            btn.style.setProperty('--ty', '0px');
+          });
         });
 
         document.querySelectorAll('.spotlight-card').forEach(card => {
@@ -2808,14 +4360,54 @@
         });
       });
 
+      const isLightMode = () => document.documentElement.dataset.theme === 'light';
+      const savedTheme = localStorage.getItem('vocallow_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+
       const headerEl = document.getElementById('site-header');
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeListeners = [];
+      function onThemeChange(fn) { themeListeners.push(fn); }
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', (e) => {
+          const next = isLightMode() ? 'dark' : 'light';
+          const apply = () => {
+            document.documentElement.dataset.theme = next;
+            try { localStorage.setItem('vocallow_theme', next); } catch (_) { }
+            themeListeners.forEach(fn => { try { fn(next); } catch (_) { } });
+          };
+
+          if (REDUCED || !document.startViewTransition) {
+            apply();
+            return;
+          }
+
+          const rect = themeToggleBtn.getBoundingClientRect();
+          const cx = Math.round(rect.left + rect.width / 2);
+          const cy = Math.round(rect.top + rect.height / 2);
+          const maxR = Math.ceil(Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)));
+
+          const vt = document.startViewTransition(() => apply());
+          vt.ready.then(() => {
+            document.documentElement.animate(
+              { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${maxR}px at ${cx}px ${cy}px)`] },
+              { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+          }).catch(() => { });
+        });
+      }
+      const headerNavLinks = [...document.querySelectorAll('.header-nav a')];
       const progressEl = document.getElementById('scroll-progress');
       const railDots = [...document.querySelectorAll('.rail-dot')];
       const railTargets = railDots.map(d => document.querySelector(d.dataset.target));
 
+      requestAnimationFrame(() => headerEl.classList.add('ready'));
+
       function updateScrollChrome() {
         const sy = window.scrollY || 0;
-        headerEl.classList.toggle('scrolled', sy > 24);
+        headerEl.classList.toggle('scrolled', sy > 36);
         const ms = Math.max(1, maxScrollY());
         progressEl.style.transform = `scaleX(${clamp(sy / ms, 0, 1).toFixed(4)})`;
 
@@ -2825,6 +4417,9 @@
           if (sec && sec.offsetTop <= mid) activeIdx = idx;
         });
         railDots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+
+        const activeHref = railDots[activeIdx] ? railDots[activeIdx].dataset.target : '';
+        headerNavLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === activeHref));
       }
       window.addEventListener('scroll', updateScrollChrome, { passive: true });
       updateScrollChrome();
@@ -2870,63 +4465,72 @@
       }
 
       function makeCardTexture(card) {
+        const light = isLightMode();
         const c = document.createElement('canvas'); c.width = TW; c.height = TH;
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, TW, TH);
         ctx.save(); rr(ctx, 0, 0, TW, TH, 30); ctx.clip();
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.036)';
+        ctx.fillStyle = light ? 'rgba(255, 253, 251, 0.94)' : 'rgba(255, 255, 255, 0.036)';
         ctx.fillRect(0, 0, TW, TH);
-        const fr = ctx.createLinearGradient(0, 180, 0, 860);
-        fr.addColorStop(0, 'rgba(255,255,255,0)');
-        fr.addColorStop(0.28, 'rgba(255,255,255,0.068)');
-        fr.addColorStop(0.75, 'rgba(255,255,255,0.068)');
-        fr.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = fr; ctx.fillRect(36, 180, TW - 72, 680);
+        if (!light) {
+          const fr = ctx.createLinearGradient(0, 180, 0, 860);
+          fr.addColorStop(0, 'rgba(255,255,255,0)');
+          fr.addColorStop(0.28, 'rgba(255,255,255,0.068)');
+          fr.addColorStop(0.75, 'rgba(255,255,255,0.068)');
+          fr.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = fr; ctx.fillRect(36, 180, TW - 72, 680);
+        }
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.30)'; ctx.lineWidth = 2;
+        ctx.strokeStyle = light ? 'rgba(45, 35, 33, 0.14)' : 'rgba(255,255,255,0.30)'; ctx.lineWidth = 2;
         rr(ctx, 20, 20, TW - 40, TH - 40, 18); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = light ? 'rgba(45, 35, 33, 0.06)' : 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1;
         rr(ctx, 36, 36, TW - 72, TH - 72, 12); ctx.stroke();
 
         const M = 84;
-        ctx.fillStyle = 'rgba(195, 178, 247, 0.24)';
+        ctx.fillStyle = light ? '#F2EEFE' : 'rgba(195, 178, 247, 0.24)';
         rr(ctx, M, 84, 360, 54, 27); ctx.fill();
-        ctx.fillStyle = '#DFD5FC';
+        ctx.fillStyle = light ? '#563D9E' : '#DFD5FC';
         ctx.font = '800 26px "Inter", "Noto Sans TC", sans-serif';
         ctx.fillText(card.level, M + 28, 120);
 
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = light ? '#2D2321' : '#ffffff';
         ctx.font = '800 126px "Inter", sans-serif';
         ctx.fillText(card.word, M, 304);
 
-        ctx.fillStyle = 'rgba(244, 243, 240, 0.56)';
+        ctx.fillStyle = light ? '#8A7A73' : 'rgba(244, 243, 240, 0.56)';
         ctx.font = '500 40px "Inter", sans-serif';
         ctx.fillText(card.kk, M, 378);
 
-        ctx.fillStyle = '#AEEBD1';
+        ctx.fillStyle = light ? '#1B6B4D' : '#AEEBD1';
         ctx.font = '700 46px "Noto Sans TC", sans-serif';
         ctx.fillText(card.zh, M, 462);
 
+        const lightParts = [
+          { bg: '#F2EEFE', fg: '#563D9E' },
+          { bg: '#E8F6FE', fg: '#1A5F8A' },
+          { bg: '#FFF0E6', fg: '#9E471C' }
+        ];
         let py = 552;
-        card.parts.forEach(p => {
-          ctx.fillStyle = p.bg;
+        card.parts.forEach((p, idx) => {
+          const lp = lightParts[idx % lightParts.length];
+          ctx.fillStyle = light ? lp.bg : p.bg;
           rr(ctx, M, py, TW - M * 2, 134, 20); ctx.fill();
-          ctx.fillStyle = p.fg;
+          ctx.fillStyle = light ? lp.fg : p.fg;
           ctx.font = '800 38px "Inter", "Noto Sans TC", sans-serif';
           ctx.fillText(p.tag, M + 34, py + 60);
-          ctx.fillStyle = 'rgba(244, 243, 240, 0.88)';
+          ctx.fillStyle = light ? '#5C4E49' : 'rgba(244, 243, 240, 0.88)';
           ctx.font = '600 34px "Noto Sans TC", sans-serif';
           ctx.fillText(p.desc, M + 34, py + 110);
           py += 158;
         });
 
-        ctx.fillStyle = 'rgba(255, 231, 163, 0.14)';
+        ctx.fillStyle = light ? '#FFF6DA' : 'rgba(255, 231, 163, 0.14)';
         rr(ctx, M, 1126, TW - M * 2, 202, 20); ctx.fill();
-        ctx.fillStyle = '#FFE7A3';
+        ctx.fillStyle = light ? '#855600' : '#FFE7A3';
         ctx.font = '800 26px "Noto Sans TC", sans-serif';
         ctx.fillText('字根記憶法', M + 34, 1184);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.fillStyle = light ? '#2D2321' : 'rgba(255, 255, 255, 0.94)';
         ctx.font = '600 35px "Noto Sans TC", sans-serif';
         ctx.fillText(card.tip, M + 34, 1262);
 
@@ -3027,7 +4631,14 @@
       const group = new T.Group(); group.add(mesh); scene.add(group);
 
       const CARD_KEYS = ['advantage', 'reversible', 'astronomy'];
-      const CARD_TEX = CARD_KEYS.map(k => makeCardTexture(CARDS[k]));
+      let CARD_TEX = CARD_KEYS.map(k => makeCardTexture(CARDS[k]));
+      onThemeChange(() => {
+        CARD_TEX.forEach(t => t && t.dispose && t.dispose());
+        CARD_TEX = CARD_KEYS.map(k => makeCardTexture(CARDS[k]));
+        currentTex = CARD_TEX[cardIdx];
+        mat.map = currentTex;
+        mat.needsUpdate = true;
+      });
       let cardIdx = 0;
       mat.map = CARD_TEX[0];
       mat.needsUpdate = true;
@@ -3194,6 +4805,17 @@
       }
       window.addEventListener('resize', resizeRing); resizeRing();
 
+      const RING_EQUATIONS = [
+        ['pre-', 'dict', 'predict · 預測'],
+        ['in-', 'spect', 'inspect · 檢查'],
+        ['pro-', 'duc', 'produce · 生產'],
+        ['ad-', 'tract', 'attract · 吸引'],
+        ['re-', 'vers', 'reverse · 反轉'],
+        ['bene-', 'fit', 'benefit · 益處']
+      ];
+      let rHoverCard = null, rHoverAlpha = 0, rLastCard = null;
+      let rHeadOffX = 0, rHeadOffY = 0;
+
       function tickRing(dt) {
         if (!REDUCED) {
           rSpeed += (rTargetSpeed - rSpeed) * Math.min(1, dt * 3.2);
@@ -3204,47 +4826,130 @@
 
         const cx = rW / 2, cy = rH / 2;
         const isNarrow = rW < 640 * rDpr;
-        const mobileFit = clamp(rW / (760 * rDpr), 0.52, 1);
-        const rx = rW * (isNarrow ? 0.36 : 0.42), ry = rH * (isNarrow ? 0.28 : 0.31);
+        const mobileFit = clamp(rW / (860 * rDpr), 0.45, 1);
+        const rx = rW * (isNarrow ? 0.38 : 0.42), ry = rH * (isNarrow ? 0.33 : 0.31);
+        const activeMorphemes = isNarrow ? MORPHEMES.filter((_, idx) => idx % 3 !== 2) : MORPHEMES;
         const tiltAxis = 0.22;
         const ca = Math.cos(tiltAxis), sa = Math.sin(tiltAxis);
+
+        const light = isLightMode();
+        const LIGHT_RING_PAL = [
+          { bg: '#F2EEFE', fg: '#563D9E' },
+          { bg: '#E8F6FE', fg: '#1A5F8A' },
+          { bg: '#FFF0E6', fg: '#9E471C' },
+          { bg: '#F2EEFE', fg: '#563D9E' },
+          { bg: '#E3F7EE', fg: '#1B6B4D' },
+          { bg: '#FFF6DA', fg: '#855600' }
+        ];
 
         // Subtle tilted 3D orbital track (seamless transparent background)
         rCtx.save();
         rCtx.translate(cx, cy);
         rCtx.rotate(tiltAxis);
-        rCtx.strokeStyle = 'rgba(244, 243, 240, 0.055)';
+        rCtx.strokeStyle = light ? 'rgba(13, 15, 20, 0.085)' : 'rgba(244, 243, 240, 0.055)';
         rCtx.lineWidth = 1.1 * rDpr;
         rCtx.beginPath(); rCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); rCtx.stroke();
         rCtx.restore();
-
-        const list = MORPHEMES.map((m, i) => {
-          const psi = (i / MORPHEMES.length) * Math.PI * 2 + rSpin;
-          const lx = Math.cos(psi) * rx, lz = Math.sin(psi) * rx;
-          const ly = Math.sin(psi) * ry;
-          return { m, sx: cx + lx * ca - ly * sa, sy: cy + lx * sa + ly * ca, z: lz };
-        }).sort((a, b) => a.z - b.z);
 
         const nowMs = performance.now();
         const ringElapsed = ringEntered ? (nowMs - ringIntroStart) : 9999;
         const headP = REDUCED ? 1 : clamp(ringElapsed / 380, 0, 1);
         const headEase = 1 - Math.pow(1 - headP, 3);
 
-        let hoveredAny = false;
+        // Precompute positions + hover state so center typography reacts immediately
+        let hoveredCard = null;
+        const list = activeMorphemes.map((m, i) => {
+          const psi = (i / activeMorphemes.length) * Math.PI * 2 + rSpin;
+          const lx = Math.cos(psi) * rx, lz = Math.sin(psi) * rx;
+          const ly = Math.sin(psi) * ry;
+          const sx = cx + lx * ca - ly * sa;
+          const sy = cy + lx * sa + ly * ca;
+          const depth = (lz / rx + 1) * 0.5;
+          const scale = (0.82 + depth * 0.24) * mobileFit;
+          const pw = 148 * rDpr * scale, ph = 84 * rDpr * scale;
+          const isHover = rPtr.inside && lz > -rx * 0.2 &&
+            Math.abs(rPtr.x - sx) < pw * 0.52 && Math.abs(rPtr.y - sy) < ph * 0.52;
+          return { m, sx, sy, z: lz, depth, isHover };
+        }).sort((a, b) => a.z - b.z);
+
+        list.forEach(item => { if (item.isHover) hoveredCard = item.m; });
+        if (hoveredCard) rLastCard = hoveredCard;
+        rHoverAlpha += ((hoveredCard ? 1 : 0) - rHoverAlpha) * Math.min(1, dt * 16);
+        if (rHoverAlpha < 0.005) rHoverAlpha = 0;
+        if (rHoverAlpha > 0.995) rHoverAlpha = 1;
+
+        const targetOffX = rPtr.inside ? clamp((rPtr.x - cx) * 0.025, -16 * rDpr, 16 * rDpr) : 0;
+        const targetOffY = rPtr.inside ? clamp((rPtr.y - cy) * 0.025, -12 * rDpr, 12 * rDpr) : 0;
+        rHeadOffX += (targetOffX - rHeadOffX) * Math.min(1, dt * 6);
+        rHeadOffY += (targetOffY - rHeadOffY) * Math.min(1, dt * 6);
+
         let drewHead = false;
         const drawHead = () => {
-          rCtx.save();
-          rCtx.globalAlpha = headEase;
-          rCtx.translate(0, (1 - headEase) * 18 * rDpr);
-          rCtx.textAlign = 'center'; rCtx.textBaseline = 'middle';
-          rCtx.fillStyle = '#F4F3F0';
-          rCtx.font = `900 ${Math.round(Math.min(rW * 0.068, 68 * rDpr))}px "Inter", "Noto Sans TC", sans-serif`;
-          rCtx.fillText('記住 100 個字根', cx, cy - 24 * rDpr * mobileFit);
-          rCtx.fillStyle = 'rgba(244, 243, 240, 0.72)';
-          rCtx.font = `800 ${Math.round(Math.min(rW * 0.040, 38 * rDpr))}px "Inter", "Noto Sans TC", sans-serif`;
-          rCtx.fillText('就能推導上千個學測單字', cx, cy + 28 * rDpr * mobileFit);
-          rCtx.restore();
+          const hcx = cx + rHeadOffX;
+          const hcy = cy + rHeadOffY + (1 - headEase) * 18 * rDpr;
+
+          // Layer A: Default kinetic headline + live rotating root-equation ticker
+          if (rHoverAlpha < 0.99) {
+            rCtx.save();
+            rCtx.globalAlpha = headEase * (1 - rHoverAlpha);
+            const scA = 1 - rHoverAlpha * 0.06;
+            rCtx.translate(hcx, hcy);
+            rCtx.scale(scA, scA);
+            rCtx.textAlign = 'center'; rCtx.textBaseline = 'middle';
+
+            // Solid crisp editorial ink matching all other section titles (no gradient)
+            const mainSize = Math.min(rW * 0.064, 66 * rDpr);
+            rCtx.fillStyle = light ? '#0d0f14' : '#F4F3F0';
+            rCtx.font = `900 ${mainSize}px "Noto Sans TC", "Inter", system-ui, sans-serif`;
+            rCtx.fillText('記住 100 個字根', 0, -24 * rDpr * mobileFit);
+
+            // Live root-equation ticker cycling every 2.4s with smooth vertical slide
+            const eqDur = 2400;
+            const eqIdx = Math.floor(nowMs / eqDur) % RING_EQUATIONS.length;
+            const eqLocal = (nowMs % eqDur) / eqDur; // 0..1
+            let eqAlpha = 1, eqDy = 0;
+            if (!REDUCED) {
+              if (eqLocal < 0.14) { const t = eqLocal / 0.14; eqAlpha = t; eqDy = (1 - t) * 12 * rDpr; }
+              else if (eqLocal > 0.86) { const t = (1 - eqLocal) / 0.14; eqAlpha = t; eqDy = -(1 - t) * 12 * rDpr; }
+            }
+            const [p1, p2, res] = RING_EQUATIONS[eqIdx];
+            const eqSize = Math.min(rW * 0.032, 26 * rDpr);
+            rCtx.globalAlpha = headEase * (1 - rHoverAlpha) * eqAlpha;
+            rCtx.font = `800 ${eqSize}px "Inter", "Noto Sans TC", sans-serif`;
+            rCtx.fillStyle = light ? 'rgba(13, 15, 20, 0.72)' : 'rgba(244, 243, 240, 0.82)';
+            rCtx.fillText(`${p1}  +  ${p2}   →   ${res}`, 0, 32 * rDpr * mobileFit + eqDy);
+            rCtx.restore();
+          }
+
+          // Layer B: Hovered Morpheme Live Spotlight Inspector
+          if (rHoverAlpha > 0.01 && rLastCard) {
+            rCtx.save();
+            rCtx.globalAlpha = headEase * rHoverAlpha;
+            const scB = 0.92 + rHoverAlpha * 0.08;
+            rCtx.translate(hcx, hcy);
+            rCtx.scale(scB, scB);
+            rCtx.textAlign = 'center'; rCtx.textBaseline = 'middle';
+
+            const lastIdx = MORPHEMES.indexOf(rLastCard);
+            const lp = LIGHT_RING_PAL[(lastIdx >= 0 ? lastIdx : 0) % LIGHT_RING_PAL.length];
+            rCtx.fillStyle = light ? lp.fg : rLastCard.fg;
+            rCtx.font = `800 ${Math.min(rW * 0.024, 18 * rDpr)}px "Noto Sans TC", sans-serif`;
+            rCtx.fillText(`字素聚焦 · ${rLastCard.zh}`, 0, -44 * rDpr * mobileFit);
+
+            rCtx.fillStyle = light ? '#0d0f14' : '#ffffff';
+            rCtx.font = `900 ${Math.min(rW * 0.072, 74 * rDpr)}px "Inter", sans-serif`;
+            rCtx.fillText(rLastCard.form, 0, 2 * rDpr * mobileFit);
+
+            rCtx.fillStyle = light ? 'rgba(13, 15, 20, 0.58)' : 'rgba(244, 243, 240, 0.68)';
+            rCtx.font = `700 ${Math.min(rW * 0.026, 20 * rDpr)}px "Inter", sans-serif`;
+            rCtx.fillText(rLastCard.ex, 0, 48 * rDpr * mobileFit);
+            rCtx.restore();
+          }
         };
+
+        // Fixed base card dimensions & font — scaled smoothly via rCtx.scale(s, s)
+        const BASE_W = 148 * rDpr, BASE_H = 84 * rDpr, BASE_R = 18 * rDpr;
+        const FONT_FORM = `800 ${25 * rDpr}px "Inter", "Noto Sans TC", sans-serif`;
 
         list.forEach((item, idx) => {
           if (!drewHead && item.z > 0) { drawHead(); drewHead = true; }
@@ -3253,127 +4958,176 @@
           if (cardP <= 0) return;
           const cardEase = 1 - Math.pow(1 - cardP, 3);
 
-          const depth = (item.z / rx + 1) * 0.5; // 0 (back) -> 1 (front)
-          const scale = (0.64 + depth * 0.44) * (0.65 + cardEase * 0.35) * mobileFit;
-          const pw = 152 * rDpr * scale, ph = 92 * rDpr * scale;
-          const isHover = rPtr.inside && item.z > -rx * 0.2 &&
-            Math.abs(rPtr.x - item.sx) < pw * 0.52 && Math.abs(rPtr.y - item.sy) < ph * 0.52;
-          if (isHover) hoveredAny = true;
-
-          const s = isHover ? scale * 1.07 : scale;
-          const w = 152 * rDpr * s, h = 92 * rDpr * s;
+          const depth = item.depth;
+          const scale = (0.82 + depth * 0.24) * (0.72 + cardEase * 0.28) * mobileFit;
+          const s = item.isHover ? scale * 1.07 : scale;
 
           rCtx.save();
           rCtx.globalAlpha = cardEase;
           rCtx.translate(item.sx, item.sy + (1 - cardEase) * 24 * rDpr);
+          rCtx.scale(s, s);
 
           // 100% opaque solid card body so front cards cleanly occlude the headline
-          rCtx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+          const mIdx = MORPHEMES.indexOf(item.m);
+          const lPal = LIGHT_RING_PAL[(mIdx >= 0 ? mIdx : idx) % LIGHT_RING_PAL.length];
+          rCtx.shadowColor = light ? 'rgba(13, 15, 20, 0.12)' : 'rgba(0, 0, 0, 0.65)';
           rCtx.shadowBlur = (14 + depth * 18) * rDpr;
-          rCtx.shadowOffsetY = 8 * rDpr;
-          rCtx.fillStyle = item.m.bg;
-          rr(rCtx, -w / 2, -h / 2, w, h, 18 * rDpr * s);
+          rCtx.shadowOffsetY = (light ? 6 : 8) * rDpr;
+          rCtx.fillStyle = light ? lPal.bg : item.m.bg;
+          rr(rCtx, -BASE_W / 2, -BASE_H / 2, BASE_W, BASE_H, BASE_R);
           rCtx.fill();
 
-          // Darken back cards into depth instead of making them transparent
+          // Clear shadow completely before drawing overlays & text (no ghost text shadow!)
+          rCtx.shadowColor = 'transparent';
+          rCtx.shadowBlur = 0;
+          rCtx.shadowOffsetY = 0;
+
           if (depth < 0.55) {
-            rCtx.shadowBlur = 0;
-            rCtx.fillStyle = `rgba(6, 7, 10, ${((0.55 - depth) * 0.85).toFixed(3)})`;
+            rCtx.fillStyle = light
+              ? `rgba(246, 246, 248, ${((0.55 - depth) * 0.65).toFixed(3)})`
+              : `rgba(6, 7, 10, ${((0.55 - depth) * 0.65).toFixed(3)})`;
             rCtx.fill();
-          } else if (isHover) {
-            // Subtle surface lift on hover — zero bright border
-            rCtx.shadowBlur = 0;
-            rCtx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+          } else if (item.isHover) {
+            rCtx.fillStyle = light ? 'rgba(13, 15, 20, 0.04)' : 'rgba(255, 255, 255, 0.06)';
             rCtx.fill();
           }
-          rCtx.shadowBlur = 0;
 
-          // Card text (fade text softly on back cards)
-          rCtx.globalAlpha = 0.45 + depth * 0.55;
+          // Minimalist morpheme-only card text centered cleanly
+          rCtx.globalAlpha = cardEase * (0.58 + depth * 0.42);
           rCtx.textAlign = 'center'; rCtx.textBaseline = 'middle';
-          rCtx.fillStyle = item.m.fg;
-          rCtx.font = `800 ${Math.round(22 * rDpr * s)}px "Inter", sans-serif`;
-          rCtx.fillText(item.m.form, 0, -22 * rDpr * s);
-
-          rCtx.fillStyle = 'rgba(244, 243, 240, 0.90)';
-          rCtx.font = `700 ${Math.round(13.5 * rDpr * s)}px "Noto Sans TC", sans-serif`;
-          rCtx.fillText(item.m.zh, 0, 4 * rDpr * s);
-
-          rCtx.fillStyle = 'rgba(244, 243, 240, 0.46)';
-          rCtx.font = `600 ${Math.round(11 * rDpr * s)}px "Inter", sans-serif`;
-          rCtx.fillText(item.m.ex, 0, 28 * rDpr * s);
+          rCtx.fillStyle = light ? lPal.fg : item.m.fg;
+          rCtx.font = FONT_FORM;
+          rCtx.fillText(item.m.form, 0, 1 * rDpr);
           rCtx.restore();
         });
         if (!drewHead) drawHead();
 
         if (rPtr.inside) {
-          rTargetSpeed = (hoveredAny ? 0.08 : 0.46) * rDir;
+          rTargetSpeed = (hoveredCard ? 0.06 : 0.44) * rDir;
         }
       }
 
       /* ======================================================================
-         5. ACT 3: 3D VECTOR OPERATIONS SHOWCASE
+         5. ACT 3: 3D SMARTPHONE ONE-TAKE OPERATIONS REEL
          ====================================================================== */
-      const vecDevice = document.getElementById('vec-device');
+      const phone3d = document.getElementById('phone-3d');
+      const phoneScreen = document.getElementById('phone-screen');
       const camRig = document.getElementById('cam-rig');
       const camDim = document.getElementById('cam-dim');
-      const cursorEl = document.getElementById('vec-cursor');
+      const touchOrb = document.getElementById('touch-orb');
+      const pHome = document.getElementById('p-home');
+      const pSubs = [0, 1, 2].map(i => document.getElementById('p-sub-' + i));
+      const phCards = [0, 1, 2].map(i => document.getElementById('ph-card-' + i));
       const demoTabs = [...document.querySelectorAll('.demo-tab')];
-      const vecScenes = [...document.querySelectorAll('.vec-scene')];
+      const demoIndicator = document.getElementById('demo-indicator');
 
-      if (!REDUCED && FINE_POINTER) {
-        vecDevice.addEventListener('pointermove', (e) => {
-          const r = vecDevice.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width - 0.5;
-          const ny = (e.clientY - r.top) / r.height - 0.5;
-          vecDevice.style.transform = `rotateY(${(-6 + nx * 11).toFixed(2)}deg) rotateX(${(4 - ny * 9).toFixed(2)}deg)`;
+      let basePose = { tx: 0, ty: 0, ry: -14, rx: 7, rz: 0, sc: 1 };
+      let hoverPose = { ry: 0, rx: 0 };
+
+      function applyPhonePose() {
+        if (REDUCED || !phone3d) return;
+        const ry = (basePose.ry + hoverPose.ry).toFixed(2);
+        const rx = (basePose.rx + hoverPose.rx).toFixed(2);
+        phone3d.style.transform = `translate3d(${basePose.tx}px, ${basePose.ty}px, 0px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${basePose.rz}deg) scale(${basePose.sc})`;
+      }
+
+      function setPhonePose(ry, rx, sc, rz, tx, ty) {
+        basePose = {
+          tx: tx != null ? tx : basePose.tx,
+          ty: ty != null ? ty : basePose.ty,
+          ry, rx,
+          sc: sc || 1,
+          rz: rz || 0
+        };
+        applyPhonePose();
+      }
+
+      if (!REDUCED && FINE_POINTER && phone3d) {
+        phone3d.addEventListener('pointermove', (e) => {
+          const r = phone3d.getBoundingClientRect();
+          hoverPose.ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+          hoverPose.rx = (0.5 - (e.clientY - r.top) / r.height) * 8;
+          applyPhonePose();
         });
-        vecDevice.addEventListener('pointerleave', () => {
-          vecDevice.style.transform = 'rotateY(-8deg) rotateX(5deg)';
+        phone3d.addEventListener('pointerleave', () => {
+          hoverPose = { ry: 0, rx: 0 };
+          applyPhonePose();
         });
       }
 
       function setCamera(scale, xPx, yPx, dimOn, fx, fy) {
-        camRig.style.setProperty('--cs', REDUCED ? 1 : scale);
-        camRig.style.setProperty('--cx', REDUCED ? '0px' : xPx + 'px');
-        camRig.style.setProperty('--cy', REDUCED ? '0px' : yPx + 'px');
+        // Keep phone inner screen uncropped; apply pan & zoom to the entire 3D phone hardware
+        // Dampen pan/zoom on narrow mobile screens so the phone never clips off-viewport
+        const isMob = window.innerWidth <= 640;
+        const effScale = REDUCED ? 1 : (isMob ? Math.min(1.07, +(1 + (scale - 1) * 0.25).toFixed(3)) : scale);
+        const effX = REDUCED ? 0 : (isMob ? clamp(Math.round(xPx * 0.2), -12, 12) : xPx);
+        const effY = REDUCED ? 0 : (isMob ? clamp(Math.round(yPx * 0.18), -8, 18) : yPx);
+        basePose.sc = effScale;
+        basePose.tx = effX;
+        basePose.ty = effY;
+        applyPhonePose();
         camDim.style.setProperty('--fx', fx || '50%');
         camDim.style.setProperty('--fy', fy || '50%');
         camDim.classList.toggle('on', Boolean(dimOn && !REDUCED));
       }
 
-      function moveCursor(x, y, show, tap) {
-        cursorEl.style.setProperty('--mx', x + 'px');
-        cursorEl.style.setProperty('--my', y + 'px');
-        cursorEl.classList.toggle('show', Boolean(show));
-        cursorEl.classList.remove('tap');
-        if (tap) { void cursorEl.offsetWidth; cursorEl.classList.add('tap'); }
+      // Compute exact untransformed center of an element inside #cam-rig
+      function getElCenter(el) {
+        if (!el || !camRig) return { x: 141, y: 290 };
+        let x = el.offsetWidth / 2;
+        let y = el.offsetHeight / 2;
+        let cur = el;
+        while (cur && cur !== camRig) {
+          x += cur.offsetLeft;
+          y += cur.offsetTop;
+          cur = cur.offsetParent;
+        }
+        return { x, y };
+      }
+
+      function moveOrb(x, y, show, durMs) {
+        if (durMs != null) touchOrb.style.setProperty('--orb-dur', durMs + 'ms');
+        touchOrb.style.setProperty('--mx', Math.round(x) + 'px');
+        touchOrb.style.setProperty('--my', Math.round(y) + 'px');
+        touchOrb.classList.toggle('show', Boolean(show));
+      }
+
+      function glideToEl(el, durMs, dx, dy) {
+        const pt = getElCenter(el);
+        moveOrb(pt.x + (dx || 0), pt.y + (dy || 0), true, durMs || 540);
+        return pt;
+      }
+
+      function tapEl(el) {
+        touchOrb.classList.add('press');
+        touchOrb.classList.remove('tap');
+        void touchOrb.offsetWidth;
+        touchOrb.classList.add('tap');
+        if (el) el.classList.add('is-pressed');
+        demoTimers.push(setTimeout(() => {
+          touchOrb.classList.remove('press');
+          if (el) el.classList.remove('is-pressed');
+        }, 210));
+      }
+
+      // Pan & zoom the entire 3D phone hardware toward a specific element on screen
+      function focusOnEl(el, scale, dimOn, ry, rx, rz) {
+        const pt = getElCenter(el);
+        const w = camRig.clientWidth || 282;
+        const h = camRig.clientHeight || 580;
+        const dx = Math.round((w / 2 - pt.x) * 0.55);
+        const dy = Math.round((h / 2 - pt.y) * 0.58);
+        const fx = clamp((pt.x / w) * 100, 12, 88).toFixed(0) + '%';
+        const fy = clamp((pt.y / h) * 100, 12, 88).toFixed(0) + '%';
+        if (ry != null) basePose.ry = ry;
+        if (rx != null) basePose.rx = rx;
+        if (rz != null) basePose.rz = rz;
+        setCamera(scale, dx, dy, dimOn, fx, fy);
       }
 
       let demoTimers = [];
-      const DEMO_DURATION = 5200;
-
-      function resetAllScenes() {
-        document.getElementById('s0-front').classList.remove('swiping', 'gone');
-        document.getElementById('s0-back').classList.remove('promote');
-        document.getElementById('s0-stamp').classList.remove('show');
-        document.getElementById('s0-particles').classList.remove('burst');
-        document.getElementById('s0-ring').classList.remove('bump');
-        document.getElementById('s0-ring-mid').classList.remove('bump');
-        document.getElementById('s0-ring-in').classList.remove('bump');
-        document.getElementById('s0-odo-unit').classList.remove('bump');
-        ['s1-p0', 's1-p1', 's1-p2'].forEach(id => document.getElementById(id).classList.remove('draw', 'hi'));
-        ['s1-n0', 's1-n1', 's1-n2'].forEach(id => document.getElementById(id).classList.remove('show', 'focus'));
-        document.getElementById('s1-tip').classList.remove('show');
-        document.getElementById('s2-opt-a').classList.remove('hit');
-        document.getElementById('s2-fb').classList.remove('show');
-        document.getElementById('s2-star').classList.remove('lit');
-        setCamera(1, 0, 0, false);
-        moveCursor(260, 200, false, false);
-      }
-
-      const demoIndicator = document.getElementById('demo-indicator');
       let currentDemoIdx = 0;
+      const CHAPTER_DUR = 6200;
 
       function syncDemoIndicator(idx) {
         const tab = demoTabs[idx];
@@ -3387,81 +5141,205 @@
       }
       window.addEventListener('resize', () => syncDemoIndicator(currentDemoIdx));
 
+      function resetSubStates() {
+        pHome.classList.remove('recede');
+        pSubs.forEach(s => s.classList.remove('open'));
+        phCards.forEach(c => c.classList.remove('is-pressed'));
+        document.getElementById('s0-front').classList.remove('swiping', 'gone');
+        document.getElementById('s0-back').classList.remove('promote');
+        const stEl = document.getElementById('s0-stamp');
+        stEl.classList.remove('known');
+        stEl.textContent = '• 未學';
+        document.getElementById('s0-prog-fill').classList.remove('bump');
+        document.getElementById('s0-odo-unit').classList.remove('bump');
+        document.getElementById('s0-act-yes').classList.remove('hit');
+        ['s1-n0', 's1-n1', 's1-n1b', 's1-n2', 's1-d0', 's1-d1'].forEach(id => document.getElementById(id).classList.remove('show', 'focus'));
+        document.getElementById('s2-opt-b').classList.remove('hit');
+        document.getElementById('s2-fb').classList.remove('show');
+        document.getElementById('s2-star').classList.remove('lit');
+        touchOrb.classList.remove('press', 'tap');
+        setCamera(1, 0, 0, false);
+      }
+
       function playDemo(idx) {
         currentDemoIdx = idx;
         demoTimers.forEach(id => clearTimeout(id));
         demoTimers = [];
-        resetAllScenes();
+        resetSubStates();
 
-        demoTabs.forEach((tab, i) => {
-          tab.classList.toggle('active', i === idx);
-        });
-        syncDemoIndicator(idx);
-        vecScenes.forEach((sc, i) => sc.classList.toggle('active', i === idx));
-
+        // Reset Home counter on fresh loop start
         if (idx === 0) {
-          demoTimers.push(setTimeout(() => moveCursor(270, 210, true, false), 260));
-          demoTimers.push(setTimeout(() => {
-            moveCursor(365, 178, true, true);
-            document.getElementById('s0-front').classList.add('swiping');
-            document.getElementById('s0-stamp').classList.add('show');
-            setCamera(1.26, -54, 24, true, '74%', '28%');
-          }, 950));
-          demoTimers.push(setTimeout(() => {
-            document.getElementById('s0-particles').classList.add('burst');
-            document.getElementById('s0-ring').classList.add('bump');
-            document.getElementById('s0-ring-mid').classList.add('bump');
-            document.getElementById('s0-ring-in').classList.add('bump');
-            document.getElementById('s0-odo-unit').classList.add('bump');
-          }, 1450));
-          demoTimers.push(setTimeout(() => {
-            document.getElementById('s0-front').classList.add('gone');
-            document.getElementById('s0-back').classList.add('promote');
-            moveCursor(365, 178, false, false);
-            setCamera(1, 0, 0, false);
-          }, 3150));
-        } else if (idx === 1) {
-          demoTimers.push(setTimeout(() => {
-            document.getElementById('s1-p0').classList.add('draw');
-            document.getElementById('s1-n0').classList.add('show');
-          }, 300));
-          demoTimers.push(setTimeout(() => {
-            document.getElementById('s1-p1').classList.add('draw', 'hi');
-            document.getElementById('s1-n1').classList.add('show');
-          }, 600));
-          demoTimers.push(setTimeout(() => {
-            document.getElementById('s1-p2').classList.add('draw');
-            document.getElementById('s1-n2').classList.add('show');
-          }, 900));
-          demoTimers.push(setTimeout(() => {
-            moveCursor(375, 176, true, true);
-            document.getElementById('s1-n1').classList.add('focus');
-            document.getElementById('s1-tip').classList.add('show');
-            setCamera(1.24, -46, -16, true, '66%', '56%');
-          }, 1420));
-          demoTimers.push(setTimeout(() => {
-            moveCursor(375, 176, false, false);
-            setCamera(1, 0, 0, false);
-          }, 3700));
-        } else {
-          demoTimers.push(setTimeout(() => moveCursor(150, 224, true, false), 340));
-          demoTimers.push(setTimeout(() => {
-            moveCursor(150, 224, true, true);
-            document.getElementById('s2-opt-a').classList.add('hit');
-            document.getElementById('s2-fb').classList.add('show');
-            setCamera(1.25, 44, -48, true, '36%', '72%');
-          }, 1020));
-          demoTimers.push(setTimeout(() => {
-            document.getElementById('s2-star').classList.add('lit');
-          }, 1720));
-          demoTimers.push(setTimeout(() => {
-            moveCursor(150, 224, false, false);
-            setCamera(1, 0, 0, false);
-          }, 3650));
+          document.getElementById('ph-odo-unit').classList.remove('bump');
+          document.getElementById('ph-ring').classList.remove('bump');
+          const pctEl = document.getElementById('ph-ring-pct');
+          const remEl = document.getElementById('ph-goal-rem');
+          if (pctEl) pctEl.textContent = '64%';
+          if (remEl) remEl.textContent = '還差 18 字達成今日目標';
         }
 
-        demoTimers.push(setTimeout(() => playDemo((idx + 1) % 3), DEMO_DURATION));
+        // Sync left tabs & restart pure-white progress hairline
+        demoTabs.forEach((tab, i) => {
+          tab.classList.remove('active');
+          if (i === idx) {
+            void tab.offsetWidth;
+            tab.classList.add('active');
+          }
+        });
+        syncDemoIndicator(idx);
+
+        if (REDUCED) {
+          pHome.classList.add('recede');
+          pSubs[idx].classList.add('open');
+          if (idx === 1) {
+            ['s1-n0', 's1-n1', 's1-n1b', 's1-n2', 's1-d0', 's1-d1'].forEach(id => document.getElementById(id).classList.add('show'));
+          } else if (idx === 2) {
+            document.getElementById('s2-opt-b').classList.add('hit');
+            document.getElementById('s2-fb').classList.add('show');
+            document.getElementById('s2-star').classList.add('lit');
+          }
+          return;
+        }
+
+        const homeCard = phCards[idx];
+        const subView = pSubs[idx];
+        const backBtn = document.getElementById(`s${idx}-back-btn`);
+
+        // Step 1 (0ms): Heroic 3D Home overview; orb starts from lower-center & glides onto the feature card
+        setPhonePose(-14, 7, 1, 0, 0, 0);
+        moveOrb((camRig.clientWidth || 282) * 0.5, (camRig.clientHeight || 580) * 0.88, true, 0);
+
+        demoTimers.push(setTimeout(() => {
+          glideToEl(homeCard, 560);
+          focusOnEl(homeCard, 1.18, true, -9, 5, 0);
+        }, 120));
+
+        // Step 2 (760ms): Tap the Home card -> Zoom-expand into the feature sub-screen!
+        demoTimers.push(setTimeout(() => {
+          tapEl(homeCard);
+        }, 760));
+
+        demoTimers.push(setTimeout(() => {
+          pHome.classList.add('recede');
+          subView.classList.add('open');
+          setPhonePose(-4, 2, 1.08, 0, 0, 0);
+          camDim.classList.remove('on');
+        }, 1020));
+
+        if (idx === 0) {
+          // Chapter 0: Authentic Swipe Review — Entire 3D phone zooms & pans (margin Card Drag -> Top Progress 1->2 / 1002 -> Back)
+          const frontCard = document.getElementById('s0-front');
+          const progAnchor = document.getElementById('s0-ring-anchor');
+          const stampEl = document.getElementById('s0-stamp');
+
+          demoTimers.push(setTimeout(() => {
+            glideToEl(frontCard, 480, -14, 10);
+            focusOnEl(frontCard, 1.16, false, -3, 2, 0);
+          }, 1420));
+
+          demoTimers.push(setTimeout(() => {
+            touchOrb.classList.add('press');
+            glideToEl(frontCard, 560, 84, -10);
+            frontCard.classList.add('swiping');
+            stampEl.classList.add('known');
+            stampEl.textContent = '✓ 學會了';
+            document.getElementById('s0-act-yes').classList.add('hit');
+            setPhonePose(7, 3, 1.16, 1.5);
+          }, 2020));
+
+          demoTimers.push(setTimeout(() => {
+            touchOrb.classList.remove('press');
+            frontCard.classList.add('gone');
+            document.getElementById('s0-back').classList.add('promote');
+            // Whole 3D phone zooms & pans to top progress bar (1 -> 2 / 1002)
+            focusOnEl(progAnchor, 1.30, true, -10, 8, 0);
+            document.getElementById('s0-prog-fill').classList.add('bump');
+            document.getElementById('s0-odo-unit').classList.add('bump');
+            ['ph-ring', 'ph-odo-unit'].forEach(id => document.getElementById(id).classList.add('bump'));
+            const pctEl = document.getElementById('ph-ring-pct');
+            const remEl = document.getElementById('ph-goal-rem');
+            if (pctEl) pctEl.textContent = '66%';
+            if (remEl) remEl.textContent = '還差 17 字達成今日目標';
+          }, 2820));
+
+          demoTimers.push(setTimeout(() => {
+            setPhonePose(-6, 3, 1.02, 0, 0, 0);
+            camDim.classList.remove('on');
+            glideToEl(backBtn, 520);
+          }, 4250));
+
+        } else if (idx === 1) {
+          // Chapter 1: Authentic Query Mode & Morpheme Tree (definition -> define Lv.1 -> de/fin & ition cards)
+          const n0 = document.getElementById('s1-n0');
+          const d0 = document.getElementById('s1-d0');
+          const d1 = document.getElementById('s1-d1');
+
+          demoTimers.push(setTimeout(() => { n0.classList.add('show'); document.getElementById('s1-n2').classList.add('show'); }, 1260));
+          demoTimers.push(setTimeout(() => { document.getElementById('s1-n1').classList.add('show'); document.getElementById('s1-n1b').classList.add('show'); }, 1480));
+          demoTimers.push(setTimeout(() => { d0.classList.add('show'); d1.classList.add('show'); }, 1680));
+
+          demoTimers.push(setTimeout(() => {
+            glideToEl(n0, 520);
+            focusOnEl(n0, 1.24, true, 6, 4, 0);
+          }, 1920));
+
+          demoTimers.push(setTimeout(() => {
+            tapEl(n0);
+            n0.classList.add('focus');
+            d0.classList.add('focus');
+          }, 2560));
+
+          demoTimers.push(setTimeout(() => {
+            focusOnEl(d1, 1.24, true, -7, 5, 0);
+          }, 3120));
+
+          demoTimers.push(setTimeout(() => {
+            setPhonePose(-6, 3, 1.02, 0, 0, 0);
+            camDim.classList.remove('on');
+            glideToEl(backBtn, 520);
+          }, 4350));
+
+        } else {
+          // Chapter 2: Authentic GSAT Exam (109 學測第 1 題 -> Option B conclusion Tap -> Feedback & Star)
+          const optB = document.getElementById('s2-opt-b');
+          const fb = document.getElementById('s2-fb');
+
+          demoTimers.push(setTimeout(() => {
+            glideToEl(optB, 540);
+            focusOnEl(optB, 1.24, true, 6, 5, 0);
+          }, 1520));
+
+          demoTimers.push(setTimeout(() => {
+            tapEl(optB);
+            optB.classList.add('hit');
+            fb.classList.add('show');
+          }, 2200));
+
+          demoTimers.push(setTimeout(() => {
+            document.getElementById('s2-star').classList.add('lit');
+            focusOnEl(fb, 1.24, true, -8, 4, 0);
+          }, 2880));
+
+          demoTimers.push(setTimeout(() => {
+            setPhonePose(-6, 3, 1.02, 0, 0, 0);
+            camDim.classList.remove('on');
+            glideToEl(backBtn, 520);
+          }, 4350));
+        }
+
+        // Return to Home smoothly before chaining to the next chapter
+        demoTimers.push(setTimeout(() => {
+          tapEl(backBtn);
+        }, 4980));
+
+        demoTimers.push(setTimeout(() => {
+          subView.classList.remove('open');
+          pHome.classList.remove('recede');
+          setPhonePose(-14, 7, 1, 0, 0, 0);
+        }, 5240));
+
+        demoTimers.push(setTimeout(() => playDemo((idx + 1) % 3), CHAPTER_DUR));
       }
+
       demoTabs.forEach((tab, i) => tab.addEventListener('click', () => playDemo(i)));
       playDemo(0);
 
@@ -3486,8 +5364,7 @@
         if (!canvas || !ctx || !scratchCtx) return null;
 
         const text = canvas.dataset.text || '';
-        const accent = canvas.dataset.accent || '#ffffff';
-        const ink = '#f2f4f8';
+        const getAccent = () => (isLightMode() ? '#0d0f14' : (canvas.dataset.accent || '#ffffff'));
         const FONT_FAMILY = '"Inter", "Noto Sans TC", system-ui, sans-serif';
         const LABEL_FONT = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
         const SPRING = 320;
@@ -3530,7 +5407,7 @@
             c.lineJoin = 'round';
             c.lineWidth = 3;
             c.lineCap = 'butt';
-            c.strokeStyle = accent;
+            c.strokeStyle = getAccent();
             c.setLineDash([4, 2]);
             c.strokeText(glyph.char, glyph.x, view.baseline);
             c.setLineDash([]);
@@ -3540,8 +5417,13 @@
             c.globalCompositeOperation = 'source-over';
           } else {
             const grad = c.createLinearGradient(0, view.top, 0, view.bottom);
-            grad.addColorStop(0, '#ffffff');
-            grad.addColorStop(1, 'rgba(244, 243, 240, 0.88)');
+            if (isLightMode()) {
+              grad.addColorStop(0, '#0d0f14');
+              grad.addColorStop(1, 'rgba(13, 15, 20, 0.84)');
+            } else {
+              grad.addColorStop(0, '#ffffff');
+              grad.addColorStop(1, 'rgba(244, 243, 240, 0.88)');
+            }
             c.fillStyle = grad;
             c.fillText(glyph.char, glyph.x, view.baseline);
           }
@@ -3549,7 +5431,7 @@
         };
 
         const ensureLayout = () => {
-          const key = `${text}|${width}|${height}|${dpr}`;
+          const key = `${text}|${width}|${height}|${dpr}|${isLightMode() ? 'L' : 'D'}`;
           if (key === layoutKey && word) return word;
           layoutKey = key;
           setFont(scratchCtx, 136);
@@ -3732,6 +5614,7 @@
 
           // Switch to CSS-pixel transform for crisp 1px blueprint lines, selection handles & specks
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const accent = getAccent();
 
           if (guideAlpha > 0.02) {
             ctx.save();
@@ -3762,7 +5645,7 @@
             ctx.lineWidth = 1;
             ctx.strokeRect(crisp(x1), crisp(y1), Math.round(x2 - x1), Math.round(y2 - y1));
             // 4 corner handles
-            ctx.fillStyle = '#0c1018';
+            ctx.fillStyle = isLightMode() ? '#f6f6f8' : '#0c1018';
             [[x1, y1], [x2, y1], [x1, y2], [x2, y2]].forEach(([hx, hy]) => {
               ctx.fillRect(hx - 2.5, hy - 2.5, 5, 5);
               ctx.strokeRect(crisp(hx - 2.5), crisp(hy - 2.5), 5, 5);
@@ -3852,6 +5735,7 @@
         new ResizeObserver(() => { sizeDirty = true; wake(); }).observe(wrapEl);
         new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }).observe(wrapEl);
         if (document.fonts) document.fonts.ready.then(() => { layoutKey = ''; wake(); });
+        onThemeChange(() => { layoutKey = ''; wake(); });
 
         return {
           replayIntro() {
