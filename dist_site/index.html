@@ -3452,8 +3452,7 @@
       }
 
       .vec-stage-outer {
-        height: 500px;
-        border-radius: 22px;
+        height: 492px;
       }
 
       .phone-tilt-rig {
@@ -5357,6 +5356,7 @@
         const sc = (basePose.sc * phoneFit).toFixed(3);
         phone3d.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${basePose.rz}deg) scale(${sc})`;
       }
+      window.addEventListener('resize', applyPhonePose);
 
       function setPhonePose(ry, rx, sc, rz, tx, ty) {
         basePose = {
