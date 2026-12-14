@@ -1594,10 +1594,22 @@
     /* 3D Smartphone One-Take Product Reel */
     .vec-stage-outer {
       position: relative;
+      width: 100%;
+      height: 600px;
+      border-radius: 28px;
+      overflow: hidden;
       perspective: 1400px;
       display: grid;
       place-items: center;
-      padding: 18px 0;
+      background: radial-gradient(circle at 50% 42%, #151822 0%, #090a0e 82%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] .vec-stage-outer {
+      background: radial-gradient(circle at 50% 42%, #f1f2f5 0%, #dfe1e6 85%);
+      border-color: rgba(0, 0, 0, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
     .phone-3d {
@@ -3372,11 +3384,12 @@
       }
 
       .vec-stage-outer {
-        padding: 26px 0 16px;
+        height: 490px;
+        border-radius: 22px;
       }
 
       .phone-3d {
-        width: min(268px, 78vw);
+        width: min(244px, 68vw);
       }
 
       .p-view {
@@ -5152,9 +5165,9 @@
         // Keep phone inner screen uncropped; apply pan & zoom to the entire 3D phone hardware
         // Dampen pan/zoom on narrow mobile screens so the phone never clips off-viewport
         const isMob = window.innerWidth <= 640;
-        const effScale = REDUCED ? 1 : (isMob ? Math.min(1.07, +(1 + (scale - 1) * 0.25).toFixed(3)) : scale);
-        const effX = REDUCED ? 0 : (isMob ? clamp(Math.round(xPx * 0.2), -12, 12) : xPx);
-        const effY = REDUCED ? 0 : (isMob ? clamp(Math.round(yPx * 0.18), -8, 18) : yPx);
+        const effScale = REDUCED ? 0.88 : (isMob ? Math.min(1.42, +(0.86 + (scale - 0.86) * 0.72).toFixed(3)) : scale);
+        const effX = REDUCED ? 0 : (isMob ? clamp(Math.round(xPx * 0.58), -56, 56) : xPx);
+        const effY = REDUCED ? 0 : (isMob ? clamp(Math.round(yPx * 0.62), -90, 90) : yPx);
         basePose.sc = effScale;
         basePose.tx = effX;
         basePose.ty = effY;
@@ -5203,13 +5216,13 @@
         }, 210));
       }
 
-      // Pan & zoom the entire 3D phone hardware toward a specific element on screen
+      // Pan & zoom the entire 3D phone hardware inside the fixed video mask
       function focusOnEl(el, scale, dimOn, ry, rx, rz) {
         const pt = getElCenter(el);
         const w = camRig.clientWidth || 282;
         const h = camRig.clientHeight || 580;
-        const dx = Math.round((w / 2 - pt.x) * 0.55);
-        const dy = Math.round((h / 2 - pt.y) * 0.58);
+        const dx = Math.round((w / 2 - pt.x) * 0.78);
+        const dy = Math.round((h / 2 - pt.y) * 0.85);
         const fx = clamp((pt.x / w) * 100, 12, 88).toFixed(0) + '%';
         const fy = clamp((pt.y / h) * 100, 12, 88).toFixed(0) + '%';
         if (ry != null) basePose.ry = ry;
@@ -5251,7 +5264,7 @@
         document.getElementById('s2-fb').classList.remove('show');
         document.getElementById('s2-star').classList.remove('lit');
         touchOrb.classList.remove('press', 'tap');
-        setCamera(1, 0, 0, false);
+        setCamera(0.86, 0, 0, false);
       }
 
       function playDemo(idx) {
@@ -5303,7 +5316,7 @@
 
         demoTimers.push(setTimeout(() => {
           glideToEl(homeCard, 560);
-          focusOnEl(homeCard, 1.18, true, -9, 5, 0);
+          focusOnEl(homeCard, 1.38, true, -9, 5, 0);
         }, 120));
 
         // Step 2 (760ms): Tap the Home card -> Zoom-expand into the feature sub-screen!
@@ -5326,7 +5339,7 @@
 
           demoTimers.push(setTimeout(() => {
             glideToEl(frontCard, 480, -14, 10);
-            focusOnEl(frontCard, 1.16, false, -3, 2, 0);
+            focusOnEl(frontCard, 1.34, false, -3, 2, 0);
           }, 1420));
 
           demoTimers.push(setTimeout(() => {
@@ -5344,7 +5357,7 @@
             frontCard.classList.add('gone');
             document.getElementById('s0-back').classList.add('promote');
             // Whole 3D phone zooms & pans to top progress bar (1 -> 2 / 1002)
-            focusOnEl(progAnchor, 1.30, true, -10, 8, 0);
+            focusOnEl(progAnchor, 1.52, true, -10, 8, 0);
             document.getElementById('s0-prog-fill').classList.add('bump');
             document.getElementById('s0-odo-unit').classList.add('bump');
             ['ph-ring', 'ph-odo-unit'].forEach(id => document.getElementById(id).classList.add('bump'));
@@ -5372,7 +5385,7 @@
 
           demoTimers.push(setTimeout(() => {
             glideToEl(n0, 520);
-            focusOnEl(n0, 1.24, true, 6, 4, 0);
+            focusOnEl(n0, 1.44, true, 6, 4, 0);
           }, 1920));
 
           demoTimers.push(setTimeout(() => {
@@ -5382,7 +5395,7 @@
           }, 2560));
 
           demoTimers.push(setTimeout(() => {
-            focusOnEl(d1, 1.24, true, -7, 5, 0);
+            focusOnEl(d1, 1.46, true, -7, 5, 0);
           }, 3120));
 
           demoTimers.push(setTimeout(() => {
@@ -5398,7 +5411,7 @@
 
           demoTimers.push(setTimeout(() => {
             glideToEl(optB, 540);
-            focusOnEl(optB, 1.24, true, 6, 5, 0);
+            focusOnEl(optB, 1.44, true, 6, 5, 0);
           }, 1520));
 
           demoTimers.push(setTimeout(() => {
@@ -5409,7 +5422,7 @@
 
           demoTimers.push(setTimeout(() => {
             document.getElementById('s2-star').classList.add('lit');
-            focusOnEl(fb, 1.24, true, -8, 4, 0);
+            focusOnEl(fb, 1.46, true, -8, 4, 0);
           }, 2880));
 
           demoTimers.push(setTimeout(() => {
