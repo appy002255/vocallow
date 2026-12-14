@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/models/vocab_models.dart';
 import 'router/app_router.dart';
@@ -13,7 +14,7 @@ import 'state/app_providers.dart';
 import 'theme/marshmallow_theme.dart';
 import 'utils/web_theme_sync.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
@@ -24,15 +25,23 @@ void main() {
       systemNavigationBarContrastEnforced: false,
     ),
   );
+  var splashIndex = 0;
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    splashIndex = (prefs.getInt('vocallow_splash_index') ?? 0) % 3;
+    unawaited(prefs.setInt('vocallow_splash_index', (splashIndex + 1) % 3));
+  } catch (_) {}
   runApp(
-    const ProviderScope(
-      child: VocallowApp(),
+    ProviderScope(
+      child: VocallowApp(splashIndex: splashIndex),
     ),
   );
 }
 
 class VocallowApp extends ConsumerWidget {
-  const VocallowApp({super.key});
+  const VocallowApp({super.key, this.splashIndex = 0});
+
+  final int splashIndex;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -139,7 +148,10 @@ class VocallowApp extends ConsumerWidget {
           value: overlayStyle,
           child: kIsWeb
               ? responsiveChild
-              : _NativeWatercolorSplashGate(child: responsiveChild),
+              : _NativeWatercolorSplashGate(
+                  splashIndex: splashIndex,
+                  child: responsiveChild,
+                ),
         );
       },
       routerConfig: router,
@@ -150,9 +162,13 @@ class VocallowApp extends ConsumerWidget {
 /// Seamless watercolor paper splash screen for native Android/Desktop builds.
 /// Automatically skipped in widget tests to keep tests fast and deterministic.
 class _NativeWatercolorSplashGate extends ConsumerStatefulWidget {
-  const _NativeWatercolorSplashGate({required this.child});
+  const _NativeWatercolorSplashGate({
+    required this.child,
+    this.splashIndex = 0,
+  });
 
   final Widget child;
+  final int splashIndex;
 
   @override
   ConsumerState<_NativeWatercolorSplashGate> createState() =>
@@ -162,7 +178,24 @@ class _NativeWatercolorSplashGate extends ConsumerStatefulWidget {
 class _NativeWatercolorSplashGateState
     extends ConsumerState<_NativeWatercolorSplashGate>
     with SingleTickerProviderStateMixin {
-  static const Color _paperColor = Color(0xFFF6F2E7);
+  static const List<({String asset, Color bg, Color dot})> _splashThemes =
+      <({String asset, Color bg, Color dot})>[
+    (
+      asset: 'assets/images/splash_card.webp',
+      bg: Color(0xFFF6F2E7),
+      dot: Color(0xFF9E8FA8),
+    ),
+    (
+      asset: 'assets/images/poster_orange.webp',
+      bg: Color(0xFFF63110),
+      dot: Color(0xFFFFFFFF),
+    ),
+    (
+      asset: 'assets/images/poster_blue.webp',
+      bg: Color(0xFF1740D6),
+      dot: Color(0xFFFFFFFF),
+    ),
+  ];
 
   bool _visible = true;
   bool _fadingOut = false;
@@ -227,6 +260,8 @@ class _NativeWatercolorSplashGateState
       WidgetsBinding.instance.addPostFrameCallback((_) => _tryDismiss());
     }
 
+    final splash = _splashThemes[widget.splashIndex % _splashThemes.length];
+
     return Stack(
       children: <Widget>[
         widget.child,
@@ -238,7 +273,7 @@ class _NativeWatercolorSplashGateState
               duration: const Duration(milliseconds: 420),
               curve: Curves.easeOutCubic,
               child: ColoredBox(
-                color: _paperColor,
+                color: splash.bg,
                 child: SafeArea(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -251,7 +286,7 @@ class _NativeWatercolorSplashGateState
                               maxHeight: 640,
                             ),
                             child: Image.asset(
-                              'assets/images/splash_card.webp',
+                              splash.asset,
                               fit: BoxFit.contain,
                             ),
                           ),
@@ -280,7 +315,7 @@ class _NativeWatercolorSplashGateState
                                     horizontal: 3.5,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF9E8FA8).withValues(
+                                    color: splash.dot.withValues(
                                       alpha: 0.25 + pulse * 0.60,
                                     ),
                                     shape: BoxShape.circle,
