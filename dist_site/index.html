@@ -5072,16 +5072,39 @@
         { form: 'bene-', zh: '好、善良', ex: 'benefit · benign', bg: '#211d13', edge: 'rgba(255,231,163,0.28)', fg: '#FFE7A3' }
       ];
       let rW = 0, rH = 0, rDpr = 1, rSpin = 0.2, rSpeed = 0.22, rDir = 1, rTargetSpeed = 0.22;
-      let rPtr = { x: -9999, y: -9999, inside: false };
+      let rPtr = { x: -9999, y: -9999, inside: false, down: false, lastX: 0, dragged: false };
 
       ringCv.addEventListener('pointerenter', () => { rPtr.inside = true; });
-      ringCv.addEventListener('pointerleave', () => { rPtr.inside = false; rTargetSpeed = 0.22 * rDir; });
+      ringCv.addEventListener('pointerleave', () => { rPtr.inside = false; rPtr.down = false; rTargetSpeed = 0.22 * rDir; });
+      ringCv.addEventListener('pointerdown', (e) => {
+        rPtr.down = true;
+        rPtr.dragged = false;
+        rPtr.lastX = e.clientX;
+      });
       ringCv.addEventListener('pointermove', (e) => {
         const rect = ringCv.getBoundingClientRect();
         rPtr.x = (e.clientX - rect.left) * rDpr;
         rPtr.y = (e.clientY - rect.top) * rDpr;
+        if (rPtr.down) {
+          const dx = e.clientX - rPtr.lastX;
+          if (Math.abs(dx) > 2) rPtr.dragged = true;
+          rSpin += dx * 0.009;
+          rSpeed = clamp(dx * 0.14, -2.4, 2.4);
+          if (Math.abs(dx) > 1) rDir = dx >= 0 ? 1 : -1;
+          rPtr.lastX = e.clientX;
+        }
       });
-      ringCv.addEventListener('click', () => { rDir = -rDir; rTargetSpeed = 0.48 * rDir; });
+      window.addEventListener('pointerup', () => {
+        if (rPtr.down) {
+          rPtr.down = false;
+          rTargetSpeed = 0.22 * rDir;
+        }
+      });
+      ringCv.addEventListener('click', () => {
+        if (rPtr.dragged) { rPtr.dragged = false; return; }
+        rDir = -rDir;
+        rTargetSpeed = 0.48 * rDir;
+      });
 
       function resizeRing() {
         const rect = ringCv.getBoundingClientRect();
@@ -5114,7 +5137,8 @@
         const cx = rW / 2, cy = rH / 2;
         const isNarrow = rW < 640 * rDpr;
         const mobileFit = clamp(rW / (760 * rDpr), 0.52, 1);
-        const rx = rW * (isNarrow ? 0.33 : 0.42), ry = rH * (isNarrow ? 0.32 : 0.31);
+        const rx = rW * (isNarrow ? 0.37 : 0.42);
+        const ry = isNarrow ? Math.min(rH * 0.24, rx * 0.46) : rH * 0.31;
         const activeMorphemes = isNarrow ? MORPHEMES.filter((_, idx) => idx % 3 !== 2) : MORPHEMES;
         const tiltAxis = 0.22;
         const ca = Math.cos(tiltAxis), sa = Math.sin(tiltAxis);
@@ -5152,7 +5176,7 @@
           const sx = cx + lx * ca - ly * sa;
           const sy = cy + lx * sa + ly * ca;
           const depth = (lz / rx + 1) * 0.5;
-          const scale = (0.82 + depth * 0.24) * mobileFit;
+          const scale = (0.72 + depth * 0.42) * mobileFit;
           const pw = 148 * rDpr * scale, ph = 84 * rDpr * scale;
           const isHover = rPtr.inside && lz > -rx * 0.2 &&
             Math.abs(rPtr.x - sx) < pw * 0.52 && Math.abs(rPtr.y - sy) < ph * 0.52;
@@ -5258,7 +5282,7 @@
           const cardEase = 1 - Math.pow(1 - cardP, 3);
 
           const depth = item.depth;
-          const scale = (0.82 + depth * 0.24) * (0.72 + cardEase * 0.28) * mobileFit;
+          const scale = (0.72 + depth * 0.42) * (0.72 + cardEase * 0.28) * mobileFit;
           const s = item.isHover ? scale * 1.07 : scale;
 
           rCtx.save();
