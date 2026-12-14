@@ -3452,7 +3452,7 @@
       }
 
       .vec-stage-outer {
-        height: 492px;
+        height: 480px;
       }
 
       .phone-tilt-rig {
@@ -5347,8 +5347,8 @@
       let hoverPose = { ry: 0, rx: 0 };
 
       function applyPhonePose() {
-        if (REDUCED || !phone3d) return;
-        const phoneFit = window.innerWidth <= 640 ? 0.82 : 1;
+        if (!phone3d) return;
+        const phoneFit = window.innerWidth <= 640 ? 0.80 : 1;
         const ry = (basePose.ry + hoverPose.ry).toFixed(2);
         const rx = (basePose.rx + hoverPose.rx).toFixed(2);
         const tx = (basePose.tx * phoneFit).toFixed(1);
@@ -5357,6 +5357,7 @@
         phone3d.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${basePose.rz}deg) scale(${sc})`;
       }
       window.addEventListener('resize', applyPhonePose);
+      applyPhonePose();
 
       function setPhonePose(ry, rx, sc, rz, tx, ty) {
         basePose = {
@@ -5392,17 +5393,10 @@
       }
 
       function setCamera(scale, xPx, yPx, dimOn, fx, fy) {
-        // Keep phone inner screen uncropped; apply pan & zoom to the entire 3D phone hardware
-        // Dampen pan/zoom on narrow mobile screens so the phone never clips off-viewport
-        const isMob = window.innerWidth <= 640;
-        const effScale = REDUCED
-          ? (isMob ? 0.68 : 0.86)
-          : (isMob ? Math.min(1.16, +(0.68 + Math.max(0, scale - 0.86) * 0.68).toFixed(3)) : scale);
-        const effX = REDUCED ? 0 : (isMob ? clamp(Math.round(xPx * 0.45), -38, 38) : xPx);
-        const effY = REDUCED ? 0 : (isMob ? clamp(Math.round(yPx * 0.55), -72, 72) : yPx);
-        basePose.sc = effScale;
-        basePose.tx = effX;
-        basePose.ty = effY;
+        // Unified desktop & mobile camera coordinates; applyPhonePose handles mobile 0.80 uniform fit
+        basePose.sc = REDUCED ? 0.86 : scale;
+        basePose.tx = REDUCED ? 0 : xPx;
+        basePose.ty = REDUCED ? 0 : yPx;
         applyPhonePose();
         camDim.style.setProperty('--fx', fx || '50%');
         camDim.style.setProperty('--fy', fy || '50%');
