@@ -3463,7 +3463,7 @@
     }
 
     .phone-3d {
-        width: 246px;
+        width: 300px;
       }
 
       .p-view {
@@ -5349,9 +5349,13 @@
 
       function applyPhonePose() {
         if (REDUCED || !phone3d) return;
+        const phoneFit = window.innerWidth <= 640 ? 0.82 : 1;
         const ry = (basePose.ry + hoverPose.ry).toFixed(2);
         const rx = (basePose.rx + hoverPose.rx).toFixed(2);
-        phone3d.style.transform = `translate3d(${basePose.tx}px, ${basePose.ty}px, 0px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${basePose.rz}deg) scale(${basePose.sc})`;
+        const tx = (basePose.tx * phoneFit).toFixed(1);
+        const ty = (basePose.ty * phoneFit).toFixed(1);
+        const sc = (basePose.sc * phoneFit).toFixed(3);
+        phone3d.style.transform = `translate3d(${tx}px, ${ty}px, 0px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${basePose.rz}deg) scale(${sc})`;
       }
 
       function setPhonePose(ry, rx, sc, rz, tx, ty) {
