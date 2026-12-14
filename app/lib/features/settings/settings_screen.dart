@@ -599,17 +599,12 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   void _showDeveloperToolsSheet(BuildContext context) {
-    final theme = context.marshmallow;
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       isScrollControlled: true,
-      backgroundColor: theme.bgSurfaceElevated,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(MarshmallowRadii.sheet),
-        ),
-      ),
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       builder: (_) => const _DeveloperToolsSheet(),
     );
   }
@@ -768,7 +763,7 @@ class SettingsScreen extends ConsumerWidget {
     const weekdayLabels = <String>['一', '二', '三', '四', '五', '六', '日'];
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         bottom: false,
         child: ListView(
@@ -785,17 +780,12 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 16),
 
             // 3-Column Stats Summary Card (1:1 iOS Prototype)
-            Container(
+            StudioGlassCard(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              decoration: BoxDecoration(
-                color: theme.bgSurface,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(
-                  color: theme.isDark
-                      ? theme.rimHighlightColor
-                      : theme.borderSubtle,
-                ),
-                boxShadow: theme.cardShadow,
+              fallbackBorder: Border.all(
+                color: theme.isDark
+                    ? theme.rimHighlightColor
+                    : theme.borderSubtle,
               ),
               child: Row(
                 children: <Widget>[
@@ -842,17 +832,12 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 14),
 
             // 7-Day Review Bar Chart (Plump Marshmallow Capsules)
-            Container(
+            StudioGlassCard(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: theme.bgSurface,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(
-                  color: theme.isDark
-                      ? theme.rimHighlightColor
-                      : theme.borderSubtle,
-                ),
-                boxShadow: theme.cardShadow,
+              fallbackBorder: Border.all(
+                color: theme.isDark
+                    ? theme.rimHighlightColor
+                    : theme.borderSubtle,
               ),
               child: _WeeklyReviewChart(
                 counts: store.weeklyReviewCounts,
@@ -875,17 +860,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Container(
+            StudioGlassCard(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: theme.bgSurface,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(
-                  color: theme.isDark
-                      ? theme.rimHighlightColor
-                      : theme.borderSubtle,
-                ),
-                boxShadow: theme.cardShadow,
+              fallbackBorder: Border.all(
+                color: theme.isDark
+                    ? theme.rimHighlightColor
+                    : theme.borderSubtle,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1044,9 +1024,16 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       SquishyTap(
                         onTap: () {
-                          final next = theme.isDark
-                              ? VocallowThemePreference.light
-                              : VocallowThemePreference.dark;
+                          final VocallowThemePreference next;
+                          if (theme.isGlass) {
+                            next = theme.isDark
+                                ? VocallowThemePreference.studioLight
+                                : VocallowThemePreference.studioDark;
+                          } else {
+                            next = theme.isDark
+                                ? VocallowThemePreference.light
+                                : VocallowThemePreference.dark;
+                          }
                           settingsNotifier.setThemePreference(next);
                         },
                         child: Container(
@@ -1071,7 +1058,10 @@ class SettingsScreen extends ConsumerWidget {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                theme.isDark ? '烤棉花糖可可夜' : '棉花糖晨光',
+                                settings.themePreference ==
+                                        VocallowThemePreference.system
+                                    ? (theme.isDark ? '烤棉花糖可可夜' : '棉花糖晨光')
+                                    : settings.themePreference.labelZh,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
@@ -1368,13 +1358,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Container(
-              decoration: BoxDecoration(
-                color: theme.bgSurface,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(color: theme.borderSubtle),
-                boxShadow: theme.cardShadow,
-              ),
+            StudioGlassCard(
               child: Column(
                 children: <Widget>[
                   ValueListenableBuilder<PwaInstallStatus>(
@@ -2217,8 +2201,17 @@ class _DeveloperToolsSheet extends ConsumerWidget {
     final store = ref.watch(vocabStoreProvider);
     final notifier = ref.read(vocabStoreProvider.notifier);
     final tts = ref.read(pronunciationServiceProvider);
+    final settings = ref.watch(appSettingsProvider);
+    final settingsNotifier = ref.read(appSettingsProvider.notifier);
 
-    return SafeArea(
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.bgSurfaceElevated,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      child: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
         child: Column(
@@ -2257,17 +2250,106 @@ class _DeveloperToolsSheet extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  '開發者測試面板',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: theme.textPrimary,
+                Expanded(
+                  child: Text(
+                    '開發者測試面板',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: theme.textPrimary,
+                    ),
+                  ),
+                ),
+                SquishyTap(
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.bgSurfaceSecondary,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                    child: Text(
+                      '返回',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: theme.textPrimary,
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
+
+            // Section 1: Experimental Studio Glass Themes + Revert
+            Text(
+              '實驗性外觀主題（Studio Glass）',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                _devThemePill(
+                  context,
+                  label: '銀白玻璃',
+                  selected: settings.themePreference ==
+                      VocallowThemePreference.studioLight,
+                  onTap: () => settingsNotifier.setThemePreference(
+                    VocallowThemePreference.studioLight,
+                  ),
+                ),
+                _devThemePill(
+                  context,
+                  label: '黑曜玻璃',
+                  selected: settings.themePreference ==
+                      VocallowThemePreference.studioDark,
+                  onTap: () => settingsNotifier.setThemePreference(
+                    VocallowThemePreference.studioDark,
+                  ),
+                ),
+                _devThemePill(
+                  context,
+                  label: '返回棉花糖晨光',
+                  selected: settings.themePreference ==
+                      VocallowThemePreference.light,
+                  onTap: () => settingsNotifier.setThemePreference(
+                    VocallowThemePreference.light,
+                  ),
+                ),
+                _devThemePill(
+                  context,
+                  label: '返回可可夜',
+                  selected:
+                      settings.themePreference == VocallowThemePreference.dark,
+                  onTap: () => settingsNotifier.setThemePreference(
+                    VocallowThemePreference.dark,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // Section 2: Live Diagnostics
+            Text(
+              '即時系統診斷',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 8),
 
             // Live Diagnostics
             Container(
@@ -2288,6 +2370,91 @@ class _DeveloperToolsSheet extends ConsumerWidget {
                   height: 1.55,
                 ),
               ),
+            ),
+            const SizedBox(height: 16),
+
+            // Section 3: Real User Data Snapshot (Save & Restore)
+            Text(
+              '我的真實數據快照（測試前可保存，測完一鍵還原）',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: SquishyTap(
+                    pressedScale: 0.96,
+                    onTap: () async {
+                      await notifier.devSaveUserSnapshot();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              '已保存目前學習數據（已學 ${store.totalLearnedCount} 字・連續 ${store.streakDays} 天）',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      decoration: BoxDecoration(
+                        color: theme.known.bg,
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '保存目前數據',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: theme.known.text,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: SquishyTap(
+                    pressedScale: 0.96,
+                    onTap: () async {
+                      final ok = await notifier.devRestoreUserSnapshot();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              ok ? '已還原您先前保存的學習數據' : '尚未保存任何數據快照',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      decoration: BoxDecoration(
+                        color: theme.brandPrimary,
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '還原保存數據',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: theme.brandOnPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
 
@@ -2364,6 +2531,38 @@ class _DeveloperToolsSheet extends ConsumerWidget {
               ],
             ),
           ],
+        ),
+      ),
+      ),
+    );
+  }
+
+  Widget _devThemePill(
+    BuildContext context, {
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final theme = context.marshmallow;
+    return SquishyTap(
+      pressedScale: 0.94,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+        decoration: BoxDecoration(
+          color: selected ? theme.brandPrimary : theme.bgSurfaceSecondary,
+          borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+          border: Border.all(
+            color: selected ? theme.brandPrimary : theme.borderSubtle,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: selected ? theme.brandOnPrimary : theme.textPrimary,
+          ),
         ),
       ),
     );

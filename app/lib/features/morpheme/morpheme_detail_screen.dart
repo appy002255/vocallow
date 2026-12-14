@@ -44,7 +44,7 @@ class _MorphemeDetailScreenState extends ConsumerState<MorphemeDetailScreen> {
 
     if (morpheme == null) {
       return Scaffold(
-        backgroundColor: theme.bgCanvas,
+        backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
         appBar: AppBar(title: const Text('同源字族')),
         body: Center(
           child: Text(
@@ -82,7 +82,7 @@ class _MorphemeDetailScreenState extends ConsumerState<MorphemeDetailScreen> {
         : allFamilyWords;
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         child: Column(
           children: <Widget>[

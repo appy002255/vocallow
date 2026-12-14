@@ -452,7 +452,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
         questions != null && _currentIndex >= questions.length;
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         child: questions == null
             ? _buildSetupOrVaultView(context)

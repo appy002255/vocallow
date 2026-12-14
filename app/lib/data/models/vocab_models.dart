@@ -89,7 +89,9 @@ enum PhoneticNotation {
 enum VocallowThemePreference {
   system('跟隨系統'),
   light('棉花糖晨光'),
-  dark('烤棉花糖可可夜');
+  dark('烤棉花糖可可夜'),
+  studioLight('銀白玻璃'),
+  studioDark('黑曜玻璃');
 
   const VocallowThemePreference(this.labelZh);
 
@@ -450,6 +452,59 @@ class WordProgress {
   final DateTime? learnedAt;
   final DateTime? starredAt;
   final DateTime? updatedAt;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'wordKey': wordKey,
+        'status': status.name,
+        'isStarred': isStarred,
+        'knownCount': knownCount,
+        'unknownCount': unknownCount,
+        'consecutiveKnown': consecutiveKnown,
+        'fsrsState': fsrsState,
+        'fsrsStep': fsrsStep,
+        'stability': stability,
+        'difficulty': difficulty,
+        'elapsedDays': elapsedDays,
+        'scheduledDays': scheduledDays,
+        'reps': reps,
+        'lapses': lapses,
+        'dueAt': dueAt?.toIso8601String(),
+        'lastReviewedAt': lastReviewedAt?.toIso8601String(),
+        'learnedAt': learnedAt?.toIso8601String(),
+        'starredAt': starredAt?.toIso8601String(),
+        'updatedAt': updatedAt?.toIso8601String(),
+      };
+
+  factory WordProgress.fromJson(Map<String, dynamic> json) {
+    DateTime? parseDt(dynamic v) =>
+        v is String && v.isNotEmpty ? DateTime.tryParse(v) : null;
+    final statusName = json['status']?.toString();
+    final status = WordLearningStatus.values.firstWhere(
+      (s) => s.name == statusName,
+      orElse: () => WordLearningStatus.newWord,
+    );
+    return WordProgress(
+      wordKey: json['wordKey']?.toString() ?? '',
+      status: status,
+      isStarred: json['isStarred'] == true,
+      knownCount: (json['knownCount'] as num?)?.toInt() ?? 0,
+      unknownCount: (json['unknownCount'] as num?)?.toInt() ?? 0,
+      consecutiveKnown: (json['consecutiveKnown'] as num?)?.toInt() ?? 0,
+      fsrsState: (json['fsrsState'] as num?)?.toInt() ?? 0,
+      fsrsStep: (json['fsrsStep'] as num?)?.toInt(),
+      stability: (json['stability'] as num?)?.toDouble(),
+      difficulty: (json['difficulty'] as num?)?.toDouble(),
+      elapsedDays: (json['elapsedDays'] as num?)?.toInt() ?? 0,
+      scheduledDays: (json['scheduledDays'] as num?)?.toInt() ?? 0,
+      reps: (json['reps'] as num?)?.toInt() ?? 0,
+      lapses: (json['lapses'] as num?)?.toInt() ?? 0,
+      dueAt: parseDt(json['dueAt']),
+      lastReviewedAt: parseDt(json['lastReviewedAt']),
+      learnedAt: parseDt(json['learnedAt']),
+      starredAt: parseDt(json['starredAt']),
+      updatedAt: parseDt(json['updatedAt']),
+    );
+  }
 
   WordProgress copyWith({
     WordLearningStatus? status,

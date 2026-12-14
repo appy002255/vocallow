@@ -484,7 +484,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
         return KeyEventResult.ignored;
       },
       child: Scaffold(
-        backgroundColor: theme.bgCanvas,
+        backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         child: Stack(
           children: <Widget>[
@@ -1204,7 +1204,22 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
     return Container(
       key: key,
       decoration: BoxDecoration(
-        color: theme.bgSurface,
+        color: theme.isGlass ? null : theme.bgSurface,
+        gradient: theme.isGlass
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: theme.isDark
+                    ? const <Color>[
+                        Color(0xFF28292C),
+                        Color(0xFF1D1E20),
+                      ]
+                    : const <Color>[
+                        Color(0xFFFFFFFF),
+                        Color(0xFFF3F3F2),
+                      ],
+              )
+            : null,
         borderRadius: BorderRadius.circular(MarshmallowRadii.flashcard),
         border: Border.all(
           color: theme.isDark ? theme.rimHighlightColor : theme.borderSubtle,

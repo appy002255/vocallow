@@ -1,4 +1,4 @@
-import 'dart:ui' show lerpDouble;
+import 'dart:ui' show ImageFilter, lerpDouble;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -69,6 +69,8 @@ class MarshmallowRadii {
 class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
   const MarshmallowTheme({
     required this.isDark,
+    this.isGlass = false,
+    this.isMonochromeStudio = false,
     required this.bgCanvas,
     required this.bgSurface,
     required this.bgSurfaceSecondary,
@@ -98,6 +100,8 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
   });
 
   final bool isDark;
+  final bool isGlass;
+  final bool isMonochromeStudio;
 
   // Neutrals & Ink
   final Color bgCanvas;
@@ -415,6 +419,200 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
     rimHighlightColor: Color(0x00000000),
   );
 
+  /// Dashboard White — Silver Glass (銀白玻璃)
+  static const MarshmallowTheme studioLight = MarshmallowTheme(
+    isDark: false,
+    isGlass: true,
+    isMonochromeStudio: true,
+    bgCanvas: Color(0xFFD9D9D8),
+    bgSurface: Color(0xFFFAFAF9),
+    bgSurfaceSecondary: Color(0xFFE2E2E0),
+    bgSurfaceElevated: Color(0xFFFFFFFF),
+    borderSubtle: Color(0xD9FFFFFF),
+    borderStrong: Color(0xFFD2D2D0),
+    textPrimary: Color(0xFF171817),
+    textSecondary: Color(0xFF3F413E),
+    textTertiary: Color(0xFF6B6E6A),
+    textInverse: Color(0xFFFAFAF5),
+    brandPrimary: Color(0xFF111312),
+    brandOnPrimary: Color(0xFFF9FAF7),
+    brandSoftBg: Color(0xFFE6E7E5),
+    brandSoftText: Color(0xFF171817),
+    known: MarshmallowColorGroup(
+      bg: Color(0xFFE3ECE7),
+      surface: Color(0xFFEEF5F1),
+      accent: Color(0xFF0E4529),
+      text: Color(0xFF0E4529),
+      badgeText: Color(0xFF0E4529),
+    ),
+    unknown: MarshmallowColorGroup(
+      bg: Color(0xFFECECEB),
+      surface: Color(0xFFF5F5F4),
+      accent: Color(0xFF3F413E),
+      text: Color(0xFF171817),
+      badgeText: Color(0xFF3F413E),
+    ),
+    star: MarshmallowColorGroup(
+      bg: Color(0xFFE3ECE7),
+      surface: Color(0xFFEEF5F1),
+      accent: Color(0xFF0E4529),
+      text: Color(0xFF171817),
+      badgeText: Color(0xFF0E4529),
+    ),
+    prefix: MarshmallowColorGroup(
+      bg: Color(0xFFEBECE9),
+      surface: Color(0xFFF4F5F2),
+      accent: Color(0xFF2D2F2D),
+      text: Color(0xFF171817),
+    ),
+    root: MarshmallowColorGroup(
+      bg: Color(0xFFE3ECE7),
+      surface: Color(0xFFEEF5F1),
+      accent: Color(0xFF0E4529),
+      text: Color(0xFF0E4529),
+    ),
+    suffix: MarshmallowColorGroup(
+      bg: Color(0xFFE4E5E7),
+      surface: Color(0xFFF0F1F2),
+      accent: Color(0xFF3F413E),
+      text: Color(0xFF171817),
+    ),
+    levels: <LevelBadgePalette>[
+      LevelBadgePalette(bg: Color(0xFFE7E8E7), text: Color(0xFF171817)),
+      LevelBadgePalette(bg: Color(0xFFE7E8E7), text: Color(0xFF171817)),
+      LevelBadgePalette(bg: Color(0xFFE7E8E7), text: Color(0xFF171817)),
+      LevelBadgePalette(bg: Color(0xFFE7E8E7), text: Color(0xFF171817)),
+      LevelBadgePalette(bg: Color(0xFFE7E8E7), text: Color(0xFF171817)),
+      LevelBadgePalette(bg: Color(0xFFE7E8E7), text: Color(0xFF171817)),
+    ],
+    cardShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.07),
+        blurRadius: 18,
+        offset: Offset(0, 8),
+      ),
+    ],
+    flashcardShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.10),
+        blurRadius: 24,
+        offset: Offset(0, 12),
+      ),
+    ],
+    ctaGlowShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.20),
+        blurRadius: 14,
+        offset: Offset(0, 6),
+      ),
+    ],
+    navFloatShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.18),
+        blurRadius: 22,
+        offset: Offset(0, 10),
+      ),
+    ],
+    rimHighlightColor: Color(0xD9FFFFFF),
+  );
+
+  /// Dashboard White — Obsidian Glass (黑曜玻璃)
+  static const MarshmallowTheme studioDark = MarshmallowTheme(
+    isDark: true,
+    isGlass: true,
+    isMonochromeStudio: true,
+    bgCanvas: Color(0xFF1F1F20),
+    bgSurface: Color(0xFF202122),
+    bgSurfaceSecondary: Color(0xFF2F302F),
+    bgSurfaceElevated: Color(0xFF2B2C2E),
+    borderSubtle: Color(0x26FFFFFF),
+    borderStrong: Color(0xFF3C3D3D),
+    textPrimary: Color(0xFFF1F1EC),
+    textSecondary: Color(0xFFC1C2BD),
+    textTertiary: Color(0xFF8A8D87),
+    textInverse: Color(0xFF151615),
+    brandPrimary: Color(0xFFFAFAF5),
+    brandOnPrimary: Color(0xFF151615),
+    brandSoftBg: Color(0xFF2D2E30),
+    brandSoftText: Color(0xFFF1F1EC),
+    known: MarshmallowColorGroup(
+      bg: Color(0xFF1D2C24),
+      surface: Color(0xFF23352B),
+      accent: Color(0xFF74D6A0),
+      text: Color(0xFF74D6A0),
+      badgeText: Color(0xFF74D6A0),
+    ),
+    unknown: MarshmallowColorGroup(
+      bg: Color(0xFF292A2B),
+      surface: Color(0xFF323335),
+      accent: Color(0xFFC1C2BD),
+      text: Color(0xFFF1F1EC),
+      badgeText: Color(0xFFC1C2BD),
+    ),
+    star: MarshmallowColorGroup(
+      bg: Color(0xFF1D2C24),
+      surface: Color(0xFF23352B),
+      accent: Color(0xFF74D6A0),
+      text: Color(0xFFF1F1EC),
+      badgeText: Color(0xFF74D6A0),
+    ),
+    prefix: MarshmallowColorGroup(
+      bg: Color(0xFF292A2B),
+      surface: Color(0xFF323335),
+      accent: Color(0xFFE0E1DC),
+      text: Color(0xFFF1F1EC),
+    ),
+    root: MarshmallowColorGroup(
+      bg: Color(0xFF1D2C24),
+      surface: Color(0xFF23352B),
+      accent: Color(0xFF74D6A0),
+      text: Color(0xFF74D6A0),
+    ),
+    suffix: MarshmallowColorGroup(
+      bg: Color(0xFF2C2D30),
+      surface: Color(0xFF353639),
+      accent: Color(0xFFC1C2BD),
+      text: Color(0xFFF1F1EC),
+    ),
+    levels: <LevelBadgePalette>[
+      LevelBadgePalette(bg: Color(0xFF2D2E30), text: Color(0xFFF1F1EC)),
+      LevelBadgePalette(bg: Color(0xFF2D2E30), text: Color(0xFFF1F1EC)),
+      LevelBadgePalette(bg: Color(0xFF2D2E30), text: Color(0xFFF1F1EC)),
+      LevelBadgePalette(bg: Color(0xFF2D2E30), text: Color(0xFFF1F1EC)),
+      LevelBadgePalette(bg: Color(0xFF2D2E30), text: Color(0xFFF1F1EC)),
+      LevelBadgePalette(bg: Color(0xFF2D2E30), text: Color(0xFFF1F1EC)),
+    ],
+    cardShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.24),
+        blurRadius: 18,
+        offset: Offset(0, 8),
+      ),
+    ],
+    flashcardShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.34),
+        blurRadius: 26,
+        offset: Offset(0, 12),
+      ),
+    ],
+    ctaGlowShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.45),
+        blurRadius: 16,
+        offset: Offset(0, 6),
+      ),
+    ],
+    navFloatShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, 0.55),
+        blurRadius: 26,
+        offset: Offset(0, 10),
+      ),
+    ],
+    rimHighlightColor: Color(0x26FFFFFF),
+  );
+
   /// Builds a complete Material 3 [ThemeData] backed by [MarshmallowTheme].
   static ThemeData buildThemeData(MarshmallowTheme palette) {
     final brightness = palette.isDark ? Brightness.dark : Brightness.light;
@@ -448,7 +646,8 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: palette.bgCanvas,
+      scaffoldBackgroundColor:
+          palette.isGlass ? Colors.transparent : palette.bgCanvas,
       fontFamily: 'Nunito',
       fontFamilyFallback: const <String>[
         'NotoSansTC',
@@ -535,6 +734,8 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
   @override
   MarshmallowTheme copyWith({
     bool? isDark,
+    bool? isGlass,
+    bool? isMonochromeStudio,
     Color? bgCanvas,
     Color? bgSurface,
     Color? bgSurfaceSecondary,
@@ -564,6 +765,8 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
   }) {
     return MarshmallowTheme(
       isDark: isDark ?? this.isDark,
+      isGlass: isGlass ?? this.isGlass,
+      isMonochromeStudio: isMonochromeStudio ?? this.isMonochromeStudio,
       bgCanvas: bgCanvas ?? this.bgCanvas,
       bgSurface: bgSurface ?? this.bgSurface,
       bgSurfaceSecondary: bgSurfaceSecondary ?? this.bgSurfaceSecondary,
@@ -600,6 +803,9 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
     }
     return MarshmallowTheme(
       isDark: t < 0.5 ? isDark : other.isDark,
+      isGlass: t < 0.5 ? isGlass : other.isGlass,
+      isMonochromeStudio:
+          t < 0.5 ? isMonochromeStudio : other.isMonochromeStudio,
       bgCanvas: Color.lerp(bgCanvas, other.bgCanvas, t) ?? bgCanvas,
       bgSurface: Color.lerp(bgSurface, other.bgSurface, t) ?? bgSurface,
       bgSurfaceSecondary:
@@ -677,6 +883,309 @@ class _IosMarshmallowTransitionsBuilder extends PageTransitionsBuilder {
       secondaryRouteAnimation: secondaryAnimation,
       linearTransition: false,
       child: child,
+    );
+  }
+}
+
+/// Reusable Dashboard White glass shell (`.vidro` / `.vidro-claro` / `.preto`).
+/// Falls back to zero-overhead [Container] when `theme.isGlass` is false.
+class StudioGlassCard extends StatelessWidget {
+  const StudioGlassCard({
+    super.key,
+    required this.child,
+    this.padding,
+    this.borderRadius = MarshmallowRadii.card,
+    this.clear = false,
+    this.inverted = false,
+    this.fallbackColor,
+    this.fallbackBorder,
+    this.fallbackShadow,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+  final double borderRadius;
+  final bool clear;
+  final bool inverted;
+  final Color? fallbackColor;
+  final BoxBorder? fallbackBorder;
+  final List<BoxShadow>? fallbackShadow;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    final radius = BorderRadius.circular(borderRadius);
+
+    if (!theme.isGlass) {
+      return Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          color: fallbackColor ?? theme.bgSurface,
+          borderRadius: radius,
+          border: fallbackBorder ?? Border.all(color: theme.borderSubtle),
+          boxShadow: fallbackShadow ?? theme.cardShadow,
+        ),
+        child: child,
+      );
+    }
+
+    if (inverted) {
+      final gradient = theme.isDark
+          ? const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: <Color>[Color(0xFFFFFFFF), Color(0xFFE9E9E6)],
+            )
+          : const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: <Color>[Color(0xFF262827), Color(0xFF111312)],
+            );
+      return Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          gradient: gradient,
+          borderRadius: radius,
+          border: Border.all(
+            color: theme.isDark
+                ? const Color(0x33FFFFFF)
+                : const Color(0x40808080),
+          ),
+          boxShadow: theme.cardShadow,
+        ),
+        child: child,
+      );
+    }
+
+    final glassGradient = theme.isDark
+        ? LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: clear
+                ? const <Color>[
+                    Color.fromRGBO(255, 255, 255, 0.09),
+                    Color.fromRGBO(255, 255, 255, 0.03),
+                  ]
+                : const <Color>[
+                    Color.fromRGBO(52, 53, 56, 0.72),
+                    Color.fromRGBO(32, 33, 36, 0.68),
+                  ],
+          )
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: clear
+                ? const <Color>[
+                    Color.fromRGBO(255, 255, 255, 0.48),
+                    Color.fromRGBO(255, 255, 255, 0.24),
+                  ]
+                : const <Color>[
+                    Color.fromRGBO(255, 255, 255, 0.80),
+                    Color.fromRGBO(255, 255, 255, 0.62),
+                  ],
+          );
+
+    final cardBody = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        gradient: glassGradient,
+        borderRadius: radius,
+        border: Border.all(color: theme.borderSubtle),
+      ),
+      child: child,
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: theme.cardShadow,
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: (kIsWeb && !clear)
+            ? cardBody
+            : BackdropFilter(
+                filter: ImageFilter.blur(
+                  sigmaX: clear ? 14 : 18,
+                  sigmaY: clear ? 14 : 18,
+                ),
+                child: cardBody,
+              ),
+      ),
+    );
+  }
+}
+
+/// Brushed-metallic sheen & translucent arc backdrop for Dashboard White themes.
+class StudioBrushedBackdrop extends StatelessWidget {
+  const StudioBrushedBackdrop({
+    super.key,
+    required this.isDark,
+  });
+
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: CustomPaint(
+        painter: _StudioBackdropPainter(isDark: isDark),
+        child: const SizedBox.expand(),
+      ),
+    );
+  }
+}
+
+class _StudioBackdropPainter extends CustomPainter {
+  const _StudioBackdropPainter({required this.isDark});
+
+  final bool isDark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+
+    // Multi-stop horizontal brushed metallic sheen matching --glass-scene
+    final metalStops = isDark
+        ? const <double>[0.0, 0.18, 0.31, 0.45, 0.51, 0.65, 0.76, 0.89, 1.0]
+        : const <double>[0.0, 0.18, 0.31, 0.44, 0.51, 0.66, 0.78, 0.88, 1.0];
+    final metalColors = isDark
+        ? const <Color>[
+            Color(0xFF262627),
+            Color(0xFF202021),
+            Color(0xFF181819),
+            Color(0xFF343435),
+            Color(0xFF434344),
+            Color(0xFF222223),
+            Color(0xFF2D2D2E),
+            Color(0xFF1F1F20),
+            Color(0xFF262627),
+          ]
+        : const <Color>[
+            Color(0xFFC8C8C8),
+            Color(0xFFC3C3C3),
+            Color(0xFFB5B5B5),
+            Color(0xFFDCDCDC),
+            Color(0xFFF3F3F3),
+            Color(0xFFD2D2D2),
+            Color(0xFFC9C9C9),
+            Color(0xFFC3C3C3),
+            Color(0xFFCDCDCD),
+          ];
+
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          stops: metalStops,
+          colors: metalColors,
+        ).createShader(rect),
+    );
+
+    // Subtle vertical ambient shading
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: isDark
+              ? const <Color>[
+                  Color(0x05FFFFFF),
+                  Color(0x00000000),
+                  Color(0x33000000),
+                ]
+              : const <Color>[
+                  Color(0x1AFFFFFF),
+                  Color(0x00FFFFFF),
+                  Color(0x08000000),
+                ],
+        ).createShader(rect),
+    );
+
+    // Translucent glass arcs (.cenario)
+    final arcs = <({Offset center, double radius})>[
+      (
+        center: Offset(size.width * 0.68, size.height * 0.02),
+        radius: size.width * 0.45,
+      ),
+      (
+        center: Offset(size.width * 0.90, size.height * 0.48),
+        radius: size.width * 0.68,
+      ),
+      (
+        center: Offset(size.width * 0.04, size.height * 0.78),
+        radius: size.width * 0.72,
+      ),
+    ];
+
+    final arcFillColor = isDark
+        ? const Color.fromRGBO(255, 255, 255, 0.08)
+        : const Color.fromRGBO(255, 255, 255, 0.28);
+    final arcEdgeColor = isDark
+        ? const Color.fromRGBO(255, 255, 255, 0.24)
+        : const Color.fromRGBO(255, 255, 255, 0.72);
+
+    for (final arc in arcs) {
+      final arcRect = Rect.fromCircle(center: arc.center, radius: arc.radius);
+      canvas.drawCircle(
+        arc.center,
+        arc.radius,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            colors: <Color>[arcFillColor, Colors.transparent],
+          ).createShader(arcRect),
+      );
+      canvas.drawCircle(
+        arc.center,
+        arc.radius,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2
+          ..color = arcEdgeColor,
+      );
+    }
+
+  }
+
+  @override
+  bool shouldRepaint(covariant _StudioBackdropPainter oldDelegate) =>
+      oldDelegate.isDark != isDark;
+}
+
+/// Concentric `.quadro` double-ring glass bezel around the Studio Glass viewport.
+class StudioQuadroFrame extends StatelessWidget {
+  const StudioQuadroFrame({
+    super.key,
+    required this.isDark,
+  });
+
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final ringColor = isDark
+        ? const Color.fromRGBO(255, 255, 255, 0.05)
+        : const Color.fromRGBO(255, 255, 255, 0.22);
+    final edgeColor = isDark
+        ? const Color.fromRGBO(255, 255, 255, 0.14)
+        : const Color.fromRGBO(255, 255, 255, 0.65);
+
+    return IgnorePointer(
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: ringColor, width: 6),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: edgeColor, width: 1),
+          ),
+        ),
+      ),
     );
   }
 }

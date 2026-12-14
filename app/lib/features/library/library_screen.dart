@@ -230,7 +230,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         filteredWords.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         bottom: false,
         child: Stack(
@@ -543,10 +543,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 right: 20,
                 bottom: 92 + MediaQuery.paddingOf(context).bottom,
                 child: Center(
-                  child: Material(
-                    color: theme.brandPrimary,
-                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    child: InkWell(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                      boxShadow: theme.ctaGlowShadow,
+                    ),
+                    child: Material(
+                      color: theme.brandPrimary,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                      child: InkWell(
                       onTap: () {
                         final deck = ReviewDeckRequest(
                           title: _selectedAppendix != null
@@ -569,11 +576,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         padding: const EdgeInsets.symmetric(
                           horizontal: 22,
                           vertical: 13,
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius:
-                              BorderRadius.circular(MarshmallowRadii.pill),
-                          boxShadow: theme.ctaGlowShadow,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -598,6 +600,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     ),
                   ),
                 ),
+              ),
               ),
           ],
         ),
@@ -676,20 +679,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         final overflowHint = extraCount >= 3 ? '(+$extraCount 變體)' : null;
 
         return Material(
-          color: theme.bgSurface,
+          color: theme.isGlass ? Colors.transparent : theme.bgSurface,
           borderRadius: BorderRadius.circular(MarshmallowRadii.item),
           child: InkWell(
             onTap: () {
               context.push('/word/${Uri.encodeComponent(word.wordKey)}');
             },
             borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-            child: Container(
+            child: StudioGlassCard(
+              borderRadius: MarshmallowRadii.item,
               padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-                border: Border.all(color: theme.borderSubtle),
-                boxShadow: theme.cardShadow,
-              ),
+              fallbackColor: Colors.transparent,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -975,18 +975,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         final palette = theme.levelPalette((index % 6) + 1);
 
         return Material(
-          color: theme.bgSurface,
+          color: theme.isGlass ? Colors.transparent : theme.bgSurface,
           borderRadius: BorderRadius.circular(MarshmallowRadii.card),
           child: InkWell(
             onTap: () => setState(() => _selectedAppendix = cat),
             borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-            child: Container(
+            child: StudioGlassCard(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(color: theme.borderSubtle),
-                boxShadow: theme.cardShadow,
-              ),
+              fallbackColor: Colors.transparent,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[

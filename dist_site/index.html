@@ -100,82 +100,169 @@
       --rose-text: #a82848;
     }
 
-    html[data-theme="light"] #page-curtain { background: rgba(246, 246, 248, 0.94); }
-    html[data-theme="light"] .rail-dot::before { background: rgba(13, 15, 20, 0.24); }
-    html[data-theme="light"] .rail-dot.active::before { background: #0d0f14; }
-    html[data-theme="light"] .rail-dot::after { background: #0d0f14; color: #ffffff; }
+    html[data-theme="light"] #page-curtain {
+      background: rgba(246, 246, 248, 0.94);
+    }
+
+    html[data-theme="light"] .rail-dot::before {
+      background: rgba(13, 15, 20, 0.24);
+    }
+
+    html[data-theme="light"] .rail-dot.active::before {
+      background: #0d0f14;
+    }
+
+    html[data-theme="light"] .rail-dot::after {
+      background: #0d0f14;
+      color: #ffffff;
+    }
+
     html[data-theme="light"] header.scrolled .header-pill {
       background: rgba(255, 255, 255, 0.84);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 36px rgba(13, 15, 20, 0.10);
     }
-    html[data-theme="light"] .brand-mark { background: rgba(13, 15, 20, 0.08); }
+
+    html[data-theme="light"] .brand-mark {
+      background: rgba(13, 15, 20, 0.08);
+    }
+
     html[data-theme="light"] .header-nav a:hover,
-    html[data-theme="light"] .header-nav a.active { color: #0d0f14; }
-    html[data-theme="light"] .header-nav a::after { background: #0d0f14; }
+    html[data-theme="light"] .header-nav a.active {
+      color: #0d0f14;
+    }
+
+    html[data-theme="light"] .header-nav a::after {
+      background: #0d0f14;
+    }
+
     html[data-theme="light"] .theme-toggle {
       background: rgba(13, 15, 20, 0.06);
       color: #0d0f14;
     }
-    html[data-theme="light"] .theme-toggle:hover { background: rgba(13, 15, 20, 0.12); }
-    html[data-theme="light"] .hero-watermark { color: rgba(13, 15, 20, 0.055); }
+
+    html[data-theme="light"] .theme-toggle:hover {
+      background: rgba(13, 15, 20, 0.12);
+    }
+
+    html[data-theme="light"] .hero-watermark {
+      color: rgba(13, 15, 20, 0.055);
+    }
+
     html[data-theme="light"] .hero h1 .sub-line,
-    html[data-theme="light"] #hero-num { color: #0d0f14; }
+    html[data-theme="light"] #hero-num {
+      color: #0d0f14;
+    }
+
     html[data-theme="light"] .pill-primary {
       background: linear-gradient(180deg, #1b1e28 0%, #0d0f14 100%);
       color: #ffffff;
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 10px 24px rgba(13, 15, 20, 0.18);
     }
+
     html[data-theme="light"] .pill-primary:hover {
       background: linear-gradient(180deg, #252936 0%, #12151d 100%);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 16px 32px rgba(13, 15, 20, 0.24);
     }
+
     html[data-theme="light"] .pill-ghost {
       background: #ffffff;
       color: #0d0f14;
       box-shadow: 0 2px 10px rgba(13, 15, 20, 0.07);
     }
-    html[data-theme="light"] .pill-ghost:hover { background: #eceef3; }
-    html[data-theme="light"] .velocity-band { border-color: rgba(13, 15, 20, 0.06); }
-    html[data-theme="light"] .vel-track span { color: rgba(13, 15, 20, 0.14); }
-    html[data-theme="light"] .vel-track span.hi { color: rgba(13, 15, 20, 0.44); }
-    html[data-theme="light"] .demo-indicator { display: none; }
-    html[data-theme="light"] .demo-tab { background: transparent; }
-    html[data-theme="light"] .demo-tab-bar { background: rgba(13, 15, 20, 0.10); }
-    html[data-theme="light"] .demo-tab-bar i { background: #0d0f14; }
-    html[data-theme="light"] .plate-dot { background: rgba(13, 15, 20, 0.16); }
-    html[data-theme="light"] .plate-dot.active { background: #0d0f14; }
+
+    html[data-theme="light"] .pill-ghost:hover {
+      background: #eceef3;
+    }
+
+    html[data-theme="light"] .velocity-band {
+      border-color: rgba(13, 15, 20, 0.06);
+    }
+
+    html[data-theme="light"] .vel-track span {
+      color: rgba(13, 15, 20, 0.14);
+    }
+
+    html[data-theme="light"] .vel-track span.hi {
+      color: rgba(13, 15, 20, 0.44);
+    }
+
+    html[data-theme="light"] .demo-indicator {
+      display: none;
+    }
+
+    html[data-theme="light"] .demo-tab {
+      background: transparent;
+    }
+
+    html[data-theme="light"] .demo-tab-bar {
+      background: rgba(13, 15, 20, 0.10);
+    }
+
+    html[data-theme="light"] .demo-tab-bar i {
+      background: #0d0f14;
+    }
+
+    html[data-theme="light"] .plate-dot {
+      background: rgba(13, 15, 20, 0.16);
+    }
+
+    html[data-theme="light"] .plate-dot.active {
+      background: #0d0f14;
+    }
 
     /* Light Mode 3D Silver Titanium Smartphone + Authentic Vocallow Light Marshmallow App UI */
     html[data-theme="light"] .phone-3d::before {
       background: linear-gradient(145deg, #e4e7f0 0%, #c6cbd9 48%, #dde1ec 100%);
       box-shadow: 0 34px 76px rgba(13, 15, 20, 0.18), 0 0 0 1px rgba(13, 15, 20, 0.08);
     }
+
     html[data-theme="light"] .phone-chassis {
       background: linear-gradient(145deg, #eff1f7 0%, #d4d8e4 46%, #e7eaf2 100%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 2px rgba(13, 15, 20, 0.16), 0 0 0 1px rgba(13, 15, 20, 0.10);
     }
+
     html[data-theme="light"] .phone-btn-r,
     html[data-theme="light"] .phone-btn-l1,
-    html[data-theme="light"] .phone-btn-l2 { background: linear-gradient(180deg, #dcdfe9, #b8becf); }
+    html[data-theme="light"] .phone-btn-l2 {
+      background: linear-gradient(180deg, #dcdfe9, #b8becf);
+    }
+
     html[data-theme="light"] .phone-screen,
-    html[data-theme="light"] .p-view { background: #FBF8F6; }
-    html[data-theme="light"] .phone-status { color: #2D2321; }
-    html[data-theme="light"] .phone-homebar { background: rgba(45, 35, 33, 0.28); }
+    html[data-theme="light"] .p-view {
+      background: #FBF8F6;
+    }
+
+    html[data-theme="light"] .phone-status {
+      color: #2D2321;
+    }
+
+    html[data-theme="light"] .phone-homebar {
+      background: rgba(45, 35, 33, 0.28);
+    }
+
     html[data-theme="light"] .touch-orb .orb-core {
       background: rgba(13, 15, 20, 0.18);
       border-color: rgba(13, 15, 20, 0.72);
       box-shadow: 0 4px 14px rgba(13, 15, 20, 0.18);
     }
-    html[data-theme="light"] .touch-orb .orb-ripple { border-color: rgba(13, 15, 20, 0.56); }
+
+    html[data-theme="light"] .touch-orb .orb-ripple {
+      border-color: rgba(13, 15, 20, 0.56);
+    }
+
     html[data-theme="light"] .cam-dim {
       background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), transparent 28%, rgba(45, 35, 33, 0.14) 78%);
     }
+
     html[data-theme="light"] .ph-brand,
     html[data-theme="light"] .ph-lv-lbl,
     html[data-theme="light"] .s0-ipa,
     html[data-theme="light"] .s1-w-ipa,
     html[data-theme="light"] .s1-ex-lbl,
-    html[data-theme="light"] .s1-ex-zh { color: #8A7A73; }
+    html[data-theme="light"] .s1-ex-zh {
+      color: #8A7A73;
+    }
+
     html[data-theme="light"] .ph-greet,
     html[data-theme="light"] .ph-goal-t,
     html[data-theme="light"] .ph-goal-rem,
@@ -187,8 +274,15 @@
     html[data-theme="light"] .s1-t-root b,
     html[data-theme="light"] .s1-ex-en,
     html[data-theme="light"] .s2-stem,
-    html[data-theme="light"] .s2-opt { color: #2D2321; }
-    html[data-theme="light"] .ph-streak { background: #FFF6DA; color: #855600; }
+    html[data-theme="light"] .s2-opt {
+      color: #2D2321;
+    }
+
+    html[data-theme="light"] .ph-streak {
+      background: #FFF6DA;
+      color: #855600;
+    }
+
     html[data-theme="light"] .ph-goal-card,
     html[data-theme="light"] .s0-front-card,
     html[data-theme="light"] .s1-word-card,
@@ -200,61 +294,198 @@
       border-color: #EFE8E3;
       box-shadow: 0 6px 18px rgba(92, 68, 56, 0.07);
     }
-    html[data-theme="light"] .s0-back-card { background: #F5EFEA; border-color: #EAE1D8; }
-    html[data-theme="light"] .s0-front-card.swiping { background: #EBF9F2; }
+
+    html[data-theme="light"] .s0-back-card {
+      background: #F5EFEA;
+      border-color: #EAE1D8;
+    }
+
+    html[data-theme="light"] .s0-front-card.swiping {
+      background: #EBF9F2;
+    }
+
     html[data-theme="light"] .ph-goal-pill,
     html[data-theme="light"] .s0-status-pill,
     html[data-theme="light"] .s0-pos,
     html[data-theme="light"] .s0-hint-pill,
     html[data-theme="light"] .s1-tree-box,
     html[data-theme="light"] .s2-stem,
-    html[data-theme="light"] .s2-opt { background: #F4EFEA; border-color: #EAE1D8; color: #5C4E49; }
+    html[data-theme="light"] .s2-opt {
+      background: #F4EFEA;
+      border-color: #EAE1D8;
+      color: #5C4E49;
+    }
+
     html[data-theme="light"] .s2-stem,
-    html[data-theme="light"] .s2-opt { color: #2D2321; }
-    html[data-theme="light"] .ph-ring-pct { color: #1B6B4D; }
-    html[data-theme="light"] .ph-ring-track { stroke: #EFE8E3; }
-    html[data-theme="light"] .ph-lv-1 { background: #E3F7EE !important; color: #1B6B4D !important; }
-    html[data-theme="light"] .ph-lv-2 { background: #E8F6FE !important; color: #1A5F8A !important; }
-    html[data-theme="light"] .ph-lv-3 { background: #FFF6DA !important; color: #855600 !important; }
-    html[data-theme="light"] .ph-lv-4 { background: #FFF0E6 !important; color: #9E471C !important; }
-    html[data-theme="light"] .ph-lv-5 { background: #FDEBF0 !important; color: #A82848 !important; }
-    html[data-theme="light"] .ph-lv-6 { background: #F4EFEA !important; color: #8A7A73 !important; }
-    html[data-theme="light"] .ph-bento-star { background: #FFF6DA !important; color: #855600 !important; }
-    html[data-theme="light"] .ph-bento-weak { background: #FDEBF0 !important; color: #A82848 !important; }
-    html[data-theme="light"] .s0-lv { background: #FFF0E6; color: #9E471C; }
-    html[data-theme="light"] .s1-w-audio { background: #F2EEFE !important; color: #563D9E !important; }
-    html[data-theme="light"] .s1-t-root small { background: #FFF6DA; color: #855600; }
-    html[data-theme="light"] .s1-pill-sky { color: #1A5F8A !important; }
-    html[data-theme="light"] .s1-pill-peach { color: #9E471C !important; }
-    html[data-theme="light"] .s1-pill-lav { color: #563D9E !important; }
-    html[data-theme="light"] .s1-dc-stem { background: #E8F6FE !important; color: #1A5F8A !important; }
-    html[data-theme="light"] .s1-dc-suf { background: #FFF0E6 !important; color: #9E471C !important; }
-    html[data-theme="light"] .s1-dc-tag { background: rgba(13, 15, 20, 0.08); }
-    html[data-theme="light"] .ph-cta { background: #7C66DC; color: #FFFFFF; }
+    html[data-theme="light"] .s2-opt {
+      color: #2D2321;
+    }
+
+    html[data-theme="light"] .ph-ring-pct {
+      color: #1B6B4D;
+    }
+
+    html[data-theme="light"] .ph-ring-track {
+      stroke: #EFE8E3;
+    }
+
+    html[data-theme="light"] .ph-lv-1 {
+      background: #E3F7EE !important;
+      color: #1B6B4D !important;
+    }
+
+    html[data-theme="light"] .ph-lv-2 {
+      background: #E8F6FE !important;
+      color: #1A5F8A !important;
+    }
+
+    html[data-theme="light"] .ph-lv-3 {
+      background: #FFF6DA !important;
+      color: #855600 !important;
+    }
+
+    html[data-theme="light"] .ph-lv-4 {
+      background: #FFF0E6 !important;
+      color: #9E471C !important;
+    }
+
+    html[data-theme="light"] .ph-lv-5 {
+      background: #FDEBF0 !important;
+      color: #A82848 !important;
+    }
+
+    html[data-theme="light"] .ph-lv-6 {
+      background: #F4EFEA !important;
+      color: #8A7A73 !important;
+    }
+
+    html[data-theme="light"] .ph-bento-star {
+      background: #FFF6DA !important;
+      color: #855600 !important;
+    }
+
+    html[data-theme="light"] .ph-bento-weak {
+      background: #FDEBF0 !important;
+      color: #A82848 !important;
+    }
+
+    html[data-theme="light"] .s0-lv {
+      background: #FFF0E6;
+      color: #9E471C;
+    }
+
+    html[data-theme="light"] .s1-w-audio {
+      background: #F2EEFE !important;
+      color: #563D9E !important;
+    }
+
+    html[data-theme="light"] .s1-t-root small {
+      background: #FFF6DA;
+      color: #855600;
+    }
+
+    html[data-theme="light"] .s1-pill-sky {
+      color: #1A5F8A !important;
+    }
+
+    html[data-theme="light"] .s1-pill-peach {
+      color: #9E471C !important;
+    }
+
+    html[data-theme="light"] .s1-pill-lav {
+      color: #563D9E !important;
+    }
+
+    html[data-theme="light"] .s1-dc-stem {
+      background: #E8F6FE !important;
+      color: #1A5F8A !important;
+    }
+
+    html[data-theme="light"] .s1-dc-suf {
+      background: #FFF0E6 !important;
+      color: #9E471C !important;
+    }
+
+    html[data-theme="light"] .s1-dc-tag {
+      background: rgba(13, 15, 20, 0.08);
+    }
+
+    html[data-theme="light"] .ph-cta {
+      background: #7C66DC;
+      color: #FFFFFF;
+    }
+
     html[data-theme="light"] .ph-quiz-card,
     html[data-theme="light"] .s0-audio-btn,
     html[data-theme="light"] .s1-mode-pill,
     html[data-theme="light"] .s2-badge,
-    html[data-theme="light"] .ph-nav-item.active { background: #F2EEFE; color: #563D9E; }
-    html[data-theme="light"] .ph-quiz-ic { background: #FFFFFF; color: #563D9E; }
+    html[data-theme="light"] .ph-nav-item.active {
+      background: #F2EEFE;
+      color: #563D9E;
+    }
+
+    html[data-theme="light"] .ph-quiz-ic {
+      background: #FFFFFF;
+      color: #563D9E;
+    }
+
     html[data-theme="light"] .p-icon-btn,
-    html[data-theme="light"] .s2-star { background: #FFFFFF; border-color: #EAE1D8; color: #5C4E49; }
-    html[data-theme="light"] .s0-act-no { background: #FDEBF0; color: #A82848; }
+    html[data-theme="light"] .s2-star {
+      background: #FFFFFF;
+      border-color: #EAE1D8;
+      color: #5C4E49;
+    }
+
+    html[data-theme="light"] .s0-act-no {
+      background: #FDEBF0;
+      color: #A82848;
+    }
+
     html[data-theme="light"] .s0-act-yes,
     html[data-theme="light"] .s0-status-pill.known,
     html[data-theme="light"] .s2-opt.hit,
-    html[data-theme="light"] .s2-fb { background: #E3F7EE; color: #1B6B4D; }
-    html[data-theme="light"] .s1-seg { background: #F4EFEA; }
-    html[data-theme="light"] .s1-seg span.on { background: #F2EEFE; color: #563D9E; }
-    html[data-theme="light"] .s1-t-pill { background: #FFFFFF; box-shadow: 0 2px 6px rgba(92, 68, 56, 0.08); }
-    html[data-theme="light"] .s1-ex-en mark { background: #F2EEFE; color: #563D9E; }
+    html[data-theme="light"] .s2-fb {
+      background: #E3F7EE;
+      color: #1B6B4D;
+    }
+
+    html[data-theme="light"] .s1-seg {
+      background: #F4EFEA;
+    }
+
+    html[data-theme="light"] .s1-seg span.on {
+      background: #F2EEFE;
+      color: #563D9E;
+    }
+
+    html[data-theme="light"] .s1-t-pill {
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(92, 68, 56, 0.08);
+    }
+
+    html[data-theme="light"] .s1-ex-en mark {
+      background: #F2EEFE;
+      color: #563D9E;
+    }
+
     html[data-theme="light"] .closing-panel {
       color: #f4f3f0;
       box-shadow: 0 28px 72px rgba(13, 15, 20, 0.16);
     }
-    html[data-theme="light"] .closing-panel .closing-copy h2 { color: #ffffff; }
-    html[data-theme="light"] .closing-panel .closing-copy p { color: rgba(244, 243, 240, 0.78); }
-    html[data-theme="light"] .closing-panel .pill-primary { background: #f4f3f0; color: #06070a; }
+
+    html[data-theme="light"] .closing-panel .closing-copy h2 {
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .closing-panel .closing-copy p {
+      color: rgba(244, 243, 240, 0.78);
+    }
+
+    html[data-theme="light"] .closing-panel .pill-primary {
+      background: #f4f3f0;
+      color: #06070a;
+    }
+
     html[data-theme="light"] .closing-panel .pill-glass {
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
@@ -266,8 +497,14 @@
       animation: none;
       mix-blend-mode: normal;
     }
-    ::view-transition-old(root) { z-index: 1; }
-    ::view-transition-new(root) { z-index: 9999; }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
 
     * {
       box-sizing: border-box;
@@ -632,10 +869,30 @@
       position: absolute;
       transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), opacity 300ms cubic-bezier(0.2, 0, 0, 1), filter 300ms cubic-bezier(0.2, 0, 0, 1);
     }
-    .theme-toggle .ic-sun { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0px); }
-    .theme-toggle .ic-moon { opacity: 0; transform: scale(0.25) rotate(-45deg); filter: blur(4px); }
-    html[data-theme="light"] .theme-toggle .ic-sun { opacity: 0; transform: scale(0.25) rotate(45deg); filter: blur(4px); }
-    html[data-theme="light"] .theme-toggle .ic-moon { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0px); }
+
+    .theme-toggle .ic-sun {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0px);
+    }
+
+    .theme-toggle .ic-moon {
+      opacity: 0;
+      transform: scale(0.25) rotate(-45deg);
+      filter: blur(4px);
+    }
+
+    html[data-theme="light"] .theme-toggle .ic-sun {
+      opacity: 0;
+      transform: scale(0.25) rotate(45deg);
+      filter: blur(4px);
+    }
+
+    html[data-theme="light"] .theme-toggle .ic-moon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0px);
+    }
 
     .header-cta {
       position: relative;
@@ -1376,9 +1633,24 @@
       transform: translateZ(-5px);
       pointer-events: none;
     }
-    .phone-btn-r { right: -3px; top: 158px; height: 54px; }
-    .phone-btn-l1 { left: -3px; top: 132px; height: 36px; }
-    .phone-btn-l2 { left: -3px; top: 178px; height: 36px; }
+
+    .phone-btn-r {
+      right: -3px;
+      top: 158px;
+      height: 54px;
+    }
+
+    .phone-btn-l1 {
+      left: -3px;
+      top: 132px;
+      height: 36px;
+    }
+
+    .phone-btn-l2 {
+      left: -3px;
+      top: 178px;
+      height: 36px;
+    }
 
     .phone-chassis {
       position: relative;
@@ -1526,8 +1798,15 @@
     }
 
     @keyframes orbTap {
-      0% { transform: scale(0.45); opacity: 0.92; }
-      100% { transform: scale(2.15); opacity: 0; }
+      0% {
+        transform: scale(0.45);
+        opacity: 0.92;
+      }
+
+      100% {
+        transform: scale(2.15);
+        opacity: 0;
+      }
     }
 
     /* Phone Screens (Authentic Vocallow Toasted Marshmallow #1A1514 UI) */
@@ -1909,8 +2188,16 @@
       transform: translateY(0);
       transition: transform 520ms var(--ease-expo);
     }
-    .s0-odo-col span { display: block; height: 12px; line-height: 12px; }
-    .s0-odo-col.bump { transform: translateY(-12px); }
+
+    .s0-odo-col span {
+      display: block;
+      height: 12px;
+      line-height: 12px;
+    }
+
+    .s0-odo-col.bump {
+      transform: translateY(-12px);
+    }
 
     .s0-deck {
       position: relative;
@@ -2051,9 +2338,20 @@
       transition: transform 220ms var(--ease-squish), background 200ms ease;
     }
 
-    .s0-act-no { background: #3A2229; color: #FFC2D0; }
-    .s0-act-yes { background: #1E332B; color: #AEEBD1; }
-    .s0-act-yes.hit { transform: scale(0.95); background: #29473C; }
+    .s0-act-no {
+      background: #3A2229;
+      color: #FFC2D0;
+    }
+
+    .s0-act-yes {
+      background: #1E332B;
+      color: #AEEBD1;
+    }
+
+    .s0-act-yes.hit {
+      transform: scale(0.95);
+      background: #29473C;
+    }
 
     /* Scene 1: Authentic Query Mode & Morpheme Tree (Screenshot 4) */
     .s1-nav-title {
@@ -2412,8 +2710,13 @@
     }
 
     @keyframes tabBarFill {
-      from { width: 0%; }
-      to { width: 100%; }
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
     }
 
     /* ======================================================================
@@ -3145,7 +3448,81 @@
       }
     }
 
+    /* Poster Showcase Band */
+    .posters-band {
+      padding: 72px clamp(20px, 5vw, 64px) 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .posters-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .posters-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.56;
+      margin-bottom: 8px;
+    }
+    .posters-head h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 0;
+    }
+    .posters-sub {
+      font-size: 14px;
+      opacity: 0.68;
+      margin: 0;
+    }
+    .posters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    @media (max-width: 640px) {
+      .posters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .poster-card {
+      margin: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #101114;
+      aspect-ratio: 3 / 4;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="light"] .poster-card {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: #ececef;
+    }
+    @media (hover: hover) {
+      .poster-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 24px 44px -20px rgba(0, 0, 0, 0.45);
+      }
+    }
+    .poster-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .poster-card {
+        transition: none !important;
+        transform: none !important;
+      }
 
       html.js .stage-enter,
       html.js .stagger-item,
@@ -3243,11 +3620,21 @@
       </nav>
       <div class="header-right">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深淺色主題" title="切換深淺色模式">
-          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
           </svg>
-          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         </button>
         <a class="header-cta" href="/app/">開啟 App</a>
@@ -3288,7 +3675,7 @@
             立即進入網頁版
           </a>
           <a class="pill-btn pill-ghost magnetic reveal-fade" style="--fd:420ms"
-            href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">
+            href="https://github.com/appy002255/vocallow/releases/download/v1.3.0/GXTRO_Vocallow_v1.3.0.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -3367,17 +3754,23 @@
           <div class="demo-indicator" id="demo-indicator" aria-hidden="true"></div>
           <button class="demo-tab active stagger-item" style="--id:280ms" data-demo="0">
             <div class="demo-tab-title">滑動記憶字卡</div>
-            <div class="demo-tab-desc-wrap"><div class="demo-tab-desc">右滑記住了、左滑排入 FSRS 智慧複習曲線。</div></div>
+            <div class="demo-tab-desc-wrap">
+              <div class="demo-tab-desc">右滑記住了、左滑排入 FSRS 智慧複習曲線。</div>
+            </div>
             <div class="demo-tab-bar"><i></i></div>
           </button>
           <button class="demo-tab stagger-item" style="--id:370ms" data-demo="1">
             <div class="demo-tab-title">詞根樹狀拆解</div>
-            <div class="demo-tab-desc-wrap"><div class="demo-tab-desc">點開任一字根立即展開高頻詞源口訣。</div></div>
+            <div class="demo-tab-desc-wrap">
+              <div class="demo-tab-desc">點開任一字根立即展開高頻詞源口訣。</div>
+            </div>
             <div class="demo-tab-bar"><i></i></div>
           </button>
           <button class="demo-tab stagger-item" style="--id:460ms" data-demo="2">
             <div class="demo-tab-title">十年學測真題實戰</div>
-            <div class="demo-tab-desc-wrap"><div class="demo-tab-desc">106–115 歷屆精選題組，作答即時詳解與收藏。</div></div>
+            <div class="demo-tab-desc-wrap">
+              <div class="demo-tab-desc">106–115 歷屆精選題組，作答即時詳解與收藏。</div>
+            </div>
             <div class="demo-tab-bar"><i></i></div>
           </button>
         </div>
@@ -3405,7 +3798,10 @@
                       <div class="ph-greet">早安，準備衝學測</div>
                     </div>
                     <div class="ph-streak">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.7 3.2-1.5 5.4-1.5 7.5 0 1.4 1 2.5 2.5 2.5 1.8 0 3-1.6 3-3.5 2.2 1.8 3.5 4.2 3.5 6.8A7.5 7.5 0 0 1 4.5 15.3c0-4.3 3.2-7.8 7.5-13.3z"/></svg>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 2c.7 3.2-1.5 5.4-1.5 7.5 0 1.4 1 2.5 2.5 2.5 1.8 0 3-1.6 3-3.5 2.2 1.8 3.5 4.2 3.5 6.8A7.5 7.5 0 0 1 4.5 15.3c0-4.3 3.2-7.8 7.5-13.3z" />
+                      </svg>
                       7 天
                     </div>
                   </div>
@@ -3417,7 +3813,9 @@
                       <span class="ph-goal-pill">
                         <span class="s0-odo" style="height:12px;font-size:9.5px;line-height:12px;color:#C9BCB5">
                           <span>3</span>
-                          <span class="s0-odo-col" id="ph-odo-unit" style="height:12px"><span style="height:12px;line-height:12px">2</span><span style="height:12px;line-height:12px">3</span></span>
+                          <span class="s0-odo-col" id="ph-odo-unit" style="height:12px"><span
+                              style="height:12px;line-height:12px">2</span><span
+                              style="height:12px;line-height:12px">3</span></span>
                         </span>
                         / 50 字
                       </span>
@@ -3425,8 +3823,10 @@
                     <div class="ph-goal-mid">
                       <div class="ph-ring-box">
                         <svg width="48" height="48" viewBox="0 0 36 36">
-                          <circle class="ph-ring-track" cx="18" cy="18" r="14" fill="none" stroke="#322A27" stroke-width="3.6" />
-                          <circle class="ph-ring-fg" id="ph-ring" cx="18" cy="18" r="14" fill="none" stroke="#7CD9B4" stroke-width="3.6" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                          <circle class="ph-ring-track" cx="18" cy="18" r="14" fill="none" stroke="#322A27"
+                            stroke-width="3.6" />
+                          <circle class="ph-ring-fg" id="ph-ring" cx="18" cy="18" r="14" fill="none" stroke="#7CD9B4"
+                            stroke-width="3.6" stroke-linecap="round" transform="rotate(-90 18 18)" />
                         </svg>
                         <span class="ph-ring-pct" id="ph-ring-pct">64%</span>
                       </div>
@@ -3442,7 +3842,9 @@
                       <span class="ph-lv-pill ph-lv-6" style="background:#322A27;color:#A3948D">Lv.6</span>
                     </div>
                     <div class="ph-cta" id="ph-card-0">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
                       繼續複習今日牌組
                     </div>
                   </div>
@@ -3451,12 +3853,19 @@
                   <div class="ph-sec-t">快速複習入口</div>
                   <div class="ph-bento">
                     <div class="ph-bento-card ph-bento-star" style="background:#382E1C;color:#FFE7A3">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
                       <div class="ph-bento-t">重點單字</div>
                       <div class="ph-bento-s">18 字待複習</div>
                     </div>
                     <div class="ph-bento-card ph-bento-weak" style="background:#3A2229;color:#FFC2D0">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
                       <div class="ph-bento-t">未學與待加強</div>
                       <div class="ph-bento-s">142 字</div>
                     </div>
@@ -3465,7 +3874,12 @@
                   <!-- Random Quiz & Exam Vault Card -->
                   <div class="ph-quiz-card" id="ph-card-2">
                     <div class="ph-quiz-ic">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <path d="m9 15 2 2 4-4" />
+                      </svg>
                     </div>
                     <div class="ph-quiz-t">考題測驗與題庫歸檔</div>
                     <span>›</span>
@@ -3487,10 +3901,13 @@
                       <div class="s0-prog-meta">
                         <span>學測 Level 4</span>
                         <span>
-                          <span class="s0-odo"><span class="s0-odo-col" id="s0-odo-unit"><span>1</span><span>2</span></span></span> / 1002
+                          <span class="s0-odo"><span class="s0-odo-col"
+                              id="s0-odo-unit"><span>1</span><span>2</span></span></span> / 1002
                         </span>
                       </div>
-                      <div class="s0-prog-bar"><div class="s0-prog-fill" id="s0-prog-fill"></div></div>
+                      <div class="s0-prog-bar">
+                        <div class="s0-prog-fill" id="s0-prog-fill"></div>
+                      </div>
                     </div>
                     <div class="p-icon-btn">↺</div>
                     <div class="p-icon-btn">☆</div>
@@ -3506,7 +3923,11 @@
                         <div class="s0-word">slippery</div>
                         <span class="s0-pos">adj.</span>
                         <div class="s0-ipa">[ˈslɪpəi]</div>
-                        <div class="s0-audio-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>聆聽發音</div>
+                        <div class="s0-audio-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          </svg>聆聽發音</div>
                       </div>
                       <div class="s0-hint-pill">提示：顯示字根結構</div>
                     </div>
@@ -3520,7 +3941,11 @@
                         <div class="s0-word">margin</div>
                         <span class="s0-pos">n.</span>
                         <div class="s0-ipa">[ˈmɑrdʒən]</div>
-                        <div class="s0-audio-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>聆聽發音</div>
+                        <div class="s0-audio-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          </svg>聆聽發音</div>
                       </div>
                       <div class="s0-hint-pill">提示：顯示字根結構</div>
                     </div>
@@ -3547,7 +3972,12 @@
                         <span class="s0-lv ph-lv-3" style="background:#382E1C;color:#FFE7A3">Lv.3</span>
                         <span>n.</span>
                       </div>
-                      <div class="p-icon-btn s1-w-audio" style="background:#2D2640;color:#DFD5FC;border:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
+                      <div class="p-icon-btn s1-w-audio" style="background:#2D2640;color:#DFD5FC;border:none"><svg
+                          width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        </svg></div>
                     </div>
                     <div class="s1-w-word">definition</div>
                     <div class="s1-w-ipa">[ˌdɛfəˈnɪʃən]</div>
@@ -3564,7 +3994,8 @@
                         <path d="M 0 22 C 9 22, 9 34, 18 34" />
                       </svg>
                       <div class="s1-t-col">
-                        <div class="s1-t-pill s1-pill-sky" id="s1-n0" style="color:#C4E7FC">define <span style="color:#1B6B4D">Lv.1</span> ›</div>
+                        <div class="s1-t-pill s1-pill-sky" id="s1-n0" style="color:#C4E7FC">define <span
+                            style="color:#1B6B4D">Lv.1</span> ›</div>
                         <div class="s1-t-pill s1-pill-peach" id="s1-n2" style="color:#FFD9C2">ition (tion) ›</div>
                       </div>
                       <svg class="s1-tree-svg" viewBox="0 0 18 44">
@@ -3579,7 +4010,8 @@
 
                     <div class="s1-detail-card s1-dc-stem" id="s1-d0" style="background:#1E303D;color:#C4E7FC">
                       <div>
-                        <div class="s1-dc-top"><span class="s1-dc-tag">詞幹</span> define <span style="color:#1B6B4D;font-size:8.5px">Lv.1</span></div>
+                        <div class="s1-dc-top"><span class="s1-dc-tag">詞幹</span> define <span
+                            style="color:#1B6B4D;font-size:8.5px">Lv.1</span></div>
                         <div class="s1-dc-sub">(v.) [v.] 定義，解釋，使明確</div>
                       </div>
                       <span>›</span>
@@ -3596,7 +4028,8 @@
 
                   <div class="s1-ex-card">
                     <div class="s1-ex-lbl">學測情境例句</div>
-                    <div class="s1-ex-en">Please check the dictionary for the clear <mark>definition</mark> of this term.</div>
+                    <div class="s1-ex-en">Please check the dictionary for the clear <mark>definition</mark> of this
+                      term.</div>
                     <div class="s1-ex-zh">請查閱字典以瞭解這個術語的清晰定義。</div>
                   </div>
                 </div>
@@ -3613,13 +4046,15 @@
                       <span class="s2-badge">109 學測・第 1 題</span>
                       <div class="s2-star" id="s2-star">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                          <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                         </svg>
                       </div>
                     </div>
 
                     <div class="s2-stem">
-                      After hours of discussion, our class finally reached the ______ that we would go to Hualien for our graduation trip.
+                      After hours of discussion, our class finally reached the ______ that we would go to Hualien for
+                      our graduation trip.
                     </div>
 
                     <div class="s2-opts">
@@ -3709,6 +4144,25 @@
     </div>
   </section>
 
+  <!-- VISUAL EDITIONS: POSTERS -->
+  <section class="posters-band" id="posters" aria-label="Vocallow Visual Editions">
+    <div class="posters-head">
+      <div>
+        <div class="posters-eyebrow">GXTRO STUDIO · VISUAL EDITIONS</div>
+        <h2>棉花糖單字宇宙</h2>
+      </div>
+      <p class="posters-sub">6,166 個學測單字，用詞根邏輯拆解記憶。</p>
+    </div>
+    <div class="posters-grid">
+      <figure class="poster-card">
+        <img src="./posters/poster-orange.webp" alt="GXTRO Vocallow — Decode Every Word 視覺海報" loading="lazy" />
+      </figure>
+      <figure class="poster-card">
+        <img src="./posters/poster-blue.webp" alt="GXTRO Vocallow — 6,166 GSAT Vocabulary 視覺海報" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
   <!-- ACT 5: DROP A LINE CLOSING BAND (WebGL2 Flowing Light + Exact Fitted Wordmark) -->
   <footer class="closing-section" id="download">
     <div class="closing-panel reveal" id="closing-panel">
@@ -3730,14 +4184,14 @@
             開啟 Web App
           </a>
           <a class="pill-btn pill-glass magnetic reveal-fade" style="--fd:420ms"
-            href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">
+            href="https://github.com/appy002255/vocallow/releases/download/v1.3.0/GXTRO_Vocallow_v1.3.0.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            下載 Android APK (v1.2.0)
+            下載 Android APK (v1.3.0)
           </a>
         </div>
       </div>
@@ -3754,10 +4208,10 @@
       </div>
 
       <div class="closing-meta reveal-fade" style="--fd:680ms">
-        <div>GXTRO Vocallow · 依據大考中心 111 學年度高中英文參考詞彙表製作 · v1.2.0</div>
+        <div>GXTRO Vocallow · 依據大考中心 111 學年度高中英文參考詞彙表製作 · v1.3.0</div>
         <div class="footer-links">
           <a href="/app/">網頁版 App</a>
-          <a href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">Android
+          <a href="https://github.com/appy002255/vocallow/releases/download/v1.3.0/GXTRO_Vocallow_v1.3.0.apk">Android
             APK</a>
           <a href="/privacy.html">隱私權政策</a>
         </div>
@@ -4014,8 +4468,8 @@
           const next = isLightMode() ? 'dark' : 'light';
           const apply = () => {
             document.documentElement.dataset.theme = next;
-            try { localStorage.setItem('vocallow_theme', next); } catch (_) {}
-            themeListeners.forEach(fn => { try { fn(next); } catch (_) {} });
+            try { localStorage.setItem('vocallow_theme', next); } catch (_) { }
+            themeListeners.forEach(fn => { try { fn(next); } catch (_) { } });
           };
 
           if (REDUCED || !document.startViewTransition) {
@@ -4034,7 +4488,7 @@
               { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${maxR}px at ${cx}px ${cy}px)`] },
               { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
             );
-          }).catch(() => {});
+          }).catch(() => { });
         });
       }
       const headerNavLinks = [...document.querySelectorAll('.header-nav a')];

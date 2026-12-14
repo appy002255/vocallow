@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'data/models/vocab_models.dart';
 import 'router/app_router.dart';
 import 'state/app_providers.dart';
 import 'theme/marshmallow_theme.dart';
@@ -39,14 +40,23 @@ class VocallowApp extends ConsumerWidget {
     final themeMode = ref.watch(
       appSettingsProvider.select((s) => s.materialThemeMode),
     );
+    final themePref = ref.watch(
+      appSettingsProvider.select((s) => s.themePreference),
+    );
+    final lightPalette = themePref == VocallowThemePreference.studioLight
+        ? MarshmallowTheme.studioLight
+        : MarshmallowTheme.light;
+    final darkPalette = themePref == VocallowThemePreference.studioDark
+        ? MarshmallowTheme.studioDark
+        : MarshmallowTheme.dark;
 
     return MaterialApp.router(
       title: 'GXTRO Vocallow',
       debugShowCheckedModeBanner: false,
       scrollBehavior: const _MarshmallowScrollBehavior(),
       themeMode: themeMode,
-      theme: MarshmallowTheme.buildThemeData(MarshmallowTheme.light),
-      darkTheme: MarshmallowTheme.buildThemeData(MarshmallowTheme.dark),
+      theme: MarshmallowTheme.buildThemeData(lightPalette),
+      darkTheme: MarshmallowTheme.buildThemeData(darkPalette),
       themeAnimationDuration: const Duration(milliseconds: 240),
       themeAnimationCurve: Curves.easeOutCubic,
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -80,14 +90,29 @@ class VocallowApp extends ConsumerWidget {
           syncWebThemeColor(hex);
         }
 
+        final layeredChild = theme.isGlass
+            ? Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  StudioBrushedBackdrop(isDark: theme.isDark),
+                  child,
+                  StudioQuadroFrame(isDark: theme.isDark),
+                ],
+              )
+            : child;
+
         final responsiveChild = LayoutBuilder(
           builder: (context, constraints) {
             if (constraints.maxWidth < 780) {
-              return child;
+              return layeredChild;
             }
-            final outerBg = theme.isDark
-                ? const Color(0xFF130F0E)
-                : const Color(0xFFF3ECE4);
+            final outerBg = theme.isGlass
+                ? (theme.isDark
+                    ? const Color(0xFF101112)
+                    : const Color(0xFFC5C6C5))
+                : (theme.isDark
+                    ? const Color(0xFF130F0E)
+                    : const Color(0xFFF3ECE4));
             return ColoredBox(
               color: outerBg,
               child: Center(
@@ -95,13 +120,14 @@ class VocallowApp extends ConsumerWidget {
                   constraints: const BoxConstraints(maxWidth: 760),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: theme.bgCanvas,
+                      color:
+                          theme.isGlass ? Colors.transparent : theme.bgCanvas,
                       border: Border.symmetric(
                         vertical: BorderSide(color: theme.borderSubtle),
                       ),
                       boxShadow: theme.navFloatShadow,
                     ),
-                    child: ClipRect(child: child),
+                    child: ClipRect(child: layeredChild),
                   ),
                 ),
               ),

@@ -137,7 +137,7 @@ class _VocallowShellScaffold extends StatelessWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: Stack(
         children: <Widget>[
           Positioned.fill(child: child),
@@ -155,7 +155,7 @@ class _VocallowShellScaffold extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    child: kIsWeb
+                    child: (kIsWeb && !theme.isGlass)
                         ? Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
@@ -173,8 +173,13 @@ class _VocallowShellScaffold extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
-                                color: theme.bgSurfaceElevated
-                                    .withValues(alpha: 0.92),
+                                color: theme.isGlass
+                                    ? (theme.isDark
+                                        ? const Color.fromRGBO(38, 39, 41, 0.72)
+                                        : const Color.fromRGBO(
+                                            255, 255, 255, 0.72))
+                                    : theme.bgSurfaceElevated
+                                        .withValues(alpha: 0.92),
                                 borderRadius: BorderRadius.circular(
                                   MarshmallowRadii.pill,
                                 ),
@@ -198,8 +203,9 @@ class _VocallowShellScaffold extends StatelessWidget {
       height: 44,
       padding: EdgeInsets.zero,
       trackColor: Colors.transparent,
-      pillColor: theme.brandSoftBg,
-      activeTextColor: theme.brandSoftText,
+      pillColor: theme.isGlass ? theme.brandPrimary : theme.brandSoftBg,
+      activeTextColor:
+          theme.isGlass ? theme.brandOnPrimary : theme.brandSoftText,
       inactiveTextColor: theme.textSecondary,
       pillShadow: const <BoxShadow>[],
       fontSize: 13,
@@ -233,9 +239,28 @@ CustomTransitionPage<void> _softTabPage({
   return CustomTransitionPage<void>(
     key: key,
     child: child,
-    transitionDuration: const Duration(milliseconds: 300),
-    reverseTransitionDuration: const Duration(milliseconds: 240),
+    transitionDuration: const Duration(milliseconds: 220),
+    reverseTransitionDuration: const Duration(milliseconds: 180),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final theme = context.marshmallow;
+      if (theme.isGlass) {
+        // Sequential fade-out then fade-in prevents transparent tab ghosting.
+        final fadeIn = CurvedAnimation(
+          parent: animation,
+          curve: const Interval(0.35, 1.0, curve: Curves.easeOut),
+        );
+        final fadeOut = CurvedAnimation(
+          parent: secondaryAnimation,
+          curve: const Interval(0.0, 0.35, curve: Curves.easeIn),
+        );
+        return FadeTransition(
+          opacity: ReverseAnimation(fadeOut),
+          child: FadeTransition(
+            opacity: fadeIn,
+            child: child,
+          ),
+        );
+      }
       final curved = CurvedAnimation(
         parent: animation,
         curve: const Cubic(0.22, 1.0, 0.36, 1.0),
@@ -285,17 +310,25 @@ CustomTransitionPage<void> _iosSlidePage({
         reverseCurve: Curves.easeOutCubic,
       );
 
+      final theme = context.marshmallow;
+      final pageChild = (theme.isGlass && animation.status != AnimationStatus.completed)
+          ? Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                StudioBrushedBackdrop(isDark: theme.isDark),
+                child,
+              ],
+            )
+          : child;
+
       if (kIsWeb) {
         // Avoid full-screen FadeTransition saveLayer passes on mobile WebGL.
-        return ScaleTransition(
-          scale: Tween<double>(begin: 1.0, end: 0.975).animate(outgoing),
-          child: SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0.14, 0),
-              end: Offset.zero,
-            ).animate(incoming),
-            child: child,
-          ),
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(1.0, 0),
+            end: Offset.zero,
+          ).animate(incoming),
+          child: pageChild,
         );
       }
 
@@ -312,7 +345,7 @@ CustomTransitionPage<void> _iosSlidePage({
               ).animate(incoming),
               child: ScaleTransition(
                 scale: Tween<double>(begin: 0.985, end: 1.0).animate(incoming),
-                child: child,
+                child: pageChild,
               ),
             ),
           ),

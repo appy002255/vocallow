@@ -3448,7 +3448,81 @@
       }
     }
 
+    /* Poster Showcase Band */
+    .posters-band {
+      padding: 72px clamp(20px, 5vw, 64px) 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .posters-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .posters-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.56;
+      margin-bottom: 8px;
+    }
+    .posters-head h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 0;
+    }
+    .posters-sub {
+      font-size: 14px;
+      opacity: 0.68;
+      margin: 0;
+    }
+    .posters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+    }
+    @media (max-width: 640px) {
+      .posters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .poster-card {
+      margin: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #101114;
+      aspect-ratio: 3 / 4;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="light"] .poster-card {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: #ececef;
+    }
+    @media (hover: hover) {
+      .poster-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 24px 44px -20px rgba(0, 0, 0, 0.45);
+      }
+    }
+    .poster-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .poster-card {
+        transition: none !important;
+        transform: none !important;
+      }
 
       html.js .stage-enter,
       html.js .stagger-item,
@@ -3601,7 +3675,7 @@
             立即進入網頁版
           </a>
           <a class="pill-btn pill-ghost magnetic reveal-fade" style="--fd:420ms"
-            href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">
+            href="https://github.com/appy002255/vocallow/releases/download/v1.3.0/GXTRO_Vocallow_v1.3.0.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -4070,6 +4144,25 @@
     </div>
   </section>
 
+  <!-- VISUAL EDITIONS: POSTERS -->
+  <section class="posters-band" id="posters" aria-label="Vocallow Visual Editions">
+    <div class="posters-head">
+      <div>
+        <div class="posters-eyebrow">GXTRO STUDIO · VISUAL EDITIONS</div>
+        <h2>棉花糖單字宇宙</h2>
+      </div>
+      <p class="posters-sub">6,166 個學測單字，用詞根邏輯拆解記憶。</p>
+    </div>
+    <div class="posters-grid">
+      <figure class="poster-card">
+        <img src="./posters/poster-orange.webp" alt="GXTRO Vocallow — Decode Every Word 視覺海報" loading="lazy" />
+      </figure>
+      <figure class="poster-card">
+        <img src="./posters/poster-blue.webp" alt="GXTRO Vocallow — 6,166 GSAT Vocabulary 視覺海報" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
   <!-- ACT 5: DROP A LINE CLOSING BAND (WebGL2 Flowing Light + Exact Fitted Wordmark) -->
   <footer class="closing-section" id="download">
     <div class="closing-panel reveal" id="closing-panel">
@@ -4091,14 +4184,14 @@
             開啟 Web App
           </a>
           <a class="pill-btn pill-glass magnetic reveal-fade" style="--fd:420ms"
-            href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">
+            href="https://github.com/appy002255/vocallow/releases/download/v1.3.0/GXTRO_Vocallow_v1.3.0.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            下載 Android APK (v1.2.0)
+            下載 Android APK (v1.3.0)
           </a>
         </div>
       </div>
@@ -4115,10 +4208,10 @@
       </div>
 
       <div class="closing-meta reveal-fade" style="--fd:680ms">
-        <div>GXTRO Vocallow · 依據大考中心 111 學年度高中英文參考詞彙表製作 · v1.2.0</div>
+        <div>GXTRO Vocallow · 依據大考中心 111 學年度高中英文參考詞彙表製作 · v1.3.0</div>
         <div class="footer-links">
           <a href="/app/">網頁版 App</a>
-          <a href="https://github.com/appy002255/vocallow/releases/download/v1.2.0/GXTRO_Vocallow_v1.2.0.apk">Android
+          <a href="https://github.com/appy002255/vocallow/releases/download/v1.3.0/GXTRO_Vocallow_v1.3.0.apk">Android
             APK</a>
           <a href="/privacy.html">隱私權政策</a>
         </div>

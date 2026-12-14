@@ -36,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
     final remaining = math.max(0, dailyGoal - todayDone);
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         bottom: false,
         child: ListView(
@@ -108,17 +108,24 @@ class HomeScreen extends ConsumerWidget {
             const PwaInstallBanner(),
 
             // Hero Daily Goal Card
-            Container(
+            StudioGlassCard(
+              clear: theme.isGlass,
               padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                color: theme.bgSurface,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(color: theme.borderSubtle),
-                boxShadow: theme.cardShadow,
-              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
+                  if (theme.isGlass) ...<Widget>[
+                    Text(
+                      "TODAY'S FOCUS",
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.4,
+                        color: theme.textTertiary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -244,51 +251,137 @@ class HomeScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  // Primary Lavender CTA Pill
-                  SizedBox(
-                    width: double.infinity,
-                    child: SquishyTap(
-                      onTap: () {
-                        final deck = notifier.buildDailyMixDeck(
-                          limit: settings.dailyGoal,
-                        );
-                        context.push('/review', extra: deck);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 15,
-                        ),
-                        decoration: BoxDecoration(
-                          color: theme.brandPrimary,
-                          borderRadius:
-                              BorderRadius.circular(MarshmallowRadii.pill),
-                          boxShadow: theme.ctaGlowShadow,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Icon(
-                              LucideIcons.play,
-                              size: 18,
-                              color: theme.brandOnPrimary,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              remaining > 0
-                                  ? '繼續複習今日牌組'
-                                  : '開始加碼複習牌組',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                color: theme.brandOnPrimary,
+                  if (theme.isGlass)
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: SquishyTap(
+                            onTap: () {
+                              final deck = notifier.buildDailyMixDeck(
+                                limit: settings.dailyGoal,
+                              );
+                              context.push('/review', extra: deck);
+                            },
+                            child: Container(
+                              height: 46,
+                              padding: const EdgeInsets.only(left: 16, right: 6),
+                              decoration: BoxDecoration(
+                                color: theme.bgSurface,
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.pill,
+                                ),
+                                border: Border.all(color: theme.borderSubtle),
+                                boxShadow: theme.cardShadow,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                    remaining > 0 ? '繼續複習今日牌組' : '開始加碼複習',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w800,
+                                      color: theme.textPrimary,
+                                    ),
+                                  ),
+                                  Container(
+                                    width: 34,
+                                    height: 34,
+                                    decoration: BoxDecoration(
+                                      color: theme.brandPrimary,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      LucideIcons.arrowUpRight,
+                                      size: 16,
+                                      color: theme.brandOnPrimary,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        StudioGlassCard(
+                          inverted: true,
+                          borderRadius: 16,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                '今日進度',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                  color:
+                                      theme.textInverse.withValues(alpha: 0.72),
+                                ),
+                              ),
+                              Text(
+                                remaining > 0 ? '剩 $remaining 字' : '已達標',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.textInverse,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    // Primary Lavender CTA Pill
+                    SizedBox(
+                      width: double.infinity,
+                      child: SquishyTap(
+                        onTap: () {
+                          final deck = notifier.buildDailyMixDeck(
+                            limit: settings.dailyGoal,
+                          );
+                          context.push('/review', extra: deck);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 15,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.brandPrimary,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.pill),
+                            boxShadow: theme.ctaGlowShadow,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Icon(
+                                LucideIcons.play,
+                                size: 18,
+                                color: theme.brandOnPrimary,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                remaining > 0
+                                    ? '繼續複習今日牌組'
+                                    : '開始加碼複習牌組',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.brandOnPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ).animate().fadeIn(duration: 280.ms).slideY(begin: 0.04, end: 0),
@@ -316,6 +409,8 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     title: '重點單字',
                     subtitle: '${store.totalStarredCount} 字待複習',
+                    countText: '${store.totalStarredCount}',
+                    badgeText: '精選複習',
                     bgColor: theme.star.bg,
                     borderColor: Colors.transparent,
                     accentColor: theme.star.text,
@@ -335,6 +430,9 @@ class HomeScreen extends ConsumerWidget {
                     icon: LucideIcons.rotateCcw,
                     title: '未學與待加強',
                     subtitle: '${store.unlearnedAndLearningCount} 字',
+                    countText: '${store.unlearnedAndLearningCount}',
+                    badgeText: '題庫總量',
+                    inverted: true,
                     bgColor: theme.unknown.bg,
                     borderColor: Colors.transparent,
                     accentColor: theme.unknown.text,
@@ -355,29 +453,30 @@ class HomeScreen extends ConsumerWidget {
             SquishyTap(
               pressedScale: 0.97,
               onTap: () => context.push('/quiz'),
-              child: Container(
+              child: StudioGlassCard(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 16,
                 ),
-                decoration: BoxDecoration(
-                  color: theme.brandSoftBg,
-                  borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                  boxShadow: theme.cardShadow,
-                ),
+                fallbackColor: theme.brandSoftBg,
+                fallbackBorder: Border.all(color: Colors.transparent),
                 child: Row(
                   children: <Widget>[
                     Container(
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: theme.bgSurface,
+                        color: theme.isGlass
+                            ? theme.textPrimary.withValues(alpha: 0.08)
+                            : theme.bgSurface,
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: Icon(
                         LucideIcons.fileCheck2,
                         size: 20,
-                        color: theme.brandSoftText,
+                        color: theme.isGlass
+                            ? theme.textPrimary
+                            : theme.brandSoftText,
                       ),
                     ),
                     const SizedBox(width: 14),
@@ -387,14 +486,18 @@ class HomeScreen extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: theme.brandSoftText,
+                          color: theme.isGlass
+                              ? theme.textPrimary
+                              : theme.brandSoftText,
                         ),
                       ),
                     ),
                     Icon(
                       LucideIcons.chevronRight,
                       size: 18,
-                      color: theme.brandSoftText,
+                      color: theme.isGlass
+                          ? theme.textPrimary
+                          : theme.brandSoftText,
                     ),
                   ],
                 ),
@@ -486,6 +589,9 @@ class _BentoShortcutCard extends StatelessWidget {
     this.iconWidget,
     required this.title,
     required this.subtitle,
+    this.countText,
+    this.badgeText,
+    this.inverted = false,
     required this.bgColor,
     required this.borderColor,
     required this.accentColor,
@@ -496,6 +602,9 @@ class _BentoShortcutCard extends StatelessWidget {
   final Widget? iconWidget;
   final String title;
   final String subtitle;
+  final String? countText;
+  final String? badgeText;
+  final bool inverted;
   final Color bgColor;
   final Color borderColor;
   final Color accentColor;
@@ -504,16 +613,93 @@ class _BentoShortcutCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
+    if (theme.isGlass) {
+      final fg = inverted ? theme.textInverse : theme.textPrimary;
+      final muted = inverted
+          ? theme.textInverse.withValues(alpha: 0.72)
+          : theme.textSecondary;
+      return SquishyTap(
+        onTap: onTap,
+        child: StudioGlassCard(
+          inverted: inverted,
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: muted,
+                    ),
+                  ),
+                  Icon(LucideIcons.arrowUpRight, size: 15, color: muted),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: <Widget>[
+                  Text(
+                    countText ?? subtitle,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.8,
+                      color: fg,
+                    ),
+                  ),
+                  if (badgeText != null) ...<Widget>[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: inverted
+                            ? theme.textInverse.withValues(alpha: 0.14)
+                            : theme.known.bg,
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Text(
+                        badgeText!,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: inverted ? fg : theme.known.accent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: muted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return SquishyTap(
       onTap: onTap,
-      child: Container(
+      child: StudioGlassCard(
+        clear: true,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-          border: Border.all(color: borderColor),
-          boxShadow: theme.cardShadow,
-        ),
+        fallbackColor: bgColor,
+        fallbackBorder: Border.all(color: borderColor),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -581,15 +767,11 @@ class _LevelRingCard extends StatelessWidget {
 
     return SquishyTap(
       onTap: onTap,
-      child: Container(
+      child: StudioGlassCard(
+        borderRadius: 22,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-        decoration: BoxDecoration(
-          color: theme.bgSurface,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: theme.isDark ? theme.rimHighlightColor : theme.borderSubtle,
-          ),
-          boxShadow: theme.cardShadow,
+        fallbackBorder: Border.all(
+          color: theme.isDark ? theme.rimHighlightColor : theme.borderSubtle,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

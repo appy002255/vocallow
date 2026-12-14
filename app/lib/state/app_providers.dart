@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -54,8 +55,10 @@ class AppSettings {
   ThemeMode get materialThemeMode {
     switch (themePreference) {
       case VocallowThemePreference.light:
+      case VocallowThemePreference.studioLight:
         return ThemeMode.light;
       case VocallowThemePreference.dark:
+      case VocallowThemePreference.studioDark:
         return ThemeMode.dark;
       case VocallowThemePreference.system:
         return ThemeMode.system;
@@ -624,6 +627,95 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
       weeklyReviewCounts: const <int>[0, 0, 0, 0, 0, 0, 0],
     );
     unawaited(_repo?.clearAllUserData());
+  }
+
+  static const String _devSnapshotKey = 'vocallow_dev_snapshot_v1';
+
+  /// Developer Mode helper: saves a full snapshot of real user progress.
+  Future<void> devSaveUserSnapshot() async {
+    final prefs = await SharedPreferences.getInstance();
+    final payload = <String, dynamic>{
+      'savedAt': DateTime.now().toIso8601String(),
+      'progressByKey': state.progressByKey.map(
+        (k, v) => MapEntry<String, dynamic>(k, v.toJson()),
+      ),
+      'dailyCountsByDate': state.dailyCountsByDate,
+      'examProgressById': state.examProgressById.map(
+        (k, v) => MapEntry<String, dynamic>(k, v.toJson()),
+      ),
+      'morphemeAnchorByKey': state.morphemeAnchorByKey,
+    };
+    await prefs.setString(_devSnapshotKey, jsonEncode(payload));
+  }
+
+  /// Developer Mode helper: checks whether a saved user snapshot exists.
+  Future<bool> hasDevSnapshot() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.containsKey(_devSnapshotKey);
+  }
+
+  /// Developer Mode helper: restores the previously saved user progress snapshot.
+  Future<bool> devRestoreUserSnapshot() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_devSnapshotKey);
+    if (raw == null || raw.isEmpty) return false;
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+
+    final rawProgress =
+        decoded['progressByKey'] as Map<String, dynamic>? ?? const {};
+    final restoredProgress = <String, WordProgress>{};
+    for (final entry in rawProgress.entries) {
+      if (entry.value is Map<String, dynamic>) {
+        restoredProgress[entry.key] =
+            WordProgress.fromJson(entry.value as Map<String, dynamic>);
+      }
+    }
+
+    final rawDaily =
+        decoded['dailyCountsByDate'] as Map<String, dynamic>? ?? const {};
+    final restoredDaily = rawDaily.map(
+      (k, v) => MapEntry<String, int>(k, (v as num?)?.toInt() ?? 0),
+    );
+
+    final rawExams =
+        decoded['examProgressById'] as Map<String, dynamic>? ?? const {};
+    final restoredExams = <String, ExamQuestionProgress>{};
+    for (final entry in rawExams.entries) {
+      if (entry.value is Map<String, dynamic>) {
+        restoredExams[entry.key] = ExamQuestionProgress.fromJson(
+          entry.key,
+          entry.value as Map<String, dynamic>,
+        );
+      }
+    }
+
+    final rawAnchors =
+        decoded['morphemeAnchorByKey'] as Map<String, dynamic>? ?? const {};
+    final restoredAnchors = rawAnchors.map(
+      (k, v) => MapEntry<String, String>(k, v.toString()),
+    );
+
+    final stats = computeDailyStats(restoredDaily);
+    state = state.copyWith(
+      progressByKey: restoredProgress,
+      dailyCountsByDate: restoredDaily,
+      examProgressById: restoredExams,
+      morphemeAnchorByKey: restoredAnchors,
+      todayReviewedCount: stats.todayCount,
+      streakDays: stats.streakDays,
+      weeklyReviewCounts: stats.weeklyCounts,
+    );
+
+    if (_repo != null) {
+      await _repo!.clearAllUserData();
+      for (final p in restoredProgress.values) {
+        await _repo!.saveProgress(p);
+      }
+      await _repo!.saveDailyReviewCounts(restoredDaily);
+      await _repo!.saveExamProgress(restoredExams);
+      await _repo!.saveMorphemeAnchors(restoredAnchors);
+    }
+    return true;
   }
 
   /// Developer Mode helper: sets today's reviewed word count directly.

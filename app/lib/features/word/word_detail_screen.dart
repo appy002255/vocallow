@@ -162,7 +162,7 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
 
     if (word == null) {
       return Scaffold(
-        backgroundColor: theme.bgCanvas,
+        backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
         appBar: AppBar(title: const Text('單字查詢')),
         body: Center(
           child: Text(
@@ -195,7 +195,7 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
     }
 
     return Scaffold(
-      backgroundColor: theme.bgCanvas,
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
         child: Column(
           children: <Widget>[
