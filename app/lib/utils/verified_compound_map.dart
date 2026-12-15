@@ -12,7 +12,7 @@ const Map<String, List<CompoundPartSpec>> verifiedCompoundMap =
   'afternoon': <CompoundPartSpec>[CompoundPartSpec('after', '在…之後'), CompoundPartSpec('noon', '中午')],
   'aircraft': <CompoundPartSpec>[CompoundPartSpec('air', '空氣、航空'), CompoundPartSpec('craft', '船、飛行器')],
   'airline': <CompoundPartSpec>[CompoundPartSpec('air', '空氣、空中'), CompoundPartSpec('line', '線、航線')],
-  'airplane': <CompoundPartSpec>[CompoundPartSpec('air', '空氣'), CompoundPartSpec('plane', '平機')],
+  'airplane': <CompoundPartSpec>[CompoundPartSpec('air', '空氣'), CompoundPartSpec('plane', '平面／機翼')],
   'airport': <CompoundPartSpec>[CompoundPartSpec('air', '空氣'), CompoundPartSpec('port', '港口')],
   'airtight': <CompoundPartSpec>[CompoundPartSpec('air', '空氣'), CompoundPartSpec('tight', '緊密的')],
   'airway': <CompoundPartSpec>[CompoundPartSpec('air', '空中'), CompoundPartSpec('way', '道路')],

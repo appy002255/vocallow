@@ -85,6 +85,48 @@ const Set<String> _safeFallbackPrefixKeys = <String>{
   'prefix:re-',
 };
 
+/// Words explicitly marked as indivisible (display pure syllable breakdown).
+const Set<String> _noDecomposeWords = <String>{
+  'family',
+  'missing',
+  'recent',
+  'mirror',
+  'scissors',
+  'theory',
+  'reward',
+  'stress',
+  'ambassador',
+};
+
+/// Words where Tier-2 transparent affix fallback produces false-friend cuts
+/// (e.g. `report -> re- + port(harbor)`, `retire -> re- + tire`, `reside -> re- + side`).
+/// Skipping Tier 2 lets them fall through cleanly to Tier 3 curated SQLite morphemes.
+const Set<String> _fallbackExcludeWords = <String>{
+  'remember',
+  'report',
+  'display',
+  'record',
+  'refuse',
+  'relate',
+  'repair',
+  'release',
+  'remain',
+  'republic',
+  'dismiss',
+  'mischief',
+  'portable',
+  'retire',
+  'retreat',
+  'resort',
+  'retail',
+  'reverse',
+  'discard',
+  'reside',
+  'department',
+  'compliment',
+  'probable',
+};
+
 /// Decomposes [word] by one recursive layer ("剝洋蔥"):
 /// 1. Looks up [verifiedStemMap] (910 Princeton WordNet-verified parent stems
 ///    across all 6,166 GSAT words, covering irregulars like `decision -> decide`
@@ -98,7 +140,11 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
       .trim()
       .toLowerCase();
 
-  if (clean.length >= 5 && RegExp(r'^[a-z]+$').hasMatch(clean)) {
+  if (_noDecomposeWords.contains(clean)) {
+    return const <WordDecompPiece>[];
+  }
+
+  if (clean.length >= 4 && RegExp(r'^[a-z]+$').hasMatch(clean)) {
     final byLower = <String, VocabWord>{};
     for (final w in store.words) {
       final lw =
@@ -181,65 +227,67 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
       return null;
     }
 
-    for (final m in store.morphemes) {
-      if (m.type != MorphemeType.suffix ||
-          !_safeFallbackSuffixKeys.contains(m.morphemeKey)) {
-        continue;
-      }
-      final variants = List<String>.from(m.variants)
-        ..sort((a, b) => b.length.compareTo(a.length));
-      for (final v in variants) {
-        final vClean = v.replaceAll('-', '').toLowerCase();
-        if (vClean.isEmpty || !clean.endsWith(vClean)) continue;
-        final stem = clean.substring(0, clean.length - vClean.length);
-        final base = findSafeBaseFromStem(stem);
-        if (base != null) {
-          return <WordDecompPiece>[
-            WordDecompPiece(
-              role: DecompRole.baseWord,
-              title: base.word,
-              meaningZh: '(${base.pos}) ${base.zhMeaning}',
-              linkedWord: base,
-            ),
-            WordDecompPiece(
-              role: DecompRole.suffix,
-              title: _formatMorphemeTitle(m, m.canonicalForm, vClean),
-              meaningZh: m.meaningZh,
-              morphemeKey: m.morphemeKey,
-            ),
-          ];
+    if (clean.length >= 5 && !_fallbackExcludeWords.contains(clean)) {
+      for (final m in store.morphemes) {
+        if (m.type != MorphemeType.suffix ||
+            !_safeFallbackSuffixKeys.contains(m.morphemeKey)) {
+          continue;
+        }
+        final variants = List<String>.from(m.variants)
+          ..sort((a, b) => b.length.compareTo(a.length));
+        for (final v in variants) {
+          final vClean = v.replaceAll('-', '').toLowerCase();
+          if (vClean.isEmpty || !clean.endsWith(vClean)) continue;
+          final stem = clean.substring(0, clean.length - vClean.length);
+          final base = findSafeBaseFromStem(stem);
+          if (base != null) {
+            return <WordDecompPiece>[
+              WordDecompPiece(
+                role: DecompRole.baseWord,
+                title: base.word,
+                meaningZh: '(${base.pos}) ${base.zhMeaning}',
+                linkedWord: base,
+              ),
+              WordDecompPiece(
+                role: DecompRole.suffix,
+                title: _formatMorphemeTitle(m, m.canonicalForm, vClean),
+                meaningZh: m.meaningZh,
+                morphemeKey: m.morphemeKey,
+              ),
+            ];
+          }
         }
       }
-    }
 
-    for (final m in store.morphemes) {
-      if (m.type != MorphemeType.prefix ||
-          !_safeFallbackPrefixKeys.contains(m.morphemeKey)) {
-        continue;
-      }
-      final variants = List<String>.from(m.variants)
-        ..sort((a, b) => b.length.compareTo(a.length));
-      for (final v in variants) {
-        final vClean = v.replaceAll('-', '').toLowerCase();
-        if (vClean.length < 2 || !clean.startsWith(vClean)) continue;
-        final rem = clean.substring(vClean.length);
-        if (rem.length < 4 || rem == clean) continue;
-        final base = byLower[rem];
-        if (base != null && base.wordKey != word.wordKey) {
-          return <WordDecompPiece>[
-            WordDecompPiece(
-              role: DecompRole.prefix,
-              title: _formatMorphemeTitle(m, m.canonicalForm, vClean),
-              meaningZh: m.meaningZh,
-              morphemeKey: m.morphemeKey,
-            ),
-            WordDecompPiece(
-              role: DecompRole.baseWord,
-              title: base.word,
-              meaningZh: '(${base.pos}) ${base.zhMeaning}',
-              linkedWord: base,
-            ),
-          ];
+      for (final m in store.morphemes) {
+        if (m.type != MorphemeType.prefix ||
+            !_safeFallbackPrefixKeys.contains(m.morphemeKey)) {
+          continue;
+        }
+        final variants = List<String>.from(m.variants)
+          ..sort((a, b) => b.length.compareTo(a.length));
+        for (final v in variants) {
+          final vClean = v.replaceAll('-', '').toLowerCase();
+          if (vClean.length < 2 || !clean.startsWith(vClean)) continue;
+          final rem = clean.substring(vClean.length);
+          if (rem.length < 4 || rem == clean) continue;
+          final base = byLower[rem];
+          if (base != null && base.wordKey != word.wordKey) {
+            return <WordDecompPiece>[
+              WordDecompPiece(
+                role: DecompRole.prefix,
+                title: _formatMorphemeTitle(m, m.canonicalForm, vClean),
+                meaningZh: m.meaningZh,
+                morphemeKey: m.morphemeKey,
+              ),
+              WordDecompPiece(
+                role: DecompRole.baseWord,
+                title: base.word,
+                meaningZh: '(${base.pos}) ${base.zhMeaning}',
+                linkedWord: base,
+              ),
+            ];
+          }
         }
       }
     }

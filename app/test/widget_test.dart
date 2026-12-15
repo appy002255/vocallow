@@ -403,4 +403,134 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('18 天'), findsOneWidget);
   });
+
+  test('Curated decomposition blocks indivisible words, fixes airplane, and skips false-friend fallback', () {
+    const airplane = VocabWord(
+      wordKey: 'airplane::n',
+      rawHeadword: 'airplane',
+      word: 'airplane',
+      pos: 'n.',
+      zhMeaning: '飛機',
+      gsatLevel: 1,
+    );
+    const family = VocabWord(
+      wordKey: 'family::n',
+      rawHeadword: 'family',
+      word: 'family',
+      pos: 'n.',
+      zhMeaning: '家庭',
+      gsatLevel: 1,
+    );
+    const fame = VocabWord(
+      wordKey: 'fame::n',
+      rawHeadword: 'fame',
+      word: 'fame',
+      pos: 'n.',
+      zhMeaning: '名聲',
+      gsatLevel: 3,
+    );
+    const missing = VocabWord(
+      wordKey: 'missing::adj',
+      rawHeadword: 'missing',
+      word: 'missing',
+      pos: 'adj.',
+      zhMeaning: '失蹤的',
+      gsatLevel: 3,
+    );
+    const sing = VocabWord(
+      wordKey: 'sing::v',
+      rawHeadword: 'sing',
+      word: 'sing',
+      pos: 'v.',
+      zhMeaning: '唱歌',
+      gsatLevel: 1,
+    );
+    const portWord = VocabWord(
+      wordKey: 'port::n',
+      rawHeadword: 'port',
+      word: 'port',
+      pos: 'n.',
+      zhMeaning: '港口',
+      gsatLevel: 2,
+    );
+    const report = VocabWord(
+      wordKey: 'report::n_v',
+      rawHeadword: 'report',
+      word: 'report',
+      pos: 'n./v.',
+      zhMeaning: '報告',
+      gsatLevel: 1,
+      morphemes: <WordMorphemeChip>[
+        WordMorphemeChip(
+          morphemeKey: 'prefix:re-',
+          type: MorphemeType.prefix,
+          canonicalForm: 're-',
+          meaningZh: '再、回',
+          matchedSurface: 're',
+          orderIndex: 0,
+        ),
+        WordMorphemeChip(
+          morphemeKey: 'root:port',
+          type: MorphemeType.root,
+          canonicalForm: 'port',
+          meaningZh: '搬運、攜帶',
+          matchedSurface: 'port',
+          orderIndex: 1,
+        ),
+      ],
+    );
+
+    const store = VocabStoreState(
+      words: <VocabWord>[airplane, family, fame, missing, sing, portWord, report],
+      morphemes: <MorphemeItem>[
+        MorphemeItem(
+          morphemeKey: 'prefix:re-',
+          type: MorphemeType.prefix,
+          canonicalForm: 're-',
+          variants: <String>['re-'],
+          meaningZh: '再、回',
+        ),
+        MorphemeItem(
+          morphemeKey: 'prefix:mis-',
+          type: MorphemeType.prefix,
+          canonicalForm: 'mis-',
+          variants: <String>['mis-'],
+          meaningZh: '錯誤',
+        ),
+        MorphemeItem(
+          morphemeKey: 'suffix:-ly',
+          type: MorphemeType.suffix,
+          canonicalForm: '-ly',
+          variants: <String>['-ly'],
+          meaningZh: '副詞',
+        ),
+        MorphemeItem(
+          morphemeKey: 'root:port',
+          type: MorphemeType.root,
+          canonicalForm: 'port',
+          variants: <String>['port'],
+          meaningZh: '搬運、攜帶',
+        ),
+      ],
+      progressByKey: <String, WordProgress>{},
+      todayReviewedCount: 0,
+      streakDays: 0,
+      weeklyReviewCounts: <int>[0, 0, 0, 0, 0, 0, 0],
+      vocabPackTitle: 'Test Pack',
+      vocabPackVersion: '1.0.0',
+    );
+
+    final airPieces = decomposeWordLayer(store, airplane);
+    expect(airPieces.length, 2);
+    expect(airPieces[1].meaningZh, '平面／機翼');
+
+    expect(decomposeWordLayer(store, family), isEmpty);
+    expect(decomposeWordLayer(store, missing), isEmpty);
+
+    final reportPieces = decomposeWordLayer(store, report);
+    expect(reportPieces.length, 2);
+    expect(reportPieces[1].role, DecompRole.root);
+    expect(reportPieces[1].morphemeKey, 'root:port');
+    expect(reportPieces[1].meaningZh, '搬運、攜帶');
+  });
 }

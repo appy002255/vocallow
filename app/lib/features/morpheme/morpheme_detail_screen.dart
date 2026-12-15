@@ -35,6 +35,25 @@ class _MorphemeDetailScreenState extends ConsumerState<MorphemeDetailScreen> {
     }
   }
 
+  String? _originLabelZh(String? raw) {
+    final s = raw?.trim();
+    if (s == null || s.isEmpty) return null;
+    final lower = s.toLowerCase();
+    if (lower.contains('french') && lower.contains('latin')) return '拉丁 / 法語來源';
+    if (lower.contains('french')) return '法語來源';
+    if (lower.contains('greek') && lower.contains('latin')) return '拉丁 / 希臘語源';
+    if (lower.contains('greek')) return '希臘語源';
+    if (lower.contains('old english') && lower.contains('latin')) {
+      return '古英語 / 拉丁';
+    }
+    if (lower.contains('old english') || lower.contains('middle english')) {
+      return '古英語來源';
+    }
+    if (lower.contains('italian')) return '義大利 / 拉丁語源';
+    if (lower.contains('latin')) return '拉丁語源';
+    return s;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
@@ -147,6 +166,28 @@ class _MorphemeDetailScreenState extends ConsumerState<MorphemeDetailScreen> {
                       ),
                     ),
                   ),
+                  if (_originLabelZh(morpheme.origin) case final originZh?) ...<Widget>[
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: theme.bgSurfaceSecondary,
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                      child: Text(
+                        originZh,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -331,69 +372,43 @@ class _MorphemeDetailScreenState extends ConsumerState<MorphemeDetailScreen> {
                           child: Row(
                             children: <Widget>[
                               Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                child: Row(
                                   children: <Widget>[
-                                    Row(
-                                      children: <Widget>[
-                                        Text(
-                                          w.word,
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w800,
-                                            color: theme.textPrimary,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        if (w.gsatLevel > 0)
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 7,
-                                              vertical: 2,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: lvlPalette.bg,
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                MarshmallowRadii.pill,
-                                              ),
-                                            ),
-                                            child: Text(
-                                              'Lv.${w.gsatLevel}',
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.w800,
-                                                color: lvlPalette.text,
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      w.zhMeaning,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: theme.textSecondary,
-                                      ),
-                                    ),
-                                    if (w.rootBreakdown != null &&
-                                        w.rootBreakdown!
-                                            .isNotEmpty) ...<Widget>[
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        w.rootBreakdown!,
+                                    Flexible(
+                                      child: Text(
+                                        w.word,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
-                                          fontSize: 11,
-                                          color: palette.text,
-                                          fontWeight: FontWeight.w600,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w800,
+                                          color: theme.textPrimary,
                                         ),
                                       ),
-                                    ],
+                                    ),
+                                    const SizedBox(width: 8),
+                                    if (w.gsatLevel > 0)
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: lvlPalette.bg,
+                                          borderRadius:
+                                              BorderRadius.circular(
+                                            MarshmallowRadii.pill,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          'Lv.${w.gsatLevel}',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w800,
+                                            color: lvlPalette.text,
+                                          ),
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),

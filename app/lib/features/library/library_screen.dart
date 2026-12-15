@@ -14,6 +14,7 @@ enum _LibrarySegment {
   levels('級數'),
   prefixes('字首'),
   roots('字根'),
+  suffixes('字尾'),
   appendix('附錄');
 
   const _LibrarySegment(this.label);
@@ -86,6 +87,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         return _LibrarySegment.prefixes;
       case 'roots':
         return _LibrarySegment.roots;
+      case 'suffixes':
+        return _LibrarySegment.suffixes;
       case 'appendix':
         return _LibrarySegment.appendix;
       default:
@@ -307,7 +310,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
                 const SizedBox(height: 12),
 
-                // 4-Segment Marshmallow Sliding Pill Switcher (級數 / 字首 / 字根 / 附錄)
+                // 5-Segment Marshmallow Sliding Pill Switcher (級數 / 字首 / 字根 / 字尾 / 附錄)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: MarshmallowSlidingSegmented<_LibrarySegment>(
@@ -486,6 +489,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     _LibrarySegment.roots => _buildMorphemeGrid(
                         context,
                         MorphemeType.root,
+                        store,
+                        normalizedQuery,
+                      ),
+                    _LibrarySegment.suffixes => _buildMorphemeGrid(
+                        context,
+                        MorphemeType.suffix,
                         store,
                         normalizedQuery,
                       ),
@@ -733,7 +742,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     children: <Widget>[
                       Expanded(
                         child: Text(
-                          '${word.pos}  ${word.zhMeaning}',
+                          word.pos,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -806,8 +815,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     String normalizedQuery,
   ) {
     final theme = context.marshmallow;
-    final palette =
-        type == MorphemeType.prefix ? theme.prefix : theme.root;
+    final palette = switch (type) {
+      MorphemeType.prefix => theme.prefix,
+      MorphemeType.root => theme.root,
+      MorphemeType.suffix => theme.suffix,
+    };
 
     final list = store.morphemes.where((m) {
       if (m.type != type) return false;

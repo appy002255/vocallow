@@ -573,6 +573,7 @@ class SettingsScreen extends ConsumerWidget {
     final theme = context.marshmallow;
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (sheetCtx) {
