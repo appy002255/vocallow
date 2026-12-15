@@ -19,9 +19,20 @@ class VocabRepository {
 
   static const String _seedAssetPath = 'assets/db/gsat_vocab_seed.sqlite';
   static const String _mainDbFileName = 'vocallow_main.sqlite';
+  static const String _seedSigFileName = 'vocallow_seed_sig.txt';
   static const String _dailyStatsFileName = 'vocallow_daily_stats.json';
   static const String _morphemeAnchorsFileName = 'vocallow_morpheme_anchors.json';
   static const String _examProgressFileName = 'vocallow_exam_progress.json';
+
+  static String _computeSeedSignature(Uint8List bytes) {
+    var hash = 0x811c9dc5;
+    final step = bytes.length > 8192 ? bytes.length ~/ 2048 : 1;
+    for (var i = 0; i < bytes.length; i += step) {
+      hash ^= bytes[i];
+      hash = (hash * 0x01000193) & 0x7fffffff;
+    }
+    return '${bytes.length}_$hash';
+  }
 
   /// Opens the local SQLite DB on native platforms (Android / iOS / Windows / macOS).
   /// Returns null on Web or during headless widget tests so the app falls back
@@ -32,15 +43,84 @@ class VocabRepository {
 
     final docsDir = await getApplicationDocumentsDirectory();
     final mainFile = File(p.join(docsDir.path, _mainDbFileName));
+    final sigFile = File(p.join(docsDir.path, _seedSigFileName));
+
+    final byteData = await rootBundle.load(_seedAssetPath);
+    final bytes = byteData.buffer.asUint8List(
+      byteData.offsetInBytes,
+      byteData.lengthInBytes,
+    );
+    final targetSig = _computeSeedSignature(bytes);
+    final currentSig =
+        await sigFile.exists() ? (await sigFile.readAsString()).trim() : '';
 
     if (!await mainFile.exists()) {
-      final byteData = await rootBundle.load(_seedAssetPath);
-      final bytes = byteData.buffer.asUint8List(
-        byteData.offsetInBytes,
-        byteData.lengthInBytes,
-      );
       await mainFile.create(recursive: true);
       await mainFile.writeAsBytes(bytes, flush: true);
+      await sigFile.writeAsString(targetSig, flush: true);
+    } else if (currentSig != targetSig) {
+      // APK updated with a newer seed DB: preserve user_word_progress, refresh
+      // vocabulary, morphemes, and exam tables from the bundled seed asset.
+      final preservedProgress = <WordProgress>[];
+      try {
+        final oldDb = AppDatabase(NativeDatabase(mainFile));
+        final oldRepo = VocabRepository._(oldDb);
+        final rows = await oldDb.customSelect(
+          'SELECT word_key, status, is_starred, known_count, unknown_count, '
+          'consecutive_known, fsrs_state, fsrs_step, stability, difficulty, '
+          'elapsed_days, scheduled_days, reps, lapses, due_at, '
+          'last_reviewed_at, learned_at, starred_at, updated_at '
+          'FROM user_word_progress;',
+        ).get();
+        DateTime? fromMs(int? ms) =>
+            ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+        for (final row in rows) {
+          preservedProgress.add(
+            WordProgress(
+              wordKey: row.read<String>('word_key'),
+              status: WordLearningStatus.fromDb(row.read<String>('status')),
+              isStarred: row.read<int>('is_starred') == 1,
+              knownCount: row.read<int>('known_count'),
+              unknownCount: row.read<int>('unknown_count'),
+              consecutiveKnown: row.read<int>('consecutive_known'),
+              fsrsState: row.read<int>('fsrs_state'),
+              fsrsStep: row.readNullable<int>('fsrs_step'),
+              stability: row.readNullable<double>('stability'),
+              difficulty: row.readNullable<double>('difficulty'),
+              elapsedDays: row.read<int>('elapsed_days'),
+              scheduledDays: row.read<int>('scheduled_days'),
+              reps: row.read<int>('reps'),
+              lapses: row.read<int>('lapses'),
+              dueAt: fromMs(row.readNullable<int>('due_at')),
+              lastReviewedAt: fromMs(row.readNullable<int>('last_reviewed_at')),
+              learnedAt: fromMs(row.readNullable<int>('learned_at')),
+              starredAt: fromMs(row.readNullable<int>('starred_at')),
+              updatedAt: fromMs(row.readNullable<int>('updated_at')),
+            ),
+          );
+        }
+        await oldRepo.close();
+      } catch (_) {
+        // If old DB schema is unreadable, proceed with fresh seed replacement.
+      }
+
+      for (final suffix in const <String>['-wal', '-shm']) {
+        final aux = File('${mainFile.path}$suffix');
+        if (await aux.exists()) await aux.delete();
+      }
+      await mainFile.writeAsBytes(bytes, flush: true);
+
+      if (preservedProgress.isNotEmpty) {
+        final freshDb = AppDatabase(NativeDatabase(mainFile));
+        final freshRepo = VocabRepository._(freshDb);
+        await freshDb.transaction(() async {
+          for (final progress in preservedProgress) {
+            await freshRepo.saveProgress(progress);
+          }
+        });
+        await freshRepo.close();
+      }
+      await sigFile.writeAsString(targetSig, flush: true);
     }
 
     final db = AppDatabase(NativeDatabase.createInBackground(mainFile));

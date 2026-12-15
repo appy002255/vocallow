@@ -1,10 +1,10 @@
-# GXTRO Vocallow v1.2.0 (Build 11)
+# GXTRO Vocallow v1.2.0 (Build 12)
 
-> 建置時間：2026-12-14 22:35:12 +08:00  
-> 安裝檔：`GXTRO_Vocallow_v1.2.0.apk`（67.02 MB）
+> 建置時間：2026-12-15 21:28:31 +08:00  
+> 安裝檔：`GXTRO_Vocallow_v1.2.0.apk`（67.09 MB）
 
 ## 版本摘要
-新增純向量 QR 圖示（修正手機端不顯示問題）、大幅優化流沙 QR 批次繪製至 120fps、移除 Studio Glass 捲動 BackdropFilter 卡頓
+修正覆蓋安裝新版 APK 時殘留舊版單字庫 SQLite 的問題（自動比對詞庫簽章並保留學習進度無損更新詞庫）
 
 ## 安裝方式（Android）
 1. 下載 `GXTRO_Vocallow_v1.2.0.apk`
@@ -13,8 +13,8 @@
 ## 檔案資訊與校驗
 | 項目 | 內容 |
 | :--- | :--- |
-| 版本號 | `v1.2.0+11` |
+| 版本號 | `v1.2.0+12` |
 | 檔名 | `GXTRO_Vocallow_v1.2.0.apk` |
-| 檔案大小 | 67.02 MB |
-| SHA-256 | `ABCEA1DE665412E8B3DE8522113125A389CCF893875790677311B6CA98FFC9ED` |
+| 檔案大小 | 67.09 MB |
+| SHA-256 | `0D79181787020349640B2022965B187771D77C998A081D6CF8B48DB6258E11E1` |
 | GitHub Release Tag | `v1.2.0` |
