@@ -141,43 +141,30 @@ class _VocallowShellScaffold extends StatelessWidget {
       body: Stack(
         children: <Widget>[
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onHorizontalDragEnd: (details) {
-                final vx = details.primaryVelocity ?? 0;
-                if (vx < -280) {
-                  if (_currentIndex == 0) context.go('/library');
-                  if (_currentIndex == 1) context.go('/settings');
-                } else if (vx > 280) {
-                  if (_currentIndex == 2) context.go('/library');
-                  if (_currentIndex == 1) context.go('/home');
-                }
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final h = constraints.maxHeight;
+                if (h <= 120 + bottomInset) return child;
+                final fadeStart =
+                    ((h - (88 + bottomInset)) / h).clamp(0.0, 1.0);
+                final fadeEnd =
+                    ((h - (72 + bottomInset)) / h).clamp(0.0, 1.0);
+                return ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: const <Color>[
+                      Colors.white,
+                      Colors.white,
+                      Colors.transparent,
+                      Colors.transparent,
+                    ],
+                    stops: <double>[0.0, fadeStart, fadeEnd, 1.0],
+                  ).createShader(rect),
+                  child: child,
+                );
               },
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final h = constraints.maxHeight;
-                  if (h <= 120 + bottomInset) return child;
-                  final fadeStart =
-                      ((h - (88 + bottomInset)) / h).clamp(0.0, 1.0);
-                  final fadeEnd =
-                      ((h - (72 + bottomInset)) / h).clamp(0.0, 1.0);
-                  return ShaderMask(
-                    blendMode: BlendMode.dstIn,
-                    shaderCallback: (rect) => LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: const <Color>[
-                        Colors.white,
-                        Colors.white,
-                        Colors.transparent,
-                        Colors.transparent,
-                      ],
-                      stops: <double>[0.0, fadeStart, fadeEnd, 1.0],
-                    ).createShader(rect),
-                    child: child,
-                  );
-                },
-              ),
             ),
           ),
           Positioned(
@@ -185,7 +172,19 @@ class _VocallowShellScaffold extends StatelessWidget {
             right: 20,
             bottom: 14 + bottomInset,
             child: Center(
-              child: ConstrainedBox(
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onHorizontalDragEnd: (details) {
+                  final vx = details.primaryVelocity ?? 0;
+                  if (vx < -220) {
+                    if (_currentIndex == 0) context.go('/library');
+                    if (_currentIndex == 1) context.go('/settings');
+                  } else if (vx > 220) {
+                    if (_currentIndex == 2) context.go('/library');
+                    if (_currentIndex == 1) context.go('/home');
+                  }
+                },
+                child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 340),
                 child: Container(
                   decoration: BoxDecoration(
@@ -229,6 +228,7 @@ class _VocallowShellScaffold extends StatelessWidget {
                           ),
                   ),
                 ),
+              ),
               ),
             ),
           ),

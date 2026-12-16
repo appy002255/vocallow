@@ -828,6 +828,99 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     unawaited(_repo?.saveProgress(updated));
   }
 
+  /// Exports a full user progress backup payload (words, daily counts, exams, anchors).
+  Map<String, dynamic> exportProgressBackupJson() {
+    return <String, dynamic>{
+      'app': 'GXTRO Vocallow',
+      'bundle_id': 'com.gxtro.vocallow',
+      'exported_at': DateTime.now().toUtc().toIso8601String(),
+      'progress': state.progressByKey.values
+          .map((p) => p.toSnapshotJson())
+          .toList(growable: false),
+      'dailyCountsByDate': state.dailyCountsByDate,
+      'examProgressById': state.examProgressById.map(
+        (k, v) => MapEntry<String, dynamic>(k, v.toJson()),
+      ),
+      'morphemeAnchorByKey': state.morphemeAnchorByKey,
+    };
+  }
+
+  /// Restores user progress from an exported backup JSON map.
+  Future<({int wordCount, int examCount})> restoreProgressBackup(
+    Map<String, dynamic> decoded,
+  ) async {
+    final restoredProgress = <String, WordProgress>{};
+    final rawList = decoded['progress'];
+    if (rawList is List) {
+      for (final item in rawList) {
+        if (item is Map<String, dynamic>) {
+          final wp = WordProgress.fromSnapshotJson(item);
+          if (wp.wordKey.isNotEmpty) {
+            restoredProgress[wp.wordKey] = wp;
+          }
+        }
+      }
+    }
+    final rawMap = decoded['progressByKey'];
+    if (restoredProgress.isEmpty && rawMap is Map<String, dynamic>) {
+      for (final entry in rawMap.entries) {
+        if (entry.value is Map<String, dynamic>) {
+          restoredProgress[entry.key] =
+              WordProgress.fromJson(entry.value as Map<String, dynamic>);
+        }
+      }
+    }
+
+    final rawDaily =
+        decoded['dailyCountsByDate'] as Map<String, dynamic>? ?? const {};
+    final restoredDaily = rawDaily.map(
+      (k, v) => MapEntry<String, int>(k, (v as num?)?.toInt() ?? 0),
+    );
+
+    final rawExams =
+        decoded['examProgressById'] as Map<String, dynamic>? ?? const {};
+    final restoredExams = <String, ExamQuestionProgress>{};
+    for (final entry in rawExams.entries) {
+      if (entry.value is Map<String, dynamic>) {
+        restoredExams[entry.key] = ExamQuestionProgress.fromJson(
+          entry.key,
+          entry.value as Map<String, dynamic>,
+        );
+      }
+    }
+
+    final rawAnchors =
+        decoded['morphemeAnchorByKey'] as Map<String, dynamic>? ?? const {};
+    final restoredAnchors = rawAnchors.map(
+      (k, v) => MapEntry<String, String>(k, v.toString()),
+    );
+
+    final stats = computeDailyStats(restoredDaily);
+    state = state.copyWith(
+      progressByKey: restoredProgress,
+      dailyCountsByDate: restoredDaily,
+      examProgressById: restoredExams,
+      morphemeAnchorByKey: restoredAnchors,
+      todayReviewedCount: stats.todayCount,
+      streakDays: stats.streakDays,
+      weeklyReviewCounts: stats.weeklyCounts,
+    );
+
+    if (_repo != null) {
+      await _repo!.clearAllUserData();
+      for (final p in restoredProgress.values) {
+        await _repo!.saveProgress(p);
+      }
+      await _repo!.saveDailyReviewCounts(restoredDaily);
+      await _repo!.saveExamProgress(restoredExams);
+    }
+
+    return (
+      wordCount: restoredProgress.length,
+      examCount: restoredExams.length,
+    );
+  }
+
   /// Losslessly upserts imported custom words by [wordKey], preserving all
   /// existing `progressByKey` entries.
   int upsertImportedWords(List<VocabWord> imported) {

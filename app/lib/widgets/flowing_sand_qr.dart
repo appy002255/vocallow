@@ -23,7 +23,7 @@ class FlowingSandQrCode extends StatefulWidget {
 
   static const String webUrl = 'https://vocallow.appy002255.workers.dev/app/';
   static const String apkUrl =
-      'https://github.com/appy002255/vocallow/releases/download/v1.2.2/GXTRO_Vocallow_v1.2.2.apk';
+      'https://github.com/appy002255/vocallow/releases/download/v1.2.3/GXTRO_Vocallow_v1.2.3.apk';
 
   @override
   State<FlowingSandQrCode> createState() => _FlowingSandQrCodeState();

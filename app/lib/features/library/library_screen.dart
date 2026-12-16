@@ -50,6 +50,7 @@ class LibraryScreen extends ConsumerStatefulWidget {
 
 class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   final TextEditingController _searchController = TextEditingController();
+  late final PageController _pageController;
   late _LibrarySegment _segment;
   late _StatusFilter _statusFilter;
   int? _selectedLevel;
@@ -60,6 +61,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   void initState() {
     super.initState();
     _segment = _parseSegment(widget.initialSegment);
+    _pageController = PageController(initialPage: _segment.index);
     _statusFilter = _parseStatus(widget.initialStatusFilter);
     _selectedLevel = widget.initialLevel;
   }
@@ -71,6 +73,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       _segment = _parseSegment(widget.initialSegment);
       if (_segment != _LibrarySegment.appendix) {
         _selectedAppendix = null;
+      }
+      if (_pageController.hasClients) {
+        _pageController.animateToPage(
+          _segment.index,
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+        );
       }
     }
     if (widget.initialLevel != oldWidget.initialLevel) {
@@ -113,6 +122,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   @override
   void dispose() {
+    _pageController.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -337,6 +347,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           _selectedAppendix = null;
                         }
                       });
+                      if (_pageController.hasClients) {
+                        _pageController.animateToPage(
+                          seg.index,
+                          duration: const Duration(milliseconds: 240),
+                          curve: Curves.easeOutCubic,
+                        );
+                      }
                     },
                   ),
                 ),
@@ -473,44 +490,58 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
                 const SizedBox(height: 10),
 
-                // Main Content Body
+                // Main Content Body (horizontal swipe between segments)
                 Expanded(
-                  child: switch (_segment) {
-                    _LibrarySegment.levels => _buildWordListView(
+                  child: PageView(
+                    controller: _pageController,
+                    onPageChanged: (index) {
+                      final nextSeg = _LibrarySegment.values[index];
+                      if (_segment != nextSeg) {
+                        setState(() {
+                          _segment = nextSeg;
+                          if (nextSeg != _LibrarySegment.appendix) {
+                            _selectedAppendix = null;
+                          }
+                        });
+                      }
+                    },
+                    children: <Widget>[
+                      _buildWordListView(
                         context,
                         filteredWords,
                         store,
                         tts,
                         hasFloatingCta: showFloatingStudyCta,
                       ),
-                    _LibrarySegment.prefixes => _buildMorphemeGrid(
+                      _buildMorphemeGrid(
                         context,
                         MorphemeType.prefix,
                         store,
                         normalizedQuery,
                       ),
-                    _LibrarySegment.roots => _buildMorphemeGrid(
+                      _buildMorphemeGrid(
                         context,
                         MorphemeType.root,
                         store,
                         normalizedQuery,
                       ),
-                    _LibrarySegment.suffixes => _buildMorphemeGrid(
+                      _buildMorphemeGrid(
                         context,
                         MorphemeType.suffix,
                         store,
                         normalizedQuery,
                       ),
-                    _LibrarySegment.appendix => _selectedAppendix == null
-                        ? _buildAppendixGrid(context, store)
-                        : _buildWordListView(
-                            context,
-                            filteredWords,
-                            store,
-                            tts,
-                            hasFloatingCta: showFloatingStudyCta,
-                          ),
-                  },
+                      _selectedAppendix == null
+                          ? _buildAppendixGrid(context, store)
+                          : _buildWordListView(
+                              context,
+                              filteredWords,
+                              store,
+                              tts,
+                              hasFloatingCta: showFloatingStudyCta,
+                            ),
+                    ],
+                  ),
                 ),
               ],
             ),

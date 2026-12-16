@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -43,6 +44,140 @@ class SettingsScreen extends ConsumerWidget {
       rawText = await File(picked.path!).readAsString();
     } else {
       return;
+    }
+
+    // Check if the imported JSON is a Vocallow learning progress backup
+    if (picked.name.toLowerCase().endsWith('.json')) {
+      try {
+        final decoded = jsonDecode(rawText);
+        if (decoded is Map<String, dynamic> &&
+            (decoded['progress'] is List ||
+                decoded['progressByKey'] is Map)) {
+          if (!context.mounted) return;
+          final progressCount = decoded['progress'] is List
+              ? (decoded['progress'] as List).length
+              : (decoded['progressByKey'] as Map).length;
+          final dailyCount = decoded['dailyCountsByDate'] is Map
+              ? (decoded['dailyCountsByDate'] as Map).length
+              : 0;
+          final examCount = decoded['examProgressById'] is Map
+              ? (decoded['examProgressById'] as Map).length
+              : 0;
+
+          showModalBottomSheet<void>(
+            context: context,
+            useRootNavigator: true,
+            isScrollControlled: true,
+            backgroundColor: theme.bgSurfaceElevated,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(MarshmallowRadii.sheet),
+              ),
+            ),
+            builder: (sheetCtx) {
+              return SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Center(
+                        child: Container(
+                          width: 40,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: theme.borderStrong,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.pill),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: <Widget>[
+                          Icon(
+                            LucideIcons.history,
+                            size: 20,
+                            color: theme.brandSoftText,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '學習紀錄備份還原：${picked.name}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                                color: theme.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        '偵測到學習進度備份檔，共 $progressCount 筆單字紀錄'
+                        '${dailyCount > 0 ? '、$dailyCount 天打卡紀錄' : ''}'
+                        '${examCount > 0 ? '、$examCount 筆歷屆試題紀錄' : ''}。',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: theme.textSecondary,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: theme.brandPrimary,
+                            foregroundColor: theme.brandOnPrimary,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(MarshmallowRadii.pill),
+                            ),
+                          ),
+                          onPressed: () async {
+                            final result = await ref
+                                .read(vocabStoreProvider.notifier)
+                                .restoreProgressBackup(decoded);
+                            if (sheetCtx.mounted) {
+                              Navigator.of(sheetCtx).pop();
+                            }
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    '已還原 ${result.wordCount} 筆單字學習紀錄！',
+                                  ),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                            }
+                          },
+                          child: const Text(
+                            '確認還原學習紀錄',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+          return;
+        }
+      } catch (_) {
+        // Fall through to standard vocabulary import
+      }
     }
 
     final parsed = _parseImportedFile(picked.name, rawText);
@@ -398,19 +533,30 @@ class SettingsScreen extends ConsumerWidget {
 
   Future<void> _exportProgressBackup(BuildContext context, WidgetRef ref) async {
     try {
-      final store = ref.read(vocabStoreProvider);
-      final payload = <String, dynamic>{
-        'app': 'GXTRO Vocallow',
-        'bundle_id': 'com.gxtro.vocallow',
-        'exported_at': DateTime.now().toUtc().toIso8601String(),
-        'progress': store.progressByKey.values
-            .map((p) => p.toSnapshotJson())
-            .toList(),
-      };
+      final payload =
+          ref.read(vocabStoreProvider.notifier).exportProgressBackupJson();
+      final jsonStr = const JsonEncoder.withIndent('  ').convert(payload);
+      final dateStamp =
+          DateTime.now().toIso8601String().substring(0, 10).replaceAll('-', '');
+      final fileName = 'vocallow_progress_backup_$dateStamp.json';
+
+      if (kIsWeb) {
+        await Share.shareXFiles(
+          <XFile>[
+            XFile.fromData(
+              utf8.encode(jsonStr),
+              mimeType: 'application/json',
+              name: fileName,
+            ),
+          ],
+          subject: 'GXTRO Vocallow 學習進度備份',
+        );
+        return;
+      }
+
       final dir = await getTemporaryDirectory();
-      final dateStamp = DateTime.now().toIso8601String().substring(0, 10).replaceAll('-', '');
-      final file = File(p.join(dir.path, 'vocallow_progress_backup_$dateStamp.json'));
-      await file.writeAsString(const JsonEncoder.withIndent('  ').convert(payload));
+      final file = File(p.join(dir.path, fileName));
+      await file.writeAsString(jsonStr);
 
       await Share.shareXFiles(
         <XFile>[XFile(file.path)],
