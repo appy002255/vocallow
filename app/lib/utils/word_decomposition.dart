@@ -127,6 +127,12 @@ const Set<String> _fallbackExcludeWords = <String>{
   'probable',
 };
 
+String _formatBaseMeaning(VocabWord w) {
+  final zh = w.zhMeaning.trim();
+  if (zh.startsWith('[') || w.pos.trim().isEmpty) return zh;
+  return '(${w.pos}) $zh';
+}
+
 /// Decomposes [word] by one recursive layer ("剝洋蔥"):
 /// 1. Looks up [verifiedStemMap] (910 Princeton WordNet-verified parent stems
 ///    across all 6,166 GSAT words, covering irregulars like `decision -> decide`
@@ -163,7 +169,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
           return WordDecompPiece(
             role: DecompRole.baseWord,
             title: subWord.word,
-            meaningZh: '(${subWord.pos}) ${subWord.zhMeaning}',
+            meaningZh: _formatBaseMeaning(subWord),
             linkedWord: subWord,
           );
         }
@@ -184,7 +190,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
         final basePiece = WordDecompPiece(
           role: DecompRole.baseWord,
           title: base.word,
-          meaningZh: '(${base.pos}) ${base.zhMeaning}',
+          meaningZh: _formatBaseMeaning(base),
           linkedWord: base,
         );
         final affixPiece = WordDecompPiece(
@@ -245,7 +251,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
               WordDecompPiece(
                 role: DecompRole.baseWord,
                 title: base.word,
-                meaningZh: '(${base.pos}) ${base.zhMeaning}',
+                meaningZh: _formatBaseMeaning(base),
                 linkedWord: base,
               ),
               WordDecompPiece(
@@ -283,7 +289,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
               WordDecompPiece(
                 role: DecompRole.baseWord,
                 title: base.word,
-                meaningZh: '(${base.pos}) ${base.zhMeaning}',
+                meaningZh: _formatBaseMeaning(base),
                 linkedWord: base,
               ),
             ];
@@ -309,6 +315,48 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
         morphemeKey: chip.morphemeKey,
       );
     }).toList(growable: false);
+  }
+
+  // Tier 4: Parse curated rootBreakdown string (e.g. "aqu(水) + -arium(場所)")
+  final bd = word.rootBreakdown?.trim();
+  if (bd != null && bd.isNotEmpty) {
+    final parts = bd.split(' + ');
+    final pieces = <WordDecompPiece>[];
+    for (final raw in parts) {
+      final part = raw.trim();
+      if (part.isEmpty) continue;
+      final openIdx = part.indexOf('(');
+      final closeIdx = part.lastIndexOf(')');
+      final title = openIdx > 0 ? part.substring(0, openIdx).trim() : part;
+      final meaning = (openIdx > 0 && closeIdx > openIdx)
+          ? part.substring(openIdx + 1, closeIdx).trim()
+          : '';
+      VocabWord? linked;
+      final DecompRole role;
+      if (title.endsWith('-')) {
+        role = DecompRole.prefix;
+      } else if (title.startsWith('-')) {
+        role = DecompRole.suffix;
+      } else {
+        final lower = title.toLowerCase();
+        for (final w in store.words) {
+          if (w.wordKey != word.wordKey && w.word.toLowerCase() == lower) {
+            linked = w;
+            break;
+          }
+        }
+        role = linked != null ? DecompRole.baseWord : DecompRole.root;
+      }
+      pieces.add(WordDecompPiece(
+        role: role,
+        title: title,
+        meaningZh: meaning.isNotEmpty
+            ? meaning
+            : (linked != null ? _formatBaseMeaning(linked) : ''),
+        linkedWord: linked,
+      ));
+    }
+    if (pieces.isNotEmpty) return pieces;
   }
 
   return const <WordDecompPiece>[];
