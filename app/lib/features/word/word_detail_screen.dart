@@ -328,9 +328,7 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: progress.isStarred
-                            ? theme.star.bg
-                            : theme.bgSurface,
+                        color: theme.bgSurface,
                         shape: BoxShape.circle,
                         border: Border.all(color: theme.borderSubtle),
                       ),
@@ -728,6 +726,94 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                             ),
                           ),
                         ],
+                        Builder(
+                          builder: (context) {
+                            final cleanWord = word.word
+                                .replaceAll(RegExp(r'\([^)]*\)'), '')
+                                .trim()
+                                .toLowerCase();
+                            final matchedAffix = cleanWord.length >= 2
+                                ? store.morphemes
+                                    .cast<MorphemeItem?>()
+                                    .firstWhere(
+                                      (m) =>
+                                          (m!.canonicalForm
+                                                  .toLowerCase()
+                                                  .replaceAll('-', '')
+                                                  .split('/')
+                                                  .contains(cleanWord) ||
+                                              m.variants.any(
+                                                (v) =>
+                                                    v
+                                                        .toLowerCase()
+                                                        .replaceAll('-', '') ==
+                                                    cleanWord,
+                                              )) &&
+                                          (m.type != MorphemeType.root ||
+                                              word.morphemes.any(
+                                                (wm) =>
+                                                    wm.morphemeKey ==
+                                                    m.morphemeKey,
+                                              )),
+                                      orElse: () => null,
+                                    )
+                                : null;
+                            if (matchedAffix == null) {
+                              return const SizedBox.shrink();
+                            }
+                            final affixTypeLabel = switch (matchedAffix.type) {
+                              MorphemeType.prefix => '字首',
+                              MorphemeType.root => '字根',
+                              MorphemeType.suffix => '字尾',
+                            };
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: SquishyTap(
+                                pressedScale: 0.98,
+                                onTap: () => context.push(
+                                  '/morpheme/${Uri.encodeComponent(matchedAffix.morphemeKey)}',
+                                ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 11,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: theme.bgSurfaceSecondary,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Icon(
+                                        LucideIcons.sparkles,
+                                        size: 15,
+                                        color: theme.textSecondary,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          '同時也是$affixTypeLabel ${matchedAffix.canonicalForm}（${matchedAffix.meaningZh}）',
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: theme.textSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                      Icon(
+                                        LucideIcons.chevronRight,
+                                        size: 15,
+                                        color: theme.textTertiary,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     ),
                   ),

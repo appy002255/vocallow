@@ -1,10 +1,10 @@
 # GXTRO Vocallow v1.2.2 (Build 14)
 
-> 建置時間：2026-12-16 19:24:37 +08:00  
-> 安裝檔：`GXTRO_Vocallow_v1.2.2.apk`（67.11 MB）
+> 建置時間：2026-12-16 22:04:58 +08:00  
+> 安裝檔：`GXTRO_Vocallow_v1.2.2.apk`（67.29 MB）
 
 ## 版本摘要
-合併重複字根、套用248筆拆解與第4層rootBreakdown解析、雙向詞素/單字關聯提醒、修正重複詞性標籤
+字根字庫修正、QR三框與粒子同步變換、複習日曆固定高度滑動翻頁、單字/詞素雙向關聯提醒、TechText拖曳外溢修復與致謝頁面
 
 ## 安裝方式（Android）
 1. 下載 `GXTRO_Vocallow_v1.2.2.apk`
@@ -15,6 +15,6 @@
 | :--- | :--- |
 | 版本號 | `v1.2.2+14` |
 | 檔名 | `GXTRO_Vocallow_v1.2.2.apk` |
-| 檔案大小 | 67.11 MB |
-| SHA-256 | `F729AE2E790397DD25B20603986521E5D6B739AD0847284AD7162BD77D2C6DBF` |
+| 檔案大小 | 67.29 MB |
+| SHA-256 | `3ECD03A93C848D45DA8B9DF4C30A8786743BE4796926DA12F23DBDC51F31CFB9` |
 | GitHub Release Tag | `v1.2.2` |

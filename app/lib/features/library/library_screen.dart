@@ -639,67 +639,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       );
     }
 
-    final cleanQuery = _normalizeForSearch(_searchQuery.trim());
-    final matchedAffix = cleanQuery.length >= 2
-        ? store.morphemes.cast<MorphemeItem?>().firstWhere(
-              (m) =>
-                  m!.canonicalForm
-                      .toLowerCase()
-                      .replaceAll('-', '')
-                      .split('/')
-                      .contains(cleanQuery) ||
-                  m.variants.any(
-                    (v) => v.toLowerCase().replaceAll('-', '') == cleanQuery,
-                  ),
-              orElse: () => null,
-            )
-        : null;
-
     return ListView.separated(
       padding: EdgeInsets.fromLTRB(20, 4, 20, hasFloatingCta ? 168 : 116),
-      itemCount: words.length + (matchedAffix != null ? 1 : 0),
+      itemCount: words.length,
       separatorBuilder: (_, __) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
-        if (matchedAffix != null && index == 0) {
-          final affixTypeLabel = switch (matchedAffix.type) {
-            MorphemeType.prefix => '字首',
-            MorphemeType.root => '字根',
-            MorphemeType.suffix => '字尾',
-          };
-          return SquishyTap(
-            pressedScale: 0.98,
-            onTap: () => context.push(
-              '/morpheme/${Uri.encodeComponent(matchedAffix.morphemeKey)}',
-            ),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: theme.brandSoftBg,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-              ),
-              child: Row(
-                children: <Widget>[
-                  Icon(LucideIcons.sparkles, size: 16, color: theme.brandSoftText),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '「$cleanQuery」同時也是$affixTypeLabel ${matchedAffix.canonicalForm}（${matchedAffix.meaningZh}）',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: theme.brandSoftText,
-                      ),
-                    ),
-                  ),
-                  Icon(LucideIcons.chevronRight, size: 15, color: theme.brandSoftText),
-                ],
-              ),
-            ),
-          );
-        }
-        final word = words[index - (matchedAffix != null ? 1 : 0)];
+        final word = words[index];
         final progress = store.progressFor(word.wordKey);
         final levelPalette = theme.levelPalette(word.gsatLevel);
 
@@ -836,21 +781,36 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           MorphemeType.root => theme.root,
                           MorphemeType.suffix => theme.suffix,
                         };
-                        return Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
+                        final rawSurf =
+                            chip.matchedSurface.replaceAll('-', '').trim();
+                        final chipLabel = rawSurf.isNotEmpty
+                            ? switch (chip.type) {
+                                MorphemeType.prefix => '$rawSurf-',
+                                MorphemeType.root => rawSurf,
+                                MorphemeType.suffix => '-$rawSurf',
+                              }
+                            : chip.canonicalForm.split('/').first;
+                        return SquishyTap(
+                          pressedScale: 0.94,
+                          onTap: () => context.push(
+                            '/morpheme/${Uri.encodeComponent(chip.morphemeKey)}',
                           ),
-                          decoration: BoxDecoration(
-                            color: palette.bg,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            chip.canonicalForm,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: palette.text,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: palette.bg,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              chipLabel,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: palette.text,
+                              ),
                             ),
                           ),
                         );
@@ -887,64 +847,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       return _normalizeForSearch(text).contains(normalizedQuery);
     }).toList();
 
-    final matchedStandaloneWord = normalizedQuery.length >= 2
-        ? store.words.cast<VocabWord?>().firstWhere(
-              (w) => w!.word.toLowerCase() == normalizedQuery,
-              orElse: () => null,
-            )
-        : null;
-
-    return Column(
-      children: <Widget>[
-        if (matchedStandaloneWord != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-            child: SquishyTap(
-              pressedScale: 0.98,
-              onTap: () => context.push(
-                '/word/${Uri.encodeComponent(matchedStandaloneWord.wordKey)}',
-              ),
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                decoration: BoxDecoration(
-                  color: theme.brandSoftBg,
-                  borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Icon(
-                      LucideIcons.bookOpen,
-                      size: 16,
-                      color: theme.brandSoftText,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        '「${matchedStandaloneWord.word}」同時也是獨立單字（${matchedStandaloneWord.zhMeaning}）',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: theme.brandSoftText,
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      LucideIcons.chevronRight,
-                      size: 15,
-                      color: theme.brandSoftText,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        Expanded(
-          child: GridView.builder(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
-            itemCount: list.length,
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
+      itemCount: list.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 12,
@@ -1045,9 +950,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ),
         );
       },
-    ),
-        ),
-      ],
     );
   }
 

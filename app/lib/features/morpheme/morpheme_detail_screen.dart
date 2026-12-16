@@ -269,6 +269,81 @@ class _MorphemeDetailScreenState extends ConsumerState<MorphemeDetailScreen> {
                             ),
                           ),
                         ],
+                        Builder(
+                          builder: (context) {
+                            final forms = <String>{
+                              ...morpheme.canonicalForm
+                                  .toLowerCase()
+                                  .replaceAll('-', '')
+                                  .split('/'),
+                              ...morpheme.variants.map(
+                                (v) => v.toLowerCase().replaceAll('-', ''),
+                              ),
+                            }.where((f) => f.length >= 2).toSet();
+                            final matchedWord = store.words
+                                .cast<VocabWord?>()
+                                .firstWhere(
+                                  (w) =>
+                                      forms.contains(w!.word.toLowerCase()) &&
+                                      (morpheme.type != MorphemeType.root ||
+                                          w.morphemes.any(
+                                            (m) =>
+                                                m.morphemeKey ==
+                                                morpheme.morphemeKey,
+                                          )),
+                                  orElse: () => null,
+                                );
+                            if (matchedWord == null) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: SquishyTap(
+                                pressedScale: 0.98,
+                                onTap: () => context.push(
+                                  '/word/${Uri.encodeComponent(matchedWord.wordKey)}',
+                                ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: theme.bgSurfaceSecondary,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Icon(
+                                        LucideIcons.bookOpen,
+                                        size: 15,
+                                        color: theme.textSecondary,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          '「${matchedWord.word}」同時也是獨立單字（${matchedWord.zhMeaning}）',
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: theme.textSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                      Icon(
+                                        LucideIcons.chevronRight,
+                                        size: 15,
+                                        color: theme.textTertiary,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                         const SizedBox(height: 14),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -580,9 +580,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                           width: 42,
                           height: 42,
                           decoration: BoxDecoration(
-                            color: activeProgress.isStarred
-                                ? theme.star.bg
-                                : theme.bgSurface,
+                            color: theme.bgSurface,
                             shape: BoxShape.circle,
                             border: Border.all(color: theme.borderSubtle),
                           ),
@@ -711,7 +709,6 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                             icon: LucideIcons.rotateCcw,
                             label: '不會・再複習',
                             bgColor: theme.unknown.bg,
-                            borderColor: theme.unknown.surface,
                             foregroundColor: theme.unknown.text,
                             onTap: () {
                               HapticFeedback.mediumImpact();
@@ -729,7 +726,6 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                             icon: LucideIcons.check,
                             label: '學會了',
                             bgColor: theme.known.bg,
-                            borderColor: theme.known.surface,
                             foregroundColor: theme.known.text,
                             onTap: () {
                               HapticFeedback.mediumImpact();
@@ -2956,7 +2952,6 @@ class _SwipeActionButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.bgColor,
-    required this.borderColor,
     required this.foregroundColor,
     required this.onTap,
   });
@@ -2964,7 +2959,6 @@ class _SwipeActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color bgColor;
-  final Color borderColor;
   final Color foregroundColor;
   final VoidCallback onTap;
 
@@ -2978,7 +2972,6 @@ class _SwipeActionButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-          border: Border.all(color: borderColor),
           boxShadow: theme.cardShadow,
         ),
         child: Row(

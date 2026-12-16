@@ -1249,9 +1249,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                                 width: 34,
                                 height: 34,
                                 decoration: BoxDecoration(
-                                  color: examProgress.isStarred
-                                      ? theme.star.bg
-                                      : theme.bgSurfaceSecondary,
+                                  color: theme.bgSurfaceSecondary,
                                   shape: BoxShape.circle,
                                 ),
                                 alignment: Alignment.center,

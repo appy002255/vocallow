@@ -723,6 +723,106 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
+  void _showAcknowledgementsSheet(BuildContext context) {
+    final theme = context.marshmallow;
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      backgroundColor: theme.bgSurfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(MarshmallowRadii.sheet),
+        ),
+      ),
+      builder: (sheetCtx) {
+        Widget creditRow(String role, String name) {
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: theme.bgSurfaceSecondary,
+              borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+              border: Border.all(color: theme.borderSubtle),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Text(
+                  role,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: theme.textSecondary,
+                  ),
+                ),
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: theme.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: theme.borderStrong,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  '致謝',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: theme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                creditRow('開發者', 'appy002255'),
+                const SizedBox(height: 10),
+                creditRow('致謝', 'Machine'),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: theme.textPrimary,
+                      side: BorderSide(color: theme.borderStrong),
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.pill),
+                      ),
+                    ),
+                    onPressed: () => Navigator.of(sheetCtx).pop(),
+                    child: const Text('關閉'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void _showAboutAttributionSheet(BuildContext context) {
     final theme = context.marshmallow;
     showModalBottomSheet<void>(
@@ -1503,6 +1603,12 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
+                    icon: LucideIcons.heartHandshake,
+                    title: '致謝',
+                    onTap: () => _showAcknowledgementsSheet(context),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  _SettingsTile(
                     icon: LucideIcons.fileText,
                     title: '關於 GXTRO Vocallow 與詞彙表著作權聲明',
                     onTap: () => _showAboutAttributionSheet(context),
@@ -1660,7 +1766,9 @@ class _WeeklyReviewChartState extends State<_WeeklyReviewChart> {
                   child: SquishyTap(
                     pressedScale: 0.88,
                     onTap: () {
-                      setState(() => _selectedIndex = i);
+                      setState(() {
+                        _selectedIndex = _selectedIndex == i ? null : i;
+                      });
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -1770,6 +1878,11 @@ class _StudyCalendarSheet extends StatefulWidget {
 }
 
 class _StudyCalendarSheetState extends State<_StudyCalendarSheet> {
+  static const int _initialPage = 1200;
+
+  late final DateTime _baseMonth;
+  late final PageController _pageController;
+  late int _currentPage;
   late DateTime _displayedMonth;
   late DateTime _selectedDate;
 
@@ -1777,18 +1890,30 @@ class _StudyCalendarSheetState extends State<_StudyCalendarSheet> {
   void initState() {
     super.initState();
     final now = DateTime.now();
-    _displayedMonth = DateTime(now.year, now.month, 1);
+    _baseMonth = DateTime(now.year, now.month, 1);
+    _currentPage = _initialPage;
+    _pageController = PageController(initialPage: _initialPage);
+    _displayedMonth = _baseMonth;
     _selectedDate = DateTime(now.year, now.month, now.day);
   }
 
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  DateTime _monthForPage(int page) {
+    return DateTime(_baseMonth.year, _baseMonth.month + (page - _initialPage), 1);
+  }
+
   void _shiftMonth(int delta) {
-    setState(() {
-      _displayedMonth = DateTime(
-        _displayedMonth.year,
-        _displayedMonth.month + delta,
-        1,
-      );
-    });
+    if (!_pageController.hasClients) return;
+    _pageController.animateToPage(
+      _currentPage + delta,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   @override
@@ -1800,8 +1925,6 @@ class _StudyCalendarSheetState extends State<_StudyCalendarSheet> {
     final year = _displayedMonth.year;
     final month = _displayedMonth.month;
     final daysInMonth = DateTime(year, month + 1, 0).day;
-    // Monday = 1 .. Sunday = 7 -> leading blanks = weekday - 1
-    final leadingBlanks = DateTime(year, month, 1).weekday - 1;
 
     var monthWordsTotal = 0;
     var monthActiveDays = 0;
@@ -1968,82 +2091,113 @@ class _StudyCalendarSheetState extends State<_StudyCalendarSheet> {
             ),
             const SizedBox(height: 8),
 
-            // Calendar Grid
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 7,
-                mainAxisSpacing: 6,
-                crossAxisSpacing: 6,
-                childAspectRatio: 1.05,
-              ),
-              itemCount: leadingBlanks + daysInMonth,
-              itemBuilder: (context, index) {
-                if (index < leadingBlanks) {
-                  return const SizedBox.shrink();
-                }
-                final day = index - leadingBlanks + 1;
-                final date = DateTime(year, month, day);
-                final key = formatLocalDateKey(date);
-                final count = widget.dailyCountsByDate[key] ?? 0;
-                final isToday = date == today;
-                final isSelected = date == _selectedDate;
-
-                Color bg = Colors.transparent;
-                Color fg = theme.textSecondary;
-                if (count >= 20) {
-                  bg = theme.brandPrimary;
-                  fg = theme.brandOnPrimary;
-                } else if (count > 0) {
-                  bg = theme.known.bg;
-                  fg = theme.known.text;
-                } else if (isToday) {
-                  bg = theme.bgSurfaceSecondary;
-                  fg = theme.textPrimary;
-                }
-
-                return SquishyTap(
-                  pressedScale: 0.90,
-                  onTap: () => setState(() => _selectedDate = date),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: bg,
-                      borderRadius: BorderRadius.circular(12),
-                      border: isSelected
-                          ? Border.all(color: theme.brandPrimary, width: 1.6)
-                          : (isToday && count == 0
-                              ? Border.all(color: theme.borderStrong)
-                              : null),
-                    ),
-                    alignment: Alignment.center,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          '$day',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: (count > 0 || isToday || isSelected)
-                                ? FontWeight.w800
-                                : FontWeight.w600,
-                            color: fg,
-                          ),
+            // Calendar Grid (Fixed 6-row height + horizontal swipe PageView)
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final cellWidth = (constraints.maxWidth - 6 * 6) / 7;
+                final cellHeight = cellWidth / 1.05;
+                final gridHeight = cellHeight * 6 + 6 * 5;
+                return SizedBox(
+                  height: gridHeight,
+                  child: PageView.builder(
+                    controller: _pageController,
+                    onPageChanged: (page) {
+                      setState(() {
+                        _currentPage = page;
+                        _displayedMonth = _monthForPage(page);
+                      });
+                    },
+                    itemBuilder: (context, page) {
+                      final pageMonth = _monthForPage(page);
+                      final pYear = pageMonth.year;
+                      final pMonth = pageMonth.month;
+                      final pDays = DateTime(pYear, pMonth + 1, 0).day;
+                      final pLeading = DateTime(pYear, pMonth, 1).weekday - 1;
+                      return GridView.builder(
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 7,
+                          mainAxisSpacing: 6,
+                          crossAxisSpacing: 6,
+                          childAspectRatio: 1.05,
                         ),
-                        if (count > 0)
-                          Container(
-                            width: 4,
-                            height: 4,
-                            margin: const EdgeInsets.only(top: 1),
-                            decoration: BoxDecoration(
-                              color: count >= 20
-                                  ? theme.brandOnPrimary.withValues(alpha: 0.85)
-                                  : theme.known.accent,
-                              shape: BoxShape.circle,
+                        itemCount: 42,
+                        itemBuilder: (context, index) {
+                          if (index < pLeading || index >= pLeading + pDays) {
+                            return const SizedBox.shrink();
+                          }
+                          final day = index - pLeading + 1;
+                          final date = DateTime(pYear, pMonth, day);
+                          final key = formatLocalDateKey(date);
+                          final count = widget.dailyCountsByDate[key] ?? 0;
+                          final isToday = date == today;
+                          final isSelected = date == _selectedDate;
+
+                          Color bg = Colors.transparent;
+                          Color fg = theme.textSecondary;
+                          if (count >= 20) {
+                            bg = theme.brandPrimary;
+                            fg = theme.brandOnPrimary;
+                          } else if (count > 0) {
+                            bg = theme.known.bg;
+                            fg = theme.known.text;
+                          } else if (isToday) {
+                            bg = theme.bgSurfaceSecondary;
+                            fg = theme.textPrimary;
+                          }
+
+                          return SquishyTap(
+                            pressedScale: 0.90,
+                            onTap: () => setState(() => _selectedDate = date),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: bg,
+                                borderRadius: BorderRadius.circular(12),
+                                border: isSelected
+                                    ? Border.all(
+                                        color: theme.brandPrimary,
+                                        width: 1.6,
+                                      )
+                                    : (isToday && count == 0
+                                        ? Border.all(color: theme.borderStrong)
+                                        : null),
+                              ),
+                              alignment: Alignment.center,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: <Widget>[
+                                  Text(
+                                    '$day',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight:
+                                          (count > 0 || isToday || isSelected)
+                                              ? FontWeight.w800
+                                              : FontWeight.w600,
+                                      color: fg,
+                                    ),
+                                  ),
+                                  if (count > 0)
+                                    Container(
+                                      width: 4,
+                                      height: 4,
+                                      margin: const EdgeInsets.only(top: 1),
+                                      decoration: BoxDecoration(
+                                        color: count >= 20
+                                            ? theme.brandOnPrimary
+                                                .withValues(alpha: 0.85)
+                                            : theme.known.accent,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
+                          );
+                        },
+                      );
+                    },
                   ),
                 );
               },

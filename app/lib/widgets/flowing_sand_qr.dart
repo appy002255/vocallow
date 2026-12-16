@@ -63,6 +63,7 @@ class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late List<_SandGrain> _grains;
+  late int _prevFinderModules;
   late int _finderModules;
 
   static final Map<bool, ({int n, List<Offset> pts, double rDot})> _cache = {};
@@ -124,6 +125,7 @@ class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
       });
 
     final initial = _getLayout(widget.isApk);
+    _prevFinderModules = initial.n;
     _finderModules = initial.n;
     _grains = initial.pts
         .map(
@@ -212,6 +214,7 @@ class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
     }
 
     setState(() {
+      _prevFinderModules = _finderModules;
       _finderModules = target.n;
       _grains = nextGrains;
     });
@@ -272,6 +275,7 @@ class _FlowingSandQrCodeState extends State<FlowingSandQrCode>
               painter: _FlowingSandQrPainter(
                 grains: _grains,
                 progress: _controller.value,
+                prevFinderModules: _prevFinderModules,
                 finderModules: _finderModules,
                 isApk: widget.isApk,
               ),
@@ -287,12 +291,14 @@ class _FlowingSandQrPainter extends CustomPainter {
   const _FlowingSandQrPainter({
     required this.grains,
     required this.progress,
+    required this.prevFinderModules,
     required this.finderModules,
     required this.isApk,
   });
 
   final List<_SandGrain> grains;
   final double progress;
+  final int prevFinderModules;
   final int finderModules;
   final bool isApk;
 
@@ -305,7 +311,12 @@ class _FlowingSandQrPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const pad = 10.0;
-    final cell = (size.width - pad * 2) / finderModules;
+    final tFinder = _FlowingSandQrCodeState._easeSand(progress.clamp(0.0, 1.0));
+    final effectiveModules =
+        prevFinderModules + (finderModules - prevFinderModules) * tFinder;
+    final cell = (size.width - pad * 2) / effectiveModules;
+    final finderPulse = math.sin(tFinder * math.pi);
+    final finderScale = 1.0 - 0.16 * finderPulse;
     final shader = ui.Gradient.linear(
       Offset.zero,
       Offset(size.width, size.height),
@@ -321,6 +332,12 @@ class _FlowingSandQrPainter extends CustomPainter {
 
     void drawFinder(double ox, double oy) {
       final s = cell * 7;
+      final cx = ox + s * 0.5;
+      final cy = oy + s * 0.5;
+      canvas.save();
+      canvas.translate(cx, cy);
+      canvas.scale(finderScale);
+      canvas.translate(-cx, -cy);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(
@@ -340,11 +357,12 @@ class _FlowingSandQrPainter extends CustomPainter {
         ),
         fillPaint,
       );
+      canvas.restore();
     }
 
     drawFinder(pad, pad);
-    drawFinder(pad + (finderModules - 7) * cell, pad);
-    drawFinder(pad, pad + (finderModules - 7) * cell);
+    drawFinder(pad + (effectiveModules - 7) * cell, pad);
+    drawFinder(pad, pad + (effectiveModules - 7) * cell);
 
     // Batch all dots into at most 3 drawPoints calls (1 call when settled) for 120fps on Android.
     if (progress >= 0.999) {
@@ -420,6 +438,7 @@ class _FlowingSandQrPainter extends CustomPainter {
   bool shouldRepaint(covariant _FlowingSandQrPainter oldDelegate) =>
       oldDelegate.progress != progress ||
       oldDelegate.isApk != isApk ||
+      oldDelegate.prevFinderModules != prevFinderModules ||
       oldDelegate.finderModules != finderModules ||
       oldDelegate.grains != grains;
 }
