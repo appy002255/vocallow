@@ -332,6 +332,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
           ? part.substring(openIdx + 1, closeIdx).trim()
           : '';
       VocabWord? linked;
+      String? matchedMorphemeKey;
       final DecompRole role;
       if (title.endsWith('-')) {
         role = DecompRole.prefix;
@@ -347,6 +348,31 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
         }
         role = linked != null ? DecompRole.baseWord : DecompRole.root;
       }
+      if (role != DecompRole.baseWord) {
+        final cleanTitle =
+            title.toLowerCase().replaceAll('-', '').split('/').first.trim();
+        if (cleanTitle.length >= 2) {
+          final targetType = switch (role) {
+            DecompRole.prefix => MorphemeType.prefix,
+            DecompRole.suffix => MorphemeType.suffix,
+            _ => MorphemeType.root,
+          };
+          for (final m in store.morphemes) {
+            if (m.type != targetType) continue;
+            final forms = m.canonicalForm
+                .toLowerCase()
+                .replaceAll('-', '')
+                .split('/');
+            if (forms.contains(cleanTitle) ||
+                m.variants.any(
+                  (v) => v.toLowerCase().replaceAll('-', '') == cleanTitle,
+                )) {
+              matchedMorphemeKey = m.morphemeKey;
+              break;
+            }
+          }
+        }
+      }
       pieces.add(WordDecompPiece(
         role: role,
         title: title,
@@ -354,6 +380,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
             ? meaning
             : (linked != null ? _formatBaseMeaning(linked) : ''),
         linkedWord: linked,
+        morphemeKey: matchedMorphemeKey,
       ));
     }
     if (pieces.isNotEmpty) return pieces;

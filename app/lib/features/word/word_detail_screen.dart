@@ -664,13 +664,16 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                                           ],
                                         ),
                                       ),
-                                      const SizedBox(width: 8),
-                                      Icon(
-                                        LucideIcons.chevronRight,
-                                        size: 18,
-                                        color: roleCol.text
-                                            .withValues(alpha: 0.65),
-                                      ),
+                                      if (piece.linkedWord != null ||
+                                          piece.morphemeKey != null) ...<Widget>[
+                                        const SizedBox(width: 8),
+                                        Icon(
+                                          LucideIcons.chevronRight,
+                                          size: 18,
+                                          color: roleCol.text
+                                              .withValues(alpha: 0.65),
+                                        ),
+                                      ],
                                     ],
                                   ),
                                 ),

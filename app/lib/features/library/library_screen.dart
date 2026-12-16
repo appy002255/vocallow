@@ -234,7 +234,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
     return Scaffold(
       backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
-      body: SafeArea(
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: SafeArea(
         bottom: false,
         child: Stack(
           children: <Widget>[
@@ -580,6 +583,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ),
           ],
         ),
+      ),
       ),
     );
   }
