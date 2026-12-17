@@ -317,6 +317,19 @@ def scan_strict_errors(
         if not hit:
             errors.append({"rule": "MISSING_SELF_LINK", "target": f"{w_lower}->{mk}", "detail": "Root word missing self link"})
 
+    # 9. Self-loop root check: root with word_count == 1 whose canonical_form equals that single word
+    for row in conn.execute(
+        """
+        SELECT m.morpheme_key, m.canonical_form, w.word_lower
+        FROM morphemes m
+        JOIN word_morphemes wm ON wm.morpheme_id = m.id
+        JOIN words w ON w.id = wm.word_id
+        WHERE m.type = 'root' AND m.word_count = 1
+        """
+    ).fetchall():
+        if row["canonical_form"].strip().lower() == row["word_lower"].strip().lower():
+            errors.append({"rule": "SELF_LOOP_ROOT", "target": row["morpheme_key"], "detail": f"Single-word self-loop on '{row['word_lower']}'"})
+
     conn.close()
     return errors
 
