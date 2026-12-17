@@ -111856,7 +111856,7 @@ A.mf.prototype={}
 A.a3e.prototype={
 Vh(a7){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6=$.b2g.i(0,a7)
 if(a6!=null)return a6
-s=a7?"https://github.com/appy002255/vocallow/releases/download/v1.2.3/GXTRO_Vocallow_v1.2.3.apk":"https://vocallow.appy002255.workers.dev/app/"
+s=a7?"https://github.com/appy002255/vocallow/releases/download/v1.2.4/GXTRO_Vocallow_v1.2.4.apk":"https://vocallow.appy002255.workers.dev/app/"
 r=new A.aqe(A.b([],t.Rf))
 r.aw2(s)
 q=A.bea(B.Mb,r,1)
