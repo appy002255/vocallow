@@ -96,6 +96,11 @@ const Set<String> _noDecomposeWords = <String>{
   'reward',
   'stress',
   'ambassador',
+  'better',
+  'letter',
+  'liver',
+  'tower',
+  'afraid',
 };
 
 /// Words where Tier-2 transparent affix fallback produces false-friend cuts
@@ -299,7 +304,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
     }
   }
 
-  // Tier 3: Direct morpheme breakdown from the 197-morpheme catalog
+  // Tier 3: Direct morpheme breakdown from the 895-morpheme catalog
   if (word.morphemes.isNotEmpty) {
     return word.morphemes.map((chip) {
       final item = store.morphemeByKey(chip.morphemeKey);

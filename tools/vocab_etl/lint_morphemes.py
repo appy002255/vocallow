@@ -11,6 +11,7 @@ Flags high-probability broken decompositions across all 6,166 GSAT words:
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sqlite3
@@ -145,7 +146,183 @@ def scan_database(db_path: Path = DB_PATH) -> list[dict[str, object]]:
     return flagged
 
 
+def split_top_level_plus(text: str) -> list[str]:
+    """Split a root_breakdown string on '+' only outside parentheses."""
+    parts: list[str] = []
+    depth = 0
+    buf: list[str] = []
+    for ch in text:
+        if ch == "(":
+            depth += 1
+            buf.append(ch)
+        elif ch == ")":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif ch == "+" and depth == 0:
+            part = "".join(buf).strip()
+            if part:
+                parts.append(part)
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def has_balanced_parens(text: str) -> bool:
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
+
+
+FALSE_FRIEND_DART_BAN = {"better", "letter", "liver", "tower"}
+
+FALSE_FRIEND_DB_BAN = {
+    ("leg", "root:leg"),
+    ("man", "root:man"),
+    ("cord", "root:cord"),
+    ("put", "root:put"),
+    ("ten", "root:tain"),
+    ("tin", "root:tain"),
+    ("not", "root:gn"),
+    ("rob", "root:rob"),
+    ("son", "root:son"),
+    ("but", "root:but"),
+    ("scar", "root:scar"),
+    ("sing", "root:sing"),
+    ("lot", "root:lot"),
+}
+
+BANNED_FAKE_ROOTS = {
+    "root:access", "root:accommodate", "root:appoint", "root:belief", "root:casual",
+    "root:contend", "root:contest", "root:correspond", "root:critic", "root:depart",
+    "root:detect", "root:difficult", "root:esteem", "root:estimate", "root:exaggerate",
+    "root:execute", "root:exist", "root:import", "root:industry", "root:inform",
+    "root:intellect", "root:investigate", "root:logic", "root:occasion", "root:occur",
+    "root:observe", "root:orient", "root:rebel", "root:republic", "root:respect",
+    "root:tenant", "root:translate", "root:ple", "root:exampl",
+}
+
+REQUIRED_PROMOTED_MORPHEMES = {
+    "root:nucle", "root:lys", "root:facil", "root:discip", "root:trem",
+    "suffix:-itude", "suffix:-ile", "suffix:-ics", "suffix:-acy", "suffix:-some",
+    "prefix:di-", "suffix:-ine", "suffix:-etic", "prefix:ana-", "suffix:-ar", "suffix:-ry",
+}
+
+REQUIRED_SELF_LINKS = {
+    "ethic": "root:ethic", "text": "root:text", "textbook": "root:text",
+    "act": "root:act", "form": "root:form", "part": "root:part",
+    "press": "root:press", "sign": "root:sign", "real": "root:real",
+    "civil": "root:civil", "class": "root:class", "cover": "root:cover",
+    "claim": "root:claim", "mark": "root:mark", "opt": "root:opt",
+    "firm": "root:firm", "work": "root:work", "hand": "root:hand",
+}
+
+
+def scan_strict_errors(
+    db_path: Path = DB_PATH,
+    stem_dart_path: Path = STEM_DART_PATH,
+) -> list[dict[str, str]]:
+    """Hard structural & data-quality guardrails that must pass with 0 errors."""
+    errors: list[dict[str, str]] = []
+
+    # 1. Dart verifiedStemMap false-friend leak check
+    if stem_dart_path.exists():
+        stem_words = set(
+            re.findall(r"'([a-z]+)':\s*\(base:", stem_dart_path.read_text(encoding="utf-8"))
+        )
+        for bad in sorted(FALSE_FRIEND_DART_BAN & stem_words):
+            errors.append({"rule": "FALSE_FRIEND_DART_LEAK", "target": bad, "detail": "Present in verified_stem_map.dart"})
+
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+
+    # 2. Assimilation violations from scan_database
+    for item in scan_database(db_path):
+        for r in item["reasons"]:  # type: ignore[index]
+            if str(r).startswith("ASSIMILATION_VIOLATION"):
+                errors.append({"rule": "ASSIMILATION_VIOLATION", "target": str(item["word"]), "detail": str(r)})
+
+    # 3. POS parenthetical leak check
+    for row in conn.execute("SELECT word_lower, pos FROM words WHERE is_active=1 AND pos LIKE '%(%'").fetchall():
+        errors.append({"rule": "POS_PAREN_LEAK", "target": row["word_lower"], "detail": row["pos"]})
+
+    # 4. Tier 4 syntax & Chinese semantic completeness check
+    cjk_re = re.compile(r"[\u4e00-\u9fff]")
+    for row in conn.execute(
+        "SELECT word_lower, root_breakdown FROM words WHERE is_active=1 AND gsat_level BETWEEN 1 AND 6 AND root_breakdown IS NOT NULL AND TRIM(root_breakdown) != ''"
+    ).fetchall():
+        bd = row["root_breakdown"].strip()
+        if not has_balanced_parens(bd):
+            errors.append({"rule": "TIER4_SYNTAX_ERROR", "target": row["word_lower"], "detail": f"Unbalanced parens: {bd}"})
+            continue
+        for seg in split_top_level_plus(bd):
+            if "(" not in seg or not seg.endswith(")") or not cjk_re.search(seg):
+                errors.append({"rule": "TIER4_MISSING_CHINESE", "target": row["word_lower"], "detail": f"Missing (中文) in segment '{seg}' of '{bd}'"})
+
+    # 5. Banned fake roots & variant collisions
+    existing_morphemes = {}
+    for m in conn.execute("SELECT id, morpheme_key, type, canonical_form, variants_json FROM morphemes").fetchall():
+        mk = m["morpheme_key"]
+        existing_morphemes[mk] = m
+        if mk in BANNED_FAKE_ROOTS:
+            errors.append({"rule": "FAKE_WHOLE_WORD_ROOT", "target": mk, "detail": "Banned fake/split root still exists"})
+        variants = json.loads(m["variants_json"] or "[]")
+        if mk == "root:lev" and "val" in variants:
+            errors.append({"rule": "VARIANT_COLLISION", "target": mk, "detail": "'val' variant collides with root:val"})
+        if mk == "root:mens" and "meter" in variants:
+            errors.append({"rule": "VARIANT_COLLISION", "target": mk, "detail": "'meter' variant collides with root:meter"})
+
+    # 6. Required promoted Tier 4 morphemes
+    for req_mk in sorted(REQUIRED_PROMOTED_MORPHEMES):
+        if req_mk not in existing_morphemes:
+            errors.append({"rule": "DEAD_CHIP_MISSING_MORPHEME", "target": req_mk, "detail": "Missing from morphemes table"})
+
+    # 7. False-friend DB links check
+    for w_lower, mk in sorted(FALSE_FRIEND_DB_BAN):
+        hit = conn.execute(
+            """
+            SELECT 1 FROM word_morphemes wm
+            JOIN words w ON w.id = wm.word_id
+            JOIN morphemes m ON m.id = wm.morpheme_id
+            WHERE w.word_lower = ? AND m.morpheme_key = ?
+            """,
+            (w_lower, mk),
+        ).fetchone()
+        if hit:
+            errors.append({"rule": "FALSE_FRIEND_DB_LINK", "target": f"{w_lower}->{mk}", "detail": "False-friend link must not exist"})
+
+    # 8. Required self links check
+    for w_lower, mk in sorted(REQUIRED_SELF_LINKS.items()):
+        hit = conn.execute(
+            """
+            SELECT 1 FROM word_morphemes wm
+            JOIN words w ON w.id = wm.word_id
+            JOIN morphemes m ON m.id = wm.morpheme_id
+            WHERE w.word_lower = ? AND m.morpheme_key = ?
+            """,
+            (w_lower, mk),
+        ).fetchone()
+        if not hit:
+            errors.append({"rule": "MISSING_SELF_LINK", "target": f"{w_lower}->{mk}", "detail": "Root word missing self link"})
+
+    conn.close()
+    return errors
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Lint morphemes and strict data-quality guardrails.")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 if any strict guardrail fails.")
+    args = parser.parse_args()
+
     flagged = scan_database()
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(json.dumps(flagged, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -156,10 +333,20 @@ def main() -> None:
             key = str(r).split("(")[0]
             by_rule[key] = by_rule.get(key, 0) + 1
 
-    print(f"Total flagged words: {len(flagged)}")
-    print("Breakdown by rule:", by_rule)
-    for item in flagged[:30]:
-        print(f"  {item['word']:16s} | {str(item['reasons']):38s} | {item['breakdown']}")
+    print(f"Total soft-flagged words: {len(flagged)}")
+    print("Breakdown by soft rule:", by_rule)
+
+    strict_errors = scan_strict_errors()
+    strict_by_rule: dict[str, int] = {}
+    for err in strict_errors:
+        strict_by_rule[err["rule"]] = strict_by_rule.get(err["rule"], 0) + 1
+    print(f"Total strict errors: {len(strict_errors)}")
+    print("Breakdown by strict rule:", strict_by_rule)
+    for err in strict_errors[:30]:
+        print(f"  [{err['rule']}] {err['target']} | {err['detail']}")
+
+    if args.strict and strict_errors:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
