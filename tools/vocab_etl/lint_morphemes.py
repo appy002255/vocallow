@@ -330,6 +330,12 @@ def scan_strict_errors(
         if row["canonical_form"].strip().lower() == row["word_lower"].strip().lower():
             errors.append({"rule": "SELF_LOOP_ROOT", "target": row["morpheme_key"], "detail": f"Single-word self-loop on '{row['word_lower']}'"})
 
+    # 10. Halfwidth '...' ellipsis in zh_meaning / example_zh
+    for row in conn.execute(
+        "SELECT word_lower FROM words WHERE is_active=1 AND (zh_meaning LIKE '%...%' OR example_zh LIKE '%...%')"
+    ).fetchall():
+        errors.append({"rule": "HALFWIDTH_ELLIPSIS", "target": row["word_lower"], "detail": "Use fullwidth '…' instead of '...'"})
+
     conn.close()
     return errors
 
