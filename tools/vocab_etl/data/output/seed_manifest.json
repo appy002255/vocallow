@@ -7,7 +7,7 @@
   "sha256": "c3210d89ab11030b5731bf2cc37c478da6868c4d40aec267f75aafaa0bdb9af7",
   "size_bytes": 3403776,
   "stats": {
-    "total_words": 6165,
+    "total_words": 6160,
     "core_words": 6012,
     "appendix_words": 154,
     "by_level": {
@@ -29,9 +29,9 @@
       "religions": 8,
       "pos_terms": 9
     },
-    "morphemes": 896
+    "morphemes": 842
   },
-  "total_words": 6165,
-  "total_morphemes": 896,
-  "total_word_morphemes": 5483
+  "total_words": 6160,
+  "total_morphemes": 842,
+  "total_word_morphemes": 5476
 }

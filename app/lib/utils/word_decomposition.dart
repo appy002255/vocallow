@@ -110,6 +110,7 @@ const Set<String> _noDecomposeWords = <String>{
   'costume',
   'engineer',
   'expertise',
+  'former',
 };
 
 /// Words where Tier-2 transparent affix fallback produces false-friend cuts
@@ -313,7 +314,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
     }
   }
 
-  // Tier 3: Direct morpheme breakdown from the 896-morpheme catalog
+  // Tier 3: Direct morpheme breakdown from the 842-morpheme catalog
   if (word.morphemes.isNotEmpty) {
     return word.morphemes.map((chip) {
       final item = store.morphemeByKey(chip.morphemeKey);
