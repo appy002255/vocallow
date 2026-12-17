@@ -558,6 +558,16 @@ def main() -> None:
     )
 
     # =========================================================================
+    # Phase 5c: monster & monitor -> root:mon
+    # =========================================================================
+    link_word_morpheme(c, "monster", "root:mon", "mon")
+    link_word_morpheme(c, "monitor", "root:mon", "mon")
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'monster'",
+        ("mon(警告/預兆，源自拉丁文 monere) + -ster(名詞)",),
+    )
+
+    # =========================================================================
     # Recompute word_count & bump seed version metadata
     # =========================================================================
     c.execute(
