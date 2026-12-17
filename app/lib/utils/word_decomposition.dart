@@ -101,6 +101,15 @@ const Set<String> _noDecomposeWords = <String>{
   'liver',
   'tower',
   'afraid',
+  'dinner',
+  'later',
+  'tender',
+  'behave',
+  'recover',
+  'hostage',
+  'costume',
+  'engineer',
+  'expertise',
 };
 
 /// Words where Tier-2 transparent affix fallback produces false-friend cuts
