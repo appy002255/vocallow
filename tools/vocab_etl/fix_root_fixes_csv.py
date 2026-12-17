@@ -519,6 +519,8 @@ def main() -> None:
     # Update seed_manifest.json
     if MANIFEST_PATH.exists():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        if isinstance(manifest.get("stats"), dict):
+            manifest["stats"]["morphemes"] = total_morphemes
         manifest["total_words"] = total_words
         manifest["total_morphemes"] = total_morphemes
         manifest["total_word_morphemes"] = total_links
