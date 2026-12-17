@@ -215,6 +215,7 @@ REQUIRED_PROMOTED_MORPHEMES = {
     "root:nucle", "root:lys", "root:facil", "root:discip", "root:trem",
     "suffix:-itude", "suffix:-ile", "suffix:-ics", "suffix:-acy", "suffix:-some",
     "prefix:di-", "suffix:-ine", "suffix:-etic", "prefix:ana-", "suffix:-ar", "suffix:-ry",
+    "suffix:-icle",
 }
 
 REQUIRED_SELF_LINKS = {
@@ -224,6 +225,8 @@ REQUIRED_SELF_LINKS = {
     "civil": "root:civil", "class": "root:class", "cover": "root:cover",
     "claim": "root:claim", "mark": "root:mark", "opt": "root:opt",
     "firm": "root:firm", "work": "root:work", "hand": "root:hand",
+    "particular": "root:part", "particle": "root:part", "counterpart": "root:part",
+    "partner": "root:part", "party": "root:part", "parcel": "root:part",
 }
 
 

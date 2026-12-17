@@ -491,6 +491,73 @@ def main() -> None:
         c.execute("UPDATE words SET root_breakdown = ? WHERE word_lower = ?", (bd, w))
 
     # =========================================================================
+    # Phase 5b: vocallow_part_fixes.csv (root:part family + suffix:-icle + apartment)
+    # =========================================================================
+    c.execute(
+        "UPDATE morphemes SET canonical_form = ?, variants_json = ? WHERE morpheme_key = 'root:part'",
+        ("part/parc", json.dumps(["part", "parc"], ensure_ascii=False)),
+    )
+    ensure_morpheme(
+        c,
+        "suffix:-icle",
+        "suffix",
+        "-icle",
+        ["icle", "icul"],
+        "名詞：微小、小物件",
+        "noun: small, diminutive",
+        "Latin -iculus / -icula",
+        "particle（小微粒）是 part（部分）加上 -icle（微小）；vehicle 則是「載運的小工具」。",
+    )
+    part_links = [
+        ("particular", [("root:part", "part"), ("suffix:-ar", "ar")]),
+        ("particle", [("root:part", "part"), ("suffix:-icle", "icle")]),
+        ("counterpart", [("prefix:counter-", "counter"), ("root:part", "part")]),
+        ("partner", [("root:part", "part")]),
+        ("party", [("root:part", "part")]),
+        ("parcel", [("root:part", "parc")]),
+        ("vehicle", [("suffix:-icle", "icle")]),
+    ]
+    for w, pairs in part_links:
+        for mk, surf in pairs:
+            link_word_morpheme(c, w, mk, surf)
+
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'particular'",
+        ("part(部分) + -icul(小詞) + -ar(…的)",),
+    )
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'particle'",
+        ("part(部分) + -icle(微小)",),
+    )
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'counterpart'",
+        ("counter-(相對應) + part(部分)",),
+    )
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'partner'",
+        ("part(份額/夥伴，源自古法文 parçonier)",),
+    )
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'party'",
+        ("part(部分，分出來的一群人) + -y(名詞)",),
+    )
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'parcel'",
+        ("parc(部分，源自法文 parcelle 小份) + -el(小)",),
+    )
+    apt_row = c.execute("SELECT id FROM words WHERE word_lower = 'apartment'").fetchone()
+    ad_id = get_morpheme_id(c, "prefix:ad-")
+    if apt_row and ad_id:
+        c.execute(
+            "DELETE FROM word_morphemes WHERE word_id = ? AND morpheme_id = ?",
+            (apt_row[0], ad_id),
+        )
+    c.execute(
+        "UPDATE words SET root_breakdown = ? WHERE word_lower = 'apartment'",
+        ("a-(隔開/一旁，義大利文 a parte) + part(部分) + -ment(名詞)",),
+    )
+
+    # =========================================================================
     # Recompute word_count & bump seed version metadata
     # =========================================================================
     c.execute(
