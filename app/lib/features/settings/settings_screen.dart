@@ -881,17 +881,33 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
       builder: (sheetCtx) {
-        Widget creditRow(String role, String name) {
+        Widget creditRow(String role, String name, String avatarAsset) {
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               color: theme.bgSurfaceSecondary,
               borderRadius: BorderRadius.circular(MarshmallowRadii.item),
               border: Border.all(color: theme.borderSubtle),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: theme.borderStrong, width: 1.2),
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      avatarAsset,
+                      width: 34,
+                      height: 34,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
                 Text(
                   role,
                   style: TextStyle(
@@ -900,6 +916,7 @@ class SettingsScreen extends ConsumerWidget {
                     color: theme.textSecondary,
                   ),
                 ),
+                const Spacer(),
                 Text(
                   name,
                   style: TextStyle(
@@ -941,9 +958,23 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                creditRow('開發者', 'appy002255'),
+                creditRow(
+                  '開發者',
+                  'appy002255',
+                  'assets/images/avatar_appy002255.webp',
+                ),
                 const SizedBox(height: 10),
-                creditRow('致謝', 'Machine'),
+                creditRow(
+                  '致謝',
+                  'Machine',
+                  'assets/images/avatar_machine.webp',
+                ),
+                const SizedBox(height: 10),
+                creditRow(
+                  '致謝',
+                  'bacondream',
+                  'assets/images/avatar_bacondream.webp',
+                ),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
