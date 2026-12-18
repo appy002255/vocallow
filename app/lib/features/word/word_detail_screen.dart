@@ -343,8 +343,6 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                     decoration: BoxDecoration(
                       color: theme.bgSurface,
                       borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                      border: Border.all(color: theme.borderSubtle),
-                      boxShadow: theme.cardShadow,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -495,13 +493,7 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
 
                   // 2. Layered Decomposition Section (Tree Diagram + Role Rows)
                   Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: theme.bgSurface,
-                      borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                      border: Border.all(color: theme.borderSubtle),
-                      boxShadow: theme.cardShadow,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -818,8 +810,6 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         color: theme.bgSurface,
                         borderRadius:
                             BorderRadius.circular(MarshmallowRadii.card),
-                        border: Border.all(color: theme.borderSubtle),
-                        boxShadow: theme.cardShadow,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -911,8 +901,6 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                             color: theme.bgSurface,
                             borderRadius:
                                 BorderRadius.circular(MarshmallowRadii.card),
-                            border: Border.all(color: theme.borderSubtle),
-                            boxShadow: theme.cardShadow,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -941,9 +929,17 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                                 final mWord = member.word;
                                 final lvlPalette =
                                     theme.levelPalette(mWord.gsatLevel);
-                                return Padding(
-                                  padding: EdgeInsets.only(
-                                    bottom: i == family.length - 1 ? 0 : 8,
+                                return Container(
+                                  decoration: BoxDecoration(
+                                    border: i == family.length - 1
+                                        ? null
+                                        : Border(
+                                            bottom: BorderSide(
+                                              color: theme.textTertiary
+                                                  .withValues(alpha: 0.12),
+                                              width: 1,
+                                            ),
+                                          ),
                                   ),
                                   child: SquishyTap(
                                     pressedScale: 0.98,
@@ -956,13 +952,9 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                                     ),
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
-                                        horizontal: 14,
                                         vertical: 11,
                                       ),
-                                      decoration: BoxDecoration(
-                                        color: theme.bgSurfaceSecondary,
-                                        borderRadius: BorderRadius.circular(14),
-                                      ),
+                                      color: Colors.transparent,
                                       child: Row(
                                         children: <Widget>[
                                           if (mWord.gsatLevel > 0) ...<Widget>[
