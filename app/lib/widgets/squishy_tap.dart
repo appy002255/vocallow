@@ -80,6 +80,7 @@ class MarshmallowSlidingSegmented<T> extends StatelessWidget {
     this.inactiveTextColor,
     this.pillShadow,
     this.fontSize = 13,
+    this.pageController,
   });
 
   final List<({T value, String label, IconData? icon})> items;
@@ -93,54 +94,65 @@ class MarshmallowSlidingSegmented<T> extends StatelessWidget {
   final Color? inactiveTextColor;
   final List<BoxShadow>? pillShadow;
   final double fontSize;
+  final PageController? pageController;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
     final selectedIndex = mathIndex();
     final count = items.length;
-    final alignX = count <= 1
-        ? 0.0
-        : -1.0 + (2.0 * selectedIndex / (count - 1));
+    final activeColor = activeTextColor ?? theme.textPrimary;
+    final inactiveColor = inactiveTextColor ?? theme.textSecondary;
 
-    return Container(
-      height: height,
-      padding: padding,
-      decoration: BoxDecoration(
-        color: trackColor ?? theme.bgSurfaceSecondary,
-        borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-      ),
-      child: Stack(
-        children: <Widget>[
-          AnimatedAlign(
-            alignment: Alignment(alignX, 0),
-            duration: const Duration(milliseconds: 320),
-            curve: const Cubic(0.22, 1.0, 0.36, 1.0),
-            child: FractionallySizedBox(
-              widthFactor: 1 / count,
-              heightFactor: 1,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: pillColor ?? theme.bgSurface,
-                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                  boxShadow: pillShadow ?? theme.cardShadow,
-                ),
-              ),
-            ),
+    Widget buildContent(double? livePage) {
+      final pos = livePage ?? selectedIndex.toDouble();
+      final alignX = count <= 1
+          ? 0.0
+          : (-1.0 + (2.0 * pos / (count - 1))).clamp(-1.0, 1.0);
+
+      final pillBox = FractionallySizedBox(
+        widthFactor: 1 / count,
+        heightFactor: 1,
+        child: Container(
+          decoration: BoxDecoration(
+            color: pillColor ?? theme.bgSurface,
+            borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+            boxShadow: pillShadow ?? theme.cardShadow,
           ),
+        ),
+      );
+
+      return Stack(
+        children: <Widget>[
+          if (livePage != null)
+            Align(
+              alignment: Alignment(alignX, 0),
+              child: pillBox,
+            )
+          else
+            AnimatedAlign(
+              alignment: Alignment(alignX, 0),
+              duration: const Duration(milliseconds: 320),
+              curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+              child: pillBox,
+            ),
           Row(
-            children: items.map((item) {
-              final selected = item.value == selectedValue;
-              final color = selected
-                  ? (activeTextColor ?? theme.textPrimary)
-                  : (inactiveTextColor ?? theme.textSecondary);
+            children: List<Widget>.generate(count, (index) {
+              final item = items[index];
+              final weight = livePage != null
+                  ? (1.0 - (pos - index).abs()).clamp(0.0, 1.0)
+                  : (item.value == selectedValue ? 1.0 : 0.0);
+              final color = Color.lerp(inactiveColor, activeColor, weight)!;
+              final selected = weight >= 0.5;
               return Expanded(
                 child: SquishyTap(
                   pressedScale: 0.94,
                   onTap: () => onSelected(item.value),
                   child: Center(
                     child: AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 200),
+                      duration: livePage != null
+                          ? Duration.zero
+                          : const Duration(milliseconds: 200),
                       style: TextStyle(
                         fontFamily: 'Nunito',
                         fontFamilyFallback: const <String>[
@@ -174,10 +186,32 @@ class MarshmallowSlidingSegmented<T> extends StatelessWidget {
                   ),
                 ),
               );
-            }).toList(),
+            }),
           ),
         ],
+      );
+    }
+
+    return Container(
+      height: height,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: trackColor ?? theme.bgSurfaceSecondary,
+        borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
       ),
+      child: pageController == null
+          ? buildContent(null)
+          : AnimatedBuilder(
+              animation: pageController!,
+              builder: (context, _) {
+                final hasDims = pageController!.hasClients &&
+                    pageController!.position.haveDimensions;
+                final livePage = hasDims
+                    ? (pageController!.page ?? selectedIndex.toDouble())
+                    : selectedIndex.toDouble();
+                return buildContent(livePage);
+              },
+            ),
     );
   }
 

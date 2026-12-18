@@ -331,6 +331,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     padding: const EdgeInsets.all(4),
                     fontSize: 13,
                     selectedValue: _segment,
+                    pageController: _pageController,
                     items: _LibrarySegment.values
                         .map(
                           (seg) => (
@@ -358,136 +359,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ),
                 ),
 
-                // 5-Status Filter Pills (全部 / 未學 / 學習中 / 已學過 / 重點)
-                if (_segment == _LibrarySegment.levels ||
-                    (_segment == _LibrarySegment.appendix &&
-                        _selectedAppendix != null)) ...<Widget>[
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 36,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      itemCount: _StatusFilter.values.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 8),
-                      itemBuilder: (context, index) {
-                        final filter = _StatusFilter.values[index];
-                        final selected = _statusFilter == filter;
-                        return GestureDetector(
-                          onTap: () => setState(() => _statusFilter = filter),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 7,
-                            ),
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? theme.brandSoftBg
-                                  : theme.bgSurfaceSecondary,
-                              borderRadius:
-                                  BorderRadius.circular(MarshmallowRadii.pill),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                if (filter == _StatusFilter.starred) ...<Widget>[
-                                  MarshmallowStarIcon(
-                                    filled: true,
-                                    size: 14,
-                                    color: selected
-                                        ? theme.brandSoftText
-                                        : theme.star.accent,
-                                  ),
-                                  const SizedBox(width: 4),
-                                ],
-                                Text(
-                                  filter.label,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: selected
-                                        ? theme.brandSoftText
-                                        : theme.textSecondary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-
-                // Level Quick Selector Chips (only in Levels segment)
-                if (_segment == _LibrarySegment.levels) ...<Widget>[
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: <Widget>[
-                          _LevelFilterChip(
-                            label: '全部級數',
-                            selected: _selectedLevel == null,
-                            bg: theme.bgSurfaceSecondary,
-                            textColor: theme.textPrimary,
-                            onTap: () => setState(() => _selectedLevel = null),
-                          ),
-                          for (int lv = 1; lv <= 6; lv++)
-                            _LevelFilterChip(
-                              label: 'Lv.$lv',
-                              selected: _selectedLevel == lv,
-                              bg: theme.levelPalette(lv).bg,
-                              textColor: theme.levelPalette(lv).text,
-                              onTap: () => setState(() => _selectedLevel = lv),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-
-                // Appendix Back Breadcrumb when a category is selected
-                if (_segment == _LibrarySegment.appendix &&
-                    _selectedAppendix != null)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-                    child: Row(
-                      children: <Widget>[
-                        TextButton.icon(
-                          onPressed: () =>
-                              setState(() => _selectedAppendix = null),
-                          icon: Icon(
-                            LucideIcons.arrowLeft,
-                            size: 15,
-                            color: theme.brandSoftText,
-                          ),
-                          label: Text(
-                            '返回 9 大附錄分類',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: theme.brandSoftText,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          _selectedAppendix!.labelZh,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: theme.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
                 const SizedBox(height: 10),
 
                 // Main Content Body (horizontal swipe between segments)
@@ -506,12 +377,50 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       }
                     },
                     children: <Widget>[
-                      _buildWordListView(
-                        context,
-                        filteredWords,
-                        store,
-                        tts,
-                        hasFloatingCta: showFloatingStudyCta,
+                      Column(
+                        children: <Widget>[
+                          _buildStatusFilterBar(context),
+                          const SizedBox(height: 10),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: <Widget>[
+                                  _LevelFilterChip(
+                                    label: '全部級數',
+                                    selected: _selectedLevel == null,
+                                    bg: theme.bgSurfaceSecondary,
+                                    textColor: theme.textPrimary,
+                                    onTap: () =>
+                                        setState(() => _selectedLevel = null),
+                                  ),
+                                  for (int lv = 1; lv <= 6; lv++)
+                                    _LevelFilterChip(
+                                      label: 'Lv.$lv',
+                                      selected: _selectedLevel == lv,
+                                      bg: theme.levelPalette(lv).bg,
+                                      textColor: theme.levelPalette(lv).text,
+                                      onTap: () =>
+                                          setState(() => _selectedLevel = lv),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Expanded(
+                            child: _buildWordListView(
+                              context,
+                              filteredWords,
+                              store,
+                              tts,
+                              hasFloatingCta: showFloatingStudyCta,
+                            ),
+                          ),
+                        ],
                       ),
                       _buildMorphemeGrid(
                         context,
@@ -533,12 +442,54 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       ),
                       _selectedAppendix == null
                           ? _buildAppendixGrid(context, store)
-                          : _buildWordListView(
-                              context,
-                              filteredWords,
-                              store,
-                              tts,
-                              hasFloatingCta: showFloatingStudyCta,
+                          : Column(
+                              children: <Widget>[
+                                _buildStatusFilterBar(context),
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                                  child: Row(
+                                    children: <Widget>[
+                                      TextButton.icon(
+                                        onPressed: () => setState(
+                                            () => _selectedAppendix = null),
+                                        icon: Icon(
+                                          LucideIcons.arrowLeft,
+                                          size: 15,
+                                          color: theme.brandSoftText,
+                                        ),
+                                        label: Text(
+                                          '返回 9 大附錄分類',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
+                                            color: theme.brandSoftText,
+                                          ),
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      Text(
+                                        _selectedAppendix!.labelZh,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                          color: theme.textPrimary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Expanded(
+                                  child: _buildWordListView(
+                                    context,
+                                    filteredWords,
+                                    store,
+                                    tts,
+                                    hasFloatingCta: showFloatingStudyCta,
+                                  ),
+                                ),
+                              ],
                             ),
                     ],
                   ),
@@ -615,6 +566,62 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ],
         ),
       ),
+      ),
+    );
+  }
+
+  Widget _buildStatusFilterBar(BuildContext context) {
+    final theme = context.marshmallow;
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: SizedBox(
+        height: 36,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          itemCount: _StatusFilter.values.length,
+          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            final filter = _StatusFilter.values[index];
+            final selected = _statusFilter == filter;
+            return GestureDetector(
+              onTap: () => setState(() => _statusFilter = filter),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: selected ? theme.brandSoftBg : theme.bgSurfaceSecondary,
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    if (filter == _StatusFilter.starred) ...<Widget>[
+                      MarshmallowStarIcon(
+                        filled: true,
+                        size: 14,
+                        color: selected ? theme.brandSoftText : theme.star.accent,
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    Text(
+                      filter.label,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: selected
+                            ? theme.brandSoftText
+                            : theme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
