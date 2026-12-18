@@ -1382,7 +1382,7 @@ class _WordTreeDiagram extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: theme.bgSurface.withValues(alpha: 0.78),
+            color: theme.bgSurfaceSecondary,
             borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
           ),
           child: Row(
@@ -1484,11 +1484,7 @@ class _WordTreeDiagram extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      decoration: BoxDecoration(
-        color: theme.bgSurfaceSecondary,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
@@ -1512,7 +1508,7 @@ class _WordTreeDiagram extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: theme.bgSurface,
+                    color: theme.bgSurfaceSecondary,
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
                   ),
                   child: Text(
