@@ -975,6 +975,12 @@ class SettingsScreen extends ConsumerWidget {
                   'bacondream',
                   'assets/images/avatar_bacondream.webp',
                 ),
+                const SizedBox(height: 10),
+                creditRow(
+                  '致謝',
+                  'LanX',
+                  'assets/images/avatar_lanx.jpg',
+                ),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
