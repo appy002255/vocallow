@@ -821,6 +821,191 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                     ),
                   ),
 
+                  // 2b. Bidirectional Derivation Family Card (if any)
+                  Builder(
+                    builder: (context) {
+                      final family = lookupDerivationFamily(store, word);
+                      if (family.isEmpty) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 14, bottom: 14),
+                        child: Container(
+                          padding: const EdgeInsets.all(18),
+                          decoration: BoxDecoration(
+                            color: theme.bgSurface,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.card),
+                            border: Border.all(color: theme.borderSubtle),
+                            boxShadow: theme.cardShadow,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[
+                                  Icon(
+                                    LucideIcons.network,
+                                    size: 16,
+                                    color: theme.brandSoftText,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    '衍生詞家族（${family.length} 字）',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                      color: theme.textPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              ...family.map((member) {
+                                final mWord = member.word;
+                                final lvlPalette =
+                                    theme.levelPalette(mWord.gsatLevel);
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: SquishyTap(
+                                    pressedScale: 0.98,
+                                    onTap: () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => WordDetailScreen(
+                                          wordKey: mWord.wordKey,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 10,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: theme.bgSurfaceSecondary,
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      child: Row(
+                                        children: <Widget>[
+                                          if (mWord.gsatLevel > 0) ...<Widget>[
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 7,
+                                                vertical: 2,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: lvlPalette.bg,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  MarshmallowRadii.pill,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                'Lv.${mWord.gsatLevel}',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: lvlPalette.text,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 8),
+                                          ],
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: <Widget>[
+                                                Row(
+                                                  children: <Widget>[
+                                                    Text(
+                                                      mWord.word,
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        color:
+                                                            theme.textPrimary,
+                                                      ),
+                                                    ),
+                                                    if (mWord.pos
+                                                        .isNotEmpty) ...<Widget>[
+                                                      const SizedBox(width: 6),
+                                                      Text(
+                                                        mWord.pos,
+                                                        style: TextStyle(
+                                                          fontSize: 11,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color:
+                                                              theme.textTertiary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                    const SizedBox(width: 6),
+                                                    Container(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 6,
+                                                        vertical: 1.5,
+                                                      ),
+                                                      decoration: BoxDecoration(
+                                                        color:
+                                                            theme.brandSoftBg,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                          MarshmallowRadii.pill,
+                                                        ),
+                                                      ),
+                                                      child: Text(
+                                                        member.relationLabel,
+                                                        style: TextStyle(
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: theme
+                                                              .brandSoftText,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                if (member
+                                                    .shortZh.isNotEmpty) ...<Widget>[
+                                                  const SizedBox(height: 3),
+                                                  Text(
+                                                    member.shortZh,
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                      color:
+                                                          theme.textSecondary,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ],
+                                            ),
+                                          ),
+                                          Icon(
+                                            LucideIcons.chevronRight,
+                                            size: 16,
+                                            color: theme.textTertiary,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+
                   // 3. Example Sentence Card
                   if (word.exampleEn != null &&
                       word.exampleEn!.isNotEmpty) ...<Widget>[

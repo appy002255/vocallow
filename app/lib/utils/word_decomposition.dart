@@ -1,5 +1,6 @@
 import '../data/models/vocab_models.dart';
 import '../state/app_providers.dart';
+import 'extra_derivations_map.dart';
 import 'verified_compound_map.dart';
 import 'verified_stem_map.dart';
 
@@ -196,8 +197,8 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
       }).toList();
     }
 
-    // Tier 1: Princeton WordNet-verified parent stem map (O(1), zero false friends)
-    final verified = verifiedStemMap[clean];
+    // Tier 1: Curated extra derivations + WordNet-verified parent stem map (O(1))
+    final verified = extraDerivationsMap[clean] ?? verifiedStemMap[clean];
     if (verified != null) {
       final base = byLower[verified.base];
       if (base != null && base.wordKey != word.wordKey) {
@@ -402,4 +403,106 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
   }
 
   return const <WordDecompPiece>[];
+}
+
+/// Bidirectional derivation family member resolved from memory.
+typedef WordDerivationFamilyMember = ({
+  VocabWord word,
+  String relationLabel,
+  String shortZh,
+});
+
+Map<String, VerifiedStemEntry>? _mergedDerivationsCache;
+Map<String, List<({String deriv, VerifiedStemEntry entry})>>?
+    _reverseDerivationsCache;
+
+Map<String, VerifiedStemEntry> _getMergedDerivations() {
+  return _mergedDerivationsCache ??= <String, VerifiedStemEntry>{
+    ...verifiedStemMap,
+    ...extraDerivationsMap,
+  };
+}
+
+Map<String, List<({String deriv, VerifiedStemEntry entry})>>
+    _getReverseDerivations() {
+  if (_reverseDerivationsCache != null) return _reverseDerivationsCache!;
+  final rev = <String, List<({String deriv, VerifiedStemEntry entry})>>{};
+  for (final e in _getMergedDerivations().entries) {
+    rev.putIfAbsent(e.value.base, () => <({String deriv, VerifiedStemEntry entry})>[]).add(
+          (deriv: e.key, entry: e.value),
+        );
+  }
+  for (final list in rev.values) {
+    list.sort((a, b) => a.deriv.compareTo(b.deriv));
+  }
+  return _reverseDerivationsCache = rev;
+}
+
+/// Looks up the bidirectional derivation family (parent base, children, and
+/// sibling derivations) for [word] directly in memory, including each member's
+/// POS and concise Chinese meaning.
+List<WordDerivationFamilyMember> lookupDerivationFamily(
+  VocabStoreState store,
+  VocabWord word,
+) {
+  final clean = word.word
+      .replaceAll(RegExp(r'\([^)]*\)'), '')
+      .trim()
+      .toLowerCase();
+  if (clean.isEmpty || _noDecomposeWords.contains(clean)) {
+    return const <WordDerivationFamilyMember>[];
+  }
+
+  final byLower = <String, VocabWord>{};
+  for (final w in store.words) {
+    final key = w.word
+        .replaceAll(RegExp(r'\([^)]*\)'), '')
+        .trim()
+        .toLowerCase();
+    byLower.putIfAbsent(key, () => w);
+  }
+
+  final merged = _getMergedDerivations();
+  final rev = _getReverseDerivations();
+  final seen = <String>{clean};
+  final result = <WordDerivationFamilyMember>[];
+
+  void addMember(String targetKey, String relation) {
+    if (!seen.add(targetKey)) return;
+    final targetWord = byLower[targetKey];
+    if (targetWord == null) return;
+    result.add((
+      word: targetWord,
+      relationLabel: relation,
+      shortZh: _formatBaseMeaning(targetWord),
+    ));
+  }
+
+  String formatAffixRel(VerifiedStemEntry entry) {
+    return entry.isPrefix
+        ? '${entry.affixSurface}- +'
+        : '+ -${entry.affixSurface}';
+  }
+
+  // 1. If this word derives from a base word, include the base + sibling derivations.
+  final selfEntry = merged[clean];
+  if (selfEntry != null) {
+    addMember(selfEntry.base, '基礎原詞');
+    final siblings = rev[selfEntry.base];
+    if (siblings != null) {
+      for (final sib in siblings) {
+        addMember(sib.deriv, formatAffixRel(sib.entry));
+      }
+    }
+  }
+
+  // 2. Include all words directly derived from this word.
+  final children = rev[clean];
+  if (children != null) {
+    for (final child in children) {
+      addMember(child.deriv, formatAffixRel(child.entry));
+    }
+  }
+
+  return result;
 }
