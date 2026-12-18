@@ -59,6 +59,9 @@ List<String> splitEnglishSyllables(String rawWord) {
     'ph', 'pl', 'pr', 'sc', 'sh', 'sk', 'sl', 'sm', 'sn', 'sp', 'st',
     'sw', 'th', 'tr', 'tw', 'wh', 'wr',
   };
+  const inseparableDigraphs = <String>{
+    'ck', 'ch', 'gh', 'sh', 'th', 'ph', 'wh', 'ng', 'qu',
+  };
 
   final cuts = <int>[];
   for (var k = 0; k < nuclei.length - 1; k++) {
@@ -71,15 +74,21 @@ List<String> splitEnglishSyllables(String rawWord) {
       cuts.add(cStart);
     } else if (cLen == 2) {
       final pair = cleaned.substring(cStart, cEnd);
-      if (onsetBlends.contains(pair)) {
+      if (pair == 'ck') {
+        cuts.add(cEnd);
+      } else if (onsetBlends.contains(pair)) {
         cuts.add(cStart);
       } else {
         cuts.add(cStart + 1);
       }
     } else {
+      final firstTwo = cleaned.substring(cStart, cStart + 2);
       final lastTwo = cleaned.substring(cEnd - 2, cEnd);
-      if (onsetBlends.contains(lastTwo)) {
+      if (onsetBlends.contains(lastTwo) &&
+          (!inseparableDigraphs.contains(firstTwo) || cEnd - 2 >= cStart + 2)) {
         cuts.add(cEnd - 2);
+      } else if (inseparableDigraphs.contains(firstTwo)) {
+        cuts.add(cStart + 2);
       } else {
         cuts.add(cStart + 1);
       }

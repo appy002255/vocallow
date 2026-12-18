@@ -114,6 +114,21 @@ void main() {
     expect(splitEnglishSyllables('apple'), const <String>['ap', 'ple']);
     expect(splitEnglishSyllables('garden'), const <String>['gar', 'den']);
     expect(splitEnglishSyllables('cat'), const <String>['cat']);
+    expect(splitEnglishSyllables('bucket'), const <String>['buck', 'et']);
+    expect(
+      splitEnglishSyllables('acknowledge'),
+      const <String>['ack', 'now', 'ledge'],
+    );
+    expect(splitEnglishSyllables('bathroom'), const <String>['bath', 'room']);
+    expect(splitEnglishSyllables('daughter'), const <String>['daugh', 'ter']);
+    expect(
+      splitEnglishSyllables('flashlight'),
+      const <String>['flash', 'light'],
+    );
+    expect(
+      splitEnglishSyllables('technical'),
+      const <String>['tech', 'ni', 'cal'],
+    );
   });
 
   test('dailyMixLevels filters deck and generateLevelVocabQuiz produces 4 options', () {
