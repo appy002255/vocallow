@@ -330,11 +330,15 @@ def scan_strict_errors(
         if row["canonical_form"].strip().lower() == row["word_lower"].strip().lower():
             errors.append({"rule": "SELF_LOOP_ROOT", "target": row["morpheme_key"], "detail": f"Single-word self-loop on '{row['word_lower']}'"})
 
-    # 10. Halfwidth '...' ellipsis in zh_meaning / example_zh
+    # 10. Halfwidth '...' ellipsis in words & morphemes
     for row in conn.execute(
-        "SELECT word_lower FROM words WHERE is_active=1 AND (zh_meaning LIKE '%...%' OR example_zh LIKE '%...%')"
+        "SELECT word_lower FROM words WHERE is_active=1 AND (zh_meaning LIKE '%...%' OR example_zh LIKE '%...%' OR root_breakdown LIKE '%...%')"
     ).fetchall():
         errors.append({"rule": "HALFWIDTH_ELLIPSIS", "target": row["word_lower"], "detail": "Use fullwidth '…' instead of '...'"})
+    for row in conn.execute(
+        "SELECT morpheme_key FROM morphemes WHERE meaning_zh LIKE '%...%' OR memory_tip LIKE '%...%'"
+    ).fetchall():
+        errors.append({"rule": "HALFWIDTH_ELLIPSIS", "target": row["morpheme_key"], "detail": "Use fullwidth '…' instead of '...'"})
 
     # 11. Zero-word orphan morpheme check
     for row in conn.execute("SELECT morpheme_key FROM morphemes WHERE word_count = 0").fetchall():

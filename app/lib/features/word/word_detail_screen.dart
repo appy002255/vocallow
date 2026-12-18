@@ -180,20 +180,6 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
     final pieces = decomposeWordLayer(store, word);
     final syllables = splitEnglishSyllables(word.word);
 
-    // Collect family extension words from the word's primary root (or first morpheme)
-    final familyWords = <VocabWord>[];
-    final seenFamily = <String>{word.wordKey};
-    final rootChip = word.morphemes.where((m) => m.type == MorphemeType.root);
-    final targetMorphemes =
-        rootChip.isNotEmpty ? rootChip : word.morphemes.take(1);
-    for (final chip in targetMorphemes) {
-      for (final fw in store.wordsForMorpheme(chip.morphemeKey)) {
-        if (seenFamily.add(fw.wordKey)) {
-          familyWords.add(fw);
-        }
-      }
-    }
-
     return Scaffold(
       backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
       body: SafeArea(
@@ -821,196 +807,12 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                     ),
                   ),
 
-                  // 2b. Bidirectional Derivation Family Card (if any)
-                  Builder(
-                    builder: (context) {
-                      final family = lookupDerivationFamily(store, word);
-                      if (family.isEmpty) return const SizedBox.shrink();
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 14, bottom: 14),
-                        child: Container(
-                          padding: const EdgeInsets.all(18),
-                          decoration: BoxDecoration(
-                            color: theme.bgSurface,
-                            borderRadius:
-                                BorderRadius.circular(MarshmallowRadii.card),
-                            border: Border.all(color: theme.borderSubtle),
-                            boxShadow: theme.cardShadow,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Row(
-                                children: <Widget>[
-                                  Icon(
-                                    LucideIcons.network,
-                                    size: 16,
-                                    color: theme.brandSoftText,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    '衍生詞家族（${family.length} 字）',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w800,
-                                      color: theme.textPrimary,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-                              ...family.map((member) {
-                                final mWord = member.word;
-                                final lvlPalette =
-                                    theme.levelPalette(mWord.gsatLevel);
-                                return Padding(
-                                  padding: const EdgeInsets.only(bottom: 8),
-                                  child: SquishyTap(
-                                    pressedScale: 0.98,
-                                    onTap: () => Navigator.of(context).push(
-                                      MaterialPageRoute<void>(
-                                        builder: (_) => WordDetailScreen(
-                                          wordKey: mWord.wordKey,
-                                        ),
-                                      ),
-                                    ),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 10,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: theme.bgSurfaceSecondary,
-                                        borderRadius: BorderRadius.circular(14),
-                                      ),
-                                      child: Row(
-                                        children: <Widget>[
-                                          if (mWord.gsatLevel > 0) ...<Widget>[
-                                            Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                horizontal: 7,
-                                                vertical: 2,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                color: lvlPalette.bg,
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                  MarshmallowRadii.pill,
-                                                ),
-                                              ),
-                                              child: Text(
-                                                'Lv.${mWord.gsatLevel}',
-                                                style: TextStyle(
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.w800,
-                                                  color: lvlPalette.text,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                          ],
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: <Widget>[
-                                                Row(
-                                                  children: <Widget>[
-                                                    Text(
-                                                      mWord.word,
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w800,
-                                                        color:
-                                                            theme.textPrimary,
-                                                      ),
-                                                    ),
-                                                    if (mWord.pos
-                                                        .isNotEmpty) ...<Widget>[
-                                                      const SizedBox(width: 6),
-                                                      Text(
-                                                        mWord.pos,
-                                                        style: TextStyle(
-                                                          fontSize: 11,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color:
-                                                              theme.textTertiary,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                    const SizedBox(width: 6),
-                                                    Container(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                        horizontal: 6,
-                                                        vertical: 1.5,
-                                                      ),
-                                                      decoration: BoxDecoration(
-                                                        color:
-                                                            theme.brandSoftBg,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(
-                                                          MarshmallowRadii.pill,
-                                                        ),
-                                                      ),
-                                                      child: Text(
-                                                        member.relationLabel,
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color: theme
-                                                              .brandSoftText,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                if (member
-                                                    .shortZh.isNotEmpty) ...<Widget>[
-                                                  const SizedBox(height: 3),
-                                                  Text(
-                                                    member.shortZh,
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: TextStyle(
-                                                      fontSize: 12,
-                                                      color:
-                                                          theme.textSecondary,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ],
-                                            ),
-                                          ),
-                                          Icon(
-                                            LucideIcons.chevronRight,
-                                            size: 16,
-                                            color: theme.textTertiary,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              }),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-
                   // 3. Example Sentence Card
                   if (word.exampleEn != null &&
                       word.exampleEn!.isNotEmpty) ...<Widget>[
                     const SizedBox(height: 18),
                     Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: theme.bgSurface,
@@ -1095,98 +897,199 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                     ),
                   ],
 
-                  // 4. Inline 10-Year GSAT Past Exam Quiz Card
+                  // 4. Bidirectional Derivation Family Card (if any)
+                  Builder(
+                    builder: (context) {
+                      final family = lookupDerivationFamily(store, word);
+                      if (family.isEmpty) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 18),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: theme.bgSurface,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.card),
+                            border: Border.all(color: theme.borderSubtle),
+                            boxShadow: theme.cardShadow,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[
+                                  Icon(
+                                    LucideIcons.network,
+                                    size: 15,
+                                    color: theme.brandSoftText,
+                                  ),
+                                  const SizedBox(width: 7),
+                                  Text(
+                                    '衍生詞家族（${family.length} 字）',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      color: theme.textPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              ...List<Widget>.generate(family.length, (i) {
+                                final member = family[i];
+                                final mWord = member.word;
+                                final lvlPalette =
+                                    theme.levelPalette(mWord.gsatLevel);
+                                return Padding(
+                                  padding: EdgeInsets.only(
+                                    bottom: i == family.length - 1 ? 0 : 8,
+                                  ),
+                                  child: SquishyTap(
+                                    pressedScale: 0.98,
+                                    onTap: () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => WordDetailScreen(
+                                          wordKey: mWord.wordKey,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 11,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: theme.bgSurfaceSecondary,
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      child: Row(
+                                        children: <Widget>[
+                                          if (mWord.gsatLevel > 0) ...<Widget>[
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                horizontal: 7,
+                                                vertical: 2,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: lvlPalette.bg,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  MarshmallowRadii.pill,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                'Lv.${mWord.gsatLevel}',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: lvlPalette.text,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 8),
+                                          ],
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: <Widget>[
+                                                Row(
+                                                  children: <Widget>[
+                                                    Text(
+                                                      mWord.word,
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        color:
+                                                            theme.textPrimary,
+                                                      ),
+                                                    ),
+                                                    if (mWord.pos
+                                                        .isNotEmpty) ...<Widget>[
+                                                      const SizedBox(width: 6),
+                                                      Text(
+                                                        mWord.pos,
+                                                        style: TextStyle(
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color:
+                                                              theme.textTertiary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                    const SizedBox(width: 6),
+                                                    Container(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 7,
+                                                        vertical: 2,
+                                                      ),
+                                                      decoration: BoxDecoration(
+                                                        color:
+                                                            theme.brandSoftBg,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                          MarshmallowRadii.pill,
+                                                        ),
+                                                      ),
+                                                      child: Text(
+                                                        member.relationLabel,
+                                                        style: TextStyle(
+                                                          fontSize: 11,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: theme
+                                                              .brandSoftText,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                if (member
+                                                    .shortZh.isNotEmpty) ...<Widget>[
+                                                  const SizedBox(height: 3),
+                                                  Text(
+                                                    member.shortZh,
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                      color:
+                                                          theme.textSecondary,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ],
+                                            ),
+                                          ),
+                                          Icon(
+                                            LucideIcons.chevronRight,
+                                            size: 16,
+                                            color: theme.textTertiary,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+
+                  // 5. Inline 10-Year GSAT Past Exam Quiz Card
                   if (word.examQuestions.isNotEmpty) ...<Widget>[
                     const SizedBox(height: 18),
                     _buildInlineExamCard(context, store, word),
-                  ],
-
-                  // 5. Same-Family Extension Words
-                  if (familyWords.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: 18),
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: theme.bgSurface,
-                        borderRadius:
-                            BorderRadius.circular(MarshmallowRadii.card),
-                        border: Border.all(color: theme.borderSubtle),
-                        boxShadow: theme.cardShadow,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Row(
-                            children: <Widget>[
-                              Icon(
-                                LucideIcons.puzzle,
-                                size: 15,
-                                color: theme.brandSoftText,
-                              ),
-                              const SizedBox(width: 7),
-                              Text(
-                                '單字延伸（${familyWords.length}）',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                  color: theme.textPrimary,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: familyWords.take(18).map((fw) {
-                              return SquishyTap(
-                                pressedScale: 0.94,
-                                onTap: () => context.push(
-                                  '/word/${Uri.encodeComponent(fw.wordKey)}',
-                                ),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: theme.bgSurfaceSecondary,
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      Text(
-                                        fw.word,
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w800,
-                                          color: theme.textPrimary,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      ConstrainedBox(
-                                        constraints:
-                                            const BoxConstraints(maxWidth: 110),
-                                        child: Text(
-                                          fw.zhMeaning,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: theme.textSecondary,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ],
               ),

@@ -480,8 +480,8 @@ List<WordDerivationFamilyMember> lookupDerivationFamily(
 
   String formatAffixRel(VerifiedStemEntry entry) {
     return entry.isPrefix
-        ? '${entry.affixSurface}- +'
-        : '+ -${entry.affixSurface}';
+        ? '${entry.affixSurface}+'
+        : '+${entry.affixSurface}';
   }
 
   // 1. If this word derives from a base word, include the base + sibling derivations.
