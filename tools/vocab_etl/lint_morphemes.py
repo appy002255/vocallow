@@ -336,6 +336,31 @@ def scan_strict_errors(
     ).fetchall():
         errors.append({"rule": "HALFWIDTH_ELLIPSIS", "target": row["word_lower"], "detail": "Use fullwidth '…' instead of '...'"})
 
+    # 11. Zero-word orphan morpheme check
+    for row in conn.execute("SELECT morpheme_key FROM morphemes WHERE word_count = 0").fetchall():
+        errors.append({"rule": "ORPHAN_ZERO_WORD_MORPHEME", "target": row["morpheme_key"], "detail": "word_count is 0"})
+
+    # 12. word_morphemes order_index must follow span_start ascending
+    wm_rows = conn.execute(
+        """
+        SELECT w.word_lower, wm.word_id, wm.morpheme_id, wm.order_index, wm.span_start, wm.span_end
+        FROM word_morphemes wm
+        JOIN words w ON w.id = wm.word_id
+        ORDER BY wm.word_id, wm.order_index, wm.morpheme_id
+        """
+    ).fetchall()
+    by_wid: dict[int, list[sqlite3.Row]] = {}
+    for r in wm_rows:
+        by_wid.setdefault(r["word_id"], []).append(r)
+    for wid, items in by_wid.items():
+        starts = [it["span_start"] for it in items if it["span_end"] > it["span_start"]]
+        if starts != sorted(starts):
+            errors.append({
+                "rule": "ORDER_INDEX_MISMATCH",
+                "target": items[0]["word_lower"],
+                "detail": f"span_start order {starts} not ascending",
+            })
+
     conn.close()
     return errors
 

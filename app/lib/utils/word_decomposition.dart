@@ -314,7 +314,7 @@ List<WordDecompPiece> decomposeWordLayer(VocabStoreState store, VocabWord word) 
     }
   }
 
-  // Tier 3: Direct morpheme breakdown from the 761-morpheme catalog
+  // Tier 3: Direct morpheme breakdown from the 760-morpheme catalog
   if (word.morphemes.isNotEmpty) {
     return word.morphemes.map((chip) {
       final item = store.morphemeByKey(chip.morphemeKey);
