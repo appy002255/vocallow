@@ -493,7 +493,12 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
 
                   // 2. Layered Decomposition Section (Tree Diagram + Role Rows)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: theme.bgSurface,
+                      borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -1479,11 +1484,7 @@ class _WordTreeDiagram extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      decoration: BoxDecoration(
-        color: theme.bgSurfaceSecondary,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
