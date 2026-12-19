@@ -16,6 +16,7 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
 import '../../widgets/add_to_list_sheet.dart';
+import '../../widgets/bookmark_icon.dart';
 import '../../widgets/particle_burst.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
@@ -602,10 +603,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                                 border: Border.all(color: theme.borderSubtle),
                               ),
                               alignment: Alignment.center,
-                              child: Icon(
-                                inAnyList
-                                    ? Icons.bookmark_rounded
-                                    : LucideIcons.bookmark,
+                              child: MarshmallowBookmarkIcon(
+                                filled: inAnyList,
                                 size: 19,
                                 color: inAnyList
                                     ? theme.brandPrimary

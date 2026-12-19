@@ -8,6 +8,7 @@ import '../../services/pronunciation_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/add_to_list_sheet.dart';
+import '../../widgets/bookmark_icon.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 
@@ -778,10 +779,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(4),
-                              child: Icon(
-                                inAnyList
-                                    ? Icons.bookmark_rounded
-                                    : LucideIcons.bookmark,
+                              child: MarshmallowBookmarkIcon(
+                                filled: inAnyList,
                                 size: 18,
                                 color: inAnyList
                                     ? theme.brandPrimary

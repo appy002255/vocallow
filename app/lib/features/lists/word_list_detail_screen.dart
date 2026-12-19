@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../data/models/vocab_models.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/bookmark_icon.dart';
 import '../../widgets/squishy_tap.dart';
 
 class WordListDetailScreen extends ConsumerWidget {
@@ -292,8 +293,7 @@ class WordListDetailScreen extends ConsumerWidget {
                           border: Border.all(color: theme.borderSubtle),
                         ),
                         alignment: Alignment.center,
-                        child: Icon(
-                          LucideIcons.pencil,
+                        child: MarshmallowPencilIcon(
                           size: 17,
                           color: theme.textSecondary,
                         ),
@@ -316,8 +316,7 @@ class WordListDetailScreen extends ConsumerWidget {
                           border: Border.all(color: theme.borderSubtle),
                         ),
                         alignment: Alignment.center,
-                        child: Icon(
-                          LucideIcons.trash2,
+                        child: MarshmallowTrashIcon(
                           size: 17,
                           color: theme.unknown.accent,
                         ),
@@ -360,9 +359,9 @@ class WordListDetailScreen extends ConsumerWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: <Widget>[
-                                  Icon(
-                                    Icons.bookmark_rounded,
-                                    size: 12,
+                                  MarshmallowBookmarkIcon(
+                                    filled: true,
+                                    size: 13,
                                     color: theme.brandSoftText,
                                   ),
                                   const SizedBox(width: 4),

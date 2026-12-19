@@ -19,6 +19,7 @@ import '../../data/models/vocab_models.dart';
 import '../../services/pwa_install_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/bookmark_icon.dart';
 import '../../widgets/flowing_sand_qr.dart';
 import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/animated_count_text.dart';
@@ -1801,7 +1802,11 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
-                    icon: LucideIcons.heartHandshake,
+                    icon: LucideIcons.heart,
+                    iconWidget: MarshmallowHeartIcon(
+                      color: theme.brandSoftText,
+                      size: 18,
+                    ),
                     title: '致謝',
                     onTap: () => _showAcknowledgementsSheet(context),
                   ),

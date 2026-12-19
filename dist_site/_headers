@@ -15,6 +15,12 @@
 /app/assets/assets/db/*
   Cache-Control: no-cache, must-revalidate
 
+/app/assets/fonts/*
+  Cache-Control: no-cache, must-revalidate
+
+/app/assets/packages/*
+  Cache-Control: no-cache, must-revalidate
+
 /app/assets/*
   Cache-Control: public, max-age=300, must-revalidate
 
