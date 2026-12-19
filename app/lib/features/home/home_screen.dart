@@ -10,6 +10,7 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/animated_count_text.dart';
+import '../../widgets/bookmark_icon.dart';
 import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
@@ -1210,8 +1211,7 @@ class _MyWordListsStrip extends ConsumerWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      Icon(
-                        LucideIcons.plus,
+                      MarshmallowPlusIcon(
                         size: 20,
                         color: theme.textSecondary,
                       ),

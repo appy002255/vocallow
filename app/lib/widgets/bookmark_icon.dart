@@ -284,3 +284,53 @@ class _PencilPainter extends CustomPainter {
     return oldDelegate.color != color;
   }
 }
+
+/// Pure vector plus icon for create/add actions.
+///
+/// Immune to Lucide font tree-shaking and stale browser font caches.
+class MarshmallowPlusIcon extends StatelessWidget {
+  const MarshmallowPlusIcon({
+    super.key,
+    required this.color,
+    this.size = 20,
+  });
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _PlusPainter(color: color),
+      ),
+    );
+  }
+}
+
+class _PlusPainter extends CustomPainter {
+  const _PlusPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.7, w * 0.105)
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawLine(Offset(w * 0.5, h * 0.22), Offset(w * 0.5, h * 0.78), paint);
+    canvas.drawLine(Offset(w * 0.22, h * 0.5), Offset(w * 0.78, h * 0.5), paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PlusPainter oldDelegate) {
+    return oldDelegate.color != color;
+  }
+}

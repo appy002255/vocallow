@@ -12,6 +12,7 @@ import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
 import '../../utils/word_decomposition.dart';
 import '../../widgets/add_to_list_sheet.dart';
+import '../../widgets/bookmark_icon.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 import '../quiz/random_quiz_screen.dart';
@@ -338,8 +339,8 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: <Widget>[
-                              Icon(
-                                LucideIcons.bookmark,
+                              MarshmallowBookmarkIcon(
+                                filled: hasLists,
                                 size: 17,
                                 color: hasLists
                                     ? theme.brandPrimary
