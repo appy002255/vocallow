@@ -363,4 +363,24 @@ class _MarshmallowScrollBehavior extends MaterialScrollBehavior {
         PointerDeviceKind.stylus,
         PointerDeviceKind.invertedStylus,
       };
+
+  @override
+  Widget buildScrollbar(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    final theme = context.marshmallow;
+    return RawScrollbar(
+      controller: details.controller,
+      thumbColor: theme.textTertiary.withValues(alpha: 0.28),
+      radius: const Radius.circular(999),
+      thickness: 3.5,
+      crossAxisMargin: 2,
+      mainAxisMargin: 8,
+      fadeDuration: const Duration(milliseconds: 220),
+      timeToFade: const Duration(milliseconds: 900),
+      child: child,
+    );
+  }
 }

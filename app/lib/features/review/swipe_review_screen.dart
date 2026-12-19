@@ -1830,6 +1830,7 @@ class _CardBackFaceState extends ConsumerState<_CardBackFace> {
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.only(right: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

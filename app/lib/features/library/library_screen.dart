@@ -683,6 +683,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
     return ListView.separated(
       padding: EdgeInsets.fromLTRB(20, 4, 20, hasFloatingCta ? 168 : 116),
+      addAutomaticKeepAlives: false,
       itemCount: words.length,
       separatorBuilder: (_, __) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
@@ -696,7 +697,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             : word.rawHeadword;
         final overflowHint = extraCount >= 3 ? '(+$extraCount 變體)' : null;
 
-        return Material(
+        return RepaintBoundary(
+          child: Material(
           color: theme.isGlass ? Colors.transparent : theme.bgSurface,
           borderRadius: BorderRadius.circular(MarshmallowRadii.item),
           child: InkWell(
@@ -863,6 +865,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ),
             ),
           ),
+        ),
         );
       },
     );
