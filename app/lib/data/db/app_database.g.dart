@@ -4761,6 +4761,466 @@ class WordExamQuestionsCompanion extends UpdateCompanion<WordExamQuestion> {
   }
 }
 
+class $WordListsTable extends WordLists
+    with TableInfo<$WordListsTable, WordList> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WordListsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, name, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'word_lists';
+  @override
+  VerificationContext validateIntegrity(Insertable<WordList> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WordList map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WordList(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $WordListsTable createAlias(String alias) {
+    return $WordListsTable(attachedDatabase, alias);
+  }
+}
+
+class WordList extends DataClass implements Insertable<WordList> {
+  final String id;
+  final String name;
+  final int createdAt;
+  const WordList(
+      {required this.id, required this.name, required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  WordListsCompanion toCompanion(bool nullToAbsent) {
+    return WordListsCompanion(
+      id: Value(id),
+      name: Value(name),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory WordList.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WordList(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  WordList copyWith({String? id, String? name, int? createdAt}) => WordList(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  WordList copyWithCompanion(WordListsCompanion data) {
+    return WordList(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordList(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WordList &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.createdAt == this.createdAt);
+}
+
+class WordListsCompanion extends UpdateCompanion<WordList> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const WordListsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WordListsCompanion.insert({
+    required String id,
+    required String name,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        name = Value(name),
+        createdAt = Value(createdAt);
+  static Insertable<WordList> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WordListsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? name,
+      Value<int>? createdAt,
+      Value<int>? rowid}) {
+    return WordListsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordListsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WordListItemsTable extends WordListItems
+    with TableInfo<$WordListItemsTable, WordListItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WordListItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _listIdMeta = const VerificationMeta('listId');
+  @override
+  late final GeneratedColumn<String> listId = GeneratedColumn<String>(
+      'list_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES word_lists (id) ON DELETE CASCADE'));
+  static const VerificationMeta _wordKeyMeta =
+      const VerificationMeta('wordKey');
+  @override
+  late final GeneratedColumn<String> wordKey = GeneratedColumn<String>(
+      'word_key', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _addedAtMeta =
+      const VerificationMeta('addedAt');
+  @override
+  late final GeneratedColumn<int> addedAt = GeneratedColumn<int>(
+      'added_at', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [listId, wordKey, addedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'word_list_items';
+  @override
+  VerificationContext validateIntegrity(Insertable<WordListItem> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('list_id')) {
+      context.handle(_listIdMeta,
+          listId.isAcceptableOrUnknown(data['list_id']!, _listIdMeta));
+    } else if (isInserting) {
+      context.missing(_listIdMeta);
+    }
+    if (data.containsKey('word_key')) {
+      context.handle(_wordKeyMeta,
+          wordKey.isAcceptableOrUnknown(data['word_key']!, _wordKeyMeta));
+    } else if (isInserting) {
+      context.missing(_wordKeyMeta);
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(_addedAtMeta,
+          addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta));
+    } else if (isInserting) {
+      context.missing(_addedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {listId, wordKey};
+  @override
+  WordListItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WordListItem(
+      listId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}list_id'])!,
+      wordKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}word_key'])!,
+      addedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}added_at'])!,
+    );
+  }
+
+  @override
+  $WordListItemsTable createAlias(String alias) {
+    return $WordListItemsTable(attachedDatabase, alias);
+  }
+}
+
+class WordListItem extends DataClass implements Insertable<WordListItem> {
+  final String listId;
+  final String wordKey;
+  final int addedAt;
+  const WordListItem(
+      {required this.listId, required this.wordKey, required this.addedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['list_id'] = Variable<String>(listId);
+    map['word_key'] = Variable<String>(wordKey);
+    map['added_at'] = Variable<int>(addedAt);
+    return map;
+  }
+
+  WordListItemsCompanion toCompanion(bool nullToAbsent) {
+    return WordListItemsCompanion(
+      listId: Value(listId),
+      wordKey: Value(wordKey),
+      addedAt: Value(addedAt),
+    );
+  }
+
+  factory WordListItem.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WordListItem(
+      listId: serializer.fromJson<String>(json['listId']),
+      wordKey: serializer.fromJson<String>(json['wordKey']),
+      addedAt: serializer.fromJson<int>(json['addedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'listId': serializer.toJson<String>(listId),
+      'wordKey': serializer.toJson<String>(wordKey),
+      'addedAt': serializer.toJson<int>(addedAt),
+    };
+  }
+
+  WordListItem copyWith({String? listId, String? wordKey, int? addedAt}) =>
+      WordListItem(
+        listId: listId ?? this.listId,
+        wordKey: wordKey ?? this.wordKey,
+        addedAt: addedAt ?? this.addedAt,
+      );
+  WordListItem copyWithCompanion(WordListItemsCompanion data) {
+    return WordListItem(
+      listId: data.listId.present ? data.listId.value : this.listId,
+      wordKey: data.wordKey.present ? data.wordKey.value : this.wordKey,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordListItem(')
+          ..write('listId: $listId, ')
+          ..write('wordKey: $wordKey, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(listId, wordKey, addedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WordListItem &&
+          other.listId == this.listId &&
+          other.wordKey == this.wordKey &&
+          other.addedAt == this.addedAt);
+}
+
+class WordListItemsCompanion extends UpdateCompanion<WordListItem> {
+  final Value<String> listId;
+  final Value<String> wordKey;
+  final Value<int> addedAt;
+  final Value<int> rowid;
+  const WordListItemsCompanion({
+    this.listId = const Value.absent(),
+    this.wordKey = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WordListItemsCompanion.insert({
+    required String listId,
+    required String wordKey,
+    required int addedAt,
+    this.rowid = const Value.absent(),
+  })  : listId = Value(listId),
+        wordKey = Value(wordKey),
+        addedAt = Value(addedAt);
+  static Insertable<WordListItem> custom({
+    Expression<String>? listId,
+    Expression<String>? wordKey,
+    Expression<int>? addedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (listId != null) 'list_id': listId,
+      if (wordKey != null) 'word_key': wordKey,
+      if (addedAt != null) 'added_at': addedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WordListItemsCompanion copyWith(
+      {Value<String>? listId,
+      Value<String>? wordKey,
+      Value<int>? addedAt,
+      Value<int>? rowid}) {
+    return WordListItemsCompanion(
+      listId: listId ?? this.listId,
+      wordKey: wordKey ?? this.wordKey,
+      addedAt: addedAt ?? this.addedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (listId.present) {
+      map['list_id'] = Variable<String>(listId.value);
+    }
+    if (wordKey.present) {
+      map['word_key'] = Variable<String>(wordKey.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<int>(addedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordListItemsCompanion(')
+          ..write('listId: $listId, ')
+          ..write('wordKey: $wordKey, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4774,6 +5234,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ReviewLogsTable reviewLogs = $ReviewLogsTable(this);
   late final $WordExamQuestionsTable wordExamQuestions =
       $WordExamQuestionsTable(this);
+  late final $WordListsTable wordLists = $WordListsTable(this);
+  late final $WordListItemsTable wordListItems = $WordListItemsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4786,7 +5248,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         userWordProgress,
         studySessions,
         reviewLogs,
-        wordExamQuestions
+        wordExamQuestions,
+        wordLists,
+        wordListItems
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -4810,6 +5274,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('review_logs', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('word_lists',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('word_list_items', kind: UpdateKind.delete),
             ],
           ),
         ],
@@ -7563,6 +8034,474 @@ typedef $$WordExamQuestionsTableProcessedTableManager = ProcessedTableManager<
     ),
     WordExamQuestion,
     PrefetchHooks Function()>;
+typedef $$WordListsTableCreateCompanionBuilder = WordListsCompanion Function({
+  required String id,
+  required String name,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$WordListsTableUpdateCompanionBuilder = WordListsCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+final class $$WordListsTableReferences
+    extends BaseReferences<_$AppDatabase, $WordListsTable, WordList> {
+  $$WordListsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$WordListItemsTable, List<WordListItem>>
+      _wordListItemsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.wordListItems,
+              aliasName: 'word_lists__id__word_list_items__list_id');
+
+  $$WordListItemsTableProcessedTableManager get wordListItemsRefs {
+    final manager = $$WordListItemsTableTableManager($_db, $_db.wordListItems)
+        .filter((f) => f.listId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_wordListItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$WordListsTableFilterComposer
+    extends Composer<_$AppDatabase, $WordListsTable> {
+  $$WordListsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> wordListItemsRefs(
+      Expression<bool> Function($$WordListItemsTableFilterComposer f) f) {
+    final $$WordListItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.wordListItems,
+        getReferencedColumn: (t) => t.listId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$WordListItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.wordListItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$WordListsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WordListsTable> {
+  $$WordListsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$WordListsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WordListsTable> {
+  $$WordListsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> wordListItemsRefs<T extends Object>(
+      Expression<T> Function($$WordListItemsTableAnnotationComposer a) f) {
+    final $$WordListItemsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.wordListItems,
+        getReferencedColumn: (t) => t.listId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$WordListItemsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.wordListItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$WordListsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $WordListsTable,
+    WordList,
+    $$WordListsTableFilterComposer,
+    $$WordListsTableOrderingComposer,
+    $$WordListsTableAnnotationComposer,
+    $$WordListsTableCreateCompanionBuilder,
+    $$WordListsTableUpdateCompanionBuilder,
+    (WordList, $$WordListsTableReferences),
+    WordList,
+    PrefetchHooks Function({bool wordListItemsRefs})> {
+  $$WordListsTableTableManager(_$AppDatabase db, $WordListsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WordListsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WordListsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WordListsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<int> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WordListsCompanion(
+            id: id,
+            name: name,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String name,
+            required int createdAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WordListsCompanion.insert(
+            id: id,
+            name: name,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$WordListsTable, WordList>(table),
+                    $$WordListsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({wordListItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (wordListItemsRefs) db.wordListItems
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (wordListItemsRefs)
+                    await $_getPrefetchedDataByColumns<WordList,
+                            $WordListsTable, WordListItem, $WordListItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$WordListsTableReferences
+                            ._wordListItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$WordListsTableReferences(db, table, p0)
+                                .wordListItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'list_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$WordListsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $WordListsTable,
+    WordList,
+    $$WordListsTableFilterComposer,
+    $$WordListsTableOrderingComposer,
+    $$WordListsTableAnnotationComposer,
+    $$WordListsTableCreateCompanionBuilder,
+    $$WordListsTableUpdateCompanionBuilder,
+    (WordList, $$WordListsTableReferences),
+    WordList,
+    PrefetchHooks Function({bool wordListItemsRefs})>;
+typedef $$WordListItemsTableCreateCompanionBuilder = WordListItemsCompanion
+    Function({
+  required String listId,
+  required String wordKey,
+  required int addedAt,
+  Value<int> rowid,
+});
+typedef $$WordListItemsTableUpdateCompanionBuilder = WordListItemsCompanion
+    Function({
+  Value<String> listId,
+  Value<String> wordKey,
+  Value<int> addedAt,
+  Value<int> rowid,
+});
+
+final class $$WordListItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $WordListItemsTable, WordListItem> {
+  $$WordListItemsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $WordListsTable _listIdTable(_$AppDatabase db) =>
+      db.wordLists.createAlias('word_list_items__list_id__word_lists__id');
+
+  $$WordListsTableProcessedTableManager get listId {
+    final $_column = $_itemColumn<String>('list_id')!;
+
+    final manager = $$WordListsTableTableManager($_db, $_db.wordLists)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_listIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$WordListItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $WordListItemsTable> {
+  $$WordListItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get wordKey => $composableBuilder(
+      column: $table.wordKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get addedAt => $composableBuilder(
+      column: $table.addedAt, builder: (column) => ColumnFilters(column));
+
+  $$WordListsTableFilterComposer get listId {
+    final $$WordListsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.listId,
+        referencedTable: $db.wordLists,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$WordListsTableFilterComposer(
+              $db: $db,
+              $table: $db.wordLists,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$WordListItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WordListItemsTable> {
+  $$WordListItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get wordKey => $composableBuilder(
+      column: $table.wordKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get addedAt => $composableBuilder(
+      column: $table.addedAt, builder: (column) => ColumnOrderings(column));
+
+  $$WordListsTableOrderingComposer get listId {
+    final $$WordListsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.listId,
+        referencedTable: $db.wordLists,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$WordListsTableOrderingComposer(
+              $db: $db,
+              $table: $db.wordLists,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$WordListItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WordListItemsTable> {
+  $$WordListItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get wordKey =>
+      $composableBuilder(column: $table.wordKey, builder: (column) => column);
+
+  GeneratedColumn<int> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  $$WordListsTableAnnotationComposer get listId {
+    final $$WordListsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.listId,
+        referencedTable: $db.wordLists,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$WordListsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.wordLists,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$WordListItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $WordListItemsTable,
+    WordListItem,
+    $$WordListItemsTableFilterComposer,
+    $$WordListItemsTableOrderingComposer,
+    $$WordListItemsTableAnnotationComposer,
+    $$WordListItemsTableCreateCompanionBuilder,
+    $$WordListItemsTableUpdateCompanionBuilder,
+    (WordListItem, $$WordListItemsTableReferences),
+    WordListItem,
+    PrefetchHooks Function({bool listId})> {
+  $$WordListItemsTableTableManager(_$AppDatabase db, $WordListItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WordListItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WordListItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WordListItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> listId = const Value.absent(),
+            Value<String> wordKey = const Value.absent(),
+            Value<int> addedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WordListItemsCompanion(
+            listId: listId,
+            wordKey: wordKey,
+            addedAt: addedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String listId,
+            required String wordKey,
+            required int addedAt,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WordListItemsCompanion.insert(
+            listId: listId,
+            wordKey: wordKey,
+            addedAt: addedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$WordListItemsTable, WordListItem>(table),
+                    $$WordListItemsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({listId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (listId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.listId,
+                    referencedTable:
+                        $$WordListItemsTableReferences._listIdTable(db),
+                    referencedColumn:
+                        $$WordListItemsTableReferences._listIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$WordListItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $WordListItemsTable,
+    WordListItem,
+    $$WordListItemsTableFilterComposer,
+    $$WordListItemsTableOrderingComposer,
+    $$WordListItemsTableAnnotationComposer,
+    $$WordListItemsTableCreateCompanionBuilder,
+    $$WordListItemsTableUpdateCompanionBuilder,
+    (WordListItem, $$WordListItemsTableReferences),
+    WordListItem,
+    PrefetchHooks Function({bool listId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7583,4 +8522,8 @@ class $AppDatabaseManager {
       $$ReviewLogsTableTableManager(_db, _db.reviewLogs);
   $$WordExamQuestionsTableTableManager get wordExamQuestions =>
       $$WordExamQuestionsTableTableManager(_db, _db.wordExamQuestions);
+  $$WordListsTableTableManager get wordLists =>
+      $$WordListsTableTableManager(_db, _db.wordLists);
+  $$WordListItemsTableTableManager get wordListItems =>
+      $$WordListItemsTableTableManager(_db, _db.wordListItems);
 }

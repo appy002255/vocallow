@@ -181,6 +181,28 @@ class WordExamQuestions extends Table {
       text().named('explanation_zh').withDefault(const Constant(''))();
 }
 
+/// 9. User-created custom vocabulary lists (MVP).
+class WordLists extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get createdAt => integer().named('created_at')();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// 10. Many-to-many join table between [WordLists] and official words by [wordKey].
+class WordListItems extends Table {
+  TextColumn get listId => text()
+      .named('list_id')
+      .references(WordLists, #id, onDelete: KeyAction.cascade)();
+  TextColumn get wordKey => text().named('word_key')();
+  IntColumn get addedAt => integer().named('added_at')();
+
+  @override
+  Set<Column<Object>> get primaryKey => {listId, wordKey};
+}
+
 @DriftDatabase(
   tables: <Type>[
     AppMeta,
@@ -191,13 +213,15 @@ class WordExamQuestions extends Table {
     StudySessions,
     ReviewLogs,
     WordExamQuestions,
+    WordLists,
+    WordListItems,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -205,10 +229,38 @@ class AppDatabase extends _$AppDatabase {
           await m.createAll();
           await _createFtsAndIndexes();
         },
+        onUpgrade: (Migrator m, int from, int to) async {
+          if (from < 2) {
+            await m.createTable(wordLists);
+            await m.createTable(wordListItems);
+            await customStatement(
+              'CREATE INDEX IF NOT EXISTS idx_word_list_items_list ON word_list_items(list_id, added_at DESC);',
+            );
+            await customStatement(
+              'CREATE INDEX IF NOT EXISTS idx_word_list_items_word ON word_list_items(word_key);',
+            );
+          }
+        },
         beforeOpen: (OpeningDetails details) async {
           await customStatement('PRAGMA foreign_keys = ON;');
           await customStatement('PRAGMA journal_mode = WAL;');
           await customStatement('PRAGMA synchronous = NORMAL;');
+          // Defensive ensure for seed DBs created externally at schema v1.
+          await customStatement('''
+            CREATE TABLE IF NOT EXISTS word_lists (
+              id TEXT NOT NULL PRIMARY KEY,
+              name TEXT NOT NULL,
+              created_at INTEGER NOT NULL
+            );
+          ''');
+          await customStatement('''
+            CREATE TABLE IF NOT EXISTS word_list_items (
+              list_id TEXT NOT NULL REFERENCES word_lists(id) ON DELETE CASCADE,
+              word_key TEXT NOT NULL,
+              added_at INTEGER NOT NULL,
+              PRIMARY KEY (list_id, word_key)
+            );
+          ''');
         },
       );
 
@@ -286,6 +338,8 @@ class AppDatabase extends _$AppDatabase {
       'CREATE INDEX IF NOT EXISTS idx_review_logs_word_time ON review_logs(word_key, reviewed_at DESC);',
       'CREATE INDEX IF NOT EXISTS idx_review_logs_time ON review_logs(reviewed_at DESC);',
       'CREATE INDEX IF NOT EXISTS idx_sessions_started ON study_sessions(started_at DESC);',
+      'CREATE INDEX IF NOT EXISTS idx_word_list_items_list ON word_list_items(list_id, added_at DESC);',
+      'CREATE INDEX IF NOT EXISTS idx_word_list_items_word ON word_list_items(word_key);',
     ];
 
     for (final sql in indexStatements) {

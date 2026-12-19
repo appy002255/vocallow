@@ -11,6 +11,7 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
 import '../../utils/word_decomposition.dart';
+import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 import '../quiz/random_quiz_screen.dart';
@@ -299,6 +300,67 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         ],
                       ),
                     ),
+                  ),
+                  const SizedBox(width: 6),
+                  // Add to Custom List Button
+                  Builder(
+                    builder: (context) {
+                      final memberLists = ref
+                          .watch(wordListsProvider)
+                          .where((l) => l.contains(word.wordKey))
+                          .toList(growable: false);
+                      final hasLists = memberLists.isNotEmpty;
+                      return SquishyTap(
+                        pressedScale: 0.90,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          showAddToListSheet(
+                            context,
+                            wordKey: word.wordKey,
+                            wordLabel: word.word,
+                          );
+                        },
+                        child: Container(
+                          height: 40,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: hasLists ? 10 : 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: hasLists
+                                ? theme.brandSoftBg
+                                : theme.bgSurface,
+                            borderRadius: BorderRadius.circular(999),
+                            border: hasLists
+                                ? null
+                                : Border.all(color: theme.borderSubtle),
+                          ),
+                          alignment: Alignment.center,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                LucideIcons.bookmark,
+                                size: 17,
+                                color: hasLists
+                                    ? theme.brandPrimary
+                                    : theme.textSecondary,
+                              ),
+                              if (hasLists) ...<Widget>[
+                                const SizedBox(width: 4),
+                                Text(
+                                  '清單 (${memberLists.length})',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: theme.brandSoftText,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(width: 6),
                   // Star Toggle

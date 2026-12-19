@@ -1,0 +1,654 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../../data/models/vocab_models.dart';
+import '../../state/app_providers.dart';
+import '../../theme/marshmallow_theme.dart';
+import '../../widgets/squishy_tap.dart';
+
+class WordListDetailScreen extends ConsumerWidget {
+  const WordListDetailScreen({
+    super.key,
+    required this.listId,
+  });
+
+  final String listId;
+
+  Future<void> _showRenameDialog(
+    BuildContext context,
+    WidgetRef ref,
+    WordListModel list,
+  ) async {
+    final controller = TextEditingController(text: list.name);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        final theme = ctx.marshmallow;
+        return StatefulBuilder(
+          builder: (ctx, setState) {
+            final canSave = controller.text.trim().isNotEmpty;
+            return AlertDialog(
+              backgroundColor: theme.bgSurface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              title: Text(
+                '重新命名清單',
+                style: TextStyle(
+                  color: theme.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              content: TextField(
+                controller: controller,
+                autofocus: true,
+                maxLength: WordListModel.maxNameLength,
+                style: TextStyle(color: theme.textPrimary, fontSize: 15),
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: theme.bgSurfaceSecondary,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) async {
+                  if (!canSave) return;
+                  await ref
+                      .read(wordListsProvider.notifier)
+                      .renameList(list.id, controller.text);
+                  if (ctx.mounted) Navigator.of(ctx).pop();
+                },
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(
+                    '取消',
+                    style: TextStyle(color: theme.textSecondary),
+                  ),
+                ),
+                FilledButton(
+                  onPressed: canSave
+                      ? () async {
+                          await ref
+                              .read(wordListsProvider.notifier)
+                              .renameList(list.id, controller.text);
+                          if (ctx.mounted) Navigator.of(ctx).pop();
+                        }
+                      : null,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: theme.brandPrimary,
+                    foregroundColor: theme.brandOnPrimary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text('儲存'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+    controller.dispose();
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    WordListModel list,
+  ) async {
+    final theme = context.marshmallow;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: theme.bgSurface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+        ),
+        titlePadding: const EdgeInsets.fromLTRB(24, 22, 24, 10),
+        contentPadding: const EdgeInsets.fromLTRB(24, 4, 24, 10),
+        actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
+        title: Text(
+          '刪除清單？',
+          style: TextStyle(
+            color: theme.textPrimary,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        content: Text(
+          '確定要刪除「${list.name}」嗎？\n裡面的單字與 FSRS 複習進度都不會受到影響。',
+          style: TextStyle(
+            color: theme.textSecondary,
+            fontSize: 14,
+            height: 1.5,
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+              ),
+            ),
+            child: Text(
+              '取消',
+              style: TextStyle(
+                color: theme.textSecondary,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: theme.unknown.bg,
+              foregroundColor: theme.unknown.text,
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 11),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+              ),
+            ),
+            child: const Text(
+              '刪除',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(wordListsProvider.notifier).deleteList(list.id);
+      if (context.mounted) context.pop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.marshmallow;
+    final lists = ref.watch(wordListsProvider);
+    final list = lists.where((l) => l.id == listId).firstOrNull;
+    final vocabState = ref.watch(vocabStoreProvider);
+
+    if (list == null) {
+      return Scaffold(
+        backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
+        body: SafeArea(
+          child: Column(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+                child: Row(
+                  children: <Widget>[
+                    SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: () => context.pop(),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: theme.bgSurface,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: theme.borderSubtle),
+                        ),
+                        child: Icon(
+                          LucideIcons.arrowLeft,
+                          size: 18,
+                          color: theme.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Center(
+                  child: Text(
+                    '找不到這份清單',
+                    style: TextStyle(color: theme.textSecondary, fontSize: 15),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final words = list.wordKeys
+        .map(vocabState.wordByKey)
+        .whereType<VocabWord>()
+        .toList(growable: false);
+
+    return Scaffold(
+      backgroundColor: theme.isGlass ? Colors.transparent : theme.bgCanvas,
+      body: SafeArea(
+        child: Column(
+          children: <Widget>[
+            // Top Navigation Bar (matching WordDetailScreen)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+              child: Row(
+                children: <Widget>[
+                  SquishyTap(
+                    pressedScale: 0.90,
+                    onTap: () => context.pop(),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: theme.bgSurface,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: theme.borderSubtle),
+                      ),
+                      child: Icon(
+                        LucideIcons.arrowLeft,
+                        size: 18,
+                        color: theme.textSecondary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '我的清單',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: theme.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  // Rename Button
+                  Tooltip(
+                    message: '重新命名',
+                    child: SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: () => _showRenameDialog(context, ref, list),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: theme.bgSurface,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: theme.borderSubtle),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          LucideIcons.pencil,
+                          size: 17,
+                          color: theme.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  // Delete Button
+                  Tooltip(
+                    message: '刪除清單',
+                    child: SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: () => _confirmDelete(context, ref, list),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: theme.bgSurface,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: theme.borderSubtle),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          LucideIcons.trash2,
+                          size: 17,
+                          color: theme.unknown.accent,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Scrollable Body matching WordDetailScreen spacing & cards
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 40),
+                children: <Widget>[
+                  // Hero Summary Card
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: theme.bgSurface,
+                      borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: <Widget>[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: theme.brandSoftBg,
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.pill,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.bookmark_rounded,
+                                    size: 12,
+                                    color: theme.brandSoftText,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '自訂清單',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      color: theme.brandSoftText,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              '${words.length} 個單字',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: theme.textTertiary,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          list.name,
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                            color: theme.textPrimary,
+                            height: 1.2,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Divider(
+                          height: 1,
+                          color: theme.borderSubtle.withValues(alpha: 0.6),
+                        ),
+                        const SizedBox(height: 14),
+                        SquishyTap(
+                          pressedScale: 0.96,
+                          onTap: words.isEmpty
+                              ? null
+                              : () {
+                                  final deck = ref
+                                      .read(vocabStoreProvider.notifier)
+                                      .buildCustomListDeck(list);
+                                  context.push('/review', extra: deck);
+                                },
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: words.isEmpty
+                                  ? theme.bgSurfaceSecondary
+                                  : theme.brandSoftBg,
+                              borderRadius: BorderRadius.circular(
+                                MarshmallowRadii.pill,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Icon(
+                                  LucideIcons.play,
+                                  size: 15,
+                                  color: words.isEmpty
+                                      ? theme.textTertiary
+                                      : theme.brandSoftText,
+                                ),
+                                const SizedBox(width: 7),
+                                Text(
+                                  '開始滑卡複習',
+                                  style: TextStyle(
+                                    color: words.isEmpty
+                                        ? theme.textTertiary
+                                        : theme.brandSoftText,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+
+                  // Words Section Card
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+                    decoration: BoxDecoration(
+                      color: theme.bgSurface,
+                      borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: Row(
+                            children: <Widget>[
+                              Icon(
+                                LucideIcons.list,
+                                size: 15,
+                                color: theme.brandSoftText,
+                              ),
+                              const SizedBox(width: 7),
+                              Text(
+                                '清單單字',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.textPrimary,
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                '${words.length} 字',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: theme.textTertiary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        if (words.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 28,
+                              horizontal: 12,
+                            ),
+                            child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Icon(
+                                    LucideIcons.bookmarkPlus,
+                                    size: 36,
+                                    color: theme.textTertiary,
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Text(
+                                    '這份清單目前是空的',
+                                    style: TextStyle(
+                                      color: theme.textPrimary,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    '到單字庫點單字右側的書籤圖示，\n或是在單字詳情頁就能加入這份清單。',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: theme.textSecondary,
+                                      fontSize: 13,
+                                      height: 1.5,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        else
+                          for (var i = 0; i < words.length; i++) ...<Widget>[
+                            if (i > 0)
+                              Divider(
+                                height: 1,
+                                color:
+                                    theme.borderSubtle.withValues(alpha: 0.45),
+                              ),
+                            _buildWordRow(context, ref, theme, list, words[i]),
+                          ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWordRow(
+    BuildContext context,
+    WidgetRef ref,
+    MarshmallowTheme theme,
+    WordListModel list,
+    VocabWord w,
+  ) {
+    final levelPalette = theme.levelPalette(w.gsatLevel);
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => context.push('/word/${Uri.encodeComponent(w.wordKey)}'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 2),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Flexible(
+                        child: Text(
+                          w.word,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: theme.textPrimary,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      if (w.gsatLevel >= 1 && w.gsatLevel <= 6) ...<Widget>[
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: levelPalette.bg,
+                            borderRadius: BorderRadius.circular(
+                              MarshmallowRadii.pill,
+                            ),
+                          ),
+                          child: Text(
+                            'Lv.${w.gsatLevel}',
+                            style: TextStyle(
+                              color: levelPalette.text,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    w.zhMeaning,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: theme.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Tooltip(
+              message: '從清單移出',
+              child: IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  LucideIcons.x,
+                  size: 16,
+                  color: theme.textTertiary,
+                ),
+                onPressed: () => ref
+                    .read(wordListsProvider.notifier)
+                    .removeWord(list.id, w.wordKey),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1105,9 +1105,166 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
       wordKeys: list.map((w) => w.wordKey).toList(growable: false),
     );
   }
+
+  /// Builds a swipe review deck for a user-created custom word list.
+  /// Shares the exact same FSRS progress records as the official vocabulary.
+  ReviewDeckRequest buildCustomListDeck(WordListModel list, {int? seed}) {
+    final validKeys = <String>[];
+    final words = <VocabWord>[];
+    for (final wk in list.wordKeys) {
+      final w = state.wordByKey(wk);
+      if (w != null) {
+        validKeys.add(wk);
+        words.add(w);
+      }
+    }
+    final shuffleNew = _ref.read(appSettingsProvider).shuffleNewWords;
+    final ordered = _orderStudyDeck(
+      words,
+      shuffleNew: shuffleNew,
+      seed: seed,
+    );
+    return ReviewDeckRequest(
+      title: list.name,
+      deckType: StudyDeckType.customList,
+      wordKeys: ordered.map((w) => w.wordKey).toList(growable: false),
+      listId: list.id,
+    );
+  }
 }
 
 final vocabStoreProvider =
     StateNotifierProvider<VocabStoreNotifier, VocabStoreState>(
   (ref) => VocabStoreNotifier(ref),
+);
+
+/// Manages user-created custom vocabulary lists (MVP).
+/// Persists to Drift SQLite on mobile/desktop and localStorage on Web.
+/// Never modifies official vocabulary or FSRS progress.
+class WordListsNotifier extends StateNotifier<List<WordListModel>> {
+  WordListsNotifier({VocabRepository? repository, bool autoLoad = true})
+      : _repository = repository,
+        super(const <WordListModel>[]) {
+    if (autoLoad) {
+      _hydrate();
+    }
+  }
+
+  VocabRepository? _repository;
+
+  Future<void> _hydrate() async {
+    try {
+      _repository ??= await VocabRepository.openIfSupported();
+      if (_repository == null || !mounted) return;
+      final loaded = await _repository!.loadWordLists();
+      if (!mounted) return;
+      state = loaded;
+    } catch (_) {
+      // Keep empty in-memory list gracefully on error.
+    }
+  }
+
+  String _sanitizeName(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.length > WordListModel.maxNameLength) {
+      return trimmed.substring(0, WordListModel.maxNameLength);
+    }
+    return trimmed;
+  }
+
+  String _generateId() {
+    final ts = DateTime.now().microsecondsSinceEpoch;
+    final rand = math.Random().nextInt(0xFFFF).toRadixString(16);
+    return 'list_${ts}_$rand';
+  }
+
+  /// Creates a new custom list. Returns the created model, or null if name is empty.
+  Future<WordListModel?> createList(
+    String rawName, {
+    String? initialWordKey,
+  }) async {
+    final name = _sanitizeName(rawName);
+    if (name.isEmpty) return null;
+    final model = WordListModel(
+      id: _generateId(),
+      name: name,
+      createdAt: DateTime.now(),
+      wordKeys: initialWordKey != null && initialWordKey.isNotEmpty
+          ? <String>[initialWordKey]
+          : const <String>[],
+    );
+    state = <WordListModel>[...state, model];
+    await _repository?.createWordList(model);
+    return model;
+  }
+
+  Future<void> renameList(String listId, String rawName) async {
+    final name = _sanitizeName(rawName);
+    if (name.isEmpty) return;
+    state = state
+        .map((l) => l.id == listId ? l.copyWith(name: name) : l)
+        .toList(growable: false);
+    await _repository?.renameWordList(listId, name);
+  }
+
+  /// Deletes the list and its memberships without affecting official words or FSRS progress.
+  Future<void> deleteList(String listId) async {
+    state = state.where((l) => l.id != listId).toList(growable: false);
+    await _repository?.deleteWordList(listId);
+  }
+
+  Future<void> addWord(String listId, String wordKey) async {
+    if (wordKey.isEmpty) return;
+    var changed = false;
+    state = state.map((l) {
+      if (l.id != listId || l.wordKeys.contains(wordKey)) return l;
+      changed = true;
+      return l.copyWith(wordKeys: <String>[...l.wordKeys, wordKey]);
+    }).toList(growable: false);
+    if (changed) {
+      await _repository?.addWordToList(listId, wordKey);
+    }
+  }
+
+  Future<void> removeWord(String listId, String wordKey) async {
+    var changed = false;
+    state = state.map((l) {
+      if (l.id != listId || !l.wordKeys.contains(wordKey)) return l;
+      changed = true;
+      return l.copyWith(
+        wordKeys: l.wordKeys.where((k) => k != wordKey).toList(growable: false),
+      );
+    }).toList(growable: false);
+    if (changed) {
+      await _repository?.removeWordFromList(listId, wordKey);
+    }
+  }
+
+  Future<void> toggleWord(String listId, String wordKey) async {
+    final target = state.where((l) => l.id == listId).firstOrNull;
+    if (target == null) return;
+    if (target.contains(wordKey)) {
+      await removeWord(listId, wordKey);
+    } else {
+      await addWord(listId, wordKey);
+    }
+  }
+
+  /// Returns all lists that currently contain [wordKey].
+  List<WordListModel> listsContaining(String wordKey) {
+    return state.where((l) => l.contains(wordKey)).toList(growable: false);
+  }
+
+  /// Returns a single list by [listId], or null if deleted/missing.
+  WordListModel? byId(String listId) {
+    for (final l in state) {
+      if (l.id == listId) return l;
+    }
+    return null;
+  }
+}
+
+final wordListsProvider =
+    StateNotifierProvider<WordListsNotifier, List<WordListModel>>(
+  (ref) => WordListsNotifier(),
 );

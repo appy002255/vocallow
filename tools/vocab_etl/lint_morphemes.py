@@ -366,10 +366,13 @@ def scan_strict_errors(
             })
 
     # 13. Dart verified_stem_map.dart & extra_derivations_map.dart integrity check
-    active_word_set = {
-        re.sub(r"\([^)]*\)", "", r["word_lower"]).strip().lower()
-        for r in conn.execute("SELECT word_lower FROM words WHERE is_active=1").fetchall()
-    }
+    pos_by_word: dict[str, str] = {}
+    for r in conn.execute("SELECT word_lower, pos FROM words WHERE is_active=1").fetchall():
+        clean_w = re.sub(r"\([^)]*\)", "", r["word_lower"]).strip().lower()
+        existing_pos = pos_by_word.get(clean_w, "")
+        pos_val = (r["pos"] or "").lower()
+        pos_by_word[clean_w] = f"{existing_pos} {pos_val}".strip() if existing_pos else pos_val
+    active_word_set = set(pos_by_word.keys())
     stem_entry_re = re.compile(
         r"'([^']+)':\s*\(base:\s*'([^']+)',\s*affixKey:\s*'([^']+)',\s*affixSurface:\s*'([^']*)',\s*isPrefix:\s*(true|false)\)"
     )
@@ -389,6 +392,12 @@ def scan_strict_errors(
                     "rule": "MISSING_STEM_WORD",
                     "target": f"{map_name}:{deriv}",
                     "detail": f"deriv '{deriv}' not in active words table",
+                })
+            elif akey == "suffix:-y" and "adj" not in pos_by_word.get(deriv, ""):
+                errors.append({
+                    "rule": "SUFFIX_Y_NON_ADJ",
+                    "target": f"{map_name}:{deriv}",
+                    "detail": f"suffix:-y requires adj POS, got '{pos_by_word.get(deriv, '')}'",
                 })
             if base not in active_word_set:
                 errors.append({

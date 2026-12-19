@@ -7,6 +7,7 @@ import '../../data/models/vocab_models.dart';
 import '../../services/pronunciation_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 
@@ -763,7 +764,34 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
+                      Consumer(
+                        builder: (context, ref, _) {
+                          final inAnyList = ref
+                              .watch(wordListsProvider)
+                              .any((l) => l.contains(word.wordKey));
+                          return GestureDetector(
+                            onTap: () => showAddToListSheet(
+                              context,
+                              wordKey: word.wordKey,
+                              wordLabel: word.word,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                inAnyList
+                                    ? Icons.bookmark_rounded
+                                    : LucideIcons.bookmark,
+                                size: 18,
+                                color: inAnyList
+                                    ? theme.brandPrimary
+                                    : theme.borderStrong.withValues(alpha: 0.7),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(width: 4),
                       GestureDetector(
                         onTap: () => ref
                             .read(vocabStoreProvider.notifier)

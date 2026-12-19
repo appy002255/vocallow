@@ -217,9 +217,6 @@ class PwaInstallBanner extends StatelessWidget {
         decoration: BoxDecoration(
           color: theme.brandSoftBg,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: theme.brandPrimary.withValues(alpha: 0.18),
-          ),
           boxShadow: theme.cardShadow,
         ),
         child: Row(

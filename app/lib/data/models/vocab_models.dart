@@ -106,7 +106,8 @@ enum StudyDeckType {
   starred('starred', '重點單字'),
   learnedReview('learned_review', '已學過抽考'),
   appendix('appendix', '附錄專區'),
-  customFilter('custom_filter', '篩選清單練習');
+  customFilter('custom_filter', '篩選清單練習'),
+  customList('custom_list', '自訂清單');
 
   const StudyDeckType(this.dbValue, this.labelZh);
 
@@ -610,9 +611,75 @@ class ReviewDeckRequest {
     required this.title,
     required this.deckType,
     required this.wordKeys,
+    this.listId,
   });
 
   final String title;
   final StudyDeckType deckType;
   final List<String> wordKeys;
+  final String? listId;
+}
+
+/// User-created custom vocabulary list (MVP).
+/// References official words by stable [wordKey] without duplicating word content
+/// or FSRS progress.
+@immutable
+class WordListModel {
+  const WordListModel({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    this.wordKeys = const <String>[],
+  });
+
+  static const int maxNameLength = 20;
+
+  final String id;
+  final String name;
+  final DateTime createdAt;
+  final List<String> wordKeys;
+
+  int get count => wordKeys.length;
+
+  bool contains(String wordKey) => wordKeys.contains(wordKey);
+
+  WordListModel copyWith({
+    String? id,
+    String? name,
+    DateTime? createdAt,
+    List<String>? wordKeys,
+  }) {
+    return WordListModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      wordKeys: wordKeys ?? this.wordKeys,
+    );
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'name': name,
+        'created_at': createdAt.millisecondsSinceEpoch,
+        'word_keys': wordKeys,
+      };
+
+  static WordListModel fromJson(Map<String, dynamic> json) {
+    final createdMs = (json['created_at'] as num?)?.toInt() ?? 0;
+    final rawKeys = json['word_keys'];
+    final keys = <String>[];
+    if (rawKeys is List) {
+      for (final k in rawKeys) {
+        if (k is String && k.isNotEmpty) {
+          keys.add(k);
+        }
+      }
+    }
+    return WordListModel(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      createdAt: DateTime.fromMillisecondsSinceEpoch(createdMs),
+      wordKeys: keys,
+    );
+  }
 }

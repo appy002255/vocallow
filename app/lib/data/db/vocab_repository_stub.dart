@@ -22,6 +22,7 @@ class VocabRepository {
   static const String _dailyStatsStorageKey = 'gxtro_vocallow_daily_stats_v1';
   static const String _morphemeAnchorsKey = 'gxtro_vocallow_morpheme_anchors_v1';
   static const String _examProgressKey = 'gxtro_vocallow_exam_progress_v1';
+  static const String _wordListsStorageKey = 'gxtro_vocallow_word_lists_v1';
 
   final Map<String, WordProgress> _progressCache;
 
@@ -340,5 +341,69 @@ class VocabRepository {
       if (p.starredAt != null) 'sa': p.starredAt!.millisecondsSinceEpoch,
       'ua': DateTime.now().millisecondsSinceEpoch,
     };
+  }
+
+  Future<List<WordListModel>> loadWordLists() async {
+    try {
+      final raw = _lsGetItem(_wordListsStorageKey.toJS)?.toDart;
+      if (raw == null || raw.isEmpty) return const <WordListModel>[];
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return const <WordListModel>[];
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(WordListModel.fromJson)
+          .toList(growable: false);
+    } catch (_) {
+      return const <WordListModel>[];
+    }
+  }
+
+  Future<void> saveWordLists(List<WordListModel> lists) async {
+    try {
+      final encoded = lists.map((l) => l.toJson()).toList(growable: false);
+      _lsSetItem(_wordListsStorageKey.toJS, jsonEncode(encoded).toJS);
+    } catch (_) {}
+  }
+
+  Future<void> createWordList(WordListModel list) async {
+    final current = List<WordListModel>.from(await loadWordLists());
+    current.add(list);
+    await saveWordLists(current);
+  }
+
+  Future<void> renameWordList(String listId, String newName) async {
+    final trimmed = newName.trim();
+    if (trimmed.isEmpty) return;
+    final current = await loadWordLists();
+    final updated = current
+        .map((l) => l.id == listId ? l.copyWith(name: trimmed) : l)
+        .toList(growable: false);
+    await saveWordLists(updated);
+  }
+
+  Future<void> deleteWordList(String listId) async {
+    final current = await loadWordLists();
+    final updated = current.where((l) => l.id != listId).toList(growable: false);
+    await saveWordLists(updated);
+  }
+
+  Future<void> addWordToList(String listId, String wordKey) async {
+    final current = await loadWordLists();
+    final updated = current.map((l) {
+      if (l.id != listId || l.wordKeys.contains(wordKey)) return l;
+      return l.copyWith(wordKeys: <String>[...l.wordKeys, wordKey]);
+    }).toList(growable: false);
+    await saveWordLists(updated);
+  }
+
+  Future<void> removeWordFromList(String listId, String wordKey) async {
+    final current = await loadWordLists();
+    final updated = current.map((l) {
+      if (l.id != listId) return l;
+      return l.copyWith(
+        wordKeys: l.wordKeys.where((k) => k != wordKey).toList(growable: false),
+      );
+    }).toList(growable: false);
+    await saveWordLists(updated);
   }
 }

@@ -59,12 +59,14 @@ class VocabRepository {
       await mainFile.writeAsBytes(bytes, flush: true);
       await sigFile.writeAsString(targetSig, flush: true);
     } else if (currentSig != targetSig) {
-      // APK updated with a newer seed DB: preserve user_word_progress, refresh
-      // vocabulary, morphemes, and exam tables from the bundled seed asset.
+      // APK updated with a newer seed DB: preserve user_word_progress & custom word_lists,
+      // refresh vocabulary, morphemes, and exam tables from the bundled seed asset.
       final preservedProgress = <WordProgress>[];
+      final preservedLists = <WordListModel>[];
       try {
         final oldDb = AppDatabase(NativeDatabase(mainFile));
         final oldRepo = VocabRepository._(oldDb);
+        preservedLists.addAll(await oldRepo.loadWordLists());
         final rows = await oldDb.customSelect(
           'SELECT word_key, status, is_starred, known_count, unknown_count, '
           'consecutive_known, fsrs_state, fsrs_step, stability, difficulty, '
@@ -110,12 +112,15 @@ class VocabRepository {
       }
       await mainFile.writeAsBytes(bytes, flush: true);
 
-      if (preservedProgress.isNotEmpty) {
+      if (preservedProgress.isNotEmpty || preservedLists.isNotEmpty) {
         final freshDb = AppDatabase(NativeDatabase(mainFile));
         final freshRepo = VocabRepository._(freshDb);
         await freshDb.transaction(() async {
           for (final progress in preservedProgress) {
             await freshRepo.saveProgress(progress);
+          }
+          if (preservedLists.isNotEmpty) {
+            await freshRepo.saveWordLists(preservedLists);
           }
         });
         await freshRepo.close();
@@ -472,6 +477,102 @@ class VocabRepository {
         }
       }
     } catch (_) {}
+  }
+
+  Future<List<WordListModel>> loadWordLists() async {
+    try {
+      final listRows = await _db.customSelect(
+        'SELECT id, name, created_at FROM word_lists ORDER BY created_at ASC;',
+      ).get();
+      final itemRows = await _db.customSelect(
+        'SELECT list_id, word_key FROM word_list_items ORDER BY added_at ASC;',
+      ).get();
+      final keysByList = <String, List<String>>{};
+      for (final r in itemRows) {
+        final lid = r.read<String>('list_id');
+        final wk = r.read<String>('word_key');
+        keysByList.putIfAbsent(lid, () => <String>[]).add(wk);
+      }
+      return listRows.map((r) {
+        final id = r.read<String>('id');
+        return WordListModel(
+          id: id,
+          name: r.read<String>('name'),
+          createdAt: DateTime.fromMillisecondsSinceEpoch(r.read<int>('created_at')),
+          wordKeys: keysByList[id] ?? const <String>[],
+        );
+      }).toList(growable: false);
+    } catch (_) {
+      return const <WordListModel>[];
+    }
+  }
+
+  Future<void> saveWordLists(List<WordListModel> lists) async {
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    await _db.transaction(() async {
+      await _db.customStatement('DELETE FROM word_list_items;');
+      await _db.customStatement('DELETE FROM word_lists;');
+      for (final list in lists) {
+        await _db.customStatement(
+          'INSERT INTO word_lists (id, name, created_at) VALUES (?, ?, ?);',
+          <Object?>[list.id, list.name, list.createdAt.millisecondsSinceEpoch],
+        );
+        for (final wk in list.wordKeys) {
+          await _db.customStatement(
+            'INSERT OR IGNORE INTO word_list_items (list_id, word_key, added_at) VALUES (?, ?, ?);',
+            <Object?>[list.id, wk, nowMs],
+          );
+        }
+      }
+    });
+  }
+
+  Future<void> createWordList(WordListModel list) async {
+    await _db.customStatement(
+      'INSERT INTO word_lists (id, name, created_at) VALUES (?, ?, ?);',
+      <Object?>[list.id, list.name, list.createdAt.millisecondsSinceEpoch],
+    );
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    for (final wk in list.wordKeys) {
+      await _db.customStatement(
+        'INSERT OR IGNORE INTO word_list_items (list_id, word_key, added_at) VALUES (?, ?, ?);',
+        <Object?>[list.id, wk, nowMs],
+      );
+    }
+  }
+
+  Future<void> renameWordList(String listId, String newName) async {
+    final trimmed = newName.trim();
+    if (trimmed.isEmpty) return;
+    await _db.customStatement(
+      'UPDATE word_lists SET name = ? WHERE id = ?;',
+      <Object?>[trimmed, listId],
+    );
+  }
+
+  Future<void> deleteWordList(String listId) async {
+    await _db.customStatement(
+      'DELETE FROM word_list_items WHERE list_id = ?;',
+      <Object?>[listId],
+    );
+    await _db.customStatement(
+      'DELETE FROM word_lists WHERE id = ?;',
+      <Object?>[listId],
+    );
+  }
+
+  Future<void> addWordToList(String listId, String wordKey) async {
+    await _db.customStatement(
+      'INSERT OR IGNORE INTO word_list_items (list_id, word_key, added_at) VALUES (?, ?, ?);',
+      <Object?>[listId, wordKey, DateTime.now().millisecondsSinceEpoch],
+    );
+  }
+
+  Future<void> removeWordFromList(String listId, String wordKey) async {
+    await _db.customStatement(
+      'DELETE FROM word_list_items WHERE list_id = ? AND word_key = ?;',
+      <Object?>[listId, wordKey],
+    );
   }
 
   Future<void> close() => _db.close();

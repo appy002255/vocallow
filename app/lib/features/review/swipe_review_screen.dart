@@ -15,6 +15,7 @@ import '../../domain/srs/fsrs_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
+import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/particle_burst.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
@@ -572,6 +573,51 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                     onTap: _handleUndoAction,
                   ),
                   const SizedBox(width: 6),
+                  if (activeWord != null && activeProgress != null) ...<Widget>[
+                    Builder(
+                      builder: (context) {
+                        final inAnyList = ref
+                            .watch(wordListsProvider)
+                            .any((l) => l.contains(activeWord.wordKey));
+                        return Tooltip(
+                          message: '加入清單',
+                          child: SquishyTap(
+                            pressedScale: 0.90,
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              showAddToListSheet(
+                                context,
+                                wordKey: activeWord.wordKey,
+                                wordLabel: activeWord.word,
+                              );
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              curve: Curves.easeOutCubic,
+                              width: 42,
+                              height: 42,
+                              decoration: BoxDecoration(
+                                color: theme.bgSurface,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: theme.borderSubtle),
+                              ),
+                              alignment: Alignment.center,
+                              child: Icon(
+                                inAnyList
+                                    ? Icons.bookmark_rounded
+                                    : LucideIcons.bookmark,
+                                size: 19,
+                                color: inAnyList
+                                    ? theme.brandPrimary
+                                    : theme.textSecondary,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(width: 6),
+                  ],
                   if (activeWord != null && activeProgress != null)
                     Tooltip(
                       message: activeProgress.isStarred ? '移除重點' : '加入重點',

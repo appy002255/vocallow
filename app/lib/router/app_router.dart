@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../data/models/vocab_models.dart';
 import '../features/home/home_screen.dart';
 import '../features/library/library_screen.dart';
+import '../features/lists/word_list_detail_screen.dart';
 import '../features/morpheme/morpheme_detail_screen.dart';
 import '../features/quiz/random_quiz_screen.dart';
 import '../features/review/swipe_review_screen.dart';
@@ -96,6 +97,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: const RandomQuizScreen(),
         ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/lists/:id',
+        pageBuilder: (context, state) {
+          final id = Uri.decodeComponent(state.pathParameters['id'] ?? '');
+          return _iosSlidePage(
+            key: state.pageKey,
+            child: WordListDetailScreen(listId: id),
+          );
+        },
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,

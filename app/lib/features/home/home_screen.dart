@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/animated_count_text.dart';
 import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/squishy_tap.dart';
@@ -396,6 +397,15 @@ class HomeScreen extends ConsumerWidget {
                 ],
               ),
             ).animate().fadeIn(duration: 280.ms).slideY(begin: 0.04, end: 0),
+
+            const SizedBox(height: 20),
+
+            // My Custom Word Lists (horizontal strip)
+            _MyWordListsStrip(
+              starredCount: store.progressByKey.values
+                  .where((p) => p.isStarred)
+                  .length,
+            ),
 
             const SizedBox(height: 24),
 
@@ -1117,4 +1127,173 @@ void _showStreakDialog(
       );
     },
   );
+}
+
+class _MyWordListsStrip extends ConsumerWidget {
+  const _MyWordListsStrip({required this.starredCount});
+
+  final int starredCount;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.marshmallow;
+    final lists = ref.watch(wordListsProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Text(
+              '我的清單',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+              ),
+            ),
+            const Spacer(),
+            SquishyTap(
+              onTap: () => showCreateWordListDialog(context, ref),
+              child: Text(
+                '＋ 建立清單',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: theme.brandSoftText,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 82,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: <Widget>[
+              _ListStripCard(
+                icon: LucideIcons.star,
+                iconColor: theme.star.accent,
+                title: '收藏單字',
+                countLabel: '$starredCount 字',
+                onTap: () => context.push('/library?status=starred'),
+              ),
+              const SizedBox(width: 10),
+              for (final list in lists) ...<Widget>[
+                _ListStripCard(
+                  icon: LucideIcons.bookmark,
+                  iconColor: theme.brandPrimary,
+                  title: list.name,
+                  countLabel: '${list.count} 字',
+                  onTap: () =>
+                      context.push('/lists/${Uri.encodeComponent(list.id)}'),
+                ),
+                const SizedBox(width: 10),
+              ],
+              SquishyTap(
+                onTap: () => showCreateWordListDialog(context, ref),
+                child: Container(
+                  width: 132,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.bgSurface.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: theme.borderSubtle,
+                      width: 1.2,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Icon(
+                        LucideIcons.plus,
+                        size: 20,
+                        color: theme.textSecondary,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '建立清單',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ListStripCard extends StatelessWidget {
+  const _ListStripCard({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.countLabel,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String countLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    return SquishyTap(
+      onTap: onTap,
+      child: Container(
+        width: 142,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: theme.bgSurface,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Icon(icon, size: 18, color: iconColor),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: theme.textPrimary,
+                  ),
+                ),
+                Text(
+                  countLabel,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: theme.textSecondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
