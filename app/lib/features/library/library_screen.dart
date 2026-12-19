@@ -7,6 +7,7 @@ import '../../data/models/vocab_models.dart';
 import '../../services/pronunciation_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
+import '../../utils/word_decomposition.dart';
 import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/bookmark_icon.dart';
 import '../../widgets/squishy_tap.dart';
@@ -843,6 +844,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       _StatusDotBadge(status: progress.status),
                     ],
                   ),
+                  if (word.morphemes.isEmpty)
+                    ..._buildFallbackChips(context, theme, store, word),
                   if (word.morphemes.isNotEmpty) ...<Widget>[
                     const SizedBox(height: 8),
                     Wrap(
@@ -898,6 +901,53 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         );
       },
     );
+  }
+
+  List<Widget> _buildFallbackChips(
+    BuildContext context,
+    MarshmallowTheme theme,
+    VocabStoreState store,
+    VocabWord word,
+  ) {
+    final chips = fallbackChipsForWord(store, word);
+    if (chips.isEmpty) return const <Widget>[];
+    return <Widget>[
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: chips.map((chip) {
+          final palette = switch (chip.role) {
+            DecompRole.prefix => theme.prefix,
+            DecompRole.suffix => theme.suffix,
+            _ => theme.root,
+          };
+          final key = chip.morphemeKey;
+          final body = Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: palette.bg,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              chip.label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: palette.text,
+              ),
+            ),
+          );
+          if (key == null) return body;
+          return SquishyTap(
+            pressedScale: 0.94,
+            onTap: () =>
+                context.push('/morpheme/${Uri.encodeComponent(key)}'),
+            child: body,
+          );
+        }).toList(growable: false),
+      ),
+    ];
   }
 
   Widget _buildMorphemeGrid(

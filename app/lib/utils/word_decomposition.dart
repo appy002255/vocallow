@@ -510,3 +510,63 @@ List<WordDerivationFamilyMember> lookupDerivationFamily(
 
   return result;
 }
+
+/// Lightweight list-card chip for words that have no direct `word.morphemes`
+/// but are decomposable via the verified compound / stem / extra maps.
+class WordFallbackChip {
+  const WordFallbackChip({
+    required this.role,
+    required this.label,
+    this.morphemeKey,
+  });
+
+  final DecompRole role;
+  final String label;
+  final String? morphemeKey;
+}
+
+final Map<String, List<WordFallbackChip>> _fallbackChipCache =
+    <String, List<WordFallbackChip>>{};
+
+/// Cached, O(1)-after-first-call fallback chips for library list cards.
+/// Mirrors the Tier 0 (compound) and Tier 1 (extra/verified stem) priority of
+/// [decomposeWordLayer] without scanning the full vocabulary.
+List<WordFallbackChip> fallbackChipsForWord(
+  VocabStoreState store,
+  VocabWord word,
+) {
+  return _fallbackChipCache.putIfAbsent(word.wordKey, () {
+    final clean = word.word
+        .replaceAll(RegExp(r'\([^)]*\)'), '')
+        .trim()
+        .toLowerCase();
+    if (clean.length < 4 ||
+        !RegExp(r'^[a-z]+$').hasMatch(clean) ||
+        _noDecomposeWords.contains(clean)) {
+      return const <WordFallbackChip>[];
+    }
+
+    final compound = verifiedCompoundMap[clean];
+    if (compound != null && compound.length >= 2) {
+      return compound
+          .map((p) => WordFallbackChip(role: DecompRole.root, label: p.word))
+          .toList(growable: false);
+    }
+
+    final entry = extraDerivationsMap[clean] ?? verifiedStemMap[clean];
+    if (entry == null || entry.base == clean) {
+      return const <WordFallbackChip>[];
+    }
+    final affixItem = store.morphemeByKey(entry.affixKey);
+    final surf = entry.affixSurface.replaceAll('-', '').trim();
+    final baseChip = WordFallbackChip(role: DecompRole.root, label: entry.base);
+    final affixChip = WordFallbackChip(
+      role: entry.isPrefix ? DecompRole.prefix : DecompRole.suffix,
+      label: entry.isPrefix ? '$surf-' : '-$surf',
+      morphemeKey: affixItem != null ? entry.affixKey : null,
+    );
+    return entry.isPrefix
+        ? <WordFallbackChip>[affixChip, baseChip]
+        : <WordFallbackChip>[baseChip, affixChip];
+  });
+}
