@@ -145,7 +145,11 @@ const Set<String> _fallbackExcludeWords = <String>{
 
 String _formatBaseMeaning(VocabWord w) {
   final zh = w.zhMeaning.trim();
-  if (zh.startsWith('[') || w.pos.trim().isEmpty) return zh;
+  if (zh.startsWith('[') ||
+      w.pos.trim().isEmpty ||
+      RegExp(r'^[a-z]+(\./[a-z]+)*\.\s').hasMatch(zh)) {
+    return zh;
+  }
   return '(${w.pos}) $zh';
 }
 

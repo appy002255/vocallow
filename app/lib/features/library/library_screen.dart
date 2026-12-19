@@ -814,7 +814,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       Expanded(
                         child: Text(
                           word.zhMeaning.trimLeft().startsWith('[') ||
-                                  word.pos.trim().isEmpty
+                                  word.pos.trim().isEmpty ||
+                                  RegExp(r'^[a-z]+(\./[a-z]+)*\.\s')
+                                      .hasMatch(word.zhMeaning.trimLeft())
                               ? word.zhMeaning
                               : '${word.pos}  ${word.zhMeaning}',
                           maxLines: 1,
