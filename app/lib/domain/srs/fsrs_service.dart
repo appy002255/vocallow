@@ -227,7 +227,7 @@ class FsrsService {
         stability: nextCard.stability,
         difficulty: nextCard.difficulty,
         elapsedDays: elapsedDays,
-        scheduledDays: math.max(1, scheduledDays),
+        scheduledDays: 1,
         reps: current.reps + 1,
         lapses: wasLearned ? current.lapses + 1 : current.lapses,
         dueAt: timestamp.add(const Duration(days: 1)),

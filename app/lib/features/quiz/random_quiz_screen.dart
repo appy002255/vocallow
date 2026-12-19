@@ -107,6 +107,67 @@ VocabWord? lookupVocabWordBySurface(VocabStoreState store, String surface) {
     }
   }
 
+  // Common derivational suffix fallbacks (e.g. exam option surfaces -> base word).
+  void addStemForms(String stem, {bool allowY = false, bool allowDropE = false}) {
+    if (stem.length < 3) return;
+    candidates.add(stem);
+    if (allowDropE) candidates.add('${stem}e');
+    if (allowY) candidates.add('${stem}y');
+  }
+
+  if (clean.endsWith('ments') && clean.length > 7) {
+    addStemForms(clean.substring(0, clean.length - 5), allowDropE: true);
+  }
+  if (clean.endsWith('ment') && clean.length > 6) {
+    addStemForms(clean.substring(0, clean.length - 4), allowDropE: true);
+  }
+  if (clean.endsWith('ably') && clean.length > 6) {
+    final stem = clean.substring(0, clean.length - 4);
+    addStemForms(stem, allowDropE: true, allowY: true);
+    candidates.add('${stem}able');
+  }
+  if (clean.endsWith('ibly') && clean.length > 6) {
+    final stem = clean.substring(0, clean.length - 4);
+    addStemForms(stem, allowDropE: true);
+    candidates.add('${stem}ible');
+  }
+  if (clean.endsWith('able') && clean.length > 6) {
+    addStemForms(clean.substring(0, clean.length - 4), allowDropE: true, allowY: true);
+  }
+  if (clean.endsWith('ation') && clean.length > 7) {
+    addStemForms(clean.substring(0, clean.length - 5), allowDropE: true);
+    candidates.add('${clean.substring(0, clean.length - 5)}ate');
+  }
+  if (clean.endsWith('ful') && clean.length > 5) {
+    final stem = clean.substring(0, clean.length - 3);
+    addStemForms(stem, allowDropE: true);
+    if (stem.endsWith('i') && stem.length > 3) {
+      candidates.add('${stem.substring(0, stem.length - 1)}y');
+    }
+  }
+  if (clean.endsWith('ious') && clean.length > 6) {
+    addStemForms(clean.substring(0, clean.length - 4), allowDropE: true, allowY: true);
+  }
+  if (clean.endsWith('al') && clean.length > 4) {
+    addStemForms(clean.substring(0, clean.length - 2), allowDropE: true);
+  }
+  if (clean.endsWith('ily') && clean.length > 5) {
+    candidates.add('${clean.substring(0, clean.length - 3)}y');
+  } else if (clean.endsWith('ly') && clean.length > 4) {
+    final stem = clean.substring(0, clean.length - 2);
+    addStemForms(stem, allowDropE: true);
+    if (stem.endsWith('b')) {
+      candidates.add('${stem}le');
+    }
+  }
+  if (clean.endsWith('er') && clean.length > 4) {
+    final stem = clean.substring(0, clean.length - 2);
+    addStemForms(stem, allowDropE: true);
+    if (stem.length >= 2 && stem[stem.length - 1] == stem[stem.length - 2]) {
+      candidates.add(stem.substring(0, stem.length - 1));
+    }
+  }
+
   for (final cand in candidates) {
     for (final w in store.words) {
       if (w.word.toLowerCase() == cand) return w;

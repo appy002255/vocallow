@@ -365,6 +365,38 @@ def scan_strict_errors(
                 "detail": f"span_start order {starts} not ascending",
             })
 
+    # 13. Dart verified_stem_map.dart & extra_derivations_map.dart integrity check
+    active_word_set = {
+        re.sub(r"\([^)]*\)", "", r["word_lower"]).strip().lower()
+        for r in conn.execute("SELECT word_lower FROM words WHERE is_active=1").fetchall()
+    }
+    stem_entry_re = re.compile(
+        r"'([^']+)':\s*\(base:\s*'([^']+)',\s*affixKey:\s*'([^']+)',\s*affixSurface:\s*'([^']*)',\s*isPrefix:\s*(true|false)\)"
+    )
+    for map_name in ("verified_stem_map.dart", "extra_derivations_map.dart"):
+        map_path = ROOT / "app" / "lib" / "utils" / map_name
+        if not map_path.exists():
+            continue
+        for deriv, base, akey, _asurf, _is_pref in stem_entry_re.findall(map_path.read_text(encoding="utf-8")):
+            if akey not in existing_morphemes:
+                errors.append({
+                    "rule": "INVALID_STEM_AFFIX_KEY",
+                    "target": f"{map_name}:{deriv}",
+                    "detail": f"affixKey '{akey}' not in morphemes table",
+                })
+            if deriv not in active_word_set:
+                errors.append({
+                    "rule": "MISSING_STEM_WORD",
+                    "target": f"{map_name}:{deriv}",
+                    "detail": f"deriv '{deriv}' not in active words table",
+                })
+            if base not in active_word_set:
+                errors.append({
+                    "rule": "MISSING_STEM_WORD",
+                    "target": f"{map_name}:{deriv}",
+                    "detail": f"base '{base}' not in active words table",
+                })
+
     conn.close()
     return errors
 
