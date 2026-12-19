@@ -121,11 +121,14 @@ class FsrsService {
     );
   }
 
-  /// Processes a binary swipe (`known` -> Rating.good, `unknown` -> Rating.again).
+  /// Processes a binary swipe (`known` -> adaptive Easy/Good/Hard by response
+  /// time & flip state, `unknown` -> Rating.again).
   SwipeReviewResult review({
     required WordProgress current,
     required SwipeDecision decision,
     required bool isRequeueAttempt,
+    Duration? responseTime,
+    bool didFlip = false,
     DateTime? now,
   }) {
     final timestamp = (now ?? DateTime.now()).toUtc();
@@ -170,9 +173,23 @@ class FsrsService {
 
     // First review in this session -> run dart-fsrs v2.0.1 scheduler.
     final card = _toFsrsCard(current, timestamp);
-    final rating = decision == SwipeDecision.known
-        ? fsrs.Rating.good
-        : fsrs.Rating.again;
+    final fsrs.Rating rating;
+    if (decision == SwipeDecision.unknown) {
+      rating = fsrs.Rating.again;
+    } else if (responseTime == null) {
+      rating = fsrs.Rating.good;
+    } else {
+      final seconds = responseTime.inMilliseconds / 1000.0;
+      final isFirstSeen = current.reps == 0;
+      if (seconds < 1.8 && !didFlip && !isFirstSeen) {
+        rating = fsrs.Rating.easy;
+      } else if (seconds >= 6.0 && seconds <= 15.0) {
+        rating = fsrs.Rating.hard;
+      } else {
+        // 1.8~6s (or flipped to check Chinese), or >15s (distracted/reading example).
+        rating = fsrs.Rating.good;
+      }
+    }
 
     final result = _scheduler.reviewCard(
       card,

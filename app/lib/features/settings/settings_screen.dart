@@ -904,6 +904,21 @@ class SettingsScreen extends ConsumerWidget {
                       width: 34,
                       height: 34,
                       fit: BoxFit.cover,
+                      gaplessPlayback: true,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 34,
+                        height: 34,
+                        color: theme.brandSoftBg,
+                        alignment: Alignment.center,
+                        child: Text(
+                          name.isNotEmpty ? name[0].toUpperCase() : '?',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: theme.brandSoftText,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -961,19 +976,19 @@ class SettingsScreen extends ConsumerWidget {
                 creditRow(
                   '開發者',
                   'appy002255',
-                  'assets/images/avatar_appy002255.webp',
+                  'assets/images/avatar_appy002255.png',
                 ),
                 const SizedBox(height: 10),
                 creditRow(
                   '致謝',
                   'Machine',
-                  'assets/images/avatar_machine.webp',
+                  'assets/images/avatar_machine.png',
                 ),
                 const SizedBox(height: 10),
                 creditRow(
                   '致謝',
                   'bacondream',
-                  'assets/images/avatar_bacondream.webp',
+                  'assets/images/avatar_bacondream.png',
                 ),
                 const SizedBox(height: 10),
                 creditRow(

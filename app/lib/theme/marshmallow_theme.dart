@@ -256,22 +256,7 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
               offset: Offset(0, 4),
             ),
           ],
-    ctaGlowShadow: kIsWeb
-        ? <BoxShadow>[
-            BoxShadow(
-              color: Color.fromRGBO(110, 88, 184, 0.22),
-              blurRadius: 14,
-              offset: Offset(0, 6),
-            ),
-          ]
-        : <BoxShadow>[
-            BoxShadow(
-              color: Color.fromRGBO(110, 88, 184, 0.28),
-              blurRadius: 24,
-              spreadRadius: -4,
-              offset: Offset(0, 10),
-            ),
-          ],
+    ctaGlowShadow: <BoxShadow>[],
     navFloatShadow: kIsWeb
         ? <BoxShadow>[
             BoxShadow(
@@ -385,22 +370,7 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
               offset: Offset(0, 18),
             ),
           ],
-    ctaGlowShadow: kIsWeb
-        ? <BoxShadow>[
-            BoxShadow(
-              color: Color.fromRGBO(195, 178, 247, 0.18),
-              blurRadius: 14,
-              offset: Offset(0, 6),
-            ),
-          ]
-        : <BoxShadow>[
-            BoxShadow(
-              color: Color.fromRGBO(195, 178, 247, 0.22),
-              blurRadius: 26,
-              spreadRadius: -4,
-              offset: Offset(0, 10),
-            ),
-          ],
+    ctaGlowShadow: <BoxShadow>[],
     navFloatShadow: kIsWeb
         ? <BoxShadow>[
             BoxShadow(
@@ -499,13 +469,7 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
         offset: Offset(0, 12),
       ),
     ],
-    ctaGlowShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(0, 0, 0, 0.20),
-        blurRadius: 14,
-        offset: Offset(0, 6),
-      ),
-    ],
+    ctaGlowShadow: <BoxShadow>[],
     navFloatShadow: <BoxShadow>[
       BoxShadow(
         color: Color.fromRGBO(0, 0, 0, 0.18),
@@ -596,13 +560,7 @@ class MarshmallowTheme extends ThemeExtension<MarshmallowTheme> {
         offset: Offset(0, 12),
       ),
     ],
-    ctaGlowShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(0, 0, 0, 0.45),
-        blurRadius: 16,
-        offset: Offset(0, 6),
-      ),
-    ],
+    ctaGlowShadow: <BoxShadow>[],
     navFloatShadow: <BoxShadow>[
       BoxShadow(
         color: Color.fromRGBO(0, 0, 0, 0.55),

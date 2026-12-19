@@ -62,6 +62,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
   int _slotCounter = 0;
   bool _isSessionComplete = false;
   bool _isCardFlipped = false;
+  bool _didFlipCurrentCard = false;
+  DateTime _cardShownAt = DateTime.now();
   bool _showFrontMorphemeHint = false;
   bool _isExampleTranslationVisible = false;
   String? _softBannerMessage;
@@ -114,6 +116,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
 
   void _resetPerCardUiState() {
     _isCardFlipped = false;
+    _didFlipCurrentCard = false;
+    _cardShownAt = DateTime.now();
     _showFrontMorphemeHint = false;
     _isExampleTranslationVisible = false;
   }
@@ -155,10 +159,13 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
       reverseSwipe: settings.reverseSwipeDirection,
     );
 
+    final elapsed = DateTime.now().difference(_cardShownAt);
     final record = ref.read(vocabStoreProvider.notifier).recordSwipe(
           wordKey: slot.wordKey,
           decision: decision,
           isRequeueAttempt: slot.isRequeueAttempt,
+          responseTime: elapsed,
+          didFlip: _didFlipCurrentCard,
         );
 
     int? insertedIndex;
@@ -254,7 +261,9 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
     final willBeBack = !_isCardFlipped;
     setState(() {
       _isCardFlipped = willBeBack;
-      if (!willBeBack) {
+      if (willBeBack) {
+        _didFlipCurrentCard = true;
+      } else {
         _isExampleTranslationVisible = false;
       }
     });

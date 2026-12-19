@@ -870,12 +870,13 @@ class _ProgressRing extends StatelessWidget {
               SizedBox(
                 width: size,
                 height: size,
-                child: CircularProgressIndicator(
-                  value: animatedProgress,
-                  strokeWidth: strokeWidth,
-                  strokeCap: StrokeCap.round,
-                  backgroundColor: trackColor,
-                  valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+                child: CustomPaint(
+                  painter: _ProgressRingPainter(
+                    progress: animatedProgress,
+                    strokeWidth: strokeWidth,
+                    trackColor: trackColor,
+                    progressColor: progressColor,
+                  ),
                 ),
               ),
               Text(
@@ -891,6 +892,51 @@ class _ProgressRing extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+class _ProgressRingPainter extends CustomPainter {
+  const _ProgressRingPainter({
+    required this.progress,
+    required this.strokeWidth,
+    required this.trackColor,
+    required this.progressColor,
+  });
+
+  final double progress;
+  final double strokeWidth;
+  final Color trackColor;
+  final Color progressColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (math.min(size.width, size.height) - strokeWidth) / 2;
+    if (radius <= 0) return;
+
+    final trackPaint = Paint()
+      ..color = trackColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+    canvas.drawCircle(center, radius, trackPaint);
+
+    if (progress > 0.001) {
+      final arcPaint = Paint()
+        ..color = progressColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth
+        ..strokeCap = StrokeCap.round;
+      final rect = Rect.fromCircle(center: center, radius: radius);
+      canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * progress, false, arcPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ProgressRingPainter oldDelegate) {
+    return oldDelegate.progress != progress ||
+        oldDelegate.strokeWidth != strokeWidth ||
+        oldDelegate.trackColor != trackColor ||
+        oldDelegate.progressColor != progressColor;
   }
 }
 

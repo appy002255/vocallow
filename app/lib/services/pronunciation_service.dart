@@ -27,6 +27,7 @@ class PronunciationService {
   final ValueNotifier<bool> isSpeaking = ValueNotifier<bool>(false);
   bool _initialized = false;
   bool preferOnlineHumanVoice = true;
+  int _playToken = 0;
 
   bool get supportsWebVoicePicker => kIsWeb && _webSpeech.isSupported;
   String? get activeWebVoiceName => _webSpeech.activeVoiceName;
@@ -97,30 +98,40 @@ class PronunciationService {
     final normalized = rawText.replaceAll('\u2019', "'").trim();
     if (normalized.isEmpty) return;
 
-    await stop();
+    final token = ++_playToken;
+    await _stopInternal();
+    if (token != _playToken) return;
+
     final isShortWord = _isShortWordQuery(normalized);
 
     if (kIsWeb) {
-      // Layer 1 (Web single word): Real studio US human pronunciation MP3.
-      if (preferOnlineHumanVoice && isShortWord) {
+      // Layer 1 (Web online): Real studio US human pronunciation MP3 for words
+      // and short sentences alike (prevents sentence fallback always being robot).
+      if (preferOnlineHumanVoice && normalized.length <= 160) {
         isSpeaking.value = true;
         final url =
             'https://dict.youdao.com/dictvoice?audio=${Uri.encodeComponent(normalized)}&type=2';
         final played = await _webAudio.playUrl(url);
+        if (token != _playToken) return;
         if (played) {
           isSpeaking.value = false;
           return;
         }
       }
 
-      // Layer 2 (Web sentences & offline fallback): Direct native SpeechSynthesis.
+      // Layer 2 (Web offline / blocked fallback): Direct native SpeechSynthesis.
       if (_webSpeech.isSupported) {
+        if (token != _playToken) return;
         isSpeaking.value = true;
         await _webSpeech.speak(
           normalized,
           rate: isShortWord ? 0.90 : 0.96,
-          onStart: () => isSpeaking.value = true,
-          onDone: () => isSpeaking.value = false,
+          onStart: () {
+            if (token == _playToken) isSpeaking.value = true;
+          },
+          onDone: () {
+            if (token == _playToken) isSpeaking.value = false;
+          },
         );
         return;
       }
@@ -128,17 +139,22 @@ class PronunciationService {
 
     // Native Android / iOS / Desktop TTS
     await _ensureNativeInitialized();
+    if (token != _playToken) return;
     try {
       await _tts.stop();
+      if (token != _playToken) return;
       await _tts.setSpeechRate(isShortWord ? 0.48 : 0.52);
+      if (token != _playToken) return;
       isSpeaking.value = true;
       await _tts.speak(normalized);
     } catch (_) {
-      isSpeaking.value = false;
+      if (token == _playToken) {
+        isSpeaking.value = false;
+      }
     }
   }
 
-  Future<void> stop() async {
+  Future<void> _stopInternal() async {
     try {
       _webAudio.stop();
       _webSpeech.stop();
@@ -150,7 +166,13 @@ class PronunciationService {
     }
   }
 
+  Future<void> stop() async {
+    _playToken++;
+    await _stopInternal();
+  }
+
   void dispose() {
+    _playToken++;
     _webAudio.stop();
     _webSpeech.stop();
     if (!kIsWeb) {

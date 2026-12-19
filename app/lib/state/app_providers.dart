@@ -491,6 +491,8 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     required String wordKey,
     required SwipeDecision decision,
     required bool isRequeueAttempt,
+    Duration? responseTime,
+    bool didFlip = false,
   }) {
     final previous = state.progressFor(wordKey);
     final fsrsService = _ref.read(fsrsServiceProvider);
@@ -498,6 +500,8 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
       current: previous,
       decision: decision,
       isRequeueAttempt: isRequeueAttempt,
+      responseTime: responseTime,
+      didFlip: didFlip,
     );
 
     final nextMap = Map<String, WordProgress>.from(state.progressByKey)
