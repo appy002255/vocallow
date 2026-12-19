@@ -327,10 +327,8 @@ void main() {
       vocabPackVersion: '1',
     );
 
-    final convPieces = decomposeWordLayer(store, convenientWord);
-    expect(convPieces.length, 2);
-    expect(convPieces.first.role, DecompRole.baseWord);
-    expect(convPieces.first.linkedWord?.word, 'convene');
+    // v8 audit removed misleading convenient -> convene derivation.
+    expect(decomposeWordLayer(store, convenientWord), isEmpty);
 
     // False friends MUST NOT peel into flour or man
     expect(decomposeWordLayer(store, flourishWord), isEmpty);
