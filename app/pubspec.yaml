@@ -1,7 +1,7 @@
 name: vocallow
 description: GXTRO Vocallow - Taiwan GSAT (CEEC 111) English Vocabulary App with Marshmallow Modern Minimalist UI, Morpheme Breakdown, and FSRS Spaced Repetition.
 publish_to: 'none'
-version: 1.3.2+20
+version: 1.3.3+21
 environment:
   sdk: '>=3.6.0 <4.0.0'
   flutter: '>=3.27.0'

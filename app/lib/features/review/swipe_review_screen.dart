@@ -54,6 +54,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
   final List<UndoEntry> _undoStack = <UndoEntry>[];
   final Set<String> _missedWordKeys = <String>{};
   final Map<String, int> _requeueCountByKey = <String, int>{};
+  final Map<String, int> _remainingSlotsByKey = <String, int>{};
 
   static const int _maxRequeuesPerWord = 2;
 
@@ -105,7 +106,11 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
           ),
         )
         .toList();
-    _initialUniqueCount = effective.wordKeys.toSet().length;
+    _remainingSlotsByKey.clear();
+    for (final key in effective.wordKeys) {
+      _remainingSlotsByKey[key] = (_remainingSlotsByKey[key] ?? 0) + 1;
+    }
+    _initialUniqueCount = _remainingSlotsByKey.length;
     _currentIndex = 0;
     _knownSwipes = 0;
     _unknownSwipes = 0;
@@ -207,6 +212,16 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
     HapticFeedback.lightImpact();
 
     setState(() {
+      final rem = _remainingSlotsByKey[slot.wordKey] ?? 0;
+      if (rem > 1) {
+        _remainingSlotsByKey[slot.wordKey] = rem - 1;
+      } else {
+        _remainingSlotsByKey.remove(slot.wordKey);
+      }
+      if (insertedIndex != null) {
+        _remainingSlotsByKey[slot.wordKey] =
+            (_remainingSlotsByKey[slot.wordKey] ?? 0) + 1;
+      }
       if (decision == SwipeDecision.known) {
         _knownSwipes++;
       } else {
@@ -236,6 +251,12 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
           entry.requeueInsertedIndex != null &&
           entry.requeueInsertedIndex! < _deck.length) {
         _deck.removeAt(entry.requeueInsertedIndex!);
+        final rem = _remainingSlotsByKey[entry.wordKey] ?? 0;
+        if (rem > 1) {
+          _remainingSlotsByKey[entry.wordKey] = rem - 1;
+        } else {
+          _remainingSlotsByKey.remove(entry.wordKey);
+        }
         final prevCount = _requeueCountByKey[entry.wordKey] ?? 0;
         if (prevCount > 1) {
           _requeueCountByKey[entry.wordKey] = prevCount - 1;
@@ -243,6 +264,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
           _requeueCountByKey.remove(entry.wordKey);
         }
       }
+      _remainingSlotsByKey[entry.wordKey] =
+          (_remainingSlotsByKey[entry.wordKey] ?? 0) + 1;
       if (entry.decision == SwipeDecision.known && _knownSwipes > 0) {
         _knownSwipes--;
       } else if (entry.decision == SwipeDecision.unknown &&
@@ -452,9 +475,8 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
         activeWord != null ? store.progressFor(activeWord.wordKey) : null;
 
     final totalCount = _initialUniqueCount;
-    final remainingUnique = _isSessionComplete
-        ? 0
-        : _deck.skip(_currentIndex).map((s) => s.wordKey).toSet().length;
+    final remainingUnique =
+        _isSessionComplete ? 0 : _remainingSlotsByKey.length;
     final completedUnique = math.max(0, totalCount - remainingUnique);
     final displayStep = totalCount == 0
         ? 0
