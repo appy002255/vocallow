@@ -59,6 +59,20 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   int? _selectedLevel;
   AppendixCategory? _selectedAppendix;
   String _searchQuery = '';
+  bool _controlsVisible = true;
+
+  bool _handleWordListScroll(ScrollUpdateNotification notification) {
+    final delta = notification.scrollDelta ?? 0;
+    final pixels = notification.metrics.pixels;
+    if (pixels <= 8 && !_controlsVisible) {
+      setState(() => _controlsVisible = true);
+    } else if (delta > 6 && pixels > 24 && _controlsVisible) {
+      setState(() => _controlsVisible = false);
+    } else if (delta < -6 && !_controlsVisible) {
+      setState(() => _controlsVisible = true);
+    }
+    return false;
+  }
 
   @override
   void initState() {
@@ -347,6 +361,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     onSelected: (seg) {
                       setState(() {
                         _segment = seg;
+                        _controlsVisible = true;
                         if (seg != _LibrarySegment.appendix) {
                           _selectedAppendix = null;
                         }
@@ -373,6 +388,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       if (_segment != nextSeg) {
                         setState(() {
                           _segment = nextSeg;
+                          _controlsVisible = true;
                           if (nextSeg != _LibrarySegment.appendix) {
                             _selectedAppendix = null;
                           }
@@ -382,45 +398,84 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     children: <Widget>[
                       Column(
                         children: <Widget>[
-                          _buildStatusFilterBar(context),
-                          const SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: <Widget>[
-                                  _LevelFilterChip(
-                                    label: '全部級數',
-                                    selected: _selectedLevel == null,
-                                    bg: theme.bgSurfaceSecondary,
-                                    textColor: theme.textPrimary,
-                                    onTap: () =>
-                                        setState(() => _selectedLevel = null),
+                          ClipRect(
+                            child: AnimatedAlign(
+                              alignment: Alignment.topCenter,
+                              heightFactor: _controlsVisible ? 1.0 : 0.0,
+                              duration: const Duration(milliseconds: 240),
+                              curve: Curves.easeOutCubic,
+                              child: AnimatedOpacity(
+                                opacity: _controlsVisible ? 1.0 : 0.0,
+                                duration: const Duration(milliseconds: 180),
+                                child: IgnorePointer(
+                                  ignoring: !_controlsVisible,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      _buildStatusFilterBar(context),
+                                      const SizedBox(height: 10),
+                                      ScrollConfiguration(
+                                        behavior: ScrollConfiguration.of(context)
+                                            .copyWith(scrollbars: false),
+                                        child: SingleChildScrollView(
+                                          scrollDirection: Axis.horizontal,
+                                          physics:
+                                              const BouncingScrollPhysics(),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 20,
+                                          ),
+                                          child: Row(
+                                            children: <Widget>[
+                                              _LevelFilterChip(
+                                                label: '全部級數',
+                                                selected:
+                                                    _selectedLevel == null,
+                                                bg: theme.bgSurfaceSecondary,
+                                                textColor: theme.textPrimary,
+                                                onTap: () => setState(
+                                                  () => _selectedLevel = null,
+                                                ),
+                                              ),
+                                              for (int lv = 1;
+                                                  lv <= 6;
+                                                  lv++) ...<Widget>[
+                                                const SizedBox(width: 8),
+                                                _LevelFilterChip(
+                                                  label: 'Lv.$lv',
+                                                  selected:
+                                                      _selectedLevel == lv,
+                                                  bg: theme.levelPalette(lv).bg,
+                                                  textColor: theme
+                                                      .levelPalette(lv)
+                                                      .text,
+                                                  onTap: () => setState(
+                                                    () => _selectedLevel = lv,
+                                                  ),
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 10),
+                                    ],
                                   ),
-                                  for (int lv = 1; lv <= 6; lv++)
-                                    _LevelFilterChip(
-                                      label: 'Lv.$lv',
-                                      selected: _selectedLevel == lv,
-                                      bg: theme.levelPalette(lv).bg,
-                                      textColor: theme.levelPalette(lv).text,
-                                      onTap: () =>
-                                          setState(() => _selectedLevel = lv),
-                                    ),
-                                ],
+                                ),
                               ),
                             ),
                           ),
-                          const SizedBox(height: 10),
                           Expanded(
-                            child: _buildWordListView(
-                              context,
-                              filteredWords,
-                              store,
-                              tts,
-                              hasFloatingCta: showFloatingStudyCta,
+                            child: NotificationListener<
+                                ScrollUpdateNotification>(
+                              onNotification: _handleWordListScroll,
+                              child: _buildWordListView(
+                                context,
+                                filteredWords,
+                                store,
+                                tts,
+                                hasFloatingCta: showFloatingStudyCta,
+                              ),
                             ),
                           ),
                         ],
@@ -500,13 +555,24 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ],
             ),
 
-            // Sticky Study CTA Pill above Floating Bottom Nav
+            // Sticky Study CTA Pill above Floating Bottom Nav (auto-hides on scroll down)
             if (showFloatingStudyCta)
               Positioned(
                 left: 20,
                 right: 20,
                 bottom: 92 + MediaQuery.paddingOf(context).bottom,
-                child: Center(
+                child: IgnorePointer(
+                  ignoring: !_controlsVisible,
+                  child: AnimatedSlide(
+                    offset: _controlsVisible
+                        ? Offset.zero
+                        : const Offset(0, 1.8),
+                    duration: const Duration(milliseconds: 240),
+                    curve: Curves.easeOutCubic,
+                    child: AnimatedOpacity(
+                      opacity: _controlsVisible ? 1.0 : 0.0,
+                      duration: const Duration(milliseconds: 180),
+                      child: Center(
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius:
@@ -564,6 +630,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     ),
                   ),
                 ),
+              ),
+              ),
+              ),
               ),
               ),
           ],

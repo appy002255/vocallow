@@ -617,7 +617,6 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
           decoration: BoxDecoration(
             color: theme.bgSurface,
             borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-            boxShadow: theme.cardShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -808,17 +807,17 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 14),
         SizedBox(
           width: double.infinity,
           child: SquishyTap(
+            pressedScale: 0.97,
             onTap: _startQuiz,
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 15),
+              height: 48,
               decoration: BoxDecoration(
-                color: theme.brandPrimary,
+                color: theme.brandSoftBg,
                 borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                boxShadow: theme.ctaGlowShadow,
               ),
               alignment: Alignment.center,
               child: Text(
@@ -826,7 +825,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: theme.brandOnPrimary,
+                  color: theme.brandSoftText,
                 ),
               ),
             ),
@@ -952,33 +951,34 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             ),
             const SizedBox(height: 8),
 
-            // Year filter pills (borderless)
-            SizedBox(
-              height: 32,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                children: <Widget>[
-                  _buildChoicePill(
-                    context,
-                    label: '全部年份',
-                    selected: _vaultYear == null,
-                    compact: true,
-                    onTap: () => setState(() => _vaultYear = null),
-                  ),
-                  for (final y in years) ...<Widget>[
-                    const SizedBox(width: 6),
+            // Year filter pills (wrap cleanly with zero clipping or horizontal scrollbar)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: <Widget>[
                     _buildChoicePill(
                       context,
-                      label: '$y 年',
-                      selected: _vaultYear == y,
+                      label: '全部年份',
+                      selected: _vaultYear == null,
                       compact: true,
-                      onTap: () => setState(
-                        () => _vaultYear = (_vaultYear == y) ? null : y,
-                      ),
+                      onTap: () => setState(() => _vaultYear = null),
                     ),
+                    for (final y in years)
+                      _buildChoicePill(
+                        context,
+                        label: '$y 年',
+                        selected: _vaultYear == y,
+                        compact: true,
+                        onTap: () => setState(
+                          () => _vaultYear = (_vaultYear == y) ? null : y,
+                        ),
+                      ),
                   ],
-                ],
+                ),
               ),
             ),
             const SizedBox(height: 10),

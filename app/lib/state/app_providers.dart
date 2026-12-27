@@ -26,6 +26,7 @@ class AppSettings {
     this.dailyMixLevels = const <int>{1, 2, 3, 4, 5, 6},
     this.themePreference = VocallowThemePreference.system,
     this.desiredRetention = 0.90,
+    this.hasCompletedTutorial = false,
   });
 
   final int dailyGoal;
@@ -51,6 +52,7 @@ class AppSettings {
   final Set<int> dailyMixLevels;
   final VocallowThemePreference themePreference;
   final double desiredRetention;
+  final bool hasCompletedTutorial;
 
   ThemeMode get materialThemeMode {
     switch (themePreference) {
@@ -76,6 +78,7 @@ class AppSettings {
     Set<int>? dailyMixLevels,
     VocallowThemePreference? themePreference,
     double? desiredRetention,
+    bool? hasCompletedTutorial,
   }) {
     return AppSettings(
       dailyGoal: dailyGoal ?? this.dailyGoal,
@@ -91,6 +94,7 @@ class AppSettings {
       dailyMixLevels: dailyMixLevels ?? this.dailyMixLevels,
       themePreference: themePreference ?? this.themePreference,
       desiredRetention: desiredRetention ?? this.desiredRetention,
+      hasCompletedTutorial: hasCompletedTutorial ?? this.hasCompletedTutorial,
     );
   }
 }
@@ -136,6 +140,8 @@ class AppSettingsNotifier extends StateNotifier<AppSettings> {
           d.themePreference,
         ),
         desiredRetention: prefs.getDouble('${_prefix}desiredRetention') ?? d.desiredRetention,
+        hasCompletedTutorial:
+            prefs.getBool('${_prefix}hasCompletedTutorial') ?? d.hasCompletedTutorial,
       );
     } catch (_) {
       // Storage unavailable (e.g. unit tests): keep defaults.
@@ -168,6 +174,7 @@ class AppSettingsNotifier extends StateNotifier<AppSettings> {
       );
       await prefs.setString('${_prefix}themePreference', s.themePreference.name);
       await prefs.setDouble('${_prefix}desiredRetention', s.desiredRetention);
+      await prefs.setBool('${_prefix}hasCompletedTutorial', s.hasCompletedTutorial);
     } catch (_) {}
   }
 
@@ -212,6 +219,12 @@ class AppSettingsNotifier extends StateNotifier<AppSettings> {
 
   void setThemePreference(VocallowThemePreference pref) =>
       state = state.copyWith(themePreference: pref);
+
+  void markTutorialCompleted() =>
+      state = state.copyWith(hasCompletedTutorial: true);
+
+  void resetTutorial() =>
+      state = state.copyWith(hasCompletedTutorial: false);
 }
 
 final appSettingsProvider =
@@ -1108,7 +1121,11 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
 
   /// Builds a swipe review deck for a user-created custom word list.
   /// Shares the exact same FSRS progress records as the official vocabulary.
-  ReviewDeckRequest buildCustomListDeck(WordListModel list, {int? seed}) {
+  ReviewDeckRequest buildCustomListDeck(
+    WordListModel list, {
+    int? seed,
+    bool chineseFront = false,
+  }) {
     final validKeys = <String>[];
     final words = <VocabWord>[];
     for (final wk in list.wordKeys) {
@@ -1129,6 +1146,7 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
       deckType: StudyDeckType.customList,
       wordKeys: ordered.map((w) => w.wordKey).toList(growable: false),
       listId: list.id,
+      chineseFront: chineseFront,
     );
   }
 }
@@ -1213,6 +1231,33 @@ class WordListsNotifier extends StateNotifier<List<WordListModel>> {
     await _repository?.deleteWordList(listId);
   }
 
+  /// Creates a new custom list populated with a batch of unique [wordKeys].
+  /// Returns the created model, or null if [rawName] is empty.
+  Future<WordListModel?> createListWithWords(
+    String rawName,
+    Iterable<String> wordKeys,
+  ) async {
+    final name = _sanitizeName(rawName);
+    if (name.isEmpty) return null;
+    final seen = <String>{};
+    final uniqueKeys = <String>[];
+    for (final k in wordKeys) {
+      final trimmed = k.trim();
+      if (trimmed.isNotEmpty && seen.add(trimmed)) {
+        uniqueKeys.add(trimmed);
+      }
+    }
+    final model = WordListModel(
+      id: _generateId(),
+      name: name,
+      createdAt: DateTime.now(),
+      wordKeys: uniqueKeys,
+    );
+    state = <WordListModel>[...state, model];
+    await _repository?.createWordList(model);
+    return model;
+  }
+
   Future<void> addWord(String listId, String wordKey) async {
     if (wordKey.isEmpty) return;
     var changed = false;
@@ -1224,6 +1269,30 @@ class WordListsNotifier extends StateNotifier<List<WordListModel>> {
     if (changed) {
       await _repository?.addWordToList(listId, wordKey);
     }
+  }
+
+  /// Adds multiple [wordKeys] into [listId] in a single atomic batch, skipping
+  /// duplicates already present in the list. Returns the number of newly added words.
+  Future<int> addWords(String listId, Iterable<String> wordKeys) async {
+    var addedCount = 0;
+    state = state.map((l) {
+      if (l.id != listId) return l;
+      final existing = l.wordKeys.toSet();
+      final toAdd = <String>[];
+      for (final raw in wordKeys) {
+        final k = raw.trim();
+        if (k.isNotEmpty && existing.add(k)) {
+          toAdd.add(k);
+        }
+      }
+      if (toAdd.isEmpty) return l;
+      addedCount = toAdd.length;
+      return l.copyWith(wordKeys: <String>[...l.wordKeys, ...toAdd]);
+    }).toList(growable: false);
+    if (addedCount > 0) {
+      await _repository?.saveWordLists(state);
+    }
+    return addedCount;
   }
 
   Future<void> removeWord(String listId, String wordKey) async {

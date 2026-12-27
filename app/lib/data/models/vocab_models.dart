@@ -612,12 +612,17 @@ class ReviewDeckRequest {
     required this.deckType,
     required this.wordKeys,
     this.listId,
+    this.chineseFront = false,
   });
 
   final String title;
   final StudyDeckType deckType;
   final List<String> wordKeys;
   final String? listId;
+
+  /// When true, card front shows Chinese meaning (ZH -> EN active recall)
+  /// instead of the English headword.
+  final bool chineseFront;
 }
 
 /// User-created custom vocabulary list (MVP).

@@ -14,6 +14,7 @@ import '../features/morpheme/morpheme_detail_screen.dart';
 import '../features/quiz/random_quiz_screen.dart';
 import '../features/review/swipe_review_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/tutorial/tutorial_screen.dart';
 import '../features/word/word_detail_screen.dart';
 import '../theme/marshmallow_theme.dart';
 import '../widgets/squishy_tap.dart';
@@ -96,6 +97,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => _iosSlidePage(
           key: state.pageKey,
           child: const RandomQuizScreen(),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/tutorial',
+        pageBuilder: (context, state) => _iosSlidePage(
+          key: state.pageKey,
+          child: const TutorialScreen(),
         ),
       ),
       GoRoute(

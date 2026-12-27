@@ -8,6 +8,7 @@ import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/bookmark_icon.dart';
 import '../../widgets/squishy_tap.dart';
+import '../../widgets/word_list_transfer_sheets.dart';
 
 class _RemovedListEntry {
   const _RemovedListEntry({
@@ -36,6 +37,7 @@ class WordListDetailScreen extends ConsumerStatefulWidget {
 
 class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
   final List<_RemovedListEntry> _undoStack = <_RemovedListEntry>[];
+  bool _chineseFront = false;
 
   Future<void> _handleRemoveWord(
     BuildContext context,
@@ -375,8 +377,9 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                   ),
                   const SizedBox(width: 8),
                   // Undo Remove Button
-                  Tooltip(
-                    message: '復原移出',
+                  Semantics(
+                    button: true,
+                    label: '復原移出',
                     child: SquishyTap(
                       pressedScale: 0.90,
                       onTap: _undoStack.isEmpty ? null : _handleUndoTopBar,
@@ -402,9 +405,35 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                     ),
                   ),
                   const SizedBox(width: 6),
+                  // Share / Export Button
+                  Semantics(
+                    button: true,
+                    label: '分享／匯出清單',
+                    child: SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: () => showExportWordListSheet(context, list: list),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: theme.bgSurface,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: theme.borderSubtle),
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          LucideIcons.share2,
+                          size: 16,
+                          color: theme.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
                   // Rename Button
-                  Tooltip(
-                    message: '重新命名',
+                  Semantics(
+                    button: true,
+                    label: '重新命名',
                     child: SquishyTap(
                       pressedScale: 0.90,
                       onTap: () => _showRenameDialog(context, ref, list),
@@ -426,8 +455,9 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                   ),
                   const SizedBox(width: 6),
                   // Delete Button
-                  Tooltip(
-                    message: '刪除清單',
+                  Semantics(
+                    button: true,
+                    label: '刪除清單',
                     child: SquishyTap(
                       pressedScale: 0.90,
                       onTap: () => _confirmDelete(context, ref, list),
@@ -527,54 +557,100 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                           color: theme.borderSubtle.withValues(alpha: 0.6),
                         ),
                         const SizedBox(height: 14),
-                        SquishyTap(
-                          pressedScale: 0.96,
-                          onTap: words.isEmpty
-                              ? null
-                              : () {
-                                  final deck = ref
-                                      .read(vocabStoreProvider.notifier)
-                                      .buildCustomListDeck(list);
-                                  context.push('/review', extra: deck);
-                                },
-                          child: Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 18,
-                              vertical: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              color: words.isEmpty
-                                  ? theme.bgSurfaceSecondary
-                                  : theme.brandSoftBg,
-                              borderRadius: BorderRadius.circular(
-                                MarshmallowRadii.pill,
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                Icon(
-                                  LucideIcons.play,
-                                  size: 15,
-                                  color: words.isEmpty
-                                      ? theme.textTertiary
-                                      : theme.brandSoftText,
-                                ),
-                                const SizedBox(width: 7),
-                                Text(
-                                  '開始滑卡複習',
-                                  style: TextStyle(
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: SquishyTap(
+                                pressedScale: 0.96,
+                                onTap: words.isEmpty
+                                    ? null
+                                    : () {
+                                        final deck = ref
+                                            .read(vocabStoreProvider.notifier)
+                                            .buildCustomListDeck(
+                                              list,
+                                              chineseFront: _chineseFront,
+                                            );
+                                        context.push('/review', extra: deck);
+                                      },
+                                child: Container(
+                                  height: 44,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  decoration: BoxDecoration(
                                     color: words.isEmpty
-                                        ? theme.textTertiary
-                                        : theme.brandSoftText,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w800,
+                                        ? theme.bgSurfaceSecondary
+                                        : theme.brandSoftBg,
+                                    borderRadius: BorderRadius.circular(
+                                      MarshmallowRadii.pill,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: <Widget>[
+                                      Icon(
+                                        LucideIcons.play,
+                                        size: 15,
+                                        color: words.isEmpty
+                                            ? theme.textTertiary
+                                            : theme.brandSoftText,
+                                      ),
+                                      const SizedBox(width: 7),
+                                      Text(
+                                        '開始滑卡複習',
+                                        style: TextStyle(
+                                          color: words.isEmpty
+                                              ? theme.textTertiary
+                                              : theme.brandSoftText,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
+                            const SizedBox(width: 8),
+                            Semantics(
+                              button: true,
+                              label: _chineseFront
+                                  ? '封面：中文（點此切回英文）'
+                                  : '封面：英文（點此切為中文）',
+                              child: SquishyTap(
+                                pressedScale: 0.90,
+                                onTap: () {
+                                  setState(
+                                    () => _chineseFront = !_chineseFront,
+                                  );
+                                },
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 180),
+                                  curve: Curves.easeOutCubic,
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: _chineseFront
+                                        ? theme.brandSoftBg
+                                        : theme.bgSurfaceSecondary,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    _chineseFront ? '中' : '英',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      color: _chineseFront
+                                          ? theme.brandSoftText
+                                          : theme.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -617,6 +693,32 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: theme.textTertiary,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Semantics(
+                                button: true,
+                                label: '文字抓字匯入',
+                                child: SquishyTap(
+                                  pressedScale: 0.90,
+                                  onTap: () => showImportWordListSheet(
+                                    context,
+                                    targetListId: list.id,
+                                  ),
+                                  child: Container(
+                                    width: 30,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      color: theme.bgSurfaceSecondary,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Icon(
+                                      LucideIcons.sparkles,
+                                      size: 14,
+                                      color: theme.brandSoftText,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -755,8 +857,9 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            Tooltip(
-              message: '從清單移出',
+            Semantics(
+              button: true,
+              label: '從清單移出',
               child: IconButton(
                 visualDensity: VisualDensity.compact,
                 icon: Icon(

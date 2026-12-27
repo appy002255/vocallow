@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/add_to_list_sheet.dart';
+import '../../widgets/word_list_transfer_sheets.dart';
 import '../../widgets/animated_count_text.dart';
 import '../../widgets/bookmark_icon.dart';
 import '../../widgets/pwa_install_banner.dart';
@@ -127,18 +128,6 @@ class HomeScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  if (theme.isGlass) ...<Widget>[
-                    Text(
-                      "TODAY'S FOCUS",
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.4,
-                        color: theme.textTertiary,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                  ],
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -264,114 +253,28 @@ class HomeScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  if (theme.isGlass)
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: SquishyTap(
-                            onTap: () {
-                              final deck = notifier.buildDailyMixDeck(
-                                limit: settings.dailyGoal,
-                              );
-                              context.push('/review', extra: deck);
-                            },
-                            child: Container(
-                              height: 46,
-                              padding: const EdgeInsets.only(left: 16, right: 6),
-                              decoration: BoxDecoration(
-                                color: theme.bgSurface,
-                                borderRadius: BorderRadius.circular(
-                                  MarshmallowRadii.pill,
-                                ),
-                                border: Border.all(color: theme.borderSubtle),
-                                boxShadow: theme.cardShadow,
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: <Widget>[
-                                  Text(
-                                    remaining > 0 ? '繼續複習今日牌組' : '開始加碼複習',
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w800,
-                                      color: theme.textPrimary,
-                                    ),
-                                  ),
-                                  Container(
-                                    width: 34,
-                                    height: 34,
-                                    decoration: BoxDecoration(
-                                      color: theme.brandPrimary,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(
-                                      LucideIcons.arrowUpRight,
-                                      size: 16,
-                                      color: theme.brandOnPrimary,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                  // Primary CTA Pill (unified layout across all themes)
+                  SizedBox(
+                    width: double.infinity,
+                    child: SquishyTap(
+                      onTap: () {
+                        final deck = notifier.buildDailyMixDeck(
+                          limit: settings.dailyGoal,
+                        );
+                        context.push('/review', extra: deck);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 15,
                         ),
-                        const SizedBox(width: 10),
-                        StudioGlassCard(
-                          inverted: true,
-                          borderRadius: 16,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text(
-                                '今日進度',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w600,
-                                  color:
-                                      theme.textInverse.withValues(alpha: 0.72),
-                                ),
-                              ),
-                              Text(
-                                remaining > 0 ? '剩 $remaining 字' : '已達標',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w800,
-                                  color: theme.textInverse,
-                                ),
-                              ),
-                            ],
-                          ),
+                        decoration: BoxDecoration(
+                          color: theme.brandPrimary,
+                          borderRadius:
+                              BorderRadius.circular(MarshmallowRadii.pill),
+                          boxShadow: theme.ctaGlowShadow,
                         ),
-                      ],
-                    )
-                  else
-                    // Primary Lavender CTA Pill
-                    SizedBox(
-                      width: double.infinity,
-                      child: SquishyTap(
-                        onTap: () {
-                          final deck = notifier.buildDailyMixDeck(
-                            limit: settings.dailyGoal,
-                          );
-                          context.push('/review', extra: deck);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 15,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.brandPrimary,
-                            borderRadius:
-                                BorderRadius.circular(MarshmallowRadii.pill),
-                            boxShadow: theme.ctaGlowShadow,
-                          ),
-                          child: Row(
+                        child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               Icon(
@@ -542,6 +445,11 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 TextButton.icon(
                   onPressed: () => context.go('/library'),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.only(left: 8, top: 4, bottom: 4),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   iconAlignment: IconAlignment.end,
                   icon: Icon(
                     LucideIcons.chevronRight,
@@ -1155,13 +1063,59 @@ class _MyWordListsStrip extends ConsumerWidget {
             ),
             const Spacer(),
             SquishyTap(
+              onTap: () => showImportWordListSheet(context),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 4,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(
+                      LucideIcons.upload,
+                      size: 13.5,
+                      color: theme.brandSoftText,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '匯入',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: theme.brandSoftText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            SquishyTap(
               onTap: () => showCreateWordListDialog(context, ref),
-              child: Text(
-                '＋ 建立清單',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: theme.brandSoftText,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: 6,
+                  top: 4,
+                  bottom: 4,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    MarshmallowPlusIcon(
+                      size: 13.5,
+                      color: theme.brandSoftText,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '建立',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: theme.brandSoftText,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

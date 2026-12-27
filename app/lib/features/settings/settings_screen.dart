@@ -997,6 +997,12 @@ class SettingsScreen extends ConsumerWidget {
                   'LanX',
                   'assets/images/avatar_lanx.jpg',
                 ),
+                const SizedBox(height: 10),
+                creditRow(
+                  '致謝',
+                  'C9',
+                  'assets/images/avatar_c9.webp',
+                ),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
@@ -1261,7 +1267,7 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  // Daily Goal Slider
+                  // 1. Study Plan: Daily Goal -> Level Range -> Shuffle
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -1304,7 +1310,92 @@ class SettingsScreen extends ConsumerWidget {
                   Divider(color: theme.borderSubtle),
                   const SizedBox(height: 12),
 
-                  // Swipe Direction Pill Toggle
+                  // Daily Mix Levels Multi-Select
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '每日複習級數範圍',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: List<Widget>.generate(6, (idx) {
+                          final lvl = idx + 1;
+                          final selected =
+                              settings.dailyMixLevels.contains(lvl);
+                          final palette = theme.levelPalette(lvl);
+                          return SquishyTap(
+                            pressedScale: 0.92,
+                            onTap: () =>
+                                settingsNotifier.toggleDailyMixLevel(lvl),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? palette.bg
+                                    : theme.bgSurfaceSecondary,
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.pill,
+                                ),
+                              ),
+                              child: Text(
+                                'Lv.$lvl',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: selected
+                                      ? palette.text
+                                      : theme.textTertiary,
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // Smart Shuffle New Words (iOS CupertinoSwitch)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '新字隨機混排複習',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.shuffleNewWords,
+                        onChanged: settingsNotifier.setShuffleNewWords,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 12),
+
+                  // 2. Review & Display: Swipe Direction -> EN-EN -> Phonetic
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -1355,6 +1446,31 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // English Definition First (iOS CupertinoSwitch)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '英英釋義優先模式',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.englishDefinitionFirst,
+                        onChanged: settingsNotifier.setEnglishDefinitionFirst,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
                   const SizedBox(height: 12),
 
                   // Sliding IPA / KK Toggle
@@ -1399,77 +1515,9 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   Divider(color: theme.borderSubtle),
-                  const SizedBox(height: 12),
-
-                  // Theme Pill Toggle (1:1 Prototype)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                        '外觀主題',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: theme.textPrimary,
-                        ),
-                      ),
-                      SquishyTap(
-                        onTap: () {
-                          final VocallowThemePreference next;
-                          if (theme.isGlass) {
-                            next = theme.isDark
-                                ? VocallowThemePreference.studioLight
-                                : VocallowThemePreference.studioDark;
-                          } else {
-                            next = theme.isDark
-                                ? VocallowThemePreference.light
-                                : VocallowThemePreference.dark;
-                          }
-                          settingsNotifier.setThemePreference(next);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 13,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.brandSoftBg,
-                            borderRadius:
-                                BorderRadius.circular(MarshmallowRadii.pill),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Icon(
-                                theme.isDark
-                                    ? LucideIcons.moon
-                                    : LucideIcons.sun,
-                                size: 14,
-                                color: theme.brandSoftText,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                settings.themePreference ==
-                                        VocallowThemePreference.system
-                                    ? (theme.isDark ? '烤棉花糖可可夜' : '棉花糖晨光')
-                                    : settings.themePreference.labelZh,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                  color: theme.brandSoftText,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Divider(color: theme.borderSubtle),
                   const SizedBox(height: 10),
 
-                  // Auto-speak on flip (iOS CupertinoSwitch)
+                  // 3. Audio: Auto-speak -> Online Human Voice -> Example Voice
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -1626,111 +1674,69 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                   const SizedBox(height: 10),
                   Divider(color: theme.borderSubtle),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
 
-                  // Daily Mix Levels Multi-Select
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  // 4. Appearance: Theme Pill Toggle
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Text(
-                        '每日複習級數範圍',
+                        '外觀主題',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: theme.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: List<Widget>.generate(6, (idx) {
-                          final lvl = idx + 1;
-                          final selected =
-                              settings.dailyMixLevels.contains(lvl);
-                          final palette = theme.levelPalette(lvl);
-                          return SquishyTap(
-                            pressedScale: 0.92,
-                            onTap: () =>
-                                settingsNotifier.toggleDailyMixLevel(lvl),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 220),
-                              curve: const Cubic(0.22, 1.0, 0.36, 1.0),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
+                      SquishyTap(
+                        onTap: () {
+                          final VocallowThemePreference next;
+                          if (theme.isGlass) {
+                            next = theme.isDark
+                                ? VocallowThemePreference.studioLight
+                                : VocallowThemePreference.studioDark;
+                          } else {
+                            next = theme.isDark
+                                ? VocallowThemePreference.light
+                                : VocallowThemePreference.dark;
+                          }
+                          settingsNotifier.setThemePreference(next);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.brandSoftBg,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.pill),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Icon(
+                                theme.isDark
+                                    ? LucideIcons.moon
+                                    : LucideIcons.sun,
+                                size: 14,
+                                color: theme.brandSoftText,
                               ),
-                              decoration: BoxDecoration(
-                                color: selected
-                                    ? palette.bg
-                                    : theme.bgSurfaceSecondary,
-                                borderRadius: BorderRadius.circular(
-                                  MarshmallowRadii.pill,
-                                ),
-                              ),
-                              child: Text(
-                                'Lv.$lvl',
+                              const SizedBox(width: 6),
+                              Text(
+                                settings.themePreference ==
+                                        VocallowThemePreference.system
+                                    ? (theme.isDark ? '烤棉花糖可可夜' : '棉花糖晨光')
+                                    : settings.themePreference.labelZh,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
-                                  color: selected
-                                      ? palette.text
-                                      : theme.textTertiary,
+                                  color: theme.brandSoftText,
                                 ),
                               ),
-                            ),
-                          );
-                        }),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Divider(color: theme.borderSubtle),
-                  const SizedBox(height: 10),
-
-                  // English Definition First (iOS CupertinoSwitch)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          '英英釋義優先模式',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: theme.textPrimary,
+                            ],
                           ),
                         ),
-                      ),
-                      CupertinoSwitch(
-                        activeTrackColor: theme.brandPrimary,
-                        value: settings.englishDefinitionFirst,
-                        onChanged: settingsNotifier.setEnglishDefinitionFirst,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Divider(color: theme.borderSubtle),
-                  const SizedBox(height: 10),
-
-                  // Smart Shuffle New Words (iOS CupertinoSwitch)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          '新字隨機混排複習',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: theme.textPrimary,
-                          ),
-                        ),
-                      ),
-                      CupertinoSwitch(
-                        activeTrackColor: theme.brandPrimary,
-                        value: settings.shuffleNewWords,
-                        onChanged: settingsNotifier.setShuffleNewWords,
                       ),
                     ],
                   ),
@@ -1799,6 +1805,12 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     title: '分享',
                     onTap: () => _showShareQrSheet(context),
+                  ),
+                  Divider(color: theme.borderSubtle),
+                  _SettingsTile(
+                    icon: LucideIcons.circleHelp,
+                    title: '使用教學',
+                    onTap: () => context.push('/tutorial'),
                   ),
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(

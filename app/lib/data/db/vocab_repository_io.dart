@@ -528,17 +528,19 @@ class VocabRepository {
   }
 
   Future<void> createWordList(WordListModel list) async {
-    await _db.customStatement(
-      'INSERT INTO word_lists (id, name, created_at) VALUES (?, ?, ?);',
-      <Object?>[list.id, list.name, list.createdAt.millisecondsSinceEpoch],
-    );
     final nowMs = DateTime.now().millisecondsSinceEpoch;
-    for (final wk in list.wordKeys) {
+    await _db.transaction(() async {
       await _db.customStatement(
-        'INSERT OR IGNORE INTO word_list_items (list_id, word_key, added_at) VALUES (?, ?, ?);',
-        <Object?>[list.id, wk, nowMs],
+        'INSERT INTO word_lists (id, name, created_at) VALUES (?, ?, ?);',
+        <Object?>[list.id, list.name, list.createdAt.millisecondsSinceEpoch],
       );
-    }
+      for (final wk in list.wordKeys) {
+        await _db.customStatement(
+          'INSERT OR IGNORE INTO word_list_items (list_id, word_key, added_at) VALUES (?, ?, ?);',
+          <Object?>[list.id, wk, nowMs],
+        );
+      }
+    });
   }
 
   Future<void> renameWordList(String listId, String newName) async {

@@ -70,6 +70,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
   DateTime _cardShownAt = DateTime.now();
   bool _showFrontMorphemeHint = false;
   bool _isExampleTranslationVisible = false;
+  bool _chineseFront = false;
   String? _softBannerMessage;
   Timer? _toastTimer;
 
@@ -99,6 +100,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
     final notifier = ref.read(vocabStoreProvider.notifier);
     final effective = request ?? notifier.buildDailyMixDeck();
     _deckTitle = effective.title;
+    _chineseFront = effective.chineseFront;
     _deck = effective.wordKeys
         .map(
           (key) => _DeckCardSlot(
@@ -590,6 +592,57 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
+                  Semantics(
+                    button: true,
+                    label: _chineseFront ? '切換為英文封面' : '切換為中文封面',
+                    child: SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: _isSessionComplete
+                          ? null
+                          : () {
+                              HapticFeedback.selectionClick();
+                              setState(() {
+                                _chineseFront = !_chineseFront;
+                                _isCardFlipped = false;
+                                _showFrontMorphemeHint = false;
+                              });
+                              _showFloatingToast(
+                                _chineseFront
+                                    ? '已切換為中文封面'
+                                    : '已切換為英文封面',
+                              );
+                            },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        curve: Curves.easeOutCubic,
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: _chineseFront
+                              ? theme.brandSoftBg
+                              : theme.bgSurface,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: _chineseFront
+                                ? Colors.transparent
+                                : theme.borderSubtle,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          _chineseFront ? '中' : '英',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: _chineseFront
+                                ? theme.brandSoftText
+                                : theme.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
                   _RoundIconButton(
                     icon: LucideIcons.undo2,
                     tooltip: '復原上一張',
@@ -603,8 +656,9 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                         final inAnyList = ref
                             .watch(wordListsProvider)
                             .any((l) => l.contains(activeWord.wordKey));
-                        return Tooltip(
-                          message: '加入清單',
+                        return Semantics(
+                          button: true,
+                          label: '加入清單',
                           child: SquishyTap(
                             pressedScale: 0.90,
                             onTap: () {
@@ -641,8 +695,9 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                     const SizedBox(width: 6),
                   ],
                   if (activeWord != null && activeProgress != null)
-                    Tooltip(
-                      message: activeProgress.isStarred ? '移除重點' : '加入重點',
+                    Semantics(
+                      button: true,
+                      label: activeProgress.isStarred ? '移除重點' : '加入重點',
                       child: SquishyTap(
                         pressedScale: 0.90,
                         onTap: () {
@@ -737,6 +792,7 @@ class _SwipeReviewScreenState extends ConsumerState<SwipeReviewScreen> {
                             progress: progress,
                             isRequeueAttempt: slot.isRequeueAttempt,
                             isFlipped: isTopCard && _isCardFlipped,
+                            chineseFront: _chineseFront,
                             showFrontHint: isTopCard && _showFrontMorphemeHint,
                             showExampleZh:
                                 isTopCard && _isExampleTranslationVisible,
@@ -1141,6 +1197,7 @@ class _FlippableFlashcard extends StatefulWidget {
     required this.progress,
     required this.isRequeueAttempt,
     required this.isFlipped,
+    required this.chineseFront,
     required this.showFrontHint,
     required this.showExampleZh,
     required this.phoneticNotation,
@@ -1159,6 +1216,7 @@ class _FlippableFlashcard extends StatefulWidget {
   final WordProgress progress;
   final bool isRequeueAttempt;
   final bool isFlipped;
+  final bool chineseFront;
   final bool showFrontHint;
   final bool showExampleZh;
   final PhoneticNotation phoneticNotation;
@@ -1257,6 +1315,7 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
                         word: widget.word,
                         progress: widget.progress,
                         isRequeueAttempt: widget.isRequeueAttempt,
+                        chineseFront: widget.chineseFront,
                         showFrontHint: widget.showFrontHint,
                         phoneticNotation: widget.phoneticNotation,
                         onSpeakWord: widget.onSpeakWord,
@@ -1389,6 +1448,7 @@ class _CardFrontFace extends StatelessWidget {
     required this.word,
     required this.progress,
     required this.isRequeueAttempt,
+    required this.chineseFront,
     required this.showFrontHint,
     required this.phoneticNotation,
     required this.onSpeakWord,
@@ -1399,11 +1459,45 @@ class _CardFrontFace extends StatelessWidget {
   final VocabWord word;
   final WordProgress progress;
   final bool isRequeueAttempt;
+  final bool chineseFront;
   final bool showFrontHint;
   final PhoneticNotation phoneticNotation;
   final VoidCallback onSpeakWord;
   final ValueChanged<String> onSpeakText;
   final VoidCallback onToggleFrontHint;
+
+  static String _buildSpellingHint(String rawWord) {
+    final trimmed = rawWord.trim();
+    if (trimmed.isEmpty) return '';
+    final parts = trimmed.split(RegExp(r'(\s+|-)'));
+    final delimiters = RegExp(r'(\s+|-)').allMatches(trimmed).toList();
+    final buf = StringBuffer();
+    var letterCount = 0;
+
+    for (var i = 0; i < parts.length; i++) {
+      final seg = parts[i];
+      letterCount += RegExp(r'[A-Za-z]').allMatches(seg).length;
+      if (seg.length <= 1) {
+        buf.write(seg);
+      } else if (seg.length <= 3) {
+        buf.write(seg[0]);
+        for (var j = 1; j < seg.length; j++) {
+          buf.write(' _');
+        }
+      } else {
+        buf.write(seg[0]);
+        for (var j = 1; j < seg.length - 1; j++) {
+          buf.write(' _');
+        }
+        buf.write(' ${seg[seg.length - 1]}');
+      }
+      if (i < delimiters.length) {
+        final d = delimiters[i].group(0)!;
+        buf.write(d == '-' ? ' - ' : '   ');
+      }
+    }
+    return '${buf.toString()}（$letterCount 字母）';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1517,6 +1611,157 @@ class _CardFrontFace extends StatelessWidget {
 
         const Spacer(),
 
+        if (chineseFront) ...<Widget>[
+          // Chinese-front Active Recall Mode (ZH -> EN)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Text(
+              word.zhMeaning,
+              textAlign: TextAlign.center,
+              maxLines: 5,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: word.zhMeaning.length > 26
+                    ? 19
+                    : (word.zhMeaning.length > 14 ? 22 : 26),
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+                height: 1.4,
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 6,
+            runSpacing: 6,
+            children: word.posTags.take(4).map((tag) {
+              final isParenthetical = tag.startsWith('(') && tag.endsWith(')');
+              return Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: isParenthetical
+                      ? Colors.transparent
+                      : theme.bgSurfaceSecondary,
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  border: Border.all(
+                    color: isParenthetical
+                        ? theme.borderStrong
+                        : theme.borderSubtle,
+                  ),
+                ),
+                child: Text(
+                  tag,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: theme.textSecondary,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          const Spacer(),
+          if (showFrontHint) ...<Widget>[
+            Text(
+              _buildSpellingHint(word.word),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.6,
+                color: theme.brandSoftText,
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Semantics(
+                button: true,
+                label: '拼字提示',
+                child: SquishyTap(
+                  pressedScale: 0.90,
+                  onTap: onToggleFrontHint,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    height: 34,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      color: showFrontHint
+                          ? theme.brandSoftBg
+                          : theme.bgSurfaceSecondary,
+                      borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Icon(
+                          LucideIcons.lightbulb,
+                          size: 14,
+                          color: showFrontHint
+                              ? theme.brandSoftText
+                              : theme.textSecondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '提示',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: showFrontHint
+                                ? theme.brandSoftText
+                                : theme.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Semantics(
+                button: true,
+                label: '發音',
+                child: SquishyTap(
+                  pressedScale: 0.90,
+                  onTap: onSpeakWord,
+                  child: Container(
+                    height: 34,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      color: theme.bgSurfaceSecondary,
+                      borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Icon(
+                          LucideIcons.volume2,
+                          size: 14,
+                          color: theme.textSecondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '發音',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: theme.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ] else ...<Widget>[
         // CEEC Headword Display
         _CeecHeadwordDisplay(
           word: word,
@@ -1581,7 +1826,8 @@ class _CardFrontFace extends StatelessWidget {
           SquishyTap(
             onTap: onToggleFrontHint,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              height: 34,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: theme.bgSurfaceSecondary,
                 borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
@@ -1590,6 +1836,7 @@ class _CardFrontFace extends StatelessWidget {
                   ? Wrap(
                       alignment: WrapAlignment.center,
                       crossAxisAlignment: WrapCrossAlignment.center,
+                      runAlignment: WrapAlignment.center,
                       spacing: 6,
                       children: <Widget>[
                         for (int i = 0; i < word.morphemes.length; i++) ...<Widget>[
@@ -1626,7 +1873,7 @@ class _CardFrontFace extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          '提示：顯示字根結構',
+                          '提示',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -1637,6 +1884,7 @@ class _CardFrontFace extends StatelessWidget {
                     ),
             ),
           ),
+        ],
         ],
       ],
     );
@@ -3260,8 +3508,9 @@ class _RoundIconButton extends StatelessWidget {
         ? theme.textTertiary.withValues(alpha: 0.4)
         : theme.textSecondary;
 
-    return Tooltip(
-      message: tooltip,
+    return Semantics(
+      button: true,
+      label: tooltip,
       child: SquishyTap(
         enabled: enabled,
         onTap: enabled ? onTap : null,

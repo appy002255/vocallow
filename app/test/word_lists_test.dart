@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vocallow/data/models/vocab_models.dart';
 import 'package:vocallow/state/app_providers.dart';
+import 'package:vocallow/utils/word_list_transfer.dart';
 
 void main() {
   group('WordListsNotifier CRUD & multi-list membership', () {
@@ -97,6 +98,119 @@ void main() {
       expect(decoded.name, original.name);
       expect(decoded.createdAt, original.createdAt);
       expect(decoded.wordKeys, original.wordKeys);
+    });
+
+    test('createListWithWords and addWords batch-insert uniquely', () async {
+      final notifier = WordListsNotifier(autoLoad: false);
+      final created = await notifier.createListWithWords(
+        '  閱讀測驗生字  ',
+        const <String>['abandon::v', 'sincerity::n', 'abandon::v', '  '],
+      );
+      expect(created, isNotNull);
+      expect(created!.name, '閱讀測驗生字');
+      expect(created.wordKeys, <String>['abandon::v', 'sincerity::n']);
+
+      final added = await notifier.addWords(
+        created.id,
+        const <String>['sincerity::n', 'commit::v', 'require::v', 'commit::v'],
+      );
+      expect(added, 2);
+      expect(
+        notifier.byId(created.id)?.wordKeys,
+        <String>['abandon::v', 'sincerity::n', 'commit::v', 'require::v'],
+      );
+    });
+  });
+
+  group('WordListTransferCodec & WordTextExtractor', () {
+    test('share code round-trips even when wrapped in chat text', () {
+      final list = WordListModel(
+        id: 'list_share',
+        name: '模考易錯字',
+        createdAt: DateTime.fromMillisecondsSinceEpoch(1700000000000),
+        wordKeys: const <String>['abandon::v', 'sincerity::n', 'abandon::v'],
+      );
+      final code = WordListTransferCodec.encodeShareCode(list);
+      expect(code.startsWith(WordListTransferCodec.shareCodePrefix), isTrue);
+
+      final chatWrapped = '同學這是我整理的清單：\n$code\n記得背！';
+      final decoded = WordListTransferCodec.tryDecode(chatWrapped);
+      expect(decoded, isNotNull);
+      expect(decoded!.sourceType, 'share_code');
+      expect(decoded.name, '模考易錯字');
+      expect(decoded.wordKeys, <String>['abandon::v', 'sincerity::n']);
+    });
+
+    test('JSON file export round-trips and filters unknown wordKeys', () {
+      final list = WordListModel(
+        id: 'list_json',
+        name: '小考範圍',
+        createdAt: DateTime.fromMillisecondsSinceEpoch(1700000000000),
+        wordKeys: const <String>['commit::v', 'nonexistent::n'],
+      );
+      final jsonStr = WordListTransferCodec.encodeJsonFile(list);
+      final decoded = WordListTransferCodec.tryDecode(jsonStr);
+      expect(decoded, isNotNull);
+      expect(decoded!.sourceType, 'json_file');
+      expect(decoded.name, '小考範圍');
+
+      const dict = <VocabWord>[
+        VocabWord(
+          wordKey: 'commit::v',
+          rawHeadword: 'commit',
+          word: 'commit',
+          pos: 'v.',
+          zhMeaning: '[v.] 承諾，犯錯',
+          gsatLevel: 4,
+        ),
+      ];
+      final resolved =
+          WordListTransferCodec.resolveWordKeys(decoded.wordKeys, dict);
+      expect(resolved.validWords.map((w) => w.wordKey).toList(), <String>['commit::v']);
+      expect(resolved.skippedCount, 1);
+    });
+
+    test('WordTextExtractor extracts lemmatized words and skips URLs', () {
+      const dict = <VocabWord>[
+        VocabWord(
+          wordKey: 'commit::v',
+          rawHeadword: 'commit',
+          word: 'commit',
+          pos: 'v.',
+          zhMeaning: '[v.] 承諾，犯錯',
+          gsatLevel: 4,
+        ),
+        VocabWord(
+          wordKey: 'require::v',
+          rawHeadword: 'require',
+          word: 'require',
+          pos: 'v.',
+          zhMeaning: '[v.] 需要，要求',
+          gsatLevel: 3,
+        ),
+        VocabWord(
+          wordKey: 'good::adj',
+          rawHeadword: 'good',
+          word: 'good',
+          pos: 'adj.',
+          zhMeaning: '[adj.] 好的',
+          gsatLevel: 1,
+        ),
+      ];
+
+      const sampleText = '''
+      Visit https://example.com/requirements for details.
+      She committed to meeting all requirements with good results!
+      Shakespeare also wrote here.
+      ''';
+
+      final result = WordTextExtractor.extract(sampleText, dict);
+      expect(
+        result.matchedWords.map((w) => w.wordKey).toList(),
+        <String>['commit::v', 'require::v', 'good::adj'],
+      );
+      expect(result.unmatchedTokens, contains('shakespeare'));
+      expect(result.unmatchedTokens, isNot(contains('https')));
     });
   });
 }
