@@ -15,6 +15,7 @@ import '../../domain/srs/fsrs_service.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../utils/syllable_splitter.dart';
+import '../../utils/word_decomposition.dart';
 import '../../widgets/add_to_list_sheet.dart';
 import '../../widgets/bookmark_icon.dart';
 import '../../widgets/particle_burst.dart';
@@ -1894,6 +1895,10 @@ class _CardBackFaceState extends ConsumerState<_CardBackFace> {
     final levelPalette = theme.levelPalette(word.gsatLevel);
     final phonetic = word.phoneticFor(phoneticNotation);
     final hasEnDef = word.enDefinition != null && word.enDefinition!.isNotEmpty;
+    final store = ref.watch(vocabStoreProvider);
+    final fallbackChips = word.morphemes.isEmpty
+        ? fallbackChipsForWord(store, word)
+        : const <WordFallbackChip>[];
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -2061,6 +2066,115 @@ class _CardBackFaceState extends ConsumerState<_CardBackFace> {
                   ),
                 );
               }).toList(),
+            ),
+            const SizedBox(height: 16),
+          ] else if (fallbackChips.isNotEmpty) ...<Widget>[
+            Row(
+              children: <Widget>[
+                Icon(
+                  LucideIcons.puzzle,
+                  size: 14,
+                  color: theme.textTertiary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  '字首字根拆解',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: theme.textTertiary,
+                  ),
+                ),
+                const Spacer(),
+                SquishyTap(
+                  pressedScale: 0.94,
+                  onTap: () => context.push(
+                    '/word/${Uri.encodeComponent(word.wordKey)}',
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        '階層拆解與查詢',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: theme.brandSoftText,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon(
+                        LucideIcons.chevronRight,
+                        size: 13,
+                        color: theme.brandSoftText,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: fallbackChips.map((chip) {
+                final palette = switch (chip.role) {
+                  DecompRole.prefix => theme.prefix,
+                  DecompRole.suffix => theme.suffix,
+                  _ => theme.root,
+                };
+                final key = chip.morphemeKey;
+                final meaning = key != null
+                    ? store.morphemeByKey(key)?.meaningZh
+                    : null;
+                final body = Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 11,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: palette.bg,
+                    borderRadius:
+                        BorderRadius.circular(MarshmallowRadii.morpheme),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        chip.label,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: palette.text,
+                        ),
+                      ),
+                      if (meaning != null && meaning.isNotEmpty) ...<Widget>[
+                        const SizedBox(width: 5),
+                        Text(
+                          meaning,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: palette.text,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+                return SquishyTap(
+                  onTap: () {
+                    if (key != null) {
+                      context.push('/morpheme/${Uri.encodeComponent(key)}');
+                    } else {
+                      context.push(
+                        '/word/${Uri.encodeComponent(word.wordKey)}',
+                      );
+                    }
+                  },
+                  child: body,
+                );
+              }).toList(growable: false),
             ),
             const SizedBox(height: 16),
           ] else ...<Widget>[

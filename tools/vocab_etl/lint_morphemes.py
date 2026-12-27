@@ -406,6 +406,27 @@ def scan_strict_errors(
                     "detail": f"base '{base}' not in active words table",
                 })
 
+    # 14. Core words (gsat_level > 0): pos tags must match [pos.] tags in zh_meaning
+    pos_tag_re = re.compile(r"\[([a-z./]+)\]")
+    for row in conn.execute(
+        "SELECT word_key, pos, zh_meaning FROM words WHERE is_active=1 AND gsat_level > 0"
+    ).fetchall():
+        pos_set = {p.strip().rstrip(".").lower() for p in (row["pos"] or "").split("/") if p.strip()}
+        zh_set: set[str] = set()
+        for matched in pos_tag_re.findall(row["zh_meaning"] or ""):
+            for part in matched.split("/"):
+                part = part.strip().rstrip(".").lower()
+                if part:
+                    zh_set.add(part)
+        if pos_set != zh_set:
+            miss_zh = sorted(pos_set - zh_set)
+            miss_pos = sorted(zh_set - pos_set)
+            errors.append({
+                "rule": "POS_ZH_MISMATCH",
+                "target": row["word_key"],
+                "detail": f"pos={row['pos']} miss_zh={miss_zh} miss_pos={miss_pos}",
+            })
+
     conn.close()
     return errors
 

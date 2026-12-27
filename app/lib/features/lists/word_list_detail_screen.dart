@@ -9,13 +9,109 @@ import '../../theme/marshmallow_theme.dart';
 import '../../widgets/bookmark_icon.dart';
 import '../../widgets/squishy_tap.dart';
 
-class WordListDetailScreen extends ConsumerWidget {
+class _RemovedListEntry {
+  const _RemovedListEntry({
+    required this.wordKey,
+    required this.wordLabel,
+    required this.index,
+  });
+
+  final String wordKey;
+  final String wordLabel;
+  final int index;
+}
+
+class WordListDetailScreen extends ConsumerStatefulWidget {
   const WordListDetailScreen({
     super.key,
     required this.listId,
   });
 
   final String listId;
+
+  @override
+  ConsumerState<WordListDetailScreen> createState() =>
+      _WordListDetailScreenState();
+}
+
+class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
+  final List<_RemovedListEntry> _undoStack = <_RemovedListEntry>[];
+
+  Future<void> _handleRemoveWord(
+    BuildContext context,
+    WordListModel list,
+    VocabWord w,
+  ) async {
+    final originalIndex = list.wordKeys.indexOf(w.wordKey);
+    if (originalIndex < 0) return;
+
+    final entry = _RemovedListEntry(
+      wordKey: w.wordKey,
+      wordLabel: w.word,
+      index: originalIndex,
+    );
+    setState(() {
+      _undoStack.add(entry);
+      if (_undoStack.length > 20) {
+        _undoStack.removeAt(0);
+      }
+    });
+
+    await ref.read(wordListsProvider.notifier).removeWord(list.id, w.wordKey);
+    if (!context.mounted) return;
+
+    final theme = context.marshmallow;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 4),
+        backgroundColor: theme.bgSurfaceElevated,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        content: Text(
+          '已從清單移出「${w.word}」',
+          style: TextStyle(
+            color: theme.textPrimary,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        action: SnackBarAction(
+          label: '復原',
+          textColor: theme.brandSoftText,
+          onPressed: () => _restoreEntry(entry),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _restoreEntry(_RemovedListEntry entry) async {
+    if (!_undoStack.remove(entry)) return;
+    if (mounted) {
+      setState(() {});
+    }
+    await ref.read(wordListsProvider.notifier).restoreWordAt(
+          widget.listId,
+          entry.wordKey,
+          entry.index,
+        );
+  }
+
+  Future<void> _handleUndoTopBar() async {
+    if (_undoStack.isEmpty) return;
+    final entry = _undoStack.removeLast();
+    setState(() {});
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    await ref.read(wordListsProvider.notifier).restoreWordAt(
+          widget.listId,
+          entry.wordKey,
+          entry.index,
+        );
+  }
 
   Future<void> _showRenameDialog(
     BuildContext context,
@@ -180,10 +276,10 @@ class WordListDetailScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = context.marshmallow;
     final lists = ref.watch(wordListsProvider);
-    final list = lists.where((l) => l.id == listId).firstOrNull;
+    final list = lists.where((l) => l.id == widget.listId).firstOrNull;
     final vocabState = ref.watch(vocabStoreProvider);
 
     if (list == null) {
@@ -278,6 +374,34 @@ class WordListDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
+                  // Undo Remove Button
+                  Tooltip(
+                    message: '復原移出',
+                    child: SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: _undoStack.isEmpty ? null : _handleUndoTopBar,
+                      child: AnimatedOpacity(
+                        duration: const Duration(milliseconds: 160),
+                        opacity: _undoStack.isEmpty ? 0.38 : 1.0,
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: theme.bgSurface,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: theme.borderSubtle),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            LucideIcons.undo2,
+                            size: 17,
+                            color: theme.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
                   // Rename Button
                   Tooltip(
                     message: '重新命名',
@@ -640,9 +764,7 @@ class WordListDetailScreen extends ConsumerWidget {
                   size: 16,
                   color: theme.textTertiary,
                 ),
-                onPressed: () => ref
-                    .read(wordListsProvider.notifier)
-                    .removeWord(list.id, w.wordKey),
+                onPressed: () => _handleRemoveWord(context, list, w),
               ),
             ),
           ],

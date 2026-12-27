@@ -1240,6 +1240,23 @@ class WordListsNotifier extends StateNotifier<List<WordListModel>> {
     }
   }
 
+  /// Restores a previously removed word back at [index] (clamped to bounds).
+  Future<void> restoreWordAt(String listId, String wordKey, int index) async {
+    if (wordKey.isEmpty) return;
+    var changed = false;
+    state = state.map((l) {
+      if (l.id != listId || l.wordKeys.contains(wordKey)) return l;
+      changed = true;
+      final next = List<String>.from(l.wordKeys);
+      final targetIdx = index.clamp(0, next.length);
+      next.insert(targetIdx, wordKey);
+      return l.copyWith(wordKeys: next);
+    }).toList(growable: false);
+    if (changed) {
+      await _repository?.saveWordLists(state);
+    }
+  }
+
   Future<void> toggleWord(String listId, String wordKey) async {
     final target = state.where((l) => l.id == listId).firstOrNull;
     if (target == null) return;

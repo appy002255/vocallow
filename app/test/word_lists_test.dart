@@ -66,6 +66,25 @@ void main() {
       expect(notifier.byId(list.id)?.contains('abandon'), isFalse);
     });
 
+    test('restoreWordAt puts removed word back at original index', () async {
+      final notifier = WordListsNotifier(autoLoad: false);
+      final list = (await notifier.createList('復原測試'))!;
+
+      await notifier.addWord(list.id, 'alpha');
+      await notifier.addWord(list.id, 'beta');
+      await notifier.addWord(list.id, 'gamma');
+
+      await notifier.removeWord(list.id, 'beta');
+      expect(notifier.byId(list.id)?.wordKeys, <String>['alpha', 'gamma']);
+
+      await notifier.restoreWordAt(list.id, 'beta', 1);
+      expect(notifier.byId(list.id)?.wordKeys, <String>['alpha', 'beta', 'gamma']);
+
+      // Duplicate restore is ignored
+      await notifier.restoreWordAt(list.id, 'beta', 0);
+      expect(notifier.byId(list.id)?.wordKeys, <String>['alpha', 'beta', 'gamma']);
+    });
+
     test('WordListModel JSON round-trip preserves fields', () {
       final original = WordListModel(
         id: 'list_1',
