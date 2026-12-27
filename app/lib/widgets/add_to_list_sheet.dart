@@ -15,6 +15,7 @@ Future<void> showAddToListSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
@@ -34,6 +35,7 @@ Future<WordListModel?> showCreateWordListDialog(
   final controller = TextEditingController();
   final created = await showDialog<WordListModel?>(
     context: context,
+    useRootNavigator: true,
     builder: (ctx) {
       final theme = ctx.marshmallow;
       return StatefulBuilder(

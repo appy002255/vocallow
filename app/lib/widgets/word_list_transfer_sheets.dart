@@ -25,6 +25,7 @@ Future<void> showExportWordListSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
@@ -44,6 +45,7 @@ Future<WordListModel?> showImportWordListSheet(
 }) {
   return showModalBottomSheet<WordListModel?>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
