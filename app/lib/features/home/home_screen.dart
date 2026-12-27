@@ -1123,10 +1123,15 @@ class _MyWordListsStrip extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         SizedBox(
-          height: 82,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
+          height: 84,
+          child: ScrollConfiguration(
+            behavior: ScrollConfiguration.of(context).copyWith(
+              scrollbars: false,
+            ),
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              children: <Widget>[
               _ListStripCard(
                 icon: LucideIcons.star,
                 iconColor: theme.star.accent,
@@ -1183,6 +1188,7 @@ class _MyWordListsStrip extends ConsumerWidget {
                 ),
               ),
             ],
+            ),
           ),
         ),
       ],
