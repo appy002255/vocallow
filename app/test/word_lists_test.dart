@@ -212,5 +212,42 @@ void main() {
       expect(result.unmatchedTokens, contains('shakespeare'));
       expect(result.unmatchedTokens, isNot(contains('https')));
     });
+
+    test('VL2 compact share code round-trips and is much shorter than v1', () {
+      final dict = List<VocabWord>.generate(
+        200,
+        (i) => VocabWord(
+          wordKey: 'word_${i.toString().padLeft(3, '0')}::v_n',
+          rawHeadword: 'word$i',
+          word: 'word$i',
+          pos: 'v./n.',
+          zhMeaning: '[v.] 單字 $i',
+          gsatLevel: (i % 6) + 1,
+        ),
+      );
+      final list = WordListModel(
+        id: 'list_v2',
+        name: '段考範圍',
+        createdAt: DateTime.fromMillisecondsSinceEpoch(1700000000000),
+        wordKeys: List<String>.generate(
+          24,
+          (i) => dict[i * 7].wordKey,
+        ),
+      );
+
+      final v1 = WordListTransferCodec.encodeShareCode(list);
+      final v2 = WordListTransferCodec.encodeCompactShareCode(list, dict);
+      expect(v2.startsWith(WordListTransferCodec.compactPrefix), isTrue);
+      expect(v2.length, lessThan(v1.length ~/ 3));
+
+      final decoded = WordListTransferCodec.tryDecode(
+        '傳給你：$v2',
+        dictionary: dict,
+      );
+      expect(decoded, isNotNull);
+      expect(decoded!.sourceType, 'share_code_v2');
+      expect(decoded.name, '段考範圍');
+      expect(decoded.wordKeys.toSet(), list.wordKeys.toSet());
+    });
   });
 }

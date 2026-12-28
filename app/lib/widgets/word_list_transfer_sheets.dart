@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:qr/qr.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../data/models/vocab_models.dart';
@@ -42,6 +43,7 @@ Future<void> showExportWordListSheet(
 Future<WordListModel?> showImportWordListSheet(
   BuildContext context, {
   String? targetListId,
+  String? initialRawText,
 }) {
   return showModalBottomSheet<WordListModel?>(
     context: context,
@@ -49,24 +51,35 @@ Future<WordListModel?> showImportWordListSheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (ctx) => _ImportWordListSheet(targetListId: targetListId),
+    builder: (ctx) => _ImportWordListSheet(
+      targetListId: targetListId,
+      initialRawText: initialRawText,
+    ),
   );
 }
 
-class _ExportWordListSheet extends StatefulWidget {
+class _ExportWordListSheet extends ConsumerStatefulWidget {
   const _ExportWordListSheet({required this.list});
 
   final WordListModel list;
 
   @override
-  State<_ExportWordListSheet> createState() => _ExportWordListSheetState();
+  ConsumerState<_ExportWordListSheet> createState() =>
+      _ExportWordListSheetState();
 }
 
-class _ExportWordListSheetState extends State<_ExportWordListSheet> {
+class _ExportWordListSheetState extends ConsumerState<_ExportWordListSheet> {
   bool _copied = false;
   bool _exportingFile = false;
+  bool _showQr = false;
 
-  String get _shareCode => WordListTransferCodec.encodeShareCode(widget.list);
+  String get _shareCode => WordListTransferCodec.encodeCompactShareCode(
+        widget.list,
+        ref.read(vocabStoreProvider).words,
+      );
+
+  String get _shareQrUrl =>
+      'https://vocallow.appy002255.workers.dev/app/#/home?import=${Uri.encodeQueryComponent(_shareCode)}';
 
   Future<void> _copyShareCode() async {
     await Clipboard.setData(ClipboardData(text: _shareCode));
@@ -251,6 +264,57 @@ class _ExportWordListSheetState extends State<_ExportWordListSheet> {
                       color: theme.borderSubtle.withValues(alpha: 0.45),
                     ),
                     _ExportActionRow(
+                      icon: LucideIcons.qrCode,
+                      iconColor: hasWords
+                          ? (_showQr
+                              ? theme.brandSoftText
+                              : theme.textSecondary)
+                          : theme.textTertiary,
+                      title: 'QR Code',
+                      enabled: hasWords,
+                      isExpanded: _showQr,
+                      onTap: () => setState(() => _showQr = !_showQr),
+                    ),
+                    ClipRect(
+                      child: AnimatedAlign(
+                        alignment: Alignment.topCenter,
+                        heightFactor: (_showQr && hasWords) ? 1.0 : 0.0,
+                        duration: const Duration(milliseconds: 280),
+                        curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+                        child: AnimatedOpacity(
+                          opacity: (_showQr && hasWords) ? 1.0 : 0.0,
+                          duration: const Duration(milliseconds: 200),
+                          child: AnimatedScale(
+                            scale: (_showQr && hasWords) ? 1.0 : 0.92,
+                            duration: const Duration(milliseconds: 280),
+                            curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+                              child: Center(
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(24),
+                                  ),
+                                  child: _ShareCodeQrView(
+                                    data: _shareQrUrl,
+                                    size: 168,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Divider(
+                      height: 1,
+                      indent: 16,
+                      endIndent: 16,
+                      color: theme.borderSubtle.withValues(alpha: 0.45),
+                    ),
+                    _ExportActionRow(
                       icon: LucideIcons.fileText,
                       iconColor: hasWords
                           ? theme.textSecondary
@@ -277,6 +341,7 @@ class _ExportActionRow extends StatelessWidget {
     required this.title,
     required this.enabled,
     required this.onTap,
+    this.isExpanded = false,
   });
 
   final IconData icon;
@@ -284,6 +349,7 @@ class _ExportActionRow extends StatelessWidget {
   final String title;
   final bool enabled;
   final VoidCallback onTap;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context) {
@@ -307,10 +373,15 @@ class _ExportActionRow extends StatelessWidget {
                 ),
               ),
             ),
-            Icon(
-              LucideIcons.chevronRight,
-              size: 16,
-              color: theme.textTertiary,
+            AnimatedRotation(
+              turns: isExpanded ? 0.25 : 0.0,
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              child: Icon(
+                LucideIcons.chevronRight,
+                size: 16,
+                color: theme.textTertiary,
+              ),
             ),
           ],
         ),
@@ -322,9 +393,13 @@ class _ExportActionRow extends StatelessWidget {
 enum _QuickFilterPreset { lv3To6, lv4To6, all }
 
 class _ImportWordListSheet extends ConsumerStatefulWidget {
-  const _ImportWordListSheet({this.targetListId});
+  const _ImportWordListSheet({
+    this.targetListId,
+    this.initialRawText,
+  });
 
   final String? targetListId;
+  final String? initialRawText;
 
   @override
   ConsumerState<_ImportWordListSheet> createState() =>
@@ -357,6 +432,13 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
   void initState() {
     super.initState();
     _selectedTargetListId = widget.targetListId;
+    final initial = widget.initialRawText?.trim() ?? '';
+    if (initial.isNotEmpty) {
+      _inputController.text = initial;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _parseCurrentInput();
+      });
+    }
   }
 
   @override
@@ -410,7 +492,10 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
     if (raw.isEmpty) return;
 
     final vocabState = ref.read(vocabStoreProvider);
-    final decoded = WordListTransferCodec.tryDecode(raw);
+    final decoded = WordListTransferCodec.tryDecode(
+      raw,
+      dictionary: vocabState.words,
+    );
 
     if (decoded != null) {
       final resolved = WordListTransferCodec.resolveWordKeys(
@@ -1301,6 +1386,93 @@ class _TargetPill extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ShareCodeQrView extends StatelessWidget {
+  const _ShareCodeQrView({
+    required this.data,
+    this.size = 176,
+  });
+
+  final String data;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final qr = QrCode(
+      payload: QrPayload.fromString(data),
+      errorCorrectLevel: QrErrorCorrectLevel.medium,
+    );
+    final img = QrImage(qr);
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _SimpleQrPainter(img),
+      ),
+    );
+  }
+}
+
+class _SimpleQrPainter extends CustomPainter {
+  _SimpleQrPainter(this.qrImage);
+
+  final QrImage qrImage;
+
+  void _drawFinder(Canvas canvas, double x, double y, double cell, Paint ink) {
+    final outer = Rect.fromLTWH(x, y, 7 * cell, 7 * cell);
+    final innerBg = Rect.fromLTWH(x + cell, y + cell, 5 * cell, 5 * cell);
+    final core = Rect.fromLTWH(x + 2 * cell, y + 2 * cell, 3 * cell, 3 * cell);
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(outer, Radius.circular(cell * 1.6)),
+      ink,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(innerBg, Radius.circular(cell * 1.0)),
+      Paint()..color = Colors.white,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(core, Radius.circular(cell * 0.7)),
+      ink,
+    );
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final count = qrImage.moduleCount;
+    final cell = size.width / count;
+    final ink = Paint()
+      ..color = const Color(0xFF1D1819)
+      ..isAntiAlias = true
+      ..style = PaintingStyle.fill;
+
+    // Rounded finder eyes (top-left, top-right, bottom-left)
+    _drawFinder(canvas, 0, 0, cell, ink);
+    _drawFinder(canvas, (count - 7) * cell, 0, cell, ink);
+    _drawFinder(canvas, 0, (count - 7) * cell, cell, ink);
+
+    // Smooth circular dot-matrix modules (Marshmallow aesthetic, no seam lines)
+    final radius = cell * 0.43;
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        if (!qrImage.isDark(r, c)) continue;
+        final inFinder = (r < 7 && c < 7) ||
+            (r < 7 && c >= count - 7) ||
+            (r >= count - 7 && c < 7);
+        if (inFinder) continue;
+        canvas.drawCircle(
+          Offset((c + 0.5) * cell, (r + 0.5) * cell),
+          radius,
+          ink,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SimpleQrPainter oldDelegate) =>
+      oldDelegate.qrImage != qrImage;
 }
 
 class _FilterChip extends StatelessWidget {

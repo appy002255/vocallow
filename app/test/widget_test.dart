@@ -117,7 +117,11 @@ void main() {
     expect(splitEnglishSyllables('bucket'), const <String>['buck', 'et']);
     expect(
       splitEnglishSyllables('acknowledge'),
-      const <String>['ack', 'now', 'ledge'],
+      const <String>['ac', 'knowl', 'edge'],
+    );
+    expect(
+      splitEnglishSyllables('nickname'),
+      const <String>['nick', 'name'],
     );
     expect(splitEnglishSyllables('bathroom'), const <String>['bath', 'room']);
     expect(splitEnglishSyllables('daughter'), const <String>['daugh', 'ter']);

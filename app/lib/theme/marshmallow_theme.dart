@@ -963,7 +963,7 @@ class StudioGlassCard extends StatelessWidget {
         // Avoid per-card BackdropFilter inside scrolling lists (GPU blur readback
         // causes severe scroll jank on Android APK and Web); translucent gradient
         // + specular rim preserves the Studio Glass look at 60-120fps.
-        child: !clear
+        child: (kIsWeb || !clear)
             ? cardBody
             : BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),

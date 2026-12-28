@@ -40,7 +40,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/home',
             pageBuilder: (context, state) => _softTabPage(
               key: state.pageKey,
-              child: const HomeScreen(),
+              child: HomeScreen(
+                initialImportCode: state.uri.queryParameters['import'],
+              ),
             ),
           ),
           GoRoute(
@@ -214,12 +216,17 @@ class _VocallowShellScaffold extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    child: (kIsWeb && !theme.isGlass)
+                    child: kIsWeb
                         ? Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: theme.bgSurfaceElevated
-                                  .withValues(alpha: 0.96),
+                              color: theme.isGlass
+                                  ? (theme.isDark
+                                      ? const Color.fromRGBO(34, 35, 37, 0.90)
+                                      : const Color.fromRGBO(
+                                          252, 252, 252, 0.90))
+                                  : theme.bgSurfaceElevated
+                                      .withValues(alpha: 0.96),
                               borderRadius: BorderRadius.circular(
                                 MarshmallowRadii.pill,
                               ),

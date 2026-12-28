@@ -16,8 +16,41 @@ import '../../widgets/pwa_install_banner.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
 
-class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends ConsumerStatefulWidget {
+  const HomeScreen({super.key, this.initialImportCode});
+
+  final String? initialImportCode;
+
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  String? _handledImportCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _maybeOpenImportFromUrl();
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialImportCode != oldWidget.initialImportCode) {
+      _maybeOpenImportFromUrl();
+    }
+  }
+
+  void _maybeOpenImportFromUrl() {
+    final code = widget.initialImportCode?.trim() ?? '';
+    if (code.isEmpty || code == _handledImportCode) return;
+    _handledImportCode = code;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showImportWordListSheet(context, initialRawText: code);
+    });
+  }
 
   String _greetingByHour() {
     final hour = DateTime.now().hour;
@@ -27,7 +60,7 @@ class HomeScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = context.marshmallow;
     final store = ref.watch(vocabStoreProvider);
     final settings = ref.watch(appSettingsProvider);

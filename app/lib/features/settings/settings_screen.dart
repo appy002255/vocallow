@@ -64,6 +64,9 @@ class SettingsScreen extends ConsumerWidget {
           final examCount = decoded['examProgressById'] is Map
               ? (decoded['examProgressById'] as Map).length
               : 0;
+          final listCount = decoded['wordLists'] is List
+              ? (decoded['wordLists'] as List).length
+              : 0;
 
           showModalBottomSheet<void>(
             context: context,
@@ -121,7 +124,8 @@ class SettingsScreen extends ConsumerWidget {
                       Text(
                         '偵測到學習進度備份檔，共 $progressCount 筆單字紀錄'
                         '${dailyCount > 0 ? '、$dailyCount 天打卡紀錄' : ''}'
-                        '${examCount > 0 ? '、$examCount 筆歷屆試題紀錄' : ''}。',
+                        '${examCount > 0 ? '、$examCount 筆歷屆試題紀錄' : ''}'
+                        '${listCount > 0 ? '、$listCount 份自訂清單' : ''}。',
                         style: TextStyle(
                           fontSize: 13,
                           color: theme.textSecondary,
@@ -145,6 +149,14 @@ class SettingsScreen extends ConsumerWidget {
                             final result = await ref
                                 .read(vocabStoreProvider.notifier)
                                 .restoreProgressBackup(decoded);
+                            var restoredLists = 0;
+                            if (decoded['wordLists'] is List) {
+                              restoredLists = await ref
+                                  .read(wordListsProvider.notifier)
+                                  .mergeImportedLists(
+                                    decoded['wordLists'] as List<dynamic>,
+                                  );
+                            }
                             if (sheetCtx.mounted) {
                               Navigator.of(sheetCtx).pop();
                             }
@@ -152,7 +164,8 @@ class SettingsScreen extends ConsumerWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    '已還原 ${result.wordCount} 筆單字學習紀錄！',
+                                    '已還原 ${result.wordCount} 筆單字學習紀錄'
+                                    '${restoredLists > 0 ? '與 $restoredLists 份自訂清單' : ''}！',
                                   ),
                                   behavior: SnackBarBehavior.floating,
                                 ),
@@ -536,6 +549,10 @@ class SettingsScreen extends ConsumerWidget {
     try {
       final payload =
           ref.read(vocabStoreProvider.notifier).exportProgressBackupJson();
+      payload['wordLists'] = ref
+          .read(wordListsProvider)
+          .map((l) => l.toJson())
+          .toList(growable: false);
       final jsonStr = const JsonEncoder.withIndent('  ').convert(payload);
       final dateStamp =
           DateTime.now().toIso8601String().substring(0, 10).replaceAll('-', '');

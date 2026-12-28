@@ -272,15 +272,14 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                       );
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
+                      height: 40,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
                         color: theme.brandSoftBg,
                         borderRadius:
                             BorderRadius.circular(MarshmallowRadii.pill),
                       ),
+                      alignment: Alignment.center,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
@@ -323,9 +322,7 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                         },
                         child: Container(
                           height: 40,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: hasLists ? 10 : 10,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
                           decoration: BoxDecoration(
                             color: hasLists
                                 ? theme.brandSoftBg
@@ -341,18 +338,18 @@ class _WordDetailScreenState extends ConsumerState<WordDetailScreen> {
                             children: <Widget>[
                               MarshmallowBookmarkIcon(
                                 filled: hasLists,
-                                size: 17,
+                                size: 15,
                                 color: hasLists
-                                    ? theme.brandPrimary
+                                    ? theme.brandSoftText
                                     : theme.textSecondary,
                               ),
                               if (hasLists) ...<Widget>[
-                                const SizedBox(width: 4),
+                                const SizedBox(width: 5),
                                 Text(
                                   '清單 (${memberLists.length})',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w800,
                                     color: theme.brandSoftText,
                                   ),
                                 ),

@@ -1326,6 +1326,43 @@ class WordListsNotifier extends StateNotifier<List<WordListModel>> {
     }
   }
 
+  /// Merges custom lists restored from a progress backup JSON file.
+  /// Existing lists with the same [id] receive any missing words without
+  /// overwriting existing membership. Returns the count of lists restored/merged.
+  Future<int> mergeImportedLists(List<dynamic> rawLists) async {
+    if (rawLists.isEmpty) return 0;
+    final current = List<WordListModel>.from(state);
+    var touched = 0;
+
+    for (final item in rawLists) {
+      if (item is! Map<String, dynamic>) continue;
+      final incoming = WordListModel.fromJson(item);
+      final name = _sanitizeName(incoming.name);
+      if (name.isEmpty) continue;
+      final existingIdx = current.indexWhere((l) => l.id == incoming.id);
+      if (existingIdx >= 0) {
+        final existing = current[existingIdx];
+        final mergedKeys = <String>[
+          ...existing.wordKeys,
+          ...incoming.wordKeys.where((k) => !existing.wordKeys.contains(k)),
+        ];
+        if (mergedKeys.length != existing.wordKeys.length) {
+          current[existingIdx] = existing.copyWith(wordKeys: mergedKeys);
+          touched++;
+        }
+      } else {
+        current.add(incoming.copyWith(name: name));
+        touched++;
+      }
+    }
+
+    if (touched > 0) {
+      state = current;
+      await _repository?.saveWordLists(current);
+    }
+    return touched;
+  }
+
   Future<void> toggleWord(String listId, String wordKey) async {
     final target = state.where((l) => l.id == listId).firstOrNull;
     if (target == null) return;

@@ -1193,7 +1193,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     return Column(
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
           child: Row(
             children: <Widget>[
               SquishyTap(

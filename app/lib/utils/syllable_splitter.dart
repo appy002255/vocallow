@@ -1,3 +1,7 @@
+const _syllableOverrides = <String, List<String>>{
+  'acknowledge': <String>['ac', 'knowl', 'edge'],
+};
+
 /// Lightweight English syllable splitter for base words that do not have
 /// prefix/root/suffix morphemes (e.g., `above` -> `['a', 'bove']`,
 /// `apple` -> `['ap', 'ple']`, `garden` -> `['gar', 'den']`).
@@ -7,6 +11,9 @@ List<String> splitEnglishSyllables(String rawWord) {
       .trim()
       .toLowerCase();
   if (cleaned.isEmpty) return const <String>[];
+
+  final override = _syllableOverrides[cleaned];
+  if (override != null) return override;
 
   // Multi-word phrases or hyphenated words split naturally on separators first.
   if (cleaned.contains(' ') || cleaned.contains('-')) {
