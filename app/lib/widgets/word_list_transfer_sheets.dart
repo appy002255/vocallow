@@ -16,6 +16,8 @@ import '../data/models/vocab_models.dart';
 import '../state/app_providers.dart';
 import '../theme/marshmallow_theme.dart';
 import '../utils/word_list_transfer.dart';
+import 'bookmark_icon.dart';
+import 'flowing_sand_qr.dart';
 import 'squishy_tap.dart';
 
 /// Opens the export/share bottom sheet for an existing custom [list].
@@ -234,7 +236,19 @@ class _ExportWordListSheetState extends ConsumerState<_ExportWordListSheet> {
                 child: Column(
                   children: <Widget>[
                     _ExportActionRow(
-                      icon: _copied ? LucideIcons.check : LucideIcons.copy,
+                      iconWidget: _copied
+                          ? MarshmallowCheckIcon(
+                              size: 18,
+                              color: hasWords
+                                  ? theme.brandSoftText
+                                  : theme.textTertiary,
+                            )
+                          : MarshmallowCopyIcon(
+                              size: 18,
+                              color: hasWords
+                                  ? theme.brandSoftText
+                                  : theme.textTertiary,
+                            ),
                       iconColor: hasWords
                           ? theme.brandSoftText
                           : theme.textTertiary,
@@ -249,7 +263,12 @@ class _ExportWordListSheetState extends ConsumerState<_ExportWordListSheet> {
                       color: theme.borderSubtle.withValues(alpha: 0.45),
                     ),
                     _ExportActionRow(
-                      icon: LucideIcons.share2,
+                      iconWidget: MarshmallowShareIcon(
+                        size: 18,
+                        color: hasWords
+                            ? theme.textSecondary
+                            : theme.textTertiary,
+                      ),
                       iconColor: hasWords
                           ? theme.textSecondary
                           : theme.textTertiary,
@@ -264,7 +283,14 @@ class _ExportWordListSheetState extends ConsumerState<_ExportWordListSheet> {
                       color: theme.borderSubtle.withValues(alpha: 0.45),
                     ),
                     _ExportActionRow(
-                      icon: LucideIcons.qrCode,
+                      iconWidget: MarshmallowQrIcon(
+                        size: 18,
+                        color: hasWords
+                            ? (_showQr
+                                ? theme.brandSoftText
+                                : theme.textSecondary)
+                            : theme.textTertiary,
+                      ),
                       iconColor: hasWords
                           ? (_showQr
                               ? theme.brandSoftText
@@ -315,7 +341,12 @@ class _ExportWordListSheetState extends ConsumerState<_ExportWordListSheet> {
                       color: theme.borderSubtle.withValues(alpha: 0.45),
                     ),
                     _ExportActionRow(
-                      icon: LucideIcons.fileText,
+                      iconWidget: MarshmallowFileTextIcon(
+                        size: 18,
+                        color: hasWords
+                            ? theme.textSecondary
+                            : theme.textTertiary,
+                      ),
                       iconColor: hasWords
                           ? theme.textSecondary
                           : theme.textTertiary,
@@ -336,7 +367,7 @@ class _ExportWordListSheetState extends ConsumerState<_ExportWordListSheet> {
 
 class _ExportActionRow extends StatelessWidget {
   const _ExportActionRow({
-    required this.icon,
+    required this.iconWidget,
     required this.iconColor,
     required this.title,
     required this.enabled,
@@ -344,7 +375,7 @@ class _ExportActionRow extends StatelessWidget {
     this.isExpanded = false,
   });
 
-  final IconData icon;
+  final Widget iconWidget;
   final Color iconColor;
   final String title;
   final bool enabled;
@@ -361,7 +392,7 @@ class _ExportActionRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
         child: Row(
           children: <Widget>[
-            Icon(icon, size: 18, color: iconColor),
+            iconWidget,
             const SizedBox(width: 14),
             Expanded(
               child: Text(
@@ -428,6 +459,8 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
   String? _selectedTargetListId;
   bool _submitting = false;
 
+  bool _pendingAutoParse = false;
+
   @override
   void initState() {
     super.initState();
@@ -435,9 +468,13 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
     final initial = widget.initialRawText?.trim() ?? '';
     if (initial.isNotEmpty) {
       _inputController.text = initial;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _parseCurrentInput();
-      });
+      if (ref.read(vocabStoreProvider).words.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _parseCurrentInput();
+        });
+      } else {
+        _pendingAutoParse = true;
+      }
     }
   }
 
@@ -613,6 +650,12 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
     final theme = context.marshmallow;
     final lists = ref.watch(wordListsProvider);
     final vocabState = ref.watch(vocabStoreProvider);
+    if (_pendingAutoParse && vocabState.words.isNotEmpty) {
+      _pendingAutoParse = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _parseCurrentInput();
+      });
+    }
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final maxHeight = MediaQuery.of(context).size.height * 0.88;
 
@@ -741,8 +784,7 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      Icon(
-                        LucideIcons.clipboardPaste,
+                      MarshmallowPasteIcon(
                         size: 14,
                         color: theme.brandSoftText,
                       ),
@@ -774,8 +816,7 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
-                      Icon(
-                        LucideIcons.upload,
+                      MarshmallowUploadIcon(
                         size: 14,
                         color: theme.brandSoftText,
                       ),
@@ -835,7 +876,10 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
                 borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
               ),
             ),
-            icon: const Icon(LucideIcons.sparkles, size: 15),
+            icon: MarshmallowSparklesIcon(
+              size: 15,
+              color: hasText ? theme.brandSoftText : theme.textTertiary,
+            ),
             label: const Text(
               '解析',
               style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),

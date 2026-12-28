@@ -1231,6 +1231,16 @@ class WordListsNotifier extends StateNotifier<List<WordListModel>> {
     await _repository?.deleteWordList(listId);
   }
 
+  /// Restores a previously deleted [list] back at [index] (clamped to bounds).
+  Future<void> restoreListAt(WordListModel list, int index) async {
+    if (state.any((l) => l.id == list.id)) return;
+    final next = List<WordListModel>.from(state);
+    final targetIdx = index.clamp(0, next.length);
+    next.insert(targetIdx, list);
+    state = next;
+    await _repository?.saveWordLists(next);
+  }
+
   /// Creates a new custom list populated with a batch of unique [wordKeys].
   /// Returns the created model, or null if [rawName] is empty.
   Future<WordListModel?> createListWithWords(
@@ -1370,6 +1380,37 @@ class WordListsNotifier extends StateNotifier<List<WordListModel>> {
       await removeWord(listId, wordKey);
     } else {
       await addWord(listId, wordKey);
+    }
+  }
+
+  /// Moves a custom list from [oldIndex] to [newIndex] and persists order.
+  Future<void> reorderLists(int oldIndex, int newIndex) async {
+    if (oldIndex == newIndex) return;
+    if (oldIndex < 0 || oldIndex >= state.length) return;
+    if (newIndex < 0 || newIndex >= state.length) return;
+    final next = List<WordListModel>.from(state);
+    final moved = next.removeAt(oldIndex);
+    next.insert(newIndex, moved);
+    state = next;
+    await _repository?.saveWordLists(next);
+  }
+
+  /// Moves a word inside [listId] from [oldIndex] to [newIndex] and persists order.
+  Future<void> reorderWord(String listId, int oldIndex, int newIndex) async {
+    if (oldIndex == newIndex) return;
+    var changed = false;
+    state = state.map((l) {
+      if (l.id != listId) return l;
+      if (oldIndex < 0 || oldIndex >= l.wordKeys.length) return l;
+      if (newIndex < 0 || newIndex >= l.wordKeys.length) return l;
+      final nextKeys = List<String>.from(l.wordKeys);
+      final moved = nextKeys.removeAt(oldIndex);
+      nextKeys.insert(newIndex, moved);
+      changed = true;
+      return l.copyWith(wordKeys: nextKeys);
+    }).toList(growable: false);
+    if (changed) {
+      await _repository?.saveWordLists(state);
     }
   }
 

@@ -407,7 +407,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           hasFloatingCta: showFloatingStudyCta,
                           headerSliver: SliverAppBar(
                             floating: true,
-                            snap: true,
+                            snap: false,
                             pinned: false,
                             automaticallyImplyLeading: false,
                             backgroundColor: theme.isGlass
@@ -430,8 +430,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                   child: SingleChildScrollView(
                                     scrollDirection: Axis.horizontal,
                                     physics: const BouncingScrollPhysics(),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 20,
+                                    padding: const EdgeInsets.fromLTRB(
+                                      16,
+                                      0,
+                                      20,
+                                      0,
                                     ),
                                     child: Row(
                                       children: <Widget>[
@@ -447,7 +450,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                         for (int lv = 1;
                                             lv <= 6;
                                             lv++) ...<Widget>[
-                                          const SizedBox(width: 8),
+                                          const SizedBox(width: 5),
                                           _LevelFilterChip(
                                             label: 'Lv.$lv',
                                             selected: _selectedLevel == lv,
@@ -556,14 +559,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     return IgnorePointer(
                       ignoring: !visible,
                       child: AnimatedSlide(
-                        offset: visible ? Offset.zero : const Offset(0, 1.8),
-                        duration: const Duration(milliseconds: 240),
+                        offset: visible ? Offset.zero : const Offset(0, 2.2),
+                        duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOutCubic,
-                        child: AnimatedOpacity(
-                          opacity: visible ? 1.0 : 0.0,
-                          duration: const Duration(milliseconds: 180),
-                          child: child,
-                        ),
+                        child: child,
                       ),
                     );
                   },
@@ -1270,7 +1269,7 @@ class _LevelFilterChip extends StatelessWidget {
       pressedScale: 0.94,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 9.5, vertical: 6),
         decoration: BoxDecoration(
           color: selected ? bg : theme.bgSurfaceSecondary,
           borderRadius: BorderRadius.circular(MarshmallowRadii.pill),

@@ -1826,6 +1826,10 @@ class SettingsScreen extends ConsumerWidget {
                   Divider(color: theme.borderSubtle),
                   _SettingsTile(
                     icon: LucideIcons.circleHelp,
+                    iconWidget: MarshmallowHelpIcon(
+                      color: theme.brandSoftText,
+                      size: 18,
+                    ),
                     title: '使用教學',
                     onTap: () => context.push('/tutorial'),
                   ),

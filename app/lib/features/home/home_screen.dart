@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../data/models/vocab_models.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
 import '../../widgets/add_to_list_sheet.dart';
@@ -45,6 +47,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void _maybeOpenImportFromUrl() {
     final code = widget.initialImportCode?.trim() ?? '';
     if (code.isEmpty || code == _handledImportCode) return;
+    // Wait until vocabulary dictionary finishes loading on cold Web launches,
+    // otherwise VL2 share codes decode against an empty list.
+    final wordsReady = ref.read(vocabStoreProvider).words.isNotEmpty;
+    if (!wordsReady) return;
     _handledImportCode = code;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -65,6 +71,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final store = ref.watch(vocabStoreProvider);
     final settings = ref.watch(appSettingsProvider);
     final notifier = ref.read(vocabStoreProvider.notifier);
+
+    if (store.words.isNotEmpty) {
+      _maybeOpenImportFromUrl();
+    }
 
     final dailyGoal = settings.dailyGoal;
     final todayDone = store.todayReviewedCount;
@@ -1071,15 +1081,120 @@ void _showStreakDialog(
   );
 }
 
-class _MyWordListsStrip extends ConsumerWidget {
+class _MyWordListsStrip extends ConsumerStatefulWidget {
   const _MyWordListsStrip({required this.starredCount});
 
   final int starredCount;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_MyWordListsStrip> createState() => _MyWordListsStripState();
+}
+
+class _MyWordListsStripState extends ConsumerState<_MyWordListsStrip> {
+  String? _draggingListId;
+  String? _hoverTargetListId;
+  bool _hoverDelete = false;
+
+  Future<void> _confirmDeleteList(
+    BuildContext context,
+    WordListModel list,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      useRootNavigator: true,
+      builder: (ctx) {
+        final theme = ctx.marshmallow;
+        return AlertDialog(
+          backgroundColor: theme.bgSurface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+          title: Text(
+            '刪除清單',
+            style: TextStyle(
+              color: theme.textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          content: Text(
+            '確定要刪除「${list.name}」嗎？',
+            style: TextStyle(
+              color: theme.textSecondary,
+              fontSize: 14,
+              height: 1.5,
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(
+                '取消',
+                style: TextStyle(color: theme.textSecondary),
+              ),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              style: FilledButton.styleFrom(
+                backgroundColor: theme.unknown.bg,
+                foregroundColor: theme.unknown.text,
+                elevation: 0,
+              ),
+              child: const Text(
+                '刪除',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed == true) {
+      final lists = ref.read(wordListsProvider);
+      final originalIndex = lists.indexWhere((l) => l.id == list.id);
+      if (originalIndex < 0) return;
+
+      final notifier = ref.read(wordListsProvider.notifier);
+      await notifier.deleteList(list.id);
+      if (!context.mounted) return;
+
+      final theme = context.marshmallow;
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 5),
+          backgroundColor: theme.bgSurfaceElevated,
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          content: Text(
+            '已刪除清單「${list.name}」',
+            style: TextStyle(
+              color: theme.textPrimary,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          action: SnackBarAction(
+            label: '復原',
+            textColor: theme.brandSoftText,
+            onPressed: () {
+              notifier.restoreListAt(list, originalIndex);
+            },
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = context.marshmallow;
     final lists = ref.watch(wordListsProvider);
+    final isDragging = _draggingListId != null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1105,8 +1220,7 @@ class _MyWordListsStrip extends ConsumerWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Icon(
-                      LucideIcons.upload,
+                    MarshmallowUploadIcon(
                       size: 13.5,
                       color: theme.brandSoftText,
                     ),
@@ -1165,64 +1279,167 @@ class _MyWordListsStrip extends ConsumerWidget {
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               children: <Widget>[
-              _ListStripCard(
-                icon: LucideIcons.star,
-                iconColor: theme.star.accent,
-                title: '收藏單字',
-                countLabel: '$starredCount 字',
-                onTap: () => context.push('/library?status=starred'),
-              ),
-              const SizedBox(width: 10),
-              for (final list in lists) ...<Widget>[
                 _ListStripCard(
-                  icon: LucideIcons.bookmark,
-                  iconColor: theme.brandPrimary,
-                  title: list.name,
-                  countLabel: '${list.count} 字',
-                  onTap: () =>
-                      context.push('/lists/${Uri.encodeComponent(list.id)}'),
+                  iconWidget: MarshmallowStarIcon(
+                    filled: false,
+                    size: 18,
+                    color: theme.star.accent,
+                  ),
+                  title: '收藏單字',
+                  countLabel: '${widget.starredCount} 字',
+                  onTap: () => context.push('/library?status=starred'),
                 ),
                 const SizedBox(width: 10),
-              ],
-              SquishyTap(
-                onTap: () => showCreateWordListDialog(context, ref),
-                child: Container(
-                  width: 132,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: theme.bgSurface.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: theme.borderSubtle,
-                      width: 1.2,
-                    ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      MarshmallowPlusIcon(
-                        size: 20,
-                        color: theme.textSecondary,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '建立清單',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: theme.textSecondary,
+                for (var i = 0; i < lists.length; i++) ...<Widget>[
+                  DragTarget<String>(
+                    onWillAcceptWithDetails: (details) {
+                      final accept = details.data != lists[i].id;
+                      if (accept && _hoverTargetListId != lists[i].id) {
+                        setState(() => _hoverTargetListId = lists[i].id);
+                      }
+                      return accept;
+                    },
+                    onLeave: (_) {
+                      if (_hoverTargetListId == lists[i].id) {
+                        setState(() => _hoverTargetListId = null);
+                      }
+                    },
+                    onAcceptWithDetails: (details) {
+                      final fromIdx =
+                          lists.indexWhere((l) => l.id == details.data);
+                      if (fromIdx >= 0 && fromIdx != i) {
+                        HapticFeedback.selectionClick();
+                        ref
+                            .read(wordListsProvider.notifier)
+                            .reorderLists(fromIdx, i);
+                      }
+                      setState(() => _hoverTargetListId = null);
+                    },
+                    builder: (context, candidateData, _) {
+                      final list = lists[i];
+                      final isHovered = _hoverTargetListId == list.id &&
+                          candidateData.isNotEmpty;
+                      final card = _ListStripCard(
+                        iconWidget: MarshmallowBookmarkIcon(
+                          filled: false,
+                          size: 18,
+                          color: theme.brandPrimary,
                         ),
-                      ),
-                    ],
+                        title: list.name,
+                        countLabel: '${list.count} 字',
+                        highlighted: isHovered,
+                        onTap: () => context
+                            .push('/lists/${Uri.encodeComponent(list.id)}'),
+                      );
+                      return LongPressDraggable<String>(
+                        data: list.id,
+                        delay: const Duration(milliseconds: 260),
+                        onDragStarted: () {
+                          HapticFeedback.mediumImpact();
+                          setState(() => _draggingListId = list.id);
+                        },
+                        onDragEnd: (_) {
+                          if (mounted) {
+                            setState(() {
+                              _draggingListId = null;
+                              _hoverTargetListId = null;
+                              _hoverDelete = false;
+                            });
+                          }
+                        },
+                        feedback: Material(
+                          color: Colors.transparent,
+                          child: Transform.scale(
+                            scale: 1.05,
+                            child: Opacity(opacity: 0.94, child: card),
+                          ),
+                        ),
+                        childWhenDragging: Opacity(
+                          opacity: 0.30,
+                          child: card,
+                        ),
+                        child: card,
+                      );
+                    },
                   ),
-                ),
-              ),
-            ],
+                  const SizedBox(width: 10),
+                ],
+              ],
             ),
           ),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutCubic,
+          child: isDragging
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: DragTarget<String>(
+                    onWillAcceptWithDetails: (_) {
+                      if (!_hoverDelete) {
+                        setState(() => _hoverDelete = true);
+                      }
+                      return true;
+                    },
+                    onLeave: (_) {
+                      if (_hoverDelete) {
+                        setState(() => _hoverDelete = false);
+                      }
+                    },
+                    onAcceptWithDetails: (details) {
+                      final target = lists
+                          .where((l) => l.id == details.data)
+                          .firstOrNull;
+                      setState(() {
+                        _draggingListId = null;
+                        _hoverTargetListId = null;
+                        _hoverDelete = false;
+                      });
+                      if (target != null) {
+                        HapticFeedback.heavyImpact();
+                        _confirmDeleteList(context, target);
+                      }
+                    },
+                    builder: (context, candidateData, _) {
+                      final active = _hoverDelete || candidateData.isNotEmpty;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 150),
+                        height: 42,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: active
+                              ? theme.unknown.bg
+                              : theme.bgSurfaceSecondary,
+                          borderRadius:
+                              BorderRadius.circular(MarshmallowRadii.pill),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            MarshmallowTrashIcon(
+                              size: 15,
+                              color: active
+                                  ? theme.unknown.text
+                                  : theme.textSecondary,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              active ? '放開以刪除清單' : '拖曳至此刪除',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: active
+                                    ? theme.unknown.text
+                                    : theme.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                )
+              : const SizedBox.shrink(),
         ),
       ],
     );
@@ -1231,36 +1448,38 @@ class _MyWordListsStrip extends ConsumerWidget {
 
 class _ListStripCard extends StatelessWidget {
   const _ListStripCard({
-    required this.icon,
-    required this.iconColor,
+    required this.iconWidget,
     required this.title,
     required this.countLabel,
     required this.onTap,
+    this.highlighted = false,
   });
 
-  final IconData icon;
-  final Color iconColor;
+  final Widget iconWidget;
   final String title;
   final String countLabel;
   final VoidCallback onTap;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
     return SquishyTap(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
         width: 142,
+        height: 84,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: theme.bgSurface,
+          color: highlighted ? theme.brandSoftBg : theme.bgSurface,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Icon(icon, size: 18, color: iconColor),
+            iconWidget,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

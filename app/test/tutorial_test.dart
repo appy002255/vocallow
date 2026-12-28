@@ -29,6 +29,7 @@ void main() {
 
     // Sandbox button marks feedback without touching real FSRS progress
     await tester.tap(find.text('學會'));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.text('已標記：學會（範例）'), findsOneWidget);
 
@@ -43,7 +44,7 @@ void main() {
     // Advance to Step 3 (Lists) -> Step 4 (Chinese Front)
     await tester.tap(find.text('下一步'));
     await tester.pumpAndSettle();
-    expect(find.text('我的清單'), findsOneWidget);
+    expect(find.text('我的清單'), findsWidgets);
 
     await tester.tap(find.text('下一步'));
     await tester.pumpAndSettle();

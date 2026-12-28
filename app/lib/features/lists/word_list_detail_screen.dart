@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -38,6 +39,22 @@ class WordListDetailScreen extends ConsumerStatefulWidget {
 class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
   final List<_RemovedListEntry> _undoStack = <_RemovedListEntry>[];
   bool _chineseFront = false;
+  String? _draggingWordKey;
+  String? _hoverWordKey;
+  bool _hoverDeleteWord = false;
+
+  Future<void> _showAddWordSheet(
+    BuildContext context,
+    WordListModel list,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _AddWordToListModal(listId: list.id),
+    );
+  }
 
   Future<void> _handleRemoveWord(
     BuildContext context,
@@ -395,8 +412,7 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                             border: Border.all(color: theme.borderSubtle),
                           ),
                           alignment: Alignment.center,
-                          child: Icon(
-                            LucideIcons.undo2,
+                          child: MarshmallowUndoIcon(
                             size: 17,
                             color: theme.textSecondary,
                           ),
@@ -421,8 +437,7 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                           border: Border.all(color: theme.borderSubtle),
                         ),
                         alignment: Alignment.center,
-                        child: Icon(
-                          LucideIcons.share2,
+                        child: MarshmallowShareIcon(
                           size: 16,
                           color: theme.textSecondary,
                         ),
@@ -672,8 +687,7 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                           padding: const EdgeInsets.only(right: 4),
                           child: Row(
                             children: <Widget>[
-                              Icon(
-                                LucideIcons.list,
+                              MarshmallowListIcon(
                                 size: 15,
                                 color: theme.brandSoftText,
                               ),
@@ -698,6 +712,28 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                               const SizedBox(width: 8),
                               Semantics(
                                 button: true,
+                                label: '新增單字到清單',
+                                child: SquishyTap(
+                                  pressedScale: 0.90,
+                                  onTap: () => _showAddWordSheet(context, list),
+                                  child: Container(
+                                    width: 30,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      color: theme.bgSurfaceSecondary,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: MarshmallowPlusIcon(
+                                      size: 14,
+                                      color: theme.brandSoftText,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Semantics(
+                                button: true,
                                 label: '文字抓字匯入',
                                 child: SquishyTap(
                                   pressedScale: 0.90,
@@ -713,8 +749,7 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                                       shape: BoxShape.circle,
                                     ),
                                     alignment: Alignment.center,
-                                    child: Icon(
-                                      LucideIcons.sparkles,
+                                    child: MarshmallowSparklesIcon(
                                       size: 14,
                                       color: theme.brandSoftText,
                                     ),
@@ -725,6 +760,94 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                           ),
                         ),
                         const SizedBox(height: 10),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 180),
+                          curve: Curves.easeOutCubic,
+                          child: _draggingWordKey != null
+                              ? Padding(
+                                  padding: const EdgeInsets.only(
+                                    right: 4,
+                                    bottom: 10,
+                                  ),
+                                  child: DragTarget<String>(
+                                    onWillAcceptWithDetails: (_) {
+                                      if (!_hoverDeleteWord) {
+                                        setState(() => _hoverDeleteWord = true);
+                                      }
+                                      return true;
+                                    },
+                                    onLeave: (_) {
+                                      if (_hoverDeleteWord) {
+                                        setState(
+                                            () => _hoverDeleteWord = false);
+                                      }
+                                    },
+                                    onAcceptWithDetails: (details) {
+                                      final targetWord = words
+                                          .where(
+                                              (x) => x.wordKey == details.data)
+                                          .firstOrNull;
+                                      setState(() {
+                                        _draggingWordKey = null;
+                                        _hoverWordKey = null;
+                                        _hoverDeleteWord = false;
+                                      });
+                                      if (targetWord != null) {
+                                        HapticFeedback.heavyImpact();
+                                        _handleRemoveWord(
+                                          context,
+                                          list,
+                                          targetWord,
+                                        );
+                                      }
+                                    },
+                                    builder: (context, candidateData, _) {
+                                      final active = _hoverDeleteWord ||
+                                          candidateData.isNotEmpty;
+                                      return AnimatedContainer(
+                                        duration:
+                                            const Duration(milliseconds: 150),
+                                        height: 40,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: active
+                                              ? theme.unknown.bg
+                                              : theme.bgSurfaceSecondary,
+                                          borderRadius: BorderRadius.circular(
+                                            MarshmallowRadii.pill,
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: <Widget>[
+                                            MarshmallowTrashIcon(
+                                              size: 14.5,
+                                              color: active
+                                                  ? theme.unknown.text
+                                                  : theme.textSecondary,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Text(
+                                              active
+                                                  ? '放開以移出清單'
+                                                  : '拖曳至此移出清單',
+                                              style: TextStyle(
+                                                fontSize: 12.5,
+                                                fontWeight: FontWeight.w700,
+                                                color: active
+                                                    ? theme.unknown.text
+                                                    : theme.textSecondary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
                         if (words.isEmpty)
                           Padding(
                             padding: const EdgeInsets.symmetric(
@@ -735,8 +858,8 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: <Widget>[
-                                  Icon(
-                                    LucideIcons.bookmarkPlus,
+                                  MarshmallowBookmarkIcon(
+                                    filled: false,
                                     size: 36,
                                     color: theme.textTertiary,
                                   ),
@@ -771,7 +894,104 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
                                 color:
                                     theme.borderSubtle.withValues(alpha: 0.45),
                               ),
-                            _buildWordRow(context, ref, theme, list, words[i]),
+                            DragTarget<String>(
+                              onWillAcceptWithDetails: (details) {
+                                final accept =
+                                    details.data != words[i].wordKey;
+                                if (accept &&
+                                    _hoverWordKey != words[i].wordKey) {
+                                  setState(
+                                    () => _hoverWordKey = words[i].wordKey,
+                                  );
+                                }
+                                return accept;
+                              },
+                              onLeave: (_) {
+                                if (_hoverWordKey == words[i].wordKey) {
+                                  setState(() => _hoverWordKey = null);
+                                }
+                              },
+                              onAcceptWithDetails: (details) {
+                                final fromKey = details.data;
+                                final toKey = words[i].wordKey;
+                                final oldIdx = list.wordKeys.indexOf(fromKey);
+                                final newIdx = list.wordKeys.indexOf(toKey);
+                                if (oldIdx >= 0 &&
+                                    newIdx >= 0 &&
+                                    oldIdx != newIdx) {
+                                  HapticFeedback.selectionClick();
+                                  ref
+                                      .read(wordListsProvider.notifier)
+                                      .reorderWord(list.id, oldIdx, newIdx);
+                                }
+                                setState(() => _hoverWordKey = null);
+                              },
+                              builder: (context, candidateData, _) {
+                                final w = words[i];
+                                final highlighted =
+                                    _hoverWordKey == w.wordKey &&
+                                        candidateData.isNotEmpty;
+                                final row = _buildWordRow(
+                                  context,
+                                  ref,
+                                  theme,
+                                  list,
+                                  w,
+                                  highlighted: highlighted,
+                                );
+                                return LongPressDraggable<String>(
+                                  data: w.wordKey,
+                                  delay: const Duration(milliseconds: 260),
+                                  onDragStarted: () {
+                                    HapticFeedback.mediumImpact();
+                                    setState(() => _draggingWordKey = w.wordKey);
+                                  },
+                                  onDragEnd: (_) {
+                                    if (mounted) {
+                                      setState(() {
+                                        _draggingWordKey = null;
+                                        _hoverWordKey = null;
+                                        _hoverDeleteWord = false;
+                                      });
+                                    }
+                                  },
+                                  feedback: Material(
+                                    color: Colors.transparent,
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth:
+                                            MediaQuery.of(context).size.width -
+                                                72,
+                                      ),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 14,
+                                          vertical: 10,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: theme.bgSurfaceElevated,
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                        ),
+                                        child: Text(
+                                          w.word,
+                                          style: TextStyle(
+                                            color: theme.textPrimary,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  childWhenDragging: Opacity(
+                                    opacity: 0.30,
+                                    child: row,
+                                  ),
+                                  child: row,
+                                );
+                              },
+                            ),
                           ],
                       ],
                     ),
@@ -790,14 +1010,20 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
     WidgetRef ref,
     MarshmallowTheme theme,
     WordListModel list,
-    VocabWord w,
-  ) {
+    VocabWord w, {
+    bool highlighted = false,
+  }) {
     final levelPalette = theme.levelPalette(w.gsatLevel);
     return InkWell(
       borderRadius: BorderRadius.circular(14),
       onTap: () => context.push('/word/${Uri.encodeComponent(w.wordKey)}'),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 2),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        decoration: BoxDecoration(
+          color: highlighted ? theme.brandSoftBg : Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
         child: Row(
           children: <Widget>[
             Expanded(
@@ -871,6 +1097,217 @@ class _WordListDetailScreenState extends ConsumerState<WordListDetailScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AddWordToListModal extends ConsumerStatefulWidget {
+  const _AddWordToListModal({required this.listId});
+
+  final String listId;
+
+  @override
+  ConsumerState<_AddWordToListModal> createState() =>
+      _AddWordToListModalState();
+}
+
+class _AddWordToListModalState extends ConsumerState<_AddWordToListModal> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.marshmallow;
+    final store = ref.watch(vocabStoreProvider);
+    final list = ref
+        .watch(wordListsProvider)
+        .where((l) => l.id == widget.listId)
+        .firstOrNull;
+    final memberSet = list?.wordKeys.toSet() ?? const <String>{};
+    final q = _query.trim().toLowerCase();
+
+    final matches = store.words.where((w) {
+      if (q.isEmpty) return true;
+      return w.word.toLowerCase().contains(q) ||
+          w.zhMeaning.toLowerCase().contains(q);
+    }).take(40).toList(growable: false);
+
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.78,
+          ),
+          decoration: BoxDecoration(
+            color: theme.bgSurface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Column(
+            children: <Widget>[
+              const SizedBox(height: 10),
+              Container(
+                width: 38,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: theme.borderSubtle,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 12, 10),
+                child: Row(
+                  children: <Widget>[
+                    Text(
+                      '新增單字',
+                      style: TextStyle(
+                        color: theme.textPrimary,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: Icon(
+                        LucideIcons.x,
+                        size: 18,
+                        color: theme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                child: TextField(
+                  controller: _searchController,
+                  autofocus: true,
+                  style: TextStyle(color: theme.textPrimary, fontSize: 14.5),
+                  decoration: InputDecoration(
+                    hintText: '搜尋英文或中文…',
+                    hintStyle: TextStyle(
+                      color: theme.textTertiary,
+                      fontSize: 14,
+                    ),
+                    filled: true,
+                    fillColor: theme.bgSurfaceSecondary,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 11,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                  onChanged: (v) => setState(() => _query = v),
+                ),
+              ),
+              Expanded(
+                child: matches.isEmpty
+                    ? Center(
+                        child: Text(
+                          '找不到符合的單字',
+                          style: TextStyle(
+                            color: theme.textTertiary,
+                            fontSize: 14,
+                          ),
+                        ),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                        itemCount: matches.length,
+                        separatorBuilder: (_, __) => Divider(
+                          height: 1,
+                          color: theme.borderSubtle.withValues(alpha: 0.4),
+                        ),
+                        itemBuilder: (context, idx) {
+                          final w = matches[idx];
+                          final added = memberSet.contains(w.wordKey);
+                          return InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              ref
+                                  .read(wordListsProvider.notifier)
+                                  .toggleWord(widget.listId, w.wordKey);
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 11,
+                              ),
+                              child: Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          w.word,
+                                          style: TextStyle(
+                                            color: theme.textPrimary,
+                                            fontSize: 15.5,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          w.zhMeaning,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: theme.textSecondary,
+                                            fontSize: 12.5,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  AnimatedContainer(
+                                    duration: const Duration(milliseconds: 160),
+                                    width: 28,
+                                    height: 28,
+                                    decoration: BoxDecoration(
+                                      color: added
+                                          ? theme.brandSoftBg
+                                          : theme.bgSurfaceSecondary,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: added
+                                        ? MarshmallowCheckIcon(
+                                            size: 14,
+                                            color: theme.brandSoftText,
+                                          )
+                                        : MarshmallowPlusIcon(
+                                            size: 14,
+                                            color: theme.textSecondary,
+                                          ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );

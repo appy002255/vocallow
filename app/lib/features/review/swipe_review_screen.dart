@@ -1244,7 +1244,7 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
     super.initState();
     _flipController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 480),
+      duration: const Duration(milliseconds: 340),
       value: widget.isFlipped ? 1.0 : 0.0,
     );
     _flipAnimation = CurvedAnimation(
@@ -1274,6 +1274,44 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
 
   @override
   Widget build(BuildContext context) {
+    // Pre-build both faces once per parent update and isolate inside
+    // RepaintBoundary so the 3D flip runs with 0 widget rebuilds per frame
+    // and zero stutter at the 90-degree midpoint.
+    final frontFace = RepaintBoundary(
+      child: _buildShell(
+        context,
+        child: _CardFrontFace(
+          word: widget.word,
+          progress: widget.progress,
+          isRequeueAttempt: widget.isRequeueAttempt,
+          chineseFront: widget.chineseFront,
+          showFrontHint: widget.showFrontHint,
+          phoneticNotation: widget.phoneticNotation,
+          onSpeakWord: widget.onSpeakWord,
+          onSpeakText: widget.onSpeakText,
+          onToggleFrontHint: widget.onToggleFrontHint,
+        ),
+      ),
+    );
+    final backFace = RepaintBoundary(
+      child: Transform(
+        alignment: Alignment.center,
+        transform: Matrix4.identity()..rotateY(math.pi),
+        child: _buildShell(
+          context,
+          child: _CardBackFace(
+            word: widget.word,
+            phoneticNotation: widget.phoneticNotation,
+            showExampleZh: widget.showExampleZh,
+            onSpeakWord: widget.onSpeakWord,
+            onSpeakText: widget.onSpeakText,
+            onToggleExampleTranslation: widget.onToggleExampleTranslation,
+            onTapMorpheme: widget.onTapMorpheme,
+          ),
+        ),
+      ),
+    );
+
     return GestureDetector(
       onTap: widget.onTapCard,
       child: AnimatedBuilder(
@@ -1281,48 +1319,22 @@ class _FlippableFlashcardState extends State<_FlippableFlashcard>
         builder: (context, _) {
           final angle = _flipAnimation.value * math.pi;
           final showBack = angle >= (math.pi / 2);
-          final liftScale = 1.0 + 0.03 * math.sin(angle);
+          final liftScale = 1.0 + 0.025 * math.sin(angle);
           final matrix = Matrix4.identity()
             ..setEntry(3, 2, 0.0012)
+            ..scaleByDouble(liftScale, liftScale, 1.0, 1.0)
             ..rotateY(angle);
 
-          return Transform.scale(
-            scale: liftScale,
-            child: Transform(
-              alignment: Alignment.center,
-              transform: matrix,
-              child: showBack
-                  ? Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.identity()..rotateY(math.pi),
-                      child: _buildShell(
-                        context,
-                        child: _CardBackFace(
-                          word: widget.word,
-                          phoneticNotation: widget.phoneticNotation,
-                          showExampleZh: widget.showExampleZh,
-                          onSpeakWord: widget.onSpeakWord,
-                          onSpeakText: widget.onSpeakText,
-                          onToggleExampleTranslation:
-                              widget.onToggleExampleTranslation,
-                          onTapMorpheme: widget.onTapMorpheme,
-                        ),
-                      ),
-                    )
-                  : _buildShell(
-                      context,
-                      child: _CardFrontFace(
-                        word: widget.word,
-                        progress: widget.progress,
-                        isRequeueAttempt: widget.isRequeueAttempt,
-                        chineseFront: widget.chineseFront,
-                        showFrontHint: widget.showFrontHint,
-                        phoneticNotation: widget.phoneticNotation,
-                        onSpeakWord: widget.onSpeakWord,
-                        onSpeakText: widget.onSpeakText,
-                        onToggleFrontHint: widget.onToggleFrontHint,
-                      ),
-                    ),
+          return Transform(
+            alignment: Alignment.center,
+            transform: matrix,
+            child: IndexedStack(
+              index: showBack ? 1 : 0,
+              sizing: StackFit.expand,
+              children: <Widget>[
+                frontFace,
+                backFace,
+              ],
             ),
           );
         },

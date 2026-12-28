@@ -509,18 +509,21 @@ class VocabRepository {
 
   Future<void> saveWordLists(List<WordListModel> lists) async {
     final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final listBaseMs = nowMs - lists.length * 10;
     await _db.transaction(() async {
       await _db.customStatement('DELETE FROM word_list_items;');
       await _db.customStatement('DELETE FROM word_lists;');
-      for (final list in lists) {
+      for (var i = 0; i < lists.length; i++) {
+        final list = lists[i];
         await _db.customStatement(
           'INSERT INTO word_lists (id, name, created_at) VALUES (?, ?, ?);',
-          <Object?>[list.id, list.name, list.createdAt.millisecondsSinceEpoch],
+          <Object?>[list.id, list.name, listBaseMs + i],
         );
-        for (final wk in list.wordKeys) {
+        for (var j = 0; j < list.wordKeys.length; j++) {
+          final wk = list.wordKeys[j];
           await _db.customStatement(
             'INSERT OR IGNORE INTO word_list_items (list_id, word_key, added_at) VALUES (?, ?, ?);',
-            <Object?>[list.id, wk, nowMs],
+            <Object?>[list.id, wk, nowMs + j],
           );
         }
       }
