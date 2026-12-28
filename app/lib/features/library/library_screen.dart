@@ -397,94 +397,77 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       }
                     },
                     children: <Widget>[
-                      Column(
-                        children: <Widget>[
-                          ValueListenableBuilder<bool>(
-                            valueListenable: _controlsVisible,
-                            builder: (context, visible, child) {
-                              return ClipRect(
-                                child: AnimatedAlign(
-                                  alignment: Alignment.topCenter,
-                                  heightFactor: visible ? 1.0 : 0.0,
-                                  duration: const Duration(milliseconds: 240),
-                                  curve: Curves.easeOutCubic,
-                                  child: AnimatedOpacity(
-                                    opacity: visible ? 1.0 : 0.0,
-                                    duration: const Duration(milliseconds: 180),
-                                    child: IgnorePointer(
-                                      ignoring: !visible,
-                                      child: child,
+                      NotificationListener<ScrollUpdateNotification>(
+                        onNotification: _handleWordListScroll,
+                        child: _buildWordListView(
+                          context,
+                          filteredWords,
+                          store,
+                          tts,
+                          hasFloatingCta: showFloatingStudyCta,
+                          headerSliver: SliverAppBar(
+                            floating: true,
+                            snap: true,
+                            pinned: false,
+                            automaticallyImplyLeading: false,
+                            backgroundColor: theme.isGlass
+                                ? Colors.transparent
+                                : theme.bgCanvas,
+                            surfaceTintColor: Colors.transparent,
+                            elevation: 0,
+                            scrolledUnderElevation: 0,
+                            toolbarHeight: 96,
+                            titleSpacing: 0,
+                            title: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                _buildStatusFilterBar(context),
+                                const SizedBox(height: 10),
+                                ScrollConfiguration(
+                                  behavior: ScrollConfiguration.of(context)
+                                      .copyWith(scrollbars: false),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    physics: const BouncingScrollPhysics(),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                    ),
+                                    child: Row(
+                                      children: <Widget>[
+                                        _LevelFilterChip(
+                                          label: '全部級數',
+                                          selected: _selectedLevel == null,
+                                          bg: theme.bgSurfaceSecondary,
+                                          textColor: theme.textPrimary,
+                                          onTap: () => setState(
+                                            () => _selectedLevel = null,
+                                          ),
+                                        ),
+                                        for (int lv = 1;
+                                            lv <= 6;
+                                            lv++) ...<Widget>[
+                                          const SizedBox(width: 8),
+                                          _LevelFilterChip(
+                                            label: 'Lv.$lv',
+                                            selected: _selectedLevel == lv,
+                                            bg: theme.levelPalette(lv).bg,
+                                            textColor:
+                                                theme.levelPalette(lv).text,
+                                            onTap: () => setState(
+                                              () => _selectedLevel = lv,
+                                            ),
+                                          ),
+                                        ],
+                                      ],
                                     ),
                                   ),
                                 ),
-                              );
-                            },
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                      _buildStatusFilterBar(context),
-                                      const SizedBox(height: 10),
-                                      ScrollConfiguration(
-                                        behavior: ScrollConfiguration.of(context)
-                                            .copyWith(scrollbars: false),
-                                        child: SingleChildScrollView(
-                                          scrollDirection: Axis.horizontal,
-                                          physics:
-                                              const BouncingScrollPhysics(),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 20,
-                                          ),
-                                          child: Row(
-                                            children: <Widget>[
-                                              _LevelFilterChip(
-                                                label: '全部級數',
-                                                selected:
-                                                    _selectedLevel == null,
-                                                bg: theme.bgSurfaceSecondary,
-                                                textColor: theme.textPrimary,
-                                                onTap: () => setState(
-                                                  () => _selectedLevel = null,
-                                                ),
-                                              ),
-                                              for (int lv = 1;
-                                                  lv <= 6;
-                                                  lv++) ...<Widget>[
-                                                const SizedBox(width: 8),
-                                                _LevelFilterChip(
-                                                  label: 'Lv.$lv',
-                                                  selected:
-                                                      _selectedLevel == lv,
-                                                  bg: theme.levelPalette(lv).bg,
-                                                  textColor: theme
-                                                      .levelPalette(lv)
-                                                      .text,
-                                                  onTap: () => setState(
-                                                    () => _selectedLevel = lv,
-                                                  ),
-                                                ),
-                                              ],
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: 10),
+                                const SizedBox(height: 6),
                               ],
                             ),
                           ),
-                          Expanded(
-                            child: NotificationListener<
-                                ScrollUpdateNotification>(
-                              onNotification: _handleWordListScroll,
-                              child: _buildWordListView(
-                                context,
-                                filteredWords,
-                                store,
-                                tts,
-                                hasFloatingCta: showFloatingStudyCta,
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                       _buildMorphemeGrid(
                         context,
@@ -714,11 +697,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     VocabStoreState store,
     PronunciationService tts, {
     required bool hasFloatingCta,
+    Widget? headerSliver,
   }) {
     final theme = context.marshmallow;
 
     if (words.isEmpty) {
-      return Center(
+      final emptyBody = Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(
@@ -761,14 +745,18 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ),
         ),
       );
+      if (headerSliver != null) {
+        return CustomScrollView(
+          slivers: <Widget>[
+            headerSliver,
+            SliverFillRemaining(hasScrollBody: false, child: emptyBody),
+          ],
+        );
+      }
+      return emptyBody;
     }
 
-    return ListView.separated(
-      padding: EdgeInsets.fromLTRB(20, 4, 20, hasFloatingCta ? 168 : 116),
-      addAutomaticKeepAlives: false,
-      itemCount: words.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
-      itemBuilder: (context, index) {
+    Widget itemBuilder(BuildContext context, int index) {
         final word = words[index];
         final progress = store.progressFor(word.wordKey);
         final levelPalette = theme.levelPalette(word.gsatLevel);
@@ -781,18 +769,26 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
         return RepaintBoundary(
           child: Material(
-          color: theme.isGlass ? Colors.transparent : theme.bgSurface,
-          borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-          child: InkWell(
-            onTap: () {
-              context.push('/word/${Uri.encodeComponent(word.wordKey)}');
-            },
+            color: theme.isGlass
+                ? theme.bgSurface.withValues(alpha: 0.72)
+                : theme.bgSurface,
             borderRadius: BorderRadius.circular(MarshmallowRadii.item),
-            child: StudioGlassCard(
-              borderRadius: MarshmallowRadii.item,
-              padding: const EdgeInsets.all(15),
-              fallbackColor: Colors.transparent,
-              child: Column(
+            child: InkWell(
+              onTap: () {
+                context.push('/word/${Uri.encodeComponent(word.wordKey)}');
+              },
+              borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+              child: Container(
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.item),
+                  border: Border.all(
+                    color: theme.isGlass
+                        ? theme.rimHighlightColor.withValues(alpha: 0.65)
+                        : theme.borderSubtle.withValues(alpha: 0.45),
+                  ),
+                ),
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Row(
@@ -977,8 +973,33 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ),
           ),
         ),
-        );
-      },
+      );
+    }
+
+    final listBottomPad = hasFloatingCta ? 168.0 : 116.0;
+    if (headerSliver != null) {
+      return CustomScrollView(
+        slivers: <Widget>[
+          headerSliver,
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(20, 4, 20, listBottomPad),
+            sliver: SliverList.separated(
+              itemCount: words.length,
+              addAutomaticKeepAlives: false,
+              separatorBuilder: (_, __) => const SizedBox(height: 10),
+              itemBuilder: itemBuilder,
+            ),
+          ),
+        ],
+      );
+    }
+
+    return ListView.separated(
+      padding: EdgeInsets.fromLTRB(20, 4, 20, listBottomPad),
+      addAutomaticKeepAlives: false,
+      itemCount: words.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      itemBuilder: itemBuilder,
     );
   }
 
