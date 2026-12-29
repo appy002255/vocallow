@@ -29,6 +29,10 @@ New-Item -ItemType Directory -Path (Join-Path $DistDir 'app') -Force | Out-Null
 
 # Copy landing page, privacy policy, and Cloudflare Pages _headers / _redirects
 Copy-Item -Path (Join-Path $SiteDir '*') -Destination $DistDir -Recurse -Force
+$WellKnownSrc = Join-Path $SiteDir '.well-known'
+if (Test-Path $WellKnownSrc) {
+  Copy-Item -Path $WellKnownSrc -Destination (Join-Path $DistDir '.well-known') -Recurse -Force
+}
 
 # Copy Flutter web build into dist_site/app/
 Copy-Item -Path (Join-Path $AppWebBuild '*') -Destination (Join-Path $DistDir 'app') -Recurse -Force

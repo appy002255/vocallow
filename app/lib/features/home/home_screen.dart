@@ -1164,6 +1164,7 @@ class _MyWordListsStripState extends ConsumerState<_MyWordListsStrip> {
       messenger.showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 92),
           duration: const Duration(seconds: 5),
           backgroundColor: theme.bgSurfaceElevated,
           elevation: 2,

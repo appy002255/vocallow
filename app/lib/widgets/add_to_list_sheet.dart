@@ -33,6 +33,7 @@ Future<WordListModel?> showCreateWordListDialog(
   String? initialWordKey,
 }) async {
   final controller = TextEditingController();
+  var submitting = false;
   final created = await showDialog<WordListModel?>(
     context: context,
     useRootNavigator: true,
@@ -40,7 +41,19 @@ Future<WordListModel?> showCreateWordListDialog(
       final theme = ctx.marshmallow;
       return StatefulBuilder(
         builder: (ctx, setState) {
-          final canSubmit = controller.text.trim().isNotEmpty;
+          final canSubmit = !submitting && controller.text.trim().isNotEmpty;
+          Future<void> submit() async {
+            if (submitting || controller.text.trim().isEmpty) return;
+            setState(() => submitting = true);
+            final list = await ref
+                .read(wordListsProvider.notifier)
+                .createList(
+                  controller.text,
+                  initialWordKey: initialWordKey,
+                );
+            if (ctx.mounted) Navigator.of(ctx).pop(list);
+          }
+
           return AlertDialog(
             backgroundColor: theme.bgSurface,
             surfaceTintColor: Colors.transparent,
@@ -61,6 +74,7 @@ Future<WordListModel?> showCreateWordListDialog(
             content: TextField(
               controller: controller,
               autofocus: true,
+              enabled: !submitting,
               maxLength: WordListModel.maxNameLength,
               style: TextStyle(color: theme.textPrimary, fontSize: 15),
               decoration: InputDecoration(
@@ -82,20 +96,12 @@ Future<WordListModel?> showCreateWordListDialog(
                 ),
               ),
               onChanged: (_) => setState(() {}),
-              onSubmitted: (_) async {
-                if (!canSubmit) return;
-                final list = await ref
-                    .read(wordListsProvider.notifier)
-                    .createList(
-                      controller.text,
-                      initialWordKey: initialWordKey,
-                    );
-                if (ctx.mounted) Navigator.of(ctx).pop(list);
-              },
+              onSubmitted: (_) => submit(),
             ),
             actions: <Widget>[
               TextButton(
-                onPressed: () => Navigator.of(ctx).pop(null),
+                onPressed:
+                    submitting ? null : () => Navigator.of(ctx).pop(null),
                 style: TextButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 18,
@@ -115,22 +121,13 @@ Future<WordListModel?> showCreateWordListDialog(
                 ),
               ),
               FilledButton(
-                onPressed: canSubmit
-                    ? () async {
-                        final list = await ref
-                            .read(wordListsProvider.notifier)
-                            .createList(
-                              controller.text,
-                              initialWordKey: initialWordKey,
-                            );
-                        if (ctx.mounted) Navigator.of(ctx).pop(list);
-                      }
-                    : null,
+                onPressed: canSubmit ? submit : null,
                 style: FilledButton.styleFrom(
-                  backgroundColor: theme.brandPrimary,
-                  foregroundColor: theme.brandOnPrimary,
+                  backgroundColor: theme.brandSoftBg,
+                  foregroundColor: theme.brandSoftText,
                   disabledBackgroundColor: theme.bgSurfaceSecondary,
                   disabledForegroundColor: theme.textTertiary,
+                  elevation: 0,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 22,
                     vertical: 11,
@@ -139,9 +136,9 @@ Future<WordListModel?> showCreateWordListDialog(
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
                   ),
                 ),
-                child: const Text(
-                  '建立',
-                  style: TextStyle(
+                child: Text(
+                  submitting ? '建立中…' : '建立',
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                   ),
@@ -154,6 +151,31 @@ Future<WordListModel?> showCreateWordListDialog(
     },
   );
   controller.dispose();
+  if (created != null && context.mounted) {
+    final theme = context.marshmallow;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 92),
+        duration: const Duration(seconds: 2),
+        backgroundColor: theme.bgSurfaceElevated,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        content: Text(
+          '已建立清單「${created.name}」',
+          style: TextStyle(
+            color: theme.textPrimary,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    );
+  }
   return created;
 }
 

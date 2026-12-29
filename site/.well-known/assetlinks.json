@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gxtro.vocallow",
+      "sha256_cert_fingerprints": [
+        "5C:03:B1:C2:A0:27:18:50:78:21:0F:2B:70:63:31:3F:E8:AB:14:AE:81:D1:C5:1F:67:96:30:1B:D5:40:3B:F9"
+      ]
+    }
+  }
+]

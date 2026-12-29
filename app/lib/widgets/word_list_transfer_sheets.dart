@@ -18,6 +18,7 @@ import '../theme/marshmallow_theme.dart';
 import '../utils/word_list_transfer.dart';
 import 'bookmark_icon.dart';
 import 'flowing_sand_qr.dart';
+import 'qr_scanner_sheet.dart';
 import 'squishy_tap.dart';
 
 /// Opens the export/share bottom sheet for an existing custom [list].
@@ -760,6 +761,16 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
     );
   }
 
+  Future<void> _scanQrCode() async {
+    final scanned = await showQrScannerSheet(context);
+    if (scanned == null || !mounted) return;
+    final payload = extractImportPayloadFromScan(scanned);
+    if (payload.isEmpty) return;
+    _inputController.text = payload;
+    setState(() {});
+    _parseCurrentInput();
+  }
+
   Widget _buildInputStep(MarshmallowTheme theme) {
     final hasText = _inputController.text.trim().isNotEmpty;
     return Padding(
@@ -791,6 +802,38 @@ class _ImportWordListSheetState extends ConsumerState<_ImportWordListSheet> {
                       const SizedBox(width: 6),
                       Text(
                         '貼上',
+                        style: TextStyle(
+                          color: theme.brandSoftText,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              SquishyTap(
+                onTap: _scanQrCode,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 13,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.bgSurfaceSecondary,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      MarshmallowQrIcon(
+                        size: 14,
+                        color: theme.brandSoftText,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '掃描',
                         style: TextStyle(
                           color: theme.brandSoftText,
                           fontSize: 12.5,
