@@ -1523,22 +1523,52 @@ class _CardFrontFace extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-              decoration: BoxDecoration(
-                color: levelPalette.bg,
-                borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-              ),
-              child: Text(
-                word.gsatLevel > 0
-                    ? 'Lv.${word.gsatLevel}'
-                    : (word.appendixCategory?.labelZh ?? '附錄'),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: levelPalette.text,
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: levelPalette.bg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Text(
+                    word.gsatLevel > 0
+                        ? 'Lv.${word.gsatLevel}'
+                        : (word.appendixCategory?.labelZh ?? '附錄'),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: levelPalette.text,
+                    ),
+                  ),
                 ),
-              ),
+                if (word.gsatLevel >= 3 &&
+                    word.gsatLevel <= 6 &&
+                    word.examQuestions.isNotEmpty) ...<Widget>[
+                  const SizedBox(width: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: theme.brandSoftBg,
+                      borderRadius:
+                          BorderRadius.circular(MarshmallowRadii.pill),
+                    ),
+                    child: Text(
+                      word.examQuestions.length >= 2
+                          ? '歷屆 ×${word.examQuestions.length}'
+                          : '歷屆',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        color: theme.brandSoftText,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -2187,6 +2217,29 @@ class _CardBackFaceState extends ConsumerState<_CardBackFace> {
                   ),
                 ),
               ),
+              if (word.gsatLevel >= 3 &&
+                  word.gsatLevel <= 6 &&
+                  word.examQuestions.isNotEmpty) ...<Widget>[
+                const SizedBox(width: 6),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: theme.brandSoftBg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  child: Text(
+                    word.examQuestions.length >= 2
+                        ? '歷屆 ×${word.examQuestions.length}'
+                        : '歷屆',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: theme.brandSoftText,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

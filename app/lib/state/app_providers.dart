@@ -23,6 +23,7 @@ class AppSettings {
     this.preferOnlineHumanVoice = true,
     this.englishDefinitionFirst = false,
     this.shuffleNewWords = true,
+    this.prioritizeHighFreq = false,
     this.dailyMixLevels = const <int>{1, 2, 3, 4, 5, 6},
     this.themePreference = VocallowThemePreference.system,
     this.desiredRetention = 0.90,
@@ -47,6 +48,10 @@ class AppSettings {
   /// When true, new words in review decks are smart-shuffled (FSRS due -> past-exam -> shuffled new)
   /// instead of always starting alphabetically from A.
   final bool shuffleNewWords;
+
+  /// When true, Lv.3–6 past-exam high-frequency words are prioritized inside
+  /// due & new review buckets.
+  final bool prioritizeHighFreq;
 
   /// Selected GSAT levels (1..6) included in Daily Mix & Unlearned review decks.
   final Set<int> dailyMixLevels;
@@ -75,6 +80,7 @@ class AppSettings {
     bool? preferOnlineHumanVoice,
     bool? englishDefinitionFirst,
     bool? shuffleNewWords,
+    bool? prioritizeHighFreq,
     Set<int>? dailyMixLevels,
     VocallowThemePreference? themePreference,
     double? desiredRetention,
@@ -91,6 +97,7 @@ class AppSettings {
       englishDefinitionFirst:
           englishDefinitionFirst ?? this.englishDefinitionFirst,
       shuffleNewWords: shuffleNewWords ?? this.shuffleNewWords,
+      prioritizeHighFreq: prioritizeHighFreq ?? this.prioritizeHighFreq,
       dailyMixLevels: dailyMixLevels ?? this.dailyMixLevels,
       themePreference: themePreference ?? this.themePreference,
       desiredRetention: desiredRetention ?? this.desiredRetention,
@@ -133,6 +140,8 @@ class AppSettingsNotifier extends StateNotifier<AppSettings> {
         englishDefinitionFirst:
             prefs.getBool('${_prefix}englishDefinitionFirst') ?? d.englishDefinitionFirst,
         shuffleNewWords: prefs.getBool('${_prefix}shuffleNewWords') ?? d.shuffleNewWords,
+        prioritizeHighFreq:
+            prefs.getBool('${_prefix}prioritizeHighFreq') ?? d.prioritizeHighFreq,
         dailyMixLevels: levels.isEmpty ? d.dailyMixLevels : levels,
         themePreference: _enumByName(
           VocallowThemePreference.values,
@@ -168,6 +177,7 @@ class AppSettingsNotifier extends StateNotifier<AppSettings> {
       await prefs.setBool('${_prefix}preferOnlineHumanVoice', s.preferOnlineHumanVoice);
       await prefs.setBool('${_prefix}englishDefinitionFirst', s.englishDefinitionFirst);
       await prefs.setBool('${_prefix}shuffleNewWords', s.shuffleNewWords);
+      await prefs.setBool('${_prefix}prioritizeHighFreq', s.prioritizeHighFreq);
       await prefs.setStringList(
         '${_prefix}dailyMixLevels',
         (s.dailyMixLevels.toList()..sort()).map((e) => '$e').toList(),
@@ -198,6 +208,9 @@ class AppSettingsNotifier extends StateNotifier<AppSettings> {
 
   void setShuffleNewWords(bool enabled) =>
       state = state.copyWith(shuffleNewWords: enabled);
+
+  void setPrioritizeHighFreq(bool enabled) =>
+      state = state.copyWith(prioritizeHighFreq: enabled);
 
   void toggleDailyMixLevel(int level) {
     if (level < 1 || level > 6) return;
@@ -372,6 +385,26 @@ class VocabStoreState {
 
   List<VocabWord> get coreGsatWords =>
       words.where((w) => w.gsatLevel >= 1 && w.gsatLevel <= 6).toList();
+
+  /// Lv.3–6 core vocabulary appearing in 106–115 GSAT past exam options.
+  List<VocabWord> get highFreqWords => words
+      .where(
+        (w) =>
+            w.gsatLevel >= 3 &&
+            w.gsatLevel <= 6 &&
+            w.examQuestions.isNotEmpty,
+      )
+      .toList();
+
+  int get unlearnedHighFreqCount {
+    var count = 0;
+    for (final w in highFreqWords) {
+      if (progressFor(w.wordKey).status != WordLearningStatus.learned) {
+        count++;
+      }
+    }
+    return count;
+  }
 
   List<VocabWord> wordsForLevel(int level) =>
       words.where((w) => w.gsatLevel == level && w.appendixCategory == null).toList();
@@ -962,6 +995,7 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
   List<VocabWord> _orderStudyDeck(
     List<VocabWord> candidates, {
     required bool shuffleNew,
+    bool prioritizeHighFreq = false,
     int? seed,
   }) {
     final now = DateTime.now().toUtc();
@@ -971,10 +1005,13 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     final newOtherWords = <VocabWord>[];
     final fallback = <VocabWord>[];
 
+    bool isLv3To6Exam(VocabWord w) =>
+        w.gsatLevel >= 3 && w.gsatLevel <= 6 && w.examQuestions.isNotEmpty;
+
     for (final w in candidates) {
       final p = state.progressFor(w.wordKey);
       final isDue = p.dueAt != null && !p.dueAt!.toUtc().isAfter(now);
-      if (p.status == WordLearningStatus.learning) {
+      if (p.status == WordLearningStatus.learning && isDue) {
         dueLearning.add(w);
       } else if (p.status == WordLearningStatus.learned && isDue) {
         dueLearned.add(w);
@@ -989,13 +1026,41 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
       }
     }
 
+    if (prioritizeHighFreq) {
+      int compareExamPriority(VocabWord a, VocabWord b) {
+        final aHigh = isLv3To6Exam(a) ? 1 : 0;
+        final bHigh = isLv3To6Exam(b) ? 1 : 0;
+        if (aHigh != bHigh) return bHigh.compareTo(aHigh);
+        return b.examQuestions.length.compareTo(a.examQuestions.length);
+      }
+
+      dueLearning.sort(compareExamPriority);
+      dueLearned.sort(compareExamPriority);
+    }
+
     if (shuffleNew) {
       final rng = math.Random(seed);
       newExamWords.shuffle(rng);
+      if (prioritizeHighFreq) {
+        newExamWords.sort((a, b) {
+          final aHigh = isLv3To6Exam(a) ? 1 : 0;
+          final bHigh = isLv3To6Exam(b) ? 1 : 0;
+          if (aHigh != bHigh) return bHigh.compareTo(aHigh);
+          return b.examQuestions.length.compareTo(a.examQuestions.length);
+        });
+      }
       newOtherWords.shuffle(rng);
     } else {
-      newExamWords
-          .sort((a, b) => a.word.toLowerCase().compareTo(b.word.toLowerCase()));
+      newExamWords.sort((a, b) {
+        if (prioritizeHighFreq) {
+          final aHigh = isLv3To6Exam(a) ? 1 : 0;
+          final bHigh = isLv3To6Exam(b) ? 1 : 0;
+          if (aHigh != bHigh) return bHigh.compareTo(aHigh);
+          final c = b.examQuestions.length.compareTo(a.examQuestions.length);
+          if (c != 0) return c;
+        }
+        return a.word.toLowerCase().compareTo(b.word.toLowerCase());
+      });
       newOtherWords
           .sort((a, b) => a.word.toLowerCase().compareTo(b.word.toLowerCase()));
     }
@@ -1020,6 +1085,7 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     final ordered = _orderStudyDeck(
       filteredCore.isNotEmpty ? filteredCore : state.coreGsatWords,
       shuffleNew: settings.shuffleNewWords,
+      prioritizeHighFreq: settings.prioritizeHighFreq,
       seed: seed,
     ).take(limit).toList(growable: false);
 
@@ -1065,6 +1131,7 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     final ordered = _orderStudyDeck(
       unlearned,
       shuffleNew: settings.shuffleNewWords,
+      prioritizeHighFreq: settings.prioritizeHighFreq,
       seed: seed,
     );
     return ReviewDeckRequest(
@@ -1074,11 +1141,35 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
     );
   }
 
-  ReviewDeckRequest buildLevelDeck(int level, {int? seed}) {
-    final shuffleNew = _ref.read(appSettingsProvider).shuffleNewWords;
+  /// Builds a review deck of Lv.3–6 words that appeared in 106–115 GSAT exam options.
+  ReviewDeckRequest buildHighFreqDeck({int? seed}) {
+    final settings = _ref.read(appSettingsProvider);
     final ordered = _orderStudyDeck(
-      state.wordsForLevel(level),
-      shuffleNew: shuffleNew,
+      state.highFreqWords,
+      shuffleNew: settings.shuffleNewWords,
+      prioritizeHighFreq: true,
+      seed: seed,
+    );
+    return ReviewDeckRequest(
+      title: '歷屆高頻衝刺',
+      deckType: StudyDeckType.customFilter,
+      wordKeys: ordered.map((w) => w.wordKey).toList(growable: false),
+    );
+  }
+
+  ReviewDeckRequest buildLevelDeck(int level, {int? seed}) {
+    final settings = _ref.read(appSettingsProvider);
+    final levelWords = state.wordsForLevel(level);
+    final now = DateTime.now().toUtc();
+    final actionable = levelWords.where((w) {
+      final p = state.progressFor(w.wordKey);
+      if (p.status == WordLearningStatus.newWord) return true;
+      return p.dueAt == null || !p.dueAt!.toUtc().isAfter(now);
+    }).toList();
+    final ordered = _orderStudyDeck(
+      actionable.isNotEmpty ? actionable : levelWords,
+      shuffleNew: settings.shuffleNewWords,
+      prioritizeHighFreq: settings.prioritizeHighFreq,
       seed: seed,
     );
     return ReviewDeckRequest(
@@ -1135,10 +1226,11 @@ class VocabStoreNotifier extends StateNotifier<VocabStoreState> {
         words.add(w);
       }
     }
-    final shuffleNew = _ref.read(appSettingsProvider).shuffleNewWords;
+    final settings = _ref.read(appSettingsProvider);
     final ordered = _orderStudyDeck(
       words,
-      shuffleNew: shuffleNew,
+      shuffleNew: settings.shuffleNewWords,
+      prioritizeHighFreq: settings.prioritizeHighFreq,
       seed: seed,
     );
     return ReviewDeckRequest(

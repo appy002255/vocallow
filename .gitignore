@@ -29,6 +29,7 @@ tools/vocab_etl/data/exams/
 tools/vocab_etl/data/intermediate/
 tools/vocab_etl/data/enriched/
 tools/font_backup/
+高頻率單字/
 
 # OS / Editor / Agent tooling
 .DS_Store

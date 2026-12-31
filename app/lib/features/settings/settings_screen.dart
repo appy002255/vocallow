@@ -1410,6 +1410,31 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 10),
                   Divider(color: theme.borderSubtle),
+                  const SizedBox(height: 10),
+
+                  // Prioritize High-Frequency Past-Exam Words (Lv.3–6)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '高頻歷屆優先',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      CupertinoSwitch(
+                        activeTrackColor: theme.brandPrimary,
+                        value: settings.prioritizeHighFreq,
+                        onChanged: settingsNotifier.setPrioritizeHighFreq,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Divider(color: theme.borderSubtle),
                   const SizedBox(height: 12),
 
                   // 2. Review & Display: Swipe Direction -> EN-EN -> Phonetic

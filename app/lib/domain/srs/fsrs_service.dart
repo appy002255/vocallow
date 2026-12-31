@@ -137,8 +137,14 @@ class FsrsService {
     // long-term FSRS stability or prematurely promoting to `learned`.
     if (isRequeueAttempt) {
       if (decision == SwipeDecision.known) {
+        final tomorrow = timestamp.add(const Duration(days: 1));
+        final nextDue =
+            (current.dueAt != null && current.dueAt!.toUtc().isAfter(tomorrow))
+                ? current.dueAt!.toUtc()
+                : tomorrow;
         final updated = current.copyWith(
           knownCount: current.knownCount + 1,
+          dueAt: nextDue,
           lastReviewedAt: timestamp,
           updatedAt: timestamp,
         );

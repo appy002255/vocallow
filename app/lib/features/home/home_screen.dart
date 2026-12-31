@@ -471,6 +471,76 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
             ),
+            const SizedBox(height: 10),
+            // High-Frequency Past-Exam Sprint Entry Card (Lv.3–6)
+            SquishyTap(
+              pressedScale: 0.97,
+              onTap: () {
+                final deck = notifier.buildHighFreqDeck();
+                if (deck.wordKeys.isEmpty) {
+                  context.go('/library?status=high_freq');
+                } else {
+                  context.push('/review', extra: deck);
+                }
+              },
+              child: StudioGlassCard(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 15,
+                ),
+                fallbackColor: theme.bgSurface,
+                fallbackBorder: Border.all(color: Colors.transparent),
+                child: Row(
+                  children: <Widget>[
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: theme.isGlass
+                            ? theme.textPrimary.withValues(alpha: 0.08)
+                            : theme.bgSurfaceSecondary,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      alignment: Alignment.center,
+                      child: MarshmallowSparklesIcon(
+                        size: 19,
+                        color: theme.brandSoftText,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '歷屆高頻衝刺',
+                            style: TextStyle(
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w800,
+                              color: theme.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Lv.3–6 · ${store.unlearnedHighFreqCount} 字待加強',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: theme.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      LucideIcons.chevronRight,
+                      size: 18,
+                      color: theme.textTertiary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
 
             const SizedBox(height: 26),
 

@@ -26,6 +26,7 @@ enum _LibrarySegment {
 
 enum _StatusFilter {
   all('全部'),
+  highFreq('歷屆'),
   newWord('未學'),
   learning('學習中'),
   learned('已學過'),
@@ -124,6 +125,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   _StatusFilter _parseStatus(String? raw) {
     switch (raw) {
+      case 'high_freq':
+      case 'highfreq':
+        return _StatusFilter.highFreq;
       case 'new':
         return _StatusFilter.newWord;
       case 'learning':
@@ -195,10 +199,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     return _normalizeForSearch(haystack).contains(normalizedQuery);
   }
 
-  bool _matchesStatus(WordProgress progress) {
+  bool _matchesStatus(VocabWord word, WordProgress progress) {
     switch (_statusFilter) {
       case _StatusFilter.all:
         return true;
+      case _StatusFilter.highFreq:
+        return word.gsatLevel >= 3 &&
+            word.gsatLevel <= 6 &&
+            word.examQuestions.isNotEmpty;
       case _StatusFilter.newWord:
         return progress.status == WordLearningStatus.newWord;
       case _StatusFilter.learning:
@@ -250,7 +258,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           return false;
         }
       }
-      if (!_matchesStatus(store.progressFor(w.wordKey))) return false;
+      if (!_matchesStatus(w, store.progressFor(w.wordKey))) return false;
       return _matchesQuery(w, normalizedQuery);
     }).toList();
 
