@@ -1,0 +1,4822 @@
+{
+  "version": 1,
+  "passage_count": 35,
+  "blank_count": 225,
+  "passages": [
+    {
+      "id": "cloze_115_11_15",
+      "exam_year": 115,
+      "section": "綜合測驗",
+      "start_q": 11,
+      "end_q": 15,
+      "title_zh": "白犀牛的糞便社群網",
+      "passage_en": "From the campfire to the café, people have always gathered together to share the latest news. White rhinoceroses, {{11}}, do the same thing — only their choice of meeting place is a giant pile of poop. A new study indicates that rhinos have a smelly way to {{12}}. Scientists studying white rhinos in South Africa have found that these animals leave messages in their poop. In particular, they leave their poop in the same place for all the other members in the group to smell — just like humans leaving messages on social media. Furthermore, different rhinos leave different chemicals in their poop, which provide important {{13}} about the age, sex, general health, and reproductive conditions of each specific rhino. This is of great significance for the peace and harmony in the group. When all members in a group know what's going on with each other, it is {{14}} that they will fight. The researchers have even made \"fake poop\" to see how different rhinos would react. They find that dominant males are particularly {{15}} the \"fake poop\" that carries chemicals from females ready to mate. The males sniff it for longer duration and come back to the same spot more frequently, a clear sign that they are gathering information about mating opportunities from the poop.",
+      "translation_zh": "從營火旁到咖啡館，人們總是聚在一起分享最新消息。事實證明，白犀牛也會做同樣的事——只不過牠們選擇的聚會地點是一大堆糞便。一項新研究顯示，犀牛有一種充滿氣味的溝通方式。研究南非白犀牛的科學家發現，這些動物會在糞便中留下訊息。特別的是，牠們會把糞便排在同一個地方，讓群體裡的其他成員都聞得到——就像人類在社群媒體上留言一樣。此外，不同的犀牛會在糞便中留下不同的化學物質，這些物質提供了關於每隻特定犀牛年齡、性別、整體健康狀況與繁殖條件的重要線索。這對群體內的和平與和諧具有重大意義。當群體中的所有成員都清楚彼此的狀況時，牠們發生打鬥的可能性就會降低。研究人員甚至製作了「假糞便」，以觀察不同犀牛會如何反應。他們發現，居於優勢地位的雄犀牛對帶有準備交配之雌犀牛化學物質的「假糞便」特別有反應。雄犀牛會嗅聞更長的時間，並更頻繁地回到同一個地點，這清楚顯示牠們正從糞便中蒐集有關交配機會的資訊。",
+      "blanks": [
+        {
+          "question_no": 11,
+          "answer_label": "B",
+          "explanation_zh": "it turns out 可作為插入語置於主詞與動詞之間，意為「結果發現、事實證明」，用來引出白犀牛也有類似聚會習慣的驚奇事實。",
+          "options": [
+            {
+              "label": "A",
+              "text": "what is more",
+              "zh": "此外；更重要的是"
+            },
+            {
+              "label": "B",
+              "text": "it turns out",
+              "zh": "結果證明；事實發現"
+            },
+            {
+              "label": "C",
+              "text": "in other words",
+              "zh": "換句話說"
+            },
+            {
+              "label": "D",
+              "text": "all in all",
+              "zh": "總而言之"
+            }
+          ]
+        },
+        {
+          "question_no": 12,
+          "answer_label": "C",
+          "explanation_zh": "後文解釋犀牛在糞便中留下訊息讓同伴嗅聞，就像人類在社群媒體留言，可知這是牠們獨特的「溝通（communicate）」方式。",
+          "options": [
+            {
+              "label": "A",
+              "text": "demonstrate",
+              "zh": "示範；證明"
+            },
+            {
+              "label": "B",
+              "text": "immigrate",
+              "zh": "移入"
+            },
+            {
+              "label": "C",
+              "text": "communicate",
+              "zh": "溝通；交流"
+            },
+            {
+              "label": "D",
+              "text": "manipulate",
+              "zh": "操縱"
+            }
+          ]
+        },
+        {
+          "question_no": 13,
+          "answer_label": "D",
+          "explanation_zh": "糞便中的化學物質能揭示每隻犀牛的年齡、性別、健康與繁殖狀況，provide clues about…… 為常見搭配，意為「提供關於……的線索」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "doubts",
+              "zh": "懷疑"
+            },
+            {
+              "label": "B",
+              "text": "icons",
+              "zh": "圖示；偶像"
+            },
+            {
+              "label": "C",
+              "text": "matches",
+              "zh": "配對；火柴"
+            },
+            {
+              "label": "D",
+              "text": "clues",
+              "zh": "線索；資訊"
+            }
+          ]
+        },
+        {
+          "question_no": 14,
+          "answer_label": "D",
+          "explanation_zh": "前句提到這對群體的「和平與和諧」很重要，因此當成員彼此了解狀況時，發生打鬥的機率就會降低，即「較不可能（less likely）」起衝突。",
+          "options": [
+            {
+              "label": "A",
+              "text": "hardly surprising",
+              "zh": "不足為奇的"
+            },
+            {
+              "label": "B",
+              "text": "more acceptable",
+              "zh": "更能接受的"
+            },
+            {
+              "label": "C",
+              "text": "truly important",
+              "zh": "真正重要的"
+            },
+            {
+              "label": "D",
+              "text": "less likely",
+              "zh": "較不可能的"
+            }
+          ]
+        },
+        {
+          "question_no": 15,
+          "answer_label": "A",
+          "explanation_zh": "後句描述雄犀牛嗅聞更久且更常回到同一地點，顯示牠們對假糞便上的化學物質反應熱烈，be responsive to 表「對……有反應」，最符合語意。",
+          "options": [
+            {
+              "label": "A",
+              "text": "responsive to",
+              "zh": "對……有反應"
+            },
+            {
+              "label": "B",
+              "text": "annoyed at",
+              "zh": "對……感到惱怒"
+            },
+            {
+              "label": "C",
+              "text": "considerate of",
+              "zh": "體貼……"
+            },
+            {
+              "label": "D",
+              "text": "tolerant with",
+              "zh": "對……寬容"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_115_16_20",
+      "exam_year": 115,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "點心飲茶的演變歷史",
+      "passage_en": "The history of dim sum stretches back to the early days of the Silk Road, an ancient network of trade routes connecting the East and the West. Those who traveled al ong the routes through China needed places to rest. Teahouses thus sprang up to {{16}} the weary travelers, offering them a cup of tea to help them regain energy. But the culinary art of dim sum {{17}}, for it was considered inappropriate to pair tea with food. Centuries later, the ability of tea to aid in digestion finally became known. Teahouse owners therefore began providing bite-sized snacks as an accompaniment, and the tradition of these Cantonese delicacies was born. Dim sum is more than just an example of Chinese cuisine. It is {{18}} an enjoyable dining experience that can span hours. The small portions were designed to merely \"touch the heart,\" as the name literally means, and {{19}} were first enjoyed as snacks. The small size allows the customer to order a great variety of dishes, creating a banquet of different tastes and flavors. It is customary for big groups to enjoy simple dishes together as {{20}}. Ultimately, dim sum — the food — is only a small part of the dim sum experience.",
+      "translation_zh": "點心的歷史可追溯至絲綢之路的早期，這是一條連接東西方的古老貿易路線網絡。經由這些路線穿越中國的旅人需要休息的地方，茶館因此應運而生，為疲憊的旅人提供落腳處，並奉上一杯茶幫助他們恢復體力。但當時點心的烹飪藝術尚未發展出來，因為當時人們認為茶與食物搭配是不合宜的。幾個世紀後，茶葉助消化的功效終於為人所知。茶館老闆於是開始提供一口大小的點心作為佐茶小點，這項廣東佳餚的傳統便由此誕生。點心不僅僅是中式料理的代表，它更意味著一場可持續數小時的愉悅用餐體驗。小份量的設計原本只是為了「點一下心意」，正如其字面意義所示，因此最初是作為零食來享用的。小巧的份量讓顧客能點選各式各樣的菜色，營造出一場匯聚不同滋味與風味的饗宴。一大群人聚在一起享用簡單菜色作為一場歡樂的社交活動，已成為一種習俗。歸根究底，點心——食物本身——只是整個飲茶點心體驗中的一小部分。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "A",
+          "explanation_zh": "前句提到旅人需要休息的地方，茶館因而興起，目的就是為了「容納、接待（accommodate）」疲憊的旅人並提供茶水。",
+          "options": [
+            {
+              "label": "A",
+              "text": "accommodate",
+              "zh": "提供住宿；容納"
+            },
+            {
+              "label": "B",
+              "text": "compensate",
+              "zh": "補償"
+            },
+            {
+              "label": "C",
+              "text": "anticipate",
+              "zh": "預期"
+            },
+            {
+              "label": "D",
+              "text": "reinforce",
+              "zh": "強化"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "B",
+          "explanation_zh": "後句以 for 說明當時認為茶配食物不合宜，且幾個世紀後才開始提供點心，可知在絲路早期，點心藝術「尚未發展（had yet to develop）」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "would hardly develop",
+              "zh": "幾乎不會發展"
+            },
+            {
+              "label": "B",
+              "text": "had yet to develop",
+              "zh": "尚未發展"
+            },
+            {
+              "label": "C",
+              "text": "was fast developing",
+              "zh": "正在快速發展"
+            },
+            {
+              "label": "D",
+              "text": "had almost developed",
+              "zh": "幾乎已發展完成"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "D",
+          "explanation_zh": "句意指點心不只是食物，它更是「旨在成為、本意就是（meant to be）」一場能持續數小時的愉悅用餐體驗，be meant to be 表設計初衷或本質意義。",
+          "options": [
+            {
+              "label": "A",
+              "text": "passed on to",
+              "zh": "傳給"
+            },
+            {
+              "label": "B",
+              "text": "brought up as",
+              "zh": "被撫養成為"
+            },
+            {
+              "label": "C",
+              "text": "thought to have",
+              "zh": "被認為擁有"
+            },
+            {
+              "label": "D",
+              "text": "meant to be",
+              "zh": "旨在成為；意味著"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "B",
+          "explanation_zh": "前半句說明點心的字面意義是「點心意（touch the heart）」，「因此／正因為如此（as such）」最初是當作小點心享用，as such 在此承接前述定義與特質。",
+          "options": [
+            {
+              "label": "A",
+              "text": "if so",
+              "zh": "如果是這樣"
+            },
+            {
+              "label": "B",
+              "text": "as such",
+              "zh": "因此；就其本身而言"
+            },
+            {
+              "label": "C",
+              "text": "by then",
+              "zh": "到那時"
+            },
+            {
+              "label": "D",
+              "text": "in that",
+              "zh": "因為"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "C",
+          "explanation_zh": "句中提到「一大群人（big groups）聚在一起享用（enjoy…… together）」，且末句強調食物本身只是體驗的一小部分，可知飲茶聚餐屬於「歡樂的社交活動（a joyful social activity）」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "a widely known delicacy",
+              "zh": "廣為人知的佳餚"
+            },
+            {
+              "label": "B",
+              "text": "an intimate romantic dinner",
+              "zh": "親密的浪漫晚餐"
+            },
+            {
+              "label": "C",
+              "text": "a joyful social activity",
+              "zh": "歡樂的社交活動"
+            },
+            {
+              "label": "D",
+              "text": "an amazing local cuisine",
+              "zh": "令人驚豔的當地料理"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_115_21_30",
+      "exam_year": 115,
+      "section": "文意選填",
+      "start_q": 21,
+      "end_q": 30,
+      "title_zh": "午睡的益處與技巧",
+      "passage_en": "Are you feeling a little guilty about your daily mid-afternoon snooze? Well, you don't need to. Taking a nap in the middle of the day is by no means {{21}}. In fact, you are giving your brain and your body some time to recharge and turn up refreshed. Research has shown that napping is linked with brain size and {{22}}; specifically, it can boost our cognition and memory. In our early 20s, our brain starts shrinking, which gradually slows cognition and increases dementia {{23}} in later life. The brain size of habitual nappers, however, is found to be better preserved. This suggests that napping may significantly {{24}} age-related brain shrinkage, and thus lower the possibility of developing dementia. Neurologists also confirm that naps can enhance memory and learning. For students cramming for college exams, napping will help {{25}} acquired knowledge and learned skills. Understanding how to perfect your nap is vital for reaping its benefits. To begin with, you need to find out the ideal length of a nap. Some studies recommend napping for 20 to 40 minutes, while others {{26}} shorter naps, such as 15 to 20 minutes. The best nap length, however, may {{27}} a person's physical condition and fatigue level. For some people, even a five-minute nap can bring about surprisingly {{28}} benefits. Furthermore, the environment where naps are taken also plays an important role. A dark space with little distraction is ideal for napping. So, find yourself a quiet place with {{29}} light or with blackout curtains. If you can't find a dark room, consider wearing a sleep mask. You can also add some soothing nature sounds to create a relaxing {{30}}, which can make your naps more effective.",
+      "translation_zh": "你是否曾對每天午後的小睡感到一絲愧疚？其實大可不必。在一天之中小睡片刻絕非毫無生產力之舉；事實上，你是在給大腦與身體一些時間充電，讓自己恢復精神。研究顯示，午睡與大腦體積及功能有關；具體來說，它能提升我們的認知能力與記憶力。從二十歲出頭開始，我們的大腦便會開始萎縮，這會逐漸減緩認知速度，並增加晚年罹患失智症的風險。然而，研究發現有習慣午睡的人，其大腦體積保存得較好。這顯示午睡或許能顯著延緩與年齡相關的大腦萎縮，進而降低罹患失智症的可能性。神經學家也證實，小睡能增強記憶力與學習成效。對於正在為大學考試臨時抱佛腳的學生而言，午睡有助於留存已習得的知識與技能。了解如何讓午睡發揮最大效果，是獲得這些益處的關鍵。首先，你需要找出最理想的午睡時長。部分研究建議小睡二十到四十分鐘，而另一些研究則指向較短的午睡，例如十五到二十分鐘。不過，最佳的午睡長度可能取決於個人的身體狀況與疲勞程度。對某些人來說，哪怕只是五分鐘的小睡，也能帶來出乎意料顯著的好處。此外，午睡的環境也扮演著重要角色。幾乎沒有干擾的昏暗空間最理想，因此請找一個光線極少或裝有遮光窗簾的安靜地方。如果找不到昏暗的房間，不妨考慮戴上眼罩。你也可以播放一些舒緩的自然音效來營造放鬆的氛圍，這能讓你的午睡更有成效。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "E",
+          "explanation_zh": "空格位於 be 動詞與副詞片語 by no means（絕非）之後，需填形容詞；前文要讀者不必對午睡感到愧疚，可知午睡絕非「無生產力的（unproductive）」。"
+        },
+        {
+          "question_no": 22,
+          "answer_label": "G",
+          "explanation_zh": "and 連接對等名詞，與 brain size 並列，後文又說明能提升認知與記憶，可知午睡與大腦的「功能（function）」有關。"
+        },
+        {
+          "question_no": 23,
+          "answer_label": "F",
+          "explanation_zh": "increases 後需接名詞作受詞，dementia risk 為常見搭配，意為「失智症的風險」，與後文「降低罹患失智症的可能性」呼應。"
+        },
+        {
+          "question_no": 24,
+          "answer_label": "D",
+          "explanation_zh": "助動詞 may 後接原形及物動詞；由於常午睡者大腦體積保存較佳，可知午睡能顯著「延緩（delay）」因年齡引起的大腦萎縮。"
+        },
+        {
+          "question_no": 25,
+          "answer_label": "A",
+          "explanation_zh": "help 後接原形不定詞，受詞為「已習得的知識與技能」，故選及物動詞 retain（留存、記住）。"
+        },
+        {
+          "question_no": 26,
+          "answer_label": "J",
+          "explanation_zh": "while 連接對比子句，主詞為複數 others（指其他研究），缺複數現在式動詞片語；前句說部分研究建議 20 至 40 分鐘，另一些研究則「指向、顯示（point to）」較短的午睡。"
+        },
+        {
+          "question_no": 27,
+          "answer_label": "B",
+          "explanation_zh": "助動詞 may 後接原形動詞片語，表示最佳午睡時間「取決於（depend on）」個人的身體狀況與疲勞程度。"
+        },
+        {
+          "question_no": 28,
+          "answer_label": "I",
+          "explanation_zh": "空格位於副詞 surprisingly 與名詞 benefits 之間，需填形容詞；表即使五分鐘的小睡也能帶來「顯著的、驚人的（dramatic）」益處。"
+        },
+        {
+          "question_no": 29,
+          "answer_label": "H",
+          "explanation_zh": "空格修飾不可數名詞 light，前句強調昏暗空間最理想，故選形容詞 minimal，表「極少的」光線。"
+        },
+        {
+          "question_no": 30,
+          "answer_label": "C",
+          "explanation_zh": "不定冠詞 a 與形容詞 relaxing 後需接單數可數名詞，播放自然音效是為了營造放鬆的「氛圍（atmosphere）」。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "retain",
+          "zh": "v. 保留；記住"
+        },
+        {
+          "label": "B",
+          "text": "depend on",
+          "zh": "phr. 取決於；依賴"
+        },
+        {
+          "label": "C",
+          "text": "atmosphere",
+          "zh": "n. 氛圍；氣氛"
+        },
+        {
+          "label": "D",
+          "text": "delay",
+          "zh": "v. 延緩；推遲"
+        },
+        {
+          "label": "E",
+          "text": "unproductive",
+          "zh": "adj. 無生產力的；徒勞的"
+        },
+        {
+          "label": "F",
+          "text": "risk",
+          "zh": "n. 風險"
+        },
+        {
+          "label": "G",
+          "text": "function",
+          "zh": "n. 功能；運作"
+        },
+        {
+          "label": "H",
+          "text": "minimal",
+          "zh": "adj. 極少的；最低限度的"
+        },
+        {
+          "label": "I",
+          "text": "dramatic",
+          "zh": "adj. 顯著的；戲劇性的"
+        },
+        {
+          "label": "J",
+          "text": "point to",
+          "zh": "phr. 指向；顯示"
+        }
+      ]
+    },
+    {
+      "id": "cloze_114_11_15",
+      "exam_year": 114,
+      "section": "綜合測驗",
+      "start_q": 11,
+      "end_q": 15,
+      "title_zh": "世界咖啡館的誕生",
+      "passage_en": "In 1995, a group of business and academic leaders met at the home of Juanita Brown and David Isaacs in Mill Valley, California. None of them had any idea they were about to create a social innovation that {{11}} rapidly around the world. The group was supposed to have a large-circle discussion in their beautiful garden. Unfortunately, it started pouring. With their plan {{12}} by the rain, the two dozen participants squeezed into the living room. They broke into s mall, intimate table conversations, recording their insights on paper tablecloths. They periodically stopped their conversations to switch tables so the insights and ideas might {{13}} and deepen. As they moved from one table to another, they noticed new i deas emerging from the discussions. This in turn enriched subsequent rounds of conversation. Over the course of the morning, the innovative discussion process {{14}} a new form of collective effort that transformed the depth, scope, and quality of their discussion. The World Café was {{15}} created. Since that rainy morning in Mill Valley, the World Café approach has been applied to multi-group discussions and cooperative actions by businesses, industries, and educational institutions around the world.",
+      "translation_zh": "1995 年，一群商界與學界領袖在加州米爾谷的胡安妮塔・布朗與大衛・艾薩克斯家中聚會。他們當時完全沒想到，自己即將創造出一項將迅速傳遍全球的社會創新。這群人原本預計在美麗的花園裡進行大圓圈討論，不料卻下起傾盆大雨。由於計畫被大雨打亂，這二十四位參與者只好擠進客廳。他們分成幾個小型、親密的小組桌邊對談，並將想法記錄在紙製桌巾上。他們會定期暫停對談並換桌，好讓見解與想法得以流通並深化。隨著眾人從一桌移動到另一桌，他們注意到討論中不斷湧現新想法，這也反過來豐富了後續幾輪的對話。在整個上午的過程中，這套創新的討論模式催生出一種全新的集體協力形式，徹底改變了討論的深度、廣度與品質。「世界咖啡館」便因此誕生。自從米爾谷那個雨天的早晨以來，世界咖啡館的模式已被全球各地的企業、產業與教育機構廣泛應用於多組討論與合作行動中。",
+      "blanks": [
+        {
+          "question_no": 11,
+          "answer_label": "B",
+          "explanation_zh": "主要子句動詞為過去式 had，形容即將創造出「日後會傳遍全球」的社會創新，須使用過去未來式 would spread，表達從過去時間點看未來發生的事。",
+          "options": [
+            {
+              "label": "A",
+              "text": "had spread",
+              "zh": "已經傳開（過去完成式）"
+            },
+            {
+              "label": "B",
+              "text": "would spread",
+              "zh": "將會傳開（過去未來式）"
+            },
+            {
+              "label": "C",
+              "text": "had been spreading",
+              "zh": "一直在傳開（過去完成進行式）"
+            },
+            {
+              "label": "D",
+              "text": "would have spread",
+              "zh": "原本會傳開（與過去事實相反假設）"
+            }
+          ]
+        },
+        {
+          "question_no": 12,
+          "answer_label": "B",
+          "explanation_zh": "依前後文意，原本要在花園討論卻下起傾盆大雨，計畫受到干擾，且「with + 受詞 + 過去分詞」表被動狀態，故選 disrupted（被打亂）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "facilitated",
+              "zh": "促進；使便利"
+            },
+            {
+              "label": "B",
+              "text": "disrupted",
+              "zh": "打亂；中斷"
+            },
+            {
+              "label": "C",
+              "text": "disclosed",
+              "zh": "揭露；公開"
+            },
+            {
+              "label": "D",
+              "text": "fulfilled",
+              "zh": "實現；履行"
+            }
+          ]
+        },
+        {
+          "question_no": 13,
+          "answer_label": "A",
+          "explanation_zh": "前文提到定期暫停對談並換桌，目的是讓各桌的見解與想法能夠彼此交流、流通（circulate）並進一步深化，與後文換桌產生新想法呼應。",
+          "options": [
+            {
+              "label": "A",
+              "text": "circulate",
+              "zh": "流通；傳播"
+            },
+            {
+              "label": "B",
+              "text": "emphasize",
+              "zh": "強調"
+            },
+            {
+              "label": "C",
+              "text": "recover",
+              "zh": "恢復；康復"
+            },
+            {
+              "label": "D",
+              "text": "preserve",
+              "zh": "保存；維護"
+            }
+          ]
+        },
+        {
+          "question_no": 14,
+          "answer_label": "C",
+          "explanation_zh": "句意指這套創新的討論過程「催生了」一種全新的集體協力形式，give rise to 表「引起、促成、產生」，最符合語意。",
+          "options": [
+            {
+              "label": "A",
+              "text": "made up for",
+              "zh": "彌補"
+            },
+            {
+              "label": "B",
+              "text": "kept track of",
+              "zh": "追蹤；記錄"
+            },
+            {
+              "label": "C",
+              "text": "gave rise to",
+              "zh": "引發；催生"
+            },
+            {
+              "label": "D",
+              "text": "looked out for",
+              "zh": "留意；照料"
+            }
+          ]
+        },
+        {
+          "question_no": 15,
+          "answer_label": "D",
+          "explanation_zh": "承接前文大雨打亂計畫、眾人改在客廳換桌討論並發展出新模式的過程，「世界咖啡館便因此（thus）誕生」，表因果與總結。",
+          "options": [
+            {
+              "label": "A",
+              "text": "still",
+              "zh": "仍然"
+            },
+            {
+              "label": "B",
+              "text": "also",
+              "zh": "也"
+            },
+            {
+              "label": "C",
+              "text": "further",
+              "zh": "進一步"
+            },
+            {
+              "label": "D",
+              "text": "thus",
+              "zh": "因此；就這樣"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_114_16_20",
+      "exam_year": 114,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "動暈症成因與預防",
+      "passage_en": "If you have ever been sick to your stomach on a rocking boat or a bumpy car ride, you know the discomfort of motion sickness. It can {{16}} suddenly, progressing from a feeling of uneasiness to a cold sweat. Soon, it can lead to dizziness, nausea, and vomiting. Motion sickness occurs when the signals your brain receives from your eyes, ears, and body {{17}}. Your brain doesn't know whether you are stationary or moving when these parts send conflicting information: One part of your balance-sensing system detects that your body is moving, but the other parts {{18}}. Your brain's confused reaction makes you feel sick. You may experience the discomfort from the motion of cars, boats, or amusement park rides. You may also get sick from playing video games, or looking through a microscope. You can take some {{19}} to help avoid the discomfort. If you are traveling, reserve seats where motion is felt the least, such as the front row of a car or forward cars of a train. Looking out into the distance from the vehicle can help {{20}}. You can also take medicine before your ride to avoid or reduce nausea and vomiting.",
+      "translation_zh": "如果你曾在搖晃的船上或顛簸的車程中感到反胃，你一定知道動暈症帶來的不適感。它可能會突然發作，從一陣不安感演變成冒冷汗，很快便會導致頭暈、噁心與嘔吐。當你的大腦從眼睛、耳朵與身體接收到的訊號彼此不一致時，動暈症就會發生。當這些部位傳送相互衝突的訊息時，大腦無法判斷你是處於靜止還是移動狀態：你的平衡感知系統中有一部分偵測到身體正在移動，但其他部分卻沒有。大腦因混亂而產生的反應會讓你感到不適。你可能會因為汽車、船隻或遊樂園設施的晃動而感到這種不舒服，也可能會在玩電玩或透過顯微鏡觀看時感到暈眩。你可以採取一些預防措施來幫助避免這種不適。旅行時，預訂晃動感最小的座位，例如汽車的前座或火車較前方的車廂。從車內往遠方眺望也能有所幫助。你也可以在搭乘前服用藥物，以避免或減輕噁心與嘔吐的症狀。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "D",
+          "explanation_zh": "動詞 strike 可指疾病或症狀「突然襲擊、發作」，主詞 It 指代 motion sickness，常與 suddenly 搭配，表動暈症可能毫無預警地發作。",
+          "options": [
+            {
+              "label": "A",
+              "text": "crash",
+              "zh": "撞擊；崩潰"
+            },
+            {
+              "label": "B",
+              "text": "flush",
+              "zh": "臉紅；沖洗"
+            },
+            {
+              "label": "C",
+              "text": "burst",
+              "zh": "爆裂；突發"
+            },
+            {
+              "label": "D",
+              "text": "strike",
+              "zh": "襲擊；發作"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "C",
+          "explanation_zh": "後句冒號後解釋「這些部位傳送相互衝突的訊息（conflicting information）」，可知眼睛、耳朵與身體傳給大腦的訊號「不相符、不一致（do not match）」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "are not regular",
+              "zh": "不規律"
+            },
+            {
+              "label": "B",
+              "text": "can hardly move",
+              "zh": "幾乎無法移動"
+            },
+            {
+              "label": "C",
+              "text": "do not match",
+              "zh": "不一致；不匹配"
+            },
+            {
+              "label": "D",
+              "text": "are rarely cued",
+              "zh": "極少受到提示"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "C",
+          "explanation_zh": "前半句的動詞為現在簡單式一般動詞 detects（偵測到），為避免重複而省略動詞片語 detect that your body is moving，故後半句須用助動詞 don't 代動詞片語。",
+          "options": [
+            {
+              "label": "A",
+              "text": "aren't",
+              "zh": "不是"
+            },
+            {
+              "label": "B",
+              "text": "won't",
+              "zh": "不會"
+            },
+            {
+              "label": "C",
+              "text": "don't",
+              "zh": "沒有"
+            },
+            {
+              "label": "D",
+              "text": "haven't",
+              "zh": "尚未"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "B",
+          "explanation_zh": "後文列舉選前排座位、看遠方、事前服藥等方法來避免或減輕不適，這些皆屬於「預防措施（preventive measures）」，搭配動詞 take（採取）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "special opportunities",
+              "zh": "特別機會"
+            },
+            {
+              "label": "B",
+              "text": "preventive measures",
+              "zh": "預防措施"
+            },
+            {
+              "label": "C",
+              "text": "potential risks",
+              "zh": "潛在風險"
+            },
+            {
+              "label": "D",
+              "text": "significant advantages",
+              "zh": "顯著優勢"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "A",
+          "explanation_zh": "前句已提出選坐晃動最小座位的建議，此處補充「往遠方眺望也能有所幫助」，置於句尾表「也、同樣」須用 as well。",
+          "options": [
+            {
+              "label": "A",
+              "text": "as well",
+              "zh": "也；同樣地"
+            },
+            {
+              "label": "B",
+              "text": "by far",
+              "zh": "到目前為止；顯然"
+            },
+            {
+              "label": "C",
+              "text": "at least",
+              "zh": "至少"
+            },
+            {
+              "label": "D",
+              "text": "after all",
+              "zh": "畢竟"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_114_21_30",
+      "exam_year": 114,
+      "section": "文意選填",
+      "start_q": 21,
+      "end_q": 30,
+      "title_zh": "巴黎聖母院的鐘聲",
+      "passage_en": "The Notre-Dame de Paris is one of the most famous cathedrals in Europe. Located at the heart of Paris, this medieval cathedral is {{21}} for its intricate architecture, stunning stained glass windows, and, above all, its bells. Mounted in the two t all towers of the cathedral, Notre-Dame's bells have been ringing for over 800 years. In fact, there is documented {{22}} to the ringing of bells even before the cathedral's construction was completed, dating as far back as the 12th century. The 10 bells vary in size, each {{23}} a name. The largest one, named \"Emmanuel,\" weighs over 13 tons. It is the only one of the whole group that {{24}} the French Revolution, while the rest were melted down for weapons. The melted bells were recast in the late 19th century. But due to their poor acoustic quality, all of the bells were replaced in 2013 — except for Emmanuel, which {{25}} its renowned, excellent sound. This particular bell, ringing in F sharp, is considered one of the most harmonically beautiful in Europe. Over centuries, the bells have become a {{26}} part of life in Paris, where they are known as \"the cathedral's voice.\" They have been used to mark the hours of the day, to call the {{27}} to prayer, and to signal emergency situations such as fire s and invasions. They h ave also rung in times of {{28}} and of mourning, announcing such events as royal weddings and coronations of kings, as well as funerals of heads of state. However, after the devastat ing fire that damaged the cathedral in 2019, the bell s fell {{29}}. The building went through a complex and time-consuming process of {{30}}, and the famous monument was finally reopened on December 8, 2024. The sounds of Notre-Dame bells once again filled the air in Paris, and will be heard for generations to come.",
+      "translation_zh": "巴黎聖母院是歐洲最著名的大教堂之一。這座位於巴黎市中心的中世紀大教堂，以其繁複精巧的建築、令人驚豔的彩繪玻璃窗聞名，而最負盛名的莫過於它的鐘。聖母院的鐘懸掛在大教堂的兩座高塔中，已響徹逾八百年。事實上，早在十二世紀大教堂尚未完工之前，便已有關於敲鐘的文獻記載。這十座鐘大小各異，每一座都擁有自己的名字。最大的一座名為「艾曼紐」，重達十三噸以上。它是整組鐘裡唯一在法國大革命中倖存下來的，其餘的鐘則被熔毀製成武器。被熔毀的鐘在十九世紀末重新鑄造，但由於音質不佳，除了保有其享譽盛名的優美音色之艾曼紐鐘外，其餘所有鐘都在 2013 年全數更換。這座以升 F 調鳴響的特別大鐘，被譽為歐洲音色最和諧優美的鐘之一。數個世紀以來，這些鐘聲已成為巴黎生活中熟悉的一部分，在當地被稱為「大教堂之聲」。它們曾用來報時、召喚信徒祈禱，以及在火災或外敵入侵等緊急狀況時發出警示；它們也在歡慶與哀悼的時刻響起，宣告諸如皇室婚禮、國王加冕，以及國家元首葬禮等重大事件。然而，在 2019 年那場重創大教堂的毀滅性大火之後，鐘聲陷入了沉寂。這座建築經歷了繁複且耗時的修復工程，這座著名古蹟終於在 2024 年 12 月 8 日重新開放。巴黎聖母院的鐘聲再次迴盪於巴黎上空，並將世世代代流傳下去。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "I",
+          "explanation_zh": "be noted for 為固定搭配，意為「以……聞名」，等同於 be famous for；空格前有 be 動詞 is，故選形容詞 noted。"
+        },
+        {
+          "question_no": 22,
+          "answer_label": "A",
+          "explanation_zh": "空格前有形容詞 documented（有文獻記載的），後接介系詞 to，需填名詞 reference，構成 reference to（對……的提及或記載）。"
+        },
+        {
+          "question_no": 23,
+          "answer_label": "B",
+          "explanation_zh": "此處為「each + 現在分詞」的獨立分詞構句，表主動意義「每一座都帶有名字」，bear a name 意為「擁有名字」，故選 bearing。"
+        },
+        {
+          "question_no": 24,
+          "answer_label": "F",
+          "explanation_zh": "關係子句缺乏過去式及物動詞，依句意「唯一在法國大革命中倖存下來的鐘」，與後文「其餘被熔毀」對比，故選 survived。"
+        },
+        {
+          "question_no": 25,
+          "answer_label": "D",
+          "explanation_zh": "非限定關係子句 which 指代艾曼紐鐘，缺過去式及物動詞；後文提及音質優美，可知它「保留了（retained）」其享譽盛名的音色。"
+        },
+        {
+          "question_no": 26,
+          "answer_label": "C",
+          "explanation_zh": "空格位於冠詞 a 與名詞 part 之間，需填形容詞；由數世紀以來報時、祈禱、警示等功能可知，鐘聲已成為巴黎人生活中「熟悉的（familiar）」一部分。"
+        },
+        {
+          "question_no": 27,
+          "answer_label": "E",
+          "explanation_zh": "「the + 形容詞」可表該類群體的複數名詞，the faithful 特指「信徒、教徒」，call the faithful to prayer 意為「召喚信徒前來祈禱」。"
+        },
+        {
+          "question_no": 28,
+          "answer_label": "G",
+          "explanation_zh": "介系詞 of 後接名詞，且與後方的 of mourning（哀悼）形成對比，後文又舉皇室婚禮與國王加冕為例，故選表「歡慶」的 celebration。"
+        },
+        {
+          "question_no": 29,
+          "answer_label": "J",
+          "explanation_zh": "連綴動詞 fell 後接形容詞作主詞補語，fall silent 為常見搭配，意為「陷入沉寂、停止發聲」，呼應大火後鐘聲停擺。"
+        },
+        {
+          "question_no": 30,
+          "answer_label": "H",
+          "explanation_zh": "介系詞 of 後需接名詞，前文提及大教堂遭大火重創，後文則說於 2024 年重新開放，故中間經歷的是繁複耗時的「修復（restoration）」工程。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "reference",
+          "zh": "n. 提及；記載"
+        },
+        {
+          "label": "B",
+          "text": "bearing",
+          "zh": "v. 帶有；擁有（bear 的現在分詞）"
+        },
+        {
+          "label": "C",
+          "text": "familiar",
+          "zh": "adj. 熟悉的；常見的"
+        },
+        {
+          "label": "D",
+          "text": "retained",
+          "zh": "v. 保留；維持（retain 的過去式）"
+        },
+        {
+          "label": "E",
+          "text": "faithful",
+          "zh": "adj. 忠實的；n. 信徒（the faithful）"
+        },
+        {
+          "label": "F",
+          "text": "survived",
+          "zh": "v. 倖存；挺過（survive 的過去式）"
+        },
+        {
+          "label": "G",
+          "text": "celebration",
+          "zh": "n. 慶祝；歡慶"
+        },
+        {
+          "label": "H",
+          "text": "restoration",
+          "zh": "n. 修復；復原"
+        },
+        {
+          "label": "I",
+          "text": "noted",
+          "zh": "adj. 著名的；聞名的"
+        },
+        {
+          "label": "J",
+          "text": "silent",
+          "zh": "adj. 寂靜的；無聲的"
+        }
+      ]
+    },
+    {
+      "id": "cloze_113_11_15",
+      "exam_year": 113,
+      "section": "綜合測驗",
+      "start_q": 11,
+      "end_q": 15,
+      "title_zh": "神祕客的評鑑任務",
+      "passage_en": "Mystery shoppers are paid consumers who are hired to shop in stores and collect data. They are sent to a wide variety of service-based businesses, including stores, restaurants, and banks — potentially anywhere customers are served. Sometimes referred to as secret shoppers, mystery shoppers {{11}} regular customers to purchase items, eat in restaurants, make inquiries, or return items. They grade and report on the quality of products, customer service, and environment of the stores {{12}} they are assigned. When evaluating a business, mystery shoppers have to follow certain standard procedures to avoid {{13}}. They are often given a checklist that provides directions on what to observe or look out for to ensure consistency. Sometimes these shoppers collect data about their \"normal\" observations, such as cleanliness of the store or timeliness of the service. They may also pretend to be {{14}} customers, arguing with a salesperson without a good reason. With the data they collect, mystery shoppers can identify areas for {{15}} and thereby help enhance the quality of products and services. In this way, these secret shoppers may help a business gain a competitive edge.",
+      "translation_zh": "神祕客是受僱前往商店消費並蒐集資料的付費消費者。他們會被派往各式各樣的服務業店家，包括商店、餐廳與銀行——幾乎是任何有提供顧客服務的地方。有時也被稱為祕密客，神祕客會假扮成一般顧客去購買商品、在餐廳用餐、詢問問題或退貨。他們會針對被指派前往的店家，就其產品品質、顧客服務與環境進行評分與回報。在評估企業時，神祕客必須遵循某些標準程序，以避免個人偏見。他們通常會拿到一份檢核表，上面提供應觀察或留意的項目指引，以確保評鑑的一致性。有時這些神祕客會蒐集關於「一般」觀察項目的資料，例如店內整潔度或服務的即時性。他們也可能假裝成難纏的顧客，毫無理由地與銷售人員爭執。藉由所蒐集的資料，神祕客能找出有待改進的項目，進而協助提升產品與服務品質。透過這種方式，這些祕密客能幫助企業取得競爭優勢。",
+      "blanks": [
+        {
+          "question_no": 11,
+          "answer_label": "B",
+          "explanation_zh": "神祕客是受僱蒐集資料的調查員，必須「假扮成」（pose as）一般顧客進行消費，才能觀察到真實的服務狀況。",
+          "options": [
+            {
+              "label": "A",
+              "text": "call for",
+              "zh": "要求、需要"
+            },
+            {
+              "label": "B",
+              "text": "pose as",
+              "zh": "假扮成、冒充"
+            },
+            {
+              "label": "C",
+              "text": "attend to",
+              "zh": "處理、照料"
+            },
+            {
+              "label": "D",
+              "text": "engage in",
+              "zh": "從事、參與"
+            }
+          ]
+        },
+        {
+          "question_no": 12,
+          "answer_label": "D",
+          "explanation_zh": "動詞「assign」的搭配為「be assigned to + 地點／機構」（被指派前往……），此處將介系詞「to」移至關係代名詞「which」之前，修飾先行詞「the stores」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "in that",
+              "zh": "因為、既然"
+            },
+            {
+              "label": "B",
+              "text": "with which",
+              "zh": "藉此、與之"
+            },
+            {
+              "label": "C",
+              "text": "for that",
+              "zh": "為了那件事"
+            },
+            {
+              "label": "D",
+              "text": "to which",
+              "zh": "被指派前往的（介系詞＋關代）"
+            }
+          ]
+        },
+        {
+          "question_no": 13,
+          "answer_label": "D",
+          "explanation_zh": "後文提到使用檢核表是為了「ensure consistency」（確保一致性），因此遵循標準程序的目的是避免「personal bias」（個人偏見）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "keen competitions",
+              "zh": "激烈競爭"
+            },
+            {
+              "label": "B",
+              "text": "financial hardship",
+              "zh": "經濟困難"
+            },
+            {
+              "label": "C",
+              "text": "racial conflicts",
+              "zh": "種族衝突"
+            },
+            {
+              "label": "D",
+              "text": "personal bias",
+              "zh": "個人偏見"
+            }
+          ]
+        },
+        {
+          "question_no": 14,
+          "answer_label": "A",
+          "explanation_zh": "「difficult」在此作「難應付的、難纏的」解（二次引申義），與後文「arguing with a salesperson without a good reason」（無理取鬧與店員爭執）相呼應。",
+          "options": [
+            {
+              "label": "A",
+              "text": "difficult",
+              "zh": "難纏的、刁難的"
+            },
+            {
+              "label": "B",
+              "text": "potential",
+              "zh": "潛在的"
+            },
+            {
+              "label": "C",
+              "text": "constant",
+              "zh": "持續的"
+            },
+            {
+              "label": "D",
+              "text": "anonymous",
+              "zh": "匿名的"
+            }
+          ]
+        },
+        {
+          "question_no": 15,
+          "answer_label": "C",
+          "explanation_zh": "「areas for improvement」為常見搭配，意為「有待改進之處」，且與後文「enhance the quality」（提升品質）語意一致。",
+          "options": [
+            {
+              "label": "A",
+              "text": "distribution",
+              "zh": "分配、分發"
+            },
+            {
+              "label": "B",
+              "text": "expectation",
+              "zh": "期待"
+            },
+            {
+              "label": "C",
+              "text": "improvement",
+              "zh": "改進、改善"
+            },
+            {
+              "label": "D",
+              "text": "management",
+              "zh": "管理"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_113_16_20",
+      "exam_year": 113,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "工業革命的人肉鬧鐘",
+      "passage_en": "The modern worker rolls out of bed, groans, and turns off an alarm clock before reluctantly getting up for the day's work. But how did people get to work on time before alarm clocks were widely used? During the second Industrial Age, people toiled at unusual hours in mines or factories and often had to get up for work early in the morning. They {{16}} alarm clocks because adjustable alarms had been invented by the mid-19th century. But the new device was still relatively expensive and unreliable. British workers thus relied on a human alarm clock known as a \"knocker-up.\" {{17}} sticks or pea shooters, the human alarms would tour the streets, tap on windows, or blast them with dried peas, trying to wake paying customers in time for work. Whether they wielded r ods or pea shooters, knockers-up became {{18}} throughout the United Kingdom. Every morning, these people, often older in age, were seen in big streets and small alleys, waking up their customers professionally. They usually would not leave people's houses until they were sure their customers were awake. While the practice continued in some parts of the country until the 1970s, it {{19}} as alarm clocks became more widespread and affordable. Today, beeping alarm clocks and smartphones that play morning music are surely simpler and more convenient. However, they cannot {{20}} the personal attention coming from the distinctive tap of a pea shooter.",
+      "translation_zh": "現代上班族會翻身下床、呻吟一聲，關掉鬧鐘後才不情願地起身開始一天的工作。但在鬧鐘普及之前，人們是如何準時上班的呢？在第二次工業革命時期，人們在礦坑或工廠裡於不尋常的時段辛勤工作，經常得在清晨早起上工。當時他們本來可以使用鬧鐘，因為可調式鬧鐘在十九世紀中葉便已問世。但這項新裝置當時仍相當昂貴且不可靠。因此，英國勞工仰賴一種被稱為「敲門人」的人肉鬧鐘。這些人肉鬧鐘配備著木棍或吹豆槍，沿街巡迴敲打窗戶，或用乾豌豆射擊窗戶，設法在上班前及時叫醒付費的顧客。無論手持木棍還是吹豆槍，敲門人成為全英國隨處可見的熟悉身影。每天早晨，這些大多較年長的人會出現在大街小巷中，專業地叫醒他們的顧客。他們通常會等到確定顧客已經清醒後才離開。雖然這項職業在英國部分地區一直持續到1970年代，但隨著鬧鐘變得更加普及且價格實惠，它便逐漸式微。如今，發出嗶嗶聲的鬧鐘與能播放晨間音樂的智慧型手機固然更簡單便利，然而，它們卻比不上吹豆槍那獨特敲擊聲所帶來的個人化關懷。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "B",
+          "explanation_zh": "「could have + p.p.」表示與過去事實相反的假設，意為「當時本來可以……（卻沒有）」。因為鬧鐘雖已發明，但太貴又不可靠，所以人們並未使用。",
+          "options": [
+            {
+              "label": "A",
+              "text": "must be using",
+              "zh": "一定正在使用"
+            },
+            {
+              "label": "B",
+              "text": "could have used",
+              "zh": "本來可以使用"
+            },
+            {
+              "label": "C",
+              "text": "had hardly used",
+              "zh": "幾乎未使用"
+            },
+            {
+              "label": "D",
+              "text": "were mostly using",
+              "zh": "大多正在使用"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "C",
+          "explanation_zh": "本句為分詞構句，還原為「As they were equipped with sticks or pea shooters……」，意為「配備著木棍或吹豆槍」，故選「Equipped with」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "Aimed at",
+              "zh": "針對、瞄準"
+            },
+            {
+              "label": "B",
+              "text": "Trained for",
+              "zh": "為……受訓"
+            },
+            {
+              "label": "C",
+              "text": "Equipped with",
+              "zh": "配備著"
+            },
+            {
+              "label": "D",
+              "text": "Exhausted by",
+              "zh": "因……而筋疲力竭"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "A",
+          "explanation_zh": "後文提到每天早晨在大街小巷都能看見他們（were seen in big streets and small alleys），可見敲門人成為全英國「熟悉的存在」（familiar presences）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "familiar presences",
+              "zh": "熟悉的存在"
+            },
+            {
+              "label": "B",
+              "text": "distant memories",
+              "zh": "遙遠的記憶"
+            },
+            {
+              "label": "C",
+              "text": "vague images",
+              "zh": "模糊的印象"
+            },
+            {
+              "label": "D",
+              "text": "public eyesores",
+              "zh": "公共礙眼之物"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "D",
+          "explanation_zh": "由連接詞「While」（雖然）可知前後語氣對比：雖然這項作法持續到1970年代，但隨著鬧鐘普及又便宜，它便逐漸「式微」（declined）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "remained",
+              "zh": "維持、留下"
+            },
+            {
+              "label": "B",
+              "text": "dismissed",
+              "zh": "解散、駁回"
+            },
+            {
+              "label": "C",
+              "text": "revised",
+              "zh": "修訂"
+            },
+            {
+              "label": "D",
+              "text": "declined",
+              "zh": "衰落、式微"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "C",
+          "explanation_zh": "「match」在此作及物動詞，意為「比得上、與……相匹敵」（一詞多義）。現代鬧鐘雖然方便，但仍比不上敲門人帶來的貼心關懷。",
+          "options": [
+            {
+              "label": "A",
+              "text": "forget",
+              "zh": "忘記"
+            },
+            {
+              "label": "B",
+              "text": "change",
+              "zh": "改變"
+            },
+            {
+              "label": "C",
+              "text": "match",
+              "zh": "比得上、匹敵"
+            },
+            {
+              "label": "D",
+              "text": "regret",
+              "zh": "後悔"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_113_21_30",
+      "exam_year": 113,
+      "section": "文意選填",
+      "start_q": 21,
+      "end_q": 30,
+      "title_zh": "日本風之電話的思念",
+      "passage_en": "On a hilltop overlooking the 2011-tsunami hit Otsuchi Town in northeastern Japan, there is a white phone booth standing all alone in the wind. The lonely \"wind phone\" serves to connect family members to their {{21}} loved ones who died in the tsunami that claimed 18,000 lives. People come to speak to those they have lost, to say the words they never got to say on that {{22}} day. The idea for the wind phone was first {{23}} by a Japanese garden designer named Itaru Sasaki, who was grieving over the death of his cousin in 2010, before the tsunami. Feeling that he needed a private space to help him navigate through the {{24}}, Sasaki positioned a booth where he could \"speak\" to the dead relative. The booth he built {{25}} only an old dial phone with a disconnected phone line. When he stepped into the booth, he could pick up the phone to call his cousin, telling him how he was, and how he missed him. Sasaki stated in an interview: \"Because my thoughts couldn't be {{26}} through a regular phone line, I wanted them to be carried on the wind.\" Hence, the wind phone allows Sasaki to create a one-way conversation with deep, soulful personal meaning, and renders the grieving process more {{27}} for him. Sasaki opened his wind phone to th e public in 2011, after the devastating tsunami. News about the phone gradually spread, and the booth has become a {{28}} between the living and the dead. Phones resembling the wind phone have since been built around the world. Some were even set up to allow people to call their loved ones lost in the COVID-19 pandemic. Grieving is a natural {{29}} for coping with loss of a loved one, and people grieve in various ways. For those who speak into the wind phone, {{30}} is always there: They believe that their messages will — through some unknown way — reach the deceased.",
+      "translation_zh": "在日本東北部俯瞰著2011年受海嘯重創的大槌町山頂上，有一座白色電話亭孤零零地佇立在風中。這座孤寂的「風之電話」，是用來將家屬與在奪走一萬八千條人命的海嘯中喪生的已故親人連結起來。人們前來對失去的摯愛說話，訴說在那個決定命運的日子裡沒來得及說出口的話。風之電話的構想最初是由一位名叫佐佐木格的日本庭園設計師提出的，他在2010年海嘯發生前正因表親過世而哀傷不已。由於覺得自己需要一個私密空間來協助度過悲傷，佐佐木設置了一座能讓他與逝去親人「對話」的電話亭。他建造的電話亭裡僅放置了一部沒有接上電話線的舊式轉盤電話。當他走進電話亭時，可以拿起話筒打給表親，告訴他自己的近況，以及他有多麼想念他。佐佐木在受訪時表示：「因為我的思念無法透過一般的電話線傳遞，我希望它們能乘著風傳達出去。」因此，風之電話讓佐佐木得以創造一場具有深沉、觸動心靈之個人意義的單向對話，也讓哀悼的過程對他而言變得較能承受。在2011年毀滅性的海嘯過後，佐佐木向大眾開放了他的風之電話。關於這部電話的消息逐漸傳開，這座電話亭也成為生者與逝者之間的橋樑。此後，世界各地陸續建起了類似風之電話的設施，有些甚至專為讓人們打給在新冠疫情中失去的摯愛而設立。悲傷是面對失去摯愛時一種自然的調適機制，每個人哀悼的方式各不相同。對那些對著風之電話傾訴的人而言，希望永遠存在：他們相信自己的訊息終將以某種未知的方式傳達給逝者。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "E",
+          "explanation_zh": "空格位於所有格「their」與名詞「loved ones」之間，需填入形容詞。「departed」在此作形容詞，意為「已故的、離世的」，與後文「who died in the tsunami」呼應。"
+        },
+        {
+          "question_no": 22,
+          "answer_label": "I",
+          "explanation_zh": "空格位於「that」與名詞「day」之間，需填入形容詞修飾造成重大傷亡的海嘯發生當天，故選「fateful」（決定命運的、災難性的）。"
+        },
+        {
+          "question_no": 23,
+          "answer_label": "J",
+          "explanation_zh": "主詞為「The idea」，後接被動語態「was first …… by」，需填入過去分詞片語。「bring forth」意為「提出（想法、構想）」，符合句意。"
+        },
+        {
+          "question_no": 24,
+          "answer_label": "C",
+          "explanation_zh": "定冠詞「the」後接名詞。前文提到主角正因親人過世而哀痛（grieving），故選「sorrow」（悲傷），表示「度過悲傷」。"
+        },
+        {
+          "question_no": 25,
+          "answer_label": "G",
+          "explanation_zh": "主詞為「The booth he built」，缺乏過去式及物動詞，受詞為「an old dial phone」，故選「housed」（容納、放置）。"
+        },
+        {
+          "question_no": 26,
+          "answer_label": "A",
+          "explanation_zh": "「couldn't be + 過去分詞」構成被動語態，主詞為「my thoughts」（我的思念），透過電話線「傳遞」，故選「passed on」。"
+        },
+        {
+          "question_no": 27,
+          "answer_label": "H",
+          "explanation_zh": "「render + 受詞 + more + 形容詞」為固定句型，表示使哀悼的過程變得「較能承受／應付」（manageable）。"
+        },
+        {
+          "question_no": 28,
+          "answer_label": "B",
+          "explanation_zh": "不定冠詞「a」後接單數可數名詞，且常與「between A and B」搭配，故選「bridge」（橋樑、紐帶），比喻連結生者與逝者。"
+        },
+        {
+          "question_no": 29,
+          "answer_label": "F",
+          "explanation_zh": "「a natural」後接單數可數名詞，指哀傷是人類面對失落時的一種自然「機制」（mechanism）。"
+        },
+        {
+          "question_no": 30,
+          "answer_label": "D",
+          "explanation_zh": "空格為單數主詞（搭配動詞「is」），冒號後說明人們相信訊息終將傳達給逝者，可見心中懷抱著「希望」（hope）。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "passed on",
+          "zh": "(phr.) 傳達、傳遞"
+        },
+        {
+          "label": "B",
+          "text": "bridge",
+          "zh": "(n.) 橋樑、紐帶"
+        },
+        {
+          "label": "C",
+          "text": "sorrow",
+          "zh": "(n.) 悲傷、哀痛"
+        },
+        {
+          "label": "D",
+          "text": "hope",
+          "zh": "(n.) 希望"
+        },
+        {
+          "label": "E",
+          "text": "departed",
+          "zh": "(adj.) 已故的、離世的"
+        },
+        {
+          "label": "F",
+          "text": "mechanism",
+          "zh": "(n.) 機制"
+        },
+        {
+          "label": "G",
+          "text": "housed",
+          "zh": "(v.) 容納、放置"
+        },
+        {
+          "label": "H",
+          "text": "manageable",
+          "zh": "(adj.) 可應付的、可處理的"
+        },
+        {
+          "label": "I",
+          "text": "fateful",
+          "zh": "(adj.) 決定命運的、災難性的"
+        },
+        {
+          "label": "J",
+          "text": "brought forth",
+          "zh": "(phr.) 提出、催生"
+        }
+      ]
+    },
+    {
+      "id": "cloze_112_11_15",
+      "exam_year": 112,
+      "section": "綜合測驗",
+      "start_q": 11,
+      "end_q": 15,
+      "title_zh": "樹冠羞避現象之謎",
+      "passage_en": "In certain forests, when you look up you will see a network of cracks formed by gaps between the outermost edges of tree branches. It looks like a precisely engineered jigsaw puzzle, each branch growing just perfectly so it almost, {{11}}, touches the neighboring tree. This beautiful phenomenon is called crown shyness. Scientists have been discussing crown shyness since the 1920s, proposing {{12}} explanations for the phenomenon. Some researchers point out that as trees often grow close together, treetops can easily collide and break when swayed by the wind. In order to protect their branches from breakage, trees maintain \"shyness gaps\" — spaces large enough to prevent them from touching their neighbors. Other scientists suggest that plants, like animals, {{13}} resources — nutrients, water, space, and light. In forested areas with thick tree crowns, there is intense struggle for these resources. Gaps in the treetops resulting from crown shyness may allow trees to increase their {{14}} light and enhance photosynthesis. Additionally, by having branches that do not touch those of their neighbors, trees may be able to limit the spread of leaf-eating insects, and potentially also the transmission of diseases from tree to tree. {{15}} decades of investigation, ther e is no consensus on exactly what causes the beautiful and mysterious phenomenon of crown shyness.",
+      "translation_zh": "在某些森林中，當你抬頭仰望時，會看到由樹枝最外緣之間的縫隙所構成的網狀裂紋。它看起來就像一幅精密設計的拼圖，每根樹枝都生長得恰到好處，幾乎快要卻又不完全碰觸到鄰近的樹木。這個美麗的現象稱為「樹冠羞避」。科學家自1920年代起便一直在討論樹冠羞避，並為此現象提出了多種解釋。部分研究人員指出，由於樹木經常緊密生長在一起，樹梢在受風搖曳時很容易互相碰撞而折斷。為了保護樹枝免於斷裂，樹木會維持「羞避縫隙」——也就是大到足以防止它們碰觸到鄰樹的空間。其他科學家則認為，植物和動物一樣，會競爭養分、水分、空間與陽光等資源。在樹冠濃密的森林地區，對這些資源的爭奪相當激烈。樹冠羞避所產生的樹梢縫隙，能讓樹木增加接觸陽光的機會並促進光合作用。此外，透過讓樹枝不與鄰樹相觸，樹木或許能限制食葉昆蟲的擴散，也可能減少疾病在樹與樹之間的傳播。儘管經過數十年的研究，關於究竟是什麼原因造就了這美麗又神祕的樹冠羞避現象，目前仍未有定論。",
+      "blanks": [
+        {
+          "question_no": 11,
+          "answer_label": "C",
+          "explanation_zh": "前文提到樹枝之間留有「縫隙」，且後文說明樹枝彼此不會碰觸，故用「almost, but not quite」表示「幾乎快要，但又不完全」碰觸到，語意最連貫。",
+          "options": [
+            {
+              "label": "A",
+              "text": "in no time",
+              "zh": "立刻、馬上"
+            },
+            {
+              "label": "B",
+              "text": "by all means",
+              "zh": "務必、無論如何"
+            },
+            {
+              "label": "C",
+              "text": "but not quite",
+              "zh": "但又不完全"
+            },
+            {
+              "label": "D",
+              "text": "and pretty much",
+              "zh": "而且幾乎"
+            }
+          ]
+        },
+        {
+          "question_no": 12,
+          "answer_label": "D",
+          "explanation_zh": "後文接連舉出「Some researchers……」、「Other scientists……」與「Additionally……」等不同面向的假說，且「explanations」為複數名詞，故選「multiple」（多種的）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "universal",
+              "zh": "普遍的"
+            },
+            {
+              "label": "B",
+              "text": "productive",
+              "zh": "有生產力的"
+            },
+            {
+              "label": "C",
+              "text": "conventional",
+              "zh": "傳統的"
+            },
+            {
+              "label": "D",
+              "text": "multiple",
+              "zh": "多種的、多重的"
+            }
+          ]
+        },
+        {
+          "question_no": 13,
+          "answer_label": "B",
+          "explanation_zh": "由下一句「intense struggle for these resources」（對這些資源的激烈爭奪）可知，此處應填入「compete for」（競爭、爭奪）資源。",
+          "options": [
+            {
+              "label": "A",
+              "text": "get over",
+              "zh": "克服"
+            },
+            {
+              "label": "B",
+              "text": "compete for",
+              "zh": "競爭、爭奪"
+            },
+            {
+              "label": "C",
+              "text": "give way to",
+              "zh": "讓步給"
+            },
+            {
+              "label": "D",
+              "text": "make up for",
+              "zh": "彌補"
+            }
+          ]
+        },
+        {
+          "question_no": 14,
+          "answer_label": "B",
+          "explanation_zh": "「exposure to + 名詞」為常見搭配，意為「接觸到……／暴露於……」。樹冠間的縫隙能讓樹木增加「接觸陽光的機會」，進而促進光合作用。",
+          "options": [
+            {
+              "label": "A",
+              "text": "reliance on",
+              "zh": "對……的依賴"
+            },
+            {
+              "label": "B",
+              "text": "exposure to",
+              "zh": "接觸、暴露於"
+            },
+            {
+              "label": "C",
+              "text": "sensitivity to",
+              "zh": "對……的敏感度"
+            },
+            {
+              "label": "D",
+              "text": "reflection on",
+              "zh": "對……的反思"
+            }
+          ]
+        },
+        {
+          "question_no": 15,
+          "answer_label": "C",
+          "explanation_zh": "前後句意為讓步轉折：「雖然經過數十年的研究，但仍無共識」。空格後為名詞片語「decades of investigation」，故選介系詞「Despite」（儘管）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "For",
+              "zh": "持續、為了"
+            },
+            {
+              "label": "B",
+              "text": "Besides",
+              "zh": "除了……之外"
+            },
+            {
+              "label": "C",
+              "text": "Despite",
+              "zh": "儘管"
+            },
+            {
+              "label": "D",
+              "text": "Concerning",
+              "zh": "關於"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_112_16_20",
+      "exam_year": 112,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "太空微重力與身體變化",
+      "passage_en": "Gravity has been at the top of the science agenda since the start of Mars missions. In the earlier days of space travel, scientists tried to overcome the force of gravity so that a rocket could shoot {{16}} Earth's pull in order to land humans on the moon. Today, they are more interested in how reduced gravity affects the astronauts' {{17}} condition. Our bodies have evolved to exist within Earth's gravity (1 g), not in the weightlessness of space (0 g) or the microgravity of Mars (0.3 g). When on Earth, we have more fluids in our lower body because they are pulled down by Earth's gravity. However, with the absence of gravity in the outer space, our body fluids {{18}}, shifting toward the upper body and the head. As a result, the astronauts have swollen, puffy faces, very much resembling that of the round-headed Charlie Brown in the famous comic strip. This \"Charlie Brown effect\" will be more {{19}} when the astronauts go on their Mars missions, which will take about three years to complete, much longer than missions to the moon. Moreover, the effect is often {{20}} space motion sickness, headaches, and nausea. Such a syndrome is considered the top health risk for the astronauts, and scientists are still trying to figure out how it may be prevented.",
+      "translation_zh": "自從火星任務展開以來，重力一直是科學研究的首要議題。在太空旅行的早期，科學家設法克服重力，使火箭能夠擺脫地球引力升空，將人類送上月球。如今，他們更感興趣的是重力減弱如何影響太空人的身體狀況。我們的身體演化成適合在地球重力（1g）下生存，而非在太空的無重力（0g）或火星的微重力（0.3g）環境中。在地球上時，我們的下半身會有較多體液，因為它們受到地球引力的向下拉扯。然而，在外太空缺乏重力的情況下，我們的體液會重新分布，轉往上半身與頭部移動。結果，太空人會出現浮腫的臉龐，極為神似著名漫畫中圓頭的查理布朗。當太空人執行火星任務時，這種「查理布朗效應」將會更加嚴重，因為火星任務需要約三年才能完成，遠比登月任務耗時更長。此外，這種效應常伴隨太空暈動症、頭痛與噁心。這類症候群被視為太空人面臨的頭號健康風險，科學家目前仍在設法找出預防之道。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "B",
+          "explanation_zh": "前文提到「overcome the force of gravity」（克服重力），因此火箭升空是為了「擺脫」地球引力。「free of」意為「擺脫……、免於……」，符合語意。",
+          "options": [
+            {
+              "label": "A",
+              "text": "back to",
+              "zh": "回到"
+            },
+            {
+              "label": "B",
+              "text": "free of",
+              "zh": "擺脫、免於"
+            },
+            {
+              "label": "C",
+              "text": "long before",
+              "zh": "早在……之前"
+            },
+            {
+              "label": "D",
+              "text": "straight on",
+              "zh": "直直向前"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "A",
+          "explanation_zh": "後文都在描述體液分布、臉部浮腫、頭痛與噁心等生理反應，故選「physical」（身體的）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "physical",
+              "zh": "身體的"
+            },
+            {
+              "label": "B",
+              "text": "perceptual",
+              "zh": "知覺的"
+            },
+            {
+              "label": "C",
+              "text": "mental",
+              "zh": "心理的"
+            },
+            {
+              "label": "D",
+              "text": "external",
+              "zh": "外部的"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "A",
+          "explanation_zh": "本句主詞為複數名詞「our body fluids」，缺乏主要動詞，且敘述客觀生理現象應使用現在簡單式，故選原形動詞「redistribute」（在此作不及物動詞「重新分布」）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "redistribute",
+              "zh": "重新分布（原形動詞）"
+            },
+            {
+              "label": "B",
+              "text": "redistributed",
+              "zh": "重新分布（過去式／分詞）"
+            },
+            {
+              "label": "C",
+              "text": "redistributing",
+              "zh": "重新分布（現在分詞）"
+            },
+            {
+              "label": "D",
+              "text": "being redistributed",
+              "zh": "正被重新分布"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "C",
+          "explanation_zh": "後文提到火星任務耗時長達三年，遠久於登月任務，因此對身體造成的浮腫等健康影響會更「嚴重」（severe）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "contagious",
+              "zh": "具傳染性的"
+            },
+            {
+              "label": "B",
+              "text": "unusual",
+              "zh": "不尋常的"
+            },
+            {
+              "label": "C",
+              "text": "severe",
+              "zh": "嚴重的"
+            },
+            {
+              "label": "D",
+              "text": "aggressive",
+              "zh": "具侵略性的"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "D",
+          "explanation_zh": "「be accompanied by……」為固定搭配，意為「伴隨著……」。此處指查理布朗效應常伴隨太空暈動症、頭痛與噁心等症狀。",
+          "options": [
+            {
+              "label": "A",
+              "text": "varied with",
+              "zh": "隨……而變化"
+            },
+            {
+              "label": "B",
+              "text": "brought about",
+              "zh": "引起、導致"
+            },
+            {
+              "label": "C",
+              "text": "transferred from",
+              "zh": "從……轉移"
+            },
+            {
+              "label": "D",
+              "text": "accompanied by",
+              "zh": "伴隨著"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_112_21_30",
+      "exam_year": 112,
+      "section": "文意選填",
+      "start_q": 21,
+      "end_q": 30,
+      "title_zh": "正確補水的科學觀念",
+      "passage_en": "Water makes up more than half of our body weight. To sustain this amount of fluid in our bodies, plain water is considered our best choice, for it contains no sugar and no calories. Yet, is water always the healthiest drink we can {{21}}? Well, it depends on who and where we are, and what we're doing. Obviously, a physically {{22}} person with an outdoor job under the sun will need to drink more fluid than a desk-bound person who lives and works in an air-conditioned place. But there's more to it than that. When a person sweats, he loses water and salt, so he needs to replace both. Replacing lost fluid with just plain water means the body has too much water and not enough salt. To {{23}} things out, the body will get rid of water by producing urine. For this reason, milk can actually be more {{24}} than drinking water. Milk naturally contains salt and lactose, a sugar which the human body needs in small amounts to help stimulate water {{25}}. Coconut water, which contains salt and carbohydrates, is also more functional than water at restoring and maintaining a normal fluid {{26}} after exercise. For the average person, however, water remains a very good {{27}} for keeping hydrated — if you know how to drink it. The secret is: Never wait until the body is telling you you're thirsty, since there must already have been significant changes in your body for it to eventually {{28}} your consciousness. At that point, it might be well past the best moment to take in fluid. Also, drinking a lot of liquid in one go can cause more water to {{29}} the body quickly and come out as urine. To {{30}} this, you need to drink water throughout the day to maintain your hydration levels.",
+      "translation_zh": "水佔了我們體重的一半以上。為了維持體內這麼多的水分，白開水被認為是最佳選擇，因為它不含糖分也沒有熱量。然而，水總是我們能拿取的最健康飲品嗎？這取決於我們是誰、身在何處以及正在做什麼。顯然，在烈日下從事戶外工作、身體活動量大的人，需要比在冷氣房生活與工作的久坐上班族喝更多液體。但事情不僅如此。當人流汗時，會同時流失水分和鹽分，因此兩者都需要補充。若只用白開水補充流失的液體，意味著體內水分過多而鹽分不足。為了使體內達到平衡，身體會藉由排尿來排出水分。基於這個原因，喝牛奶其實可能比喝白開水更有效。牛奶天然含有鹽分與乳糖，人體需要少量的乳糖來協助刺激水分的吸收。含有鹽分與碳水化合物的椰子水，在運動後恢復並維持正常體液狀態方面，也比白開水更具功效。不過對一般人而言，只要懂得如何喝水，水依然是維持水分的極佳選擇。祕訣在於：千萬別等到身體告訴你口渴了才喝，因為你的身體一定早已發生顯著變化，最後才會提醒你的意識。到那時候，可能早就錯過了補水的最佳時機。此外，一次喝下大量液體會導致更多水分迅速通過身體並以尿液形式排出。為了對抗這種情況，你需要在一天當中分次飲水，以維持體內的水分含量。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "J",
+          "explanation_zh": "助動詞「can」後需接原形動詞或片語，且受詞為「drink」（飲品），故選「reach for」（伸手拿取），表示隨手可得的飲品。"
+        },
+        {
+          "question_no": 22,
+          "answer_label": "B",
+          "explanation_zh": "空格位於副詞「physically」與名詞「person」之間，需填入形容詞。「physically active」為常見搭配，意為「身體活動量大的」，與後文的「desk-bound」（久坐辦公桌的）形成對比。"
+        },
+        {
+          "question_no": 23,
+          "answer_label": "G",
+          "explanation_zh": "不定詞「To」後接原形動詞。「even …… out」為固定片語，意為「使……平衡／均衡」，此處指身體藉排尿來平衡體內過多的水分與不足的鹽分。"
+        },
+        {
+          "question_no": 24,
+          "answer_label": "F",
+          "explanation_zh": "be 動詞與「more」後需接形容詞構成比較級，表示牛奶比白開水「更有效」（effective）。"
+        },
+        {
+          "question_no": 25,
+          "answer_label": "A",
+          "explanation_zh": "名詞「water」在此修飾空格中的名詞，構成複合名詞「water absorption」（水分吸收），作「stimulate」的受詞。"
+        },
+        {
+          "question_no": 26,
+          "answer_label": "H",
+          "explanation_zh": "形容詞「normal」與名詞「fluid」後需接名詞，構成「normal fluid status」（正常的體液狀態），符合運動後補水維持生理狀態的語意。"
+        },
+        {
+          "question_no": 27,
+          "answer_label": "E",
+          "explanation_zh": "「a very good」後接單數可數名詞。此處呼應第一段提到的「best choice」，故選同義詞「option」（選擇）。"
+        },
+        {
+          "question_no": 28,
+          "answer_label": "C",
+          "explanation_zh": "不定詞「to」後接原形及物動詞，受詞為「your consciousness」（你的意識），故選「alert」（提醒、使警覺）。"
+        },
+        {
+          "question_no": 29,
+          "answer_label": "I",
+          "explanation_zh": "「cause + 受詞 + to + 原形動詞」的句型中，受詞為「more water」，後文接「and come out as urine」（並以尿液排出），故選「pass through」（通過）身體。"
+        },
+        {
+          "question_no": 30,
+          "answer_label": "D",
+          "explanation_zh": "不定詞「To」後接原形及物動詞，受詞「this」指代前句「水分快速排出」的情況，故選「combat」（對抗、防止）。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "absorption",
+          "zh": "(n.) 吸收"
+        },
+        {
+          "label": "B",
+          "text": "active",
+          "zh": "(adj.) 活躍的、好動的"
+        },
+        {
+          "label": "C",
+          "text": "alert",
+          "zh": "(v.) 使警覺、提醒"
+        },
+        {
+          "label": "D",
+          "text": "combat",
+          "zh": "(v.) 對抗、防止"
+        },
+        {
+          "label": "E",
+          "text": "option",
+          "zh": "(n.) 選擇"
+        },
+        {
+          "label": "F",
+          "text": "effective",
+          "zh": "(adj.) 有效的"
+        },
+        {
+          "label": "G",
+          "text": "even",
+          "zh": "(v.) 使平坦、使均衡"
+        },
+        {
+          "label": "H",
+          "text": "status",
+          "zh": "(n.) 狀態、狀況"
+        },
+        {
+          "label": "I",
+          "text": "pass through",
+          "zh": "(phr.) 通過、穿過"
+        },
+        {
+          "label": "J",
+          "text": "reach for",
+          "zh": "(phr.) 伸手拿取"
+        }
+      ]
+    },
+    {
+      "id": "cloze_111_11_15",
+      "exam_year": 111,
+      "section": "綜合測驗",
+      "start_q": 11,
+      "end_q": 15,
+      "title_zh": "保存紙本文化的書鎮",
+      "passage_en": "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was {{11}} by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye {{12}} up all over the world. Although all book towns have a great number of bookshops, that's where the similarities {{13}}. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest {{14}}. As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to {{15}}. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.",
+      "translation_zh": "「書鎮」是指二手書店和古董書店集中的鄉村小鎮。這個概念是由理查・布斯所發起的，他於1961年在英國威河畔海伊開設了第一家二手書店。跟隨他的腳步，許多當地人也開設了自己的書店，這座小鎮很快便成為永續鄉村發展與觀光的典範。自1970年代以來，像威河畔海伊這樣的書鎮在世界各地如雨後春筍般湧現。雖然所有書鎮都有大量的書店，但相似之處也就到此為止。這些小鎮各自展現出獨特的風貌。有些擁有許多小型私人書店，而另一些則有由志工經營的組織。有些甚至會舉辦定期活動來吸引遊客。例如，威河畔海伊每年都會舉辦圖書節。澳洲的克魯尼斯則每月舉辦書談會，邀請作家討論他們最新出版的作品。隨著數位閱讀正在改變我們傳統的閱讀方式，像威河畔海伊這樣的書鎮對於延續紙本文字的生命力顯得格外重要。書本的觸感、氣味、重量，以及知道某本書可能已有百年以上的歷史——這一切都凸顯了將實體書作為科技互補而加以保存的重要性。",
+      "blanks": [
+        {
+          "question_no": 11,
+          "answer_label": "A",
+          "explanation_zh": "由後文提到他在1961年開設「第一家」二手書店，可知書鎮這個概念是由他「發起、開創」的，故選 (A) initiated。",
+          "options": [
+            {
+              "label": "A",
+              "text": "initiated",
+              "zh": "發起、開創"
+            },
+            {
+              "label": "B",
+              "text": "represented",
+              "zh": "代表"
+            },
+            {
+              "label": "C",
+              "text": "acknowledged",
+              "zh": "承認、感謝"
+            },
+            {
+              "label": "D",
+              "text": "manipulated",
+              "zh": "操縱"
+            }
+          ]
+        },
+        {
+          "question_no": 12,
+          "answer_label": "D",
+          "explanation_zh": "句首時間副詞片語 Since the 1970s（自1970年代以來）表示從過去持續至今的動作，因此主要子句應搭配現在完成式或現在完成進行式 (D) have been springing。",
+          "options": [
+            {
+              "label": "A",
+              "text": "spring",
+              "zh": "湧現（現在式）"
+            },
+            {
+              "label": "B",
+              "text": "sprang",
+              "zh": "湧現（過去式）"
+            },
+            {
+              "label": "C",
+              "text": "had sprung",
+              "zh": "已湧現（過去完成式）"
+            },
+            {
+              "label": "D",
+              "text": "have been springing",
+              "zh": "持續湧現（現在完成進行式）"
+            }
+          ]
+        },
+        {
+          "question_no": 13,
+          "answer_label": "C",
+          "explanation_zh": "前句用 Although 讓步，後句緊接著說「每個小鎮都展現各自獨特的特色」，可知相似之處「到此為止」，慣用語為 that's where the similarities end，故選 (C) end。",
+          "options": [
+            {
+              "label": "A",
+              "text": "form",
+              "zh": "形成"
+            },
+            {
+              "label": "B",
+              "text": "count",
+              "zh": "算數、重要"
+            },
+            {
+              "label": "C",
+              "text": "end",
+              "zh": "結束、停止"
+            },
+            {
+              "label": "D",
+              "text": "matter",
+              "zh": "要緊"
+            }
+          ]
+        },
+        {
+          "question_no": 14,
+          "answer_label": "B",
+          "explanation_zh": "release 作名詞除了「釋放」外，亦可指「新發行的書籍、唱片或電影等作品」，邀請作家討論其最新「出版作品」，故選 (B) releases。",
+          "options": [
+            {
+              "label": "A",
+              "text": "trends",
+              "zh": "趨勢"
+            },
+            {
+              "label": "B",
+              "text": "releases",
+              "zh": "新發行的作品"
+            },
+            {
+              "label": "C",
+              "text": "agendas",
+              "zh": "議程"
+            },
+            {
+              "label": "D",
+              "text": "announcements",
+              "zh": "公告"
+            }
+          ]
+        },
+        {
+          "question_no": 15,
+          "answer_label": "D",
+          "explanation_zh": "前句提到數位閱讀正在改變傳統閱讀方式，後句強調「保存實體書」的重要性，因此書鎮對於「延續紙本文字的生命力」極為重要，故選 (D)。",
+          "options": [
+            {
+              "label": "A",
+              "text": "get their worldwide fame",
+              "zh": "獲得世界聲譽"
+            },
+            {
+              "label": "B",
+              "text": "conform to the new mode",
+              "zh": "順應新模式"
+            },
+            {
+              "label": "C",
+              "text": "make their visitors satisfied",
+              "zh": "讓訪客滿意"
+            },
+            {
+              "label": "D",
+              "text": "keep the printed word alive",
+              "zh": "延續紙本文字的生命力"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_111_16_20",
+      "exam_year": 111,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "飛機圓角窗戶的秘密",
+      "passage_en": "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons {{16}} aesthetics. In the early days of aviation, plane windows {{17}} square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is {{18}} when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may {{19}}. Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can {{20}} extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.",
+      "translation_zh": "搭機旅客可能已經注意到，所有飛機的窗戶都是圓角的，而不是我們家中常見的直角。圓形窗戶確實賞心悅目，但它們的設計其實是基於美觀以外的原因。在航空業早期，飛機窗戶過去曾是方形的。後來隨著商業航空旅行在1950年代普及，飛機開始飛得更高、更快，有三架飛機在半空中離奇解體。原因何在？就是方形窗戶。科學家發現，尖角是應力集中的天然弱點。當飛機飛在較高海拔時，這個問題會更加劇，因為內外壓力差增加，導致額外的應力。在高空反覆承受加壓的情況下，方形窗戶的四個角落可能會釀成災難。相對地，弧形窗戶能更均勻地分散應力，降低裂痕或斷裂的可能性。圓形也更堅固且能抵抗變形，因此能承受飛機內外的極端壓力差。因此，圓角窗戶是一項重要的安全創新，能防止飛機在飛行途中解體。由於其更佳的結構完整性，它們也被用於船隻和太空船上。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "D",
+          "explanation_zh": "前句肯定圓窗「確實賞心悅目」，接著用 but 轉折，說明其設計是基於美觀「以外的」原因（即安全性），故選 (D) other than。",
+          "options": [
+            {
+              "label": "A",
+              "text": "contrary to",
+              "zh": "與……相反"
+            },
+            {
+              "label": "B",
+              "text": "except for",
+              "zh": "除了……之外（排除）"
+            },
+            {
+              "label": "C",
+              "text": "more of",
+              "zh": "更多的"
+            },
+            {
+              "label": "D",
+              "text": "other than",
+              "zh": "除了……之外（還有其他）"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "A",
+          "explanation_zh": "句首時間點 In the early days of aviation（在航空早期）描述過去的常態，現在已不再如此，故用 (A) used to be（過去曾經是）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "used to be",
+              "zh": "過去曾經是"
+            },
+            {
+              "label": "B",
+              "text": "were to be",
+              "zh": "將會是、註定是"
+            },
+            {
+              "label": "C",
+              "text": "would have been",
+              "zh": "當時將會是（假設）"
+            },
+            {
+              "label": "D",
+              "text": "must have been",
+              "zh": "當時必定是（推測）"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "D",
+          "explanation_zh": "後面提到在高空時內外壓力差增大並造成額外應力（added stress），可見原本的應力集中問題會「更加嚴重、加劇」，故選 (D) intensified。",
+          "options": [
+            {
+              "label": "A",
+              "text": "disguised",
+              "zh": "偽裝、掩飾"
+            },
+            {
+              "label": "B",
+              "text": "understood",
+              "zh": "理解"
+            },
+            {
+              "label": "C",
+              "text": "confronted",
+              "zh": "面對"
+            },
+            {
+              "label": "D",
+              "text": "intensified",
+              "zh": "加劇、強化"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "C",
+          "explanation_zh": "前文提及三架飛機因方形窗戶在空中解體，可知在高空反覆加壓下，方形窗的四個角落可能會「招致災難」，固定搭配為 (C) spell disaster。",
+          "options": [
+            {
+              "label": "A",
+              "text": "cause conflict",
+              "zh": "引起衝突"
+            },
+            {
+              "label": "B",
+              "text": "rebuild strength",
+              "zh": "重建力量"
+            },
+            {
+              "label": "C",
+              "text": "spell disaster",
+              "zh": "招致災難"
+            },
+            {
+              "label": "D",
+              "text": "endure shock",
+              "zh": "承受衝擊"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "A",
+          "explanation_zh": "前句指出圓形結構較堅固且能抵抗變形（resist deformation），因此能夠「承受」飛機內外的極端壓力差，故選 (A) tolerate。",
+          "options": [
+            {
+              "label": "A",
+              "text": "tolerate",
+              "zh": "忍受、承受"
+            },
+            {
+              "label": "B",
+              "text": "improve",
+              "zh": "改善"
+            },
+            {
+              "label": "C",
+              "text": "justify",
+              "zh": "證明……正當"
+            },
+            {
+              "label": "D",
+              "text": "obtain",
+              "zh": "獲得"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_111_21_30",
+      "exam_year": 111,
+      "section": "文意選填",
+      "start_q": 21,
+      "end_q": 30,
+      "title_zh": "電影特技演員的演進",
+      "passage_en": "A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry. In this line of work, the person is paid to do daring actions that are deemed too {{21}} for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons. Stunt work emerged out of {{22}} over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured. There were, however, no {{23}} crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it. These people were not trained to perform stunts, so they often {{24}} things for the first time during the actual shooting. They had to learn from their own mistakes, which {{25}} some their lives, and almost all suffered light or severe injuries. Beginning around 1910, audiences developed a taste for serial action movies, which {{26}} the use of dedicated stunt people to perform in dangerous scenes. Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new {{27}} as a stunt person. Tom Mix and Yakima Canutt were among the most famous. The 1960s and '70s {{28}} the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present. Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now {{29}} to create very lifelike scenes without using real stunt people. However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling {{30}} of an actual stunt. So the stunt industry is probably in no immediate danger of dying off.",
+      "translation_zh": "特技演員是指在電視或電影產業中表演危險動作的男性或女性。在這一行中，他們受僱去執行被認為對一般演員來說過於冒險的大膽動作，包括從高處跳下、撞車或持武器打鬥。特技工作是隨著時間出於必要而誕生的。在電影產業早期，演員會親自拍攝特技與危險場景，直到他們開始受傷為止。然而，當時並沒有專業的工作人員來表演令人驚豔的特技。如果某個場景需要完成危險動作，製片人就會僱用任何夠瘋狂或夠缺錢的人去做。這些人並未受過特技訓練，因此他們經常在實際拍攝時才第一次嘗試這些動作。他們必須從自己的錯誤中學習，這讓部分人付出了生命的代價，而且幾乎所有人都曾受過輕重傷。大約從1910年開始，觀眾培養出對系列動作片的喜好，這需要專門的特技人員來演出危險場面。隨著西部片的興起，這種需求也隨之增加，許多騎術精湛的牛仔找到了擔任特技演員的新職業。湯姆・米克斯與亞基馬・卡努特便是其中最著名的代表。1960與1970年代見證了大多數現代特技技術的發展，例如氣動彈射器與火藥爆破血袋。這項技術持續演進至今。如今，電腦合成影像（CGI）在電影製作中被廣泛使用，現在已經有可能在不聘用真人特技演員的情況下創造出非常逼真的場景。然而，CGI本身也有其困難之處，且人們對於真實特技的寫實感與刺激感受永遠都有需求。因此，特技產業短期內可能還沒有消亡的危機。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "C",
+          "explanation_zh": "too + adj. + for sb. to + V 結構中需填入形容詞，指高處跳下、撞車等動作對一般演員而言太「危險、冒險」，故選 (C) risky。"
+        },
+        {
+          "question_no": 22,
+          "answer_label": "I",
+          "explanation_zh": "介系詞片語 out of 後接抽象名詞，out of necessity 意為「出於必要」，符合後文演員受傷後才催生特技工作的脈絡，故選 (I) necessity。"
+        },
+        {
+          "question_no": 23,
+          "answer_label": "F",
+          "explanation_zh": "空格修飾名詞片語 crew members，且下句提到製片人隨便找「未受過訓練的人」來做，可知當時沒有「專業的」特技人員，故選 (F) professional。"
+        },
+        {
+          "question_no": 24,
+          "answer_label": "H",
+          "explanation_zh": "因未受過訓練，他們往往在實際開拍時才第一次「嘗試、試驗」這些動作，故選過去式片語動詞 (H) tried out。"
+        },
+        {
+          "question_no": 25,
+          "answer_label": "D",
+          "explanation_zh": "固定用法 cost sb. one's life 意為「奪走某人的性命」，且 cost 的過去式與原形同形，故選 (D) cost。"
+        },
+        {
+          "question_no": 26,
+          "answer_label": "G",
+          "explanation_zh": "非限定關係子句中的動詞，指動作片受歡迎「需要」專門的特技人員來演出危險場面，call for 意為「需要」，故選 (G) called for。"
+        },
+        {
+          "question_no": 27,
+          "answer_label": "J",
+          "explanation_zh": "形容詞 new 後接單數可數名詞，指許多騎術精湛的牛仔找到了擔任特技演員的新「職業」，故選 (J) career。"
+        },
+        {
+          "question_no": 28,
+          "answer_label": "E",
+          "explanation_zh": "以年代（The 1960s and '70s）當主詞，搭配動詞 witness 表示「見證」某項發展，為英文常見擬人用法，故選 (E) witnessed。"
+        },
+        {
+          "question_no": 29,
+          "answer_label": "A",
+          "explanation_zh": "虛主詞句型 it is now + adj. + to + V，指現在「有可能」不用真人特技演員就創造出逼真場景，故選 (A) possible。"
+        },
+        {
+          "question_no": 30,
+          "answer_label": "B",
+          "explanation_zh": "形容詞 thrilling 後接名詞，且與 realism（寫實感）並列，指真人特技帶來的刺激「感受」，故選 (B) sensation。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "possible",
+          "zh": "adj. 可能的"
+        },
+        {
+          "label": "B",
+          "text": "sensation",
+          "zh": "n. 感覺、轟動"
+        },
+        {
+          "label": "C",
+          "text": "risky",
+          "zh": "adj. 冒險的、危險的"
+        },
+        {
+          "label": "D",
+          "text": "cost",
+          "zh": "v. 使喪失、花費"
+        },
+        {
+          "label": "E",
+          "text": "witnessed",
+          "zh": "v. 見證"
+        },
+        {
+          "label": "F",
+          "text": "professional",
+          "zh": "adj. 專業的"
+        },
+        {
+          "label": "G",
+          "text": "called for",
+          "zh": "v. phr. 需要、要求"
+        },
+        {
+          "label": "H",
+          "text": "tried out",
+          "zh": "v. phr. 嘗試、試驗"
+        },
+        {
+          "label": "I",
+          "text": "necessity",
+          "zh": "n. 必要性"
+        },
+        {
+          "label": "J",
+          "text": "career",
+          "zh": "n. 職業、生涯"
+        }
+      ]
+    },
+    {
+      "id": "cloze_110_16_20",
+      "exam_year": 110,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "巴塞隆納鴿子節育計畫",
+      "passage_en": "Street pigeons are a common sight in many European cities. In fact, a visit to a major European city just would not be the same {{16}} encountering them: bathing in fountains, perching on historic buildings, and flocking in public squares. In Barcelona, however, the birds are now threatening to {{17}} the city's historic center, pooping on monuments, buildings, and even tourists. The ci ty council originally proposed {{18}} the pigeon population by gathering the birds and shooting them. But that idea led to strong protests from numerous animal rights groups. After heated debates and discussions, the government was finally persuaded to con sider another {{19}} effective method: giving the pigeons birth control. In 2016, the city council decided to put its 85,000 pigeon population on a birth control pill to block the formation of eggs in birds. Starting from April 201 7, the pills were placed in 40 bird feeders {{20}} throughout the city. It was predicted that there would be a decrease of 20 percent in the pigeon population in the first year and between 70 and 80 percent in four or five years.",
+      "translation_zh": "街頭鴿子在許多歐洲城市是常見的景象。事實上，造訪歐洲主要城市時，如果沒有遇見牠們在噴泉裡洗澡、棲息在歷史建築上，以及成群結隊地聚集在公共廣場上，那就不一樣了。然而在巴塞隆納，這些鳥類如今正威脅著要佔領這座城市的歷史中心，在紀念碑、建築物甚至遊客身上排泄。市議會原本提議透過聚集鳥群並射殺來減少鴿子數量。但那個想法引發了眾多動物權利團體的強烈抗議。經過激烈的辯論與討論後，政府終於被說服去考慮另一種同樣有效的方法：給鴿子節育。在2016年，市議會決定讓其85,000隻鴿子服用避孕藥，以阻斷鳥類卵子的形成。從2017年4月起，這些藥丸被放置在遍布全城安裝的40個餵鳥器中。據預測，第一年鴿子數量將會減少20%，而在四到五年內則會減少70%到80%。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "D",
+          "explanation_zh": "空格後接動名詞片語 encountering them，需填入介系詞；依據語意「沒有遇見牠們，造訪歐洲大城就不一樣了」，故選 (D) without。",
+          "options": [
+            {
+              "label": "A",
+              "text": "as",
+              "zh": "如同、作為"
+            },
+            {
+              "label": "B",
+              "text": "for",
+              "zh": "為了、對於"
+            },
+            {
+              "label": "C",
+              "text": "though",
+              "zh": "雖然"
+            },
+            {
+              "label": "D",
+              "text": "without",
+              "zh": "沒有"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "C",
+          "explanation_zh": "句意指鴿子數量過多，威脅著要「佔領、盤據」城市歷史中心，到處排泄；片語動詞 take over 意為「佔領、接管」，最符合語境。",
+          "options": [
+            {
+              "label": "A",
+              "text": "set up",
+              "zh": "建立、設置"
+            },
+            {
+              "label": "B",
+              "text": "hang on",
+              "zh": "堅持、稍等"
+            },
+            {
+              "label": "C",
+              "text": "take over",
+              "zh": "接管、佔領"
+            },
+            {
+              "label": "D",
+              "text": "break down",
+              "zh": "故障、分解"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "B",
+          "explanation_zh": "後方提到「聚集鳥群並射殺牠們」及「節育」，可知市議會原本提議的是「減少」鴿子數量，故選 (B) reducing。",
+          "options": [
+            {
+              "label": "A",
+              "text": "counting",
+              "zh": "計算"
+            },
+            {
+              "label": "B",
+              "text": "reducing",
+              "zh": "減少"
+            },
+            {
+              "label": "C",
+              "text": "displaying",
+              "zh": "展示"
+            },
+            {
+              "label": "D",
+              "text": "maintaining",
+              "zh": "維持"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "D",
+          "explanation_zh": "空格修飾形容詞 effective，表示與原本方法相比「同樣」有效的方法，故選副詞 (D) similarly。",
+          "options": [
+            {
+              "label": "A",
+              "text": "nearly",
+              "zh": "幾乎"
+            },
+            {
+              "label": "B",
+              "text": "shortly",
+              "zh": "不久、簡短地"
+            },
+            {
+              "label": "C",
+              "text": "precisely",
+              "zh": "精確地"
+            },
+            {
+              "label": "D",
+              "text": "similarly",
+              "zh": "同樣地"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "B",
+          "explanation_zh": "名詞 40 bird feeders 與動詞 install 為被動關係（餵鳥器是「被安裝」在城市各處），因此使用過去分詞 (B) installed 作後位修飾。",
+          "options": [
+            {
+              "label": "A",
+              "text": "installing",
+              "zh": "安裝（主動）"
+            },
+            {
+              "label": "B",
+              "text": "installed",
+              "zh": "被安裝的（被動）"
+            },
+            {
+              "label": "C",
+              "text": "to install",
+              "zh": "去安裝（表目的）"
+            },
+            {
+              "label": "D",
+              "text": "having installed",
+              "zh": "已經安裝（主動完成）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_110_21_25",
+      "exam_year": 110,
+      "section": "綜合測驗",
+      "start_q": 21,
+      "end_q": 25,
+      "title_zh": "七度遭雷擊的護林員",
+      "passage_en": "Being hit by lightning is a rare event. Over the course of an 80-year life span, the odds of being hit by lightning are 1 in 3,000, {{21}} the probability of being struck seven different times. Roy Sullivan, a park ranger in the United States, was struck by lightning more recorded times than any other human being. Over his 36-year career, Sullivan was struck by lightning seven times — and {{22}} each shock! Strikes one, two, and three were pure bad luck, he thought. But after strike four, Sullivan became {{23}} death and took precautions during lightning strikes. Strike five occurred in 1973 when Sullivan was on patrol. A storm cloud \" chased\" him until he was struck. The same thing happened again in 1976. Sullivan, while surveying a campground, felt that a cloud was {{24}} him, and tried all he could to run — but it got him anyway. Finally, on {{25}} June 1977, a seventh and final bolt struck Sullivan as he was fishing in a pond. \"I don't believe God is after me,\" he theorized. \"If he was, the first bolt 25 enough. Best I can figure is that I have some chemical, some mineral, in my body that draws lightning. I just wish I knew.\"",
+      "translation_zh": "被閃電擊中是一件罕見的事。在80年的壽命中，被雷擊中的機率是三千分之一，更不用說被擊中七次不同雷擊的機率了。美國國家公園護林員羅伊・蘇利文是有紀錄以來被閃電擊中次數最多的人類。在他36年的職業生涯中，蘇利文被雷擊中了七次——而且每次電擊都大難不死！他認為第一、二、三次純屬倒楣。但在第四次雷擊後，蘇利文開始害怕死亡，並在雷擊發生時採取預防措施。第五次雷擊發生在1973年蘇利文巡邏的時候。一朵暴風雲「追逐」著他，直到他被擊中為止。1976年又發生了同樣的事。蘇利文在勘查露營地時，感覺到有一朵雲正朝他逼近，於是竭盡全力奔跑——但最終還是被擊中了。最後，在1977年6月，當蘇利文在池塘釣魚時，第七道也是最後一道閃電擊中了他。「我不認為上帝在追殺我，」他推測道。「如果祂真的想殺我，第一道閃電就已經足夠了。我能想到的最好解釋是，我體內有某種化學物質或礦物質會吸引閃電。我只希望能知道那是什麼。」",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "C",
+          "explanation_zh": "前句提到一生中被雷擊中的機率僅三千分之一，後句進一層強調被擊中七次的機率更微乎其微，故選遞進片語 (C) not to mention（更不用說）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "if it isn't",
+              "zh": "如果不是"
+            },
+            {
+              "label": "B",
+              "text": "as you can see",
+              "zh": "正如你所見"
+            },
+            {
+              "label": "C",
+              "text": "not to mention",
+              "zh": "更不用說"
+            },
+            {
+              "label": "D",
+              "text": "with regard to",
+              "zh": "關於"
+            }
+          ]
+        },
+        {
+          "question_no": 22,
+          "answer_label": "C",
+          "explanation_zh": "破折號後補充他被雷擊七次後的結果，由下文他仍持續工作並受訪可知，他在每次電擊後都「存活下來」，故選 (C) survived。",
+          "options": [
+            {
+              "label": "A",
+              "text": "piloted",
+              "zh": "駕駛、引導"
+            },
+            {
+              "label": "B",
+              "text": "rejected",
+              "zh": "拒絕"
+            },
+            {
+              "label": "C",
+              "text": "survived",
+              "zh": "存活、挺過"
+            },
+            {
+              "label": "D",
+              "text": "tracked",
+              "zh": "追蹤"
+            }
+          ]
+        },
+        {
+          "question_no": 23,
+          "answer_label": "A",
+          "explanation_zh": "後方提到他在雷擊時開始採取預防措施（took precautions），顯示他開始「害怕」死亡，故選固定搭配 (A) fearful of。",
+          "options": [
+            {
+              "label": "A",
+              "text": "fearful of",
+              "zh": "害怕……的"
+            },
+            {
+              "label": "B",
+              "text": "critical of",
+              "zh": "對……批判的"
+            },
+            {
+              "label": "C",
+              "text": "doubtful about",
+              "zh": "對……懷疑的"
+            },
+            {
+              "label": "D",
+              "text": "positive about",
+              "zh": "對……確信的"
+            }
+          ]
+        },
+        {
+          "question_no": 24,
+          "answer_label": "A",
+          "explanation_zh": "前句提到「暴風雲追逐（chased）他」，且本句後面說他「盡全力奔跑」，可知他感覺雲正「追趕、衝著他來」，故選 (A) coming after。",
+          "options": [
+            {
+              "label": "A",
+              "text": "coming after",
+              "zh": "追趕、逼近"
+            },
+            {
+              "label": "B",
+              "text": "getting over",
+              "zh": "克服、恢復"
+            },
+            {
+              "label": "C",
+              "text": "holding on to",
+              "zh": "緊握、堅持"
+            },
+            {
+              "label": "D",
+              "text": "watching out for",
+              "zh": "提防、留意"
+            }
+          ]
+        },
+        {
+          "question_no": 25,
+          "answer_label": "D",
+          "explanation_zh": "此處為與「過去事實相反」的假設語氣（If he was [had been]……，the first bolt……），指當年第一道閃電就已足夠奪命，故主要子句動詞應選 (D) would have been。",
+          "options": [
+            {
+              "label": "A",
+              "text": "was",
+              "zh": "是（過去式）"
+            },
+            {
+              "label": "B",
+              "text": "had been",
+              "zh": "曾經是（過去完成式）"
+            },
+            {
+              "label": "C",
+              "text": "would be",
+              "zh": "將會是（與現在事實相反）"
+            },
+            {
+              "label": "D",
+              "text": "would have been",
+              "zh": "早就會是（與過去事實相反）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_110_26_30",
+      "exam_year": 110,
+      "section": "綜合測驗",
+      "start_q": 26,
+      "end_q": 30,
+      "title_zh": "熱帶冰河消融的危機",
+      "passage_en": "Glaciers are usually associated with colder climates. But some mountain ranges of South America, Africa, and Indonesia are also {{26}} glaciers and ice sheets. These tropical glaciers serve as a major source of water supply to one-sixth of the world's population. A newly published study, however, revealed that rising temperatures are posing an {{27}} threat to the last tropical glaciers in Indonesia's Papua region. The ice sheets, which once spanned 20 square kilometers, are thinning over five times as quickly compared to a few years ago. {{28}} already shrunk by 85% to a mere 0.5 square kilometers, Papua's glaciers will completely disappear within a decade, researchers have predicted. The disappearance of the glaciers will also leave a significant {{29}} impact. For many indigenous Papuans, the ice sheets represent a sacred symbol. \"The mountains and valleys are the arms and legs of their god and the glaciers are the head,\" explained the head researcher. The study warned that Papua's glaciers are only the \"first to go\" if greenhouse gases are {{30}} and temperatures continue rising. And this is certainly a serious warning about the depressing fate of other glaciers around the world.",
+      "translation_zh": "冰河通常與較寒冷的氣候聯想在一起。但南美洲、非洲和印尼的部分山脈也是冰河與冰蓋的所在地。這些熱帶冰河為全球六分之一的人口提供主要水源。然而，一項新發表的研究顯示，氣溫上升正對印尼巴布亞地區僅存的熱帶冰河構成迫在眉睫的威脅。這片曾綿延20平方公里的冰蓋，變薄的速度是幾年前的五倍多。研究人員預測，在已經萎縮85%至僅剩0.5平方公里的情況下，巴布亞的冰河將在十年內完全消失。冰河的消失也將帶來重大的文化衝擊。對許多巴布亞原住民而言，這些冰蓋代表著神聖的象徵。「山脈和山谷是他們神明的手臂和雙腿，而冰河則是頭部，」首席研究員解釋道。該研究警告，如果溫室氣體任其不受控制且氣溫持續上升，巴布亞的冰河只是「最先消失的」。這無疑是對世界各地其他冰河悲慘命運的嚴重警訊。",
+      "blanks": [
+        {
+          "question_no": 26,
+          "answer_label": "A",
+          "explanation_zh": "固定搭配 be home to 表示「是……的所在地、棲息地」，句意指南美洲、非洲與印尼的山脈也擁有冰河與冰蓋，故選 (A) home to。",
+          "options": [
+            {
+              "label": "A",
+              "text": "home to",
+              "zh": "為……的所在地"
+            },
+            {
+              "label": "B",
+              "text": "covers of",
+              "zh": "……的覆蓋物"
+            },
+            {
+              "label": "C",
+              "text": "roofs over",
+              "zh": "在……之上的屋頂"
+            },
+            {
+              "label": "D",
+              "text": "room for",
+              "zh": "容納……的空間"
+            }
+          ]
+        },
+        {
+          "question_no": 27,
+          "answer_label": "C",
+          "explanation_zh": "下文指出冰河消融速度是幾年前的五倍以上，且十年內會完全消失，可見氣溫上升構成了「立即、迫切」的威脅，故選 (C) immediate。",
+          "options": [
+            {
+              "label": "A",
+              "text": "occasional",
+              "zh": "偶爾的"
+            },
+            {
+              "label": "B",
+              "text": "elaborate",
+              "zh": "精巧的、詳盡的"
+            },
+            {
+              "label": "C",
+              "text": "immediate",
+              "zh": "立即的、迫切的"
+            },
+            {
+              "label": "D",
+              "text": "offensive",
+              "zh": "冒犯的"
+            }
+          ]
+        },
+        {
+          "question_no": 28,
+          "answer_label": "C",
+          "explanation_zh": "此處為分詞構句，省略連接詞與主詞 Papua's glaciers，且 shrink（萎縮）為主動意義的完成狀態，表示「已經萎縮了85%」，故選 (C) Having（構成 Having shrunk）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "Have",
+              "zh": "原形／現在式"
+            },
+            {
+              "label": "B",
+              "text": "Had",
+              "zh": "過去式"
+            },
+            {
+              "label": "C",
+              "text": "Having",
+              "zh": "現在分詞（主動完成）"
+            },
+            {
+              "label": "D",
+              "text": "Having been",
+              "zh": "現在分詞（被動完成）"
+            }
+          ]
+        },
+        {
+          "question_no": 29,
+          "answer_label": "A",
+          "explanation_zh": "緊接著下文提到冰蓋對巴布亞原住民而言是神聖的宗教象徵，代表神明的頭部，因此冰河消失會造成重大的「文化」衝擊，故選 (A) cultural。",
+          "options": [
+            {
+              "label": "A",
+              "text": "cultural",
+              "zh": "文化的"
+            },
+            {
+              "label": "B",
+              "text": "moral",
+              "zh": "道德的"
+            },
+            {
+              "label": "C",
+              "text": "political",
+              "zh": "政治的"
+            },
+            {
+              "label": "D",
+              "text": "environmental",
+              "zh": "環境的"
+            }
+          ]
+        },
+        {
+          "question_no": 30,
+          "answer_label": "D",
+          "explanation_zh": "條件子句與氣溫持續上升並列，表示如果溫室氣體「任其不受抑制、未加管制」，冰河將會消失；leave + O + unchecked 的被動語態為 be left unchecked，故選 (D)。",
+          "options": [
+            {
+              "label": "A",
+              "text": "kept balanced",
+              "zh": "保持平衡"
+            },
+            {
+              "label": "B",
+              "text": "made released",
+              "zh": "文法不合"
+            },
+            {
+              "label": "C",
+              "text": "seen dismissed",
+              "zh": "文法不合"
+            },
+            {
+              "label": "D",
+              "text": "left unchecked",
+              "zh": "任其不受控制"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_110_31_40",
+      "exam_year": 110,
+      "section": "文意選填",
+      "start_q": 31,
+      "end_q": 40,
+      "title_zh": "輕鬆運動也能帶來健康",
+      "passage_en": "If you cannot find ways to fit exercise into your busy daily schedule, don't worry! Exercise doesn't always have to be laborious. Research shows that {{31}} amounts of exercise — even just 15 minutes a day — helps ease depression, enhance self-image, relieve s tress, and much more. That's right. Doing exercise makes you happy, and you don't have to be a fitness {{32}} to do it. What you need to do is to make \"start slow and have fun\" a motto to {{33}}. Then you'll be well on your way to using physical activity as a tool to make you feel better every day. The \"no pain, no gain\" view of exercise is now considered old-fashioned. In fact, {{34}} health studies prove that exercise doesn't have to hurt to be effective. You might {{35}} that if working out doesn't give you pain, it isn't working. According to fitness trainers, physically {{36}} exercises may make you breathe heavily and your muscles may ache temporarily, but exercise should not be painful. In fact, if it is, it may {{37}} an injury or muscle strain. Many great forms of exercise — like walking, swimming, or gentle stretching — get results without the {{38}} or discomfort some people associate with exercise. For the sake of your health, it is time to make regular exercise a part of your life. Keep in mind that even short periods of low-impact exercise serve as a powerful {{39}} to improve your health. So, no matter how busy you are, try to {{40}} for exercise every day, like a 15-minute walk with your dog. Your body will thank you in many ways.",
+      "translation_zh": "如果你無法找到方法將運動融入忙碌的日程中，別擔心！運動並不一定非得費力不可。研究顯示，適量的運動——即使每天只有15分鐘——也有助於緩解憂鬱、提升自我形象、紓解壓力等等。沒錯，做運動能讓你快樂，而且你不需要成為健身狂熱者也能做到。你需要做的就是把「慢慢開始並享受樂趣」當成遵循的座右銘。接著你就能順利把身體活動當作工具，讓自己每天感覺更好。「一分耕耘，一分收穫（不痛就沒效果）」的運動觀念現在已被視為過時。事實上，最新的健康研究證明，運動不必感到疼痛才有效。你可能會爭辯說，如果健身不會讓你痛，那就沒有效果。根據健身教練的說法，體力上費力的運動可能會讓你呼吸急促、肌肉暫時痠痛，但運動不應該令人痛苦。事實上，如果感到劇痛，那可能意味著受傷或肌肉拉傷。許多極佳的運動形式——例如散步、游泳或溫和的伸展——都能在不造成某些人對運動所聯想到的痠痛或不適的情況下獲得成效。為了你的健康著想，是時候讓規律運動成為你生活的一部分了。請記住，即使是短時間的低衝擊運動，也能作為改善健康的強大途徑。所以，無論你有多忙，每天都要試著騰出時間運動，像是帶你的狗散步15分鐘。你的身體將會在許多方面感謝你。",
+      "blanks": [
+        {
+          "question_no": 31,
+          "answer_label": "J",
+          "explanation_zh": "空格修飾名詞 amounts，後面補充「即使每天只有15分鐘」，可知此處指「適度的、不多的」運動量，故選形容詞 (J) modest。"
+        },
+        {
+          "question_no": 32,
+          "answer_label": "G",
+          "explanation_zh": "不定冠詞 a 與名詞 fitness 之後需接單數可數名詞，表示不需要成為「健身狂熱者」也能享受運動，故選 (G) fanatic。"
+        },
+        {
+          "question_no": 33,
+          "answer_label": "F",
+          "explanation_zh": "不定詞 to 後接原形動詞，修飾前面的 a motto（座右銘），表示「遵循、遵守」的座右銘，故選片語動詞 (F) abide by。"
+        },
+        {
+          "question_no": 34,
+          "answer_label": "H",
+          "explanation_zh": "空格修飾名詞片語 health studies，與前句「old-fashioned（過時的）」形成對比，表示「目前的、最新的」健康研究，故選 (H) current。"
+        },
+        {
+          "question_no": 35,
+          "answer_label": "D",
+          "explanation_zh": "助動詞 might 後接原形動詞，後接 that 引導的名詞子句，表示你可能會「主張、爭辯」不痛就沒效，故選 (D) argue。"
+        },
+        {
+          "question_no": 36,
+          "answer_label": "E",
+          "explanation_zh": "副詞 physically 後接形容詞修飾名詞 exercises，表示「體力上費力的」運動會讓人呼吸急促，故選 (E) demanding。"
+        },
+        {
+          "question_no": 37,
+          "answer_label": "C",
+          "explanation_zh": "助動詞 may 後接原形動詞，句意指劇痛可能「顯示、意味著」受傷或肌肉拉傷，故選 (C) point to。"
+        },
+        {
+          "question_no": 38,
+          "answer_label": "B",
+          "explanation_zh": "定冠詞 the 後接名詞，且與 or 後的 discomfort（不適）對等，表示運動帶來的「痠痛」，故選 (B) soreness。"
+        },
+        {
+          "question_no": 39,
+          "answer_label": "A",
+          "explanation_zh": "形容詞 powerful 後接單數名詞，means 單複數同形，a powerful means to improve your health 意為「改善健康的強大途徑」，故選 (A) means。"
+        },
+        {
+          "question_no": 40,
+          "answer_label": "I",
+          "explanation_zh": "try to 後接原形動詞，與前半句「無論你多忙」呼應，指每天都要試著「騰出時間」運動，故選 (I) make time。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "means",
+          "zh": "n. 方法、途徑"
+        },
+        {
+          "label": "B",
+          "text": "soreness",
+          "zh": "n. 痠痛"
+        },
+        {
+          "label": "C",
+          "text": "point to",
+          "zh": "v. phr. 指向、顯示"
+        },
+        {
+          "label": "D",
+          "text": "argue",
+          "zh": "v. 爭論、主張"
+        },
+        {
+          "label": "E",
+          "text": "demanding",
+          "zh": "adj. 費力的、要求高的"
+        },
+        {
+          "label": "F",
+          "text": "abide by",
+          "zh": "v. phr. 遵守、遵循"
+        },
+        {
+          "label": "G",
+          "text": "fanatic",
+          "zh": "n. 狂熱者"
+        },
+        {
+          "label": "H",
+          "text": "current",
+          "zh": "adj. 目前的、最新的"
+        },
+        {
+          "label": "I",
+          "text": "make time",
+          "zh": "v. phr. 騰出時間"
+        },
+        {
+          "label": "J",
+          "text": "modest",
+          "zh": "adj. 適度的、不多的"
+        }
+      ]
+    },
+    {
+      "id": "cloze_109_16_20",
+      "exam_year": 109,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "撫慰癌友的指甲花刺青",
+      "passage_en": "The art and tradition of using all-natural paste from the henna plant to create temporary henna tattoos goes back to ancient Asia and the Middle East. Over the centuries, henna tattoos {{16}} used in weddings and holiday celebrations because they are thought to carry blessings from the gods. Today, the ancient art form has found a new {{17}} in the hands of contemporary artists. Henna Heals, an artist group based in Canada, uses henna tattoos to help women suffering from cancer feel confident and beautiful again. They draw elegant henna crowns on the women's bare heads to help them {{18}} the loss of their hair after cancer treatment. Featuring floral patterns, religious symbols, and messages of hope, the painted henna crowns are amazing substitutes for the hats and wigs that the cancer patients would {{19}} use to cover their heads. Many women report that the henna crowns really work as a healing device, helping them build a more {{20}} self-image at a time when they are vulnerable and depressed. According to Frances Darwin, founder of Henna Heals, the number of artists now involved in the project across Canada and the US has grown to over 150.",
+      "translation_zh": "使用指甲花植物的純天然糊狀物來製作暫時性指甲花刺青的藝術與傳統，可追溯至古代的亞洲與中東地區。數世紀以來，指甲花刺青一直被用於婚禮和節慶活動，因為人們認為它承載著神明的祝福。如今，這項古老的藝術形式在當代藝術家手中找到了新的應用方式。位於加拿大的藝術家團體「Henna Heals」利用指甲花刺青，幫助罹癌女性重拾自信與美麗。她們在女性光禿的頭頂繪製優雅的指甲花皇冠，協助她們面對癌症治療後的落髮問題。這些彩繪指甲花皇冠帶有花卉圖案、宗教符號與希望的訊息，是癌症患者原本會用來遮蓋頭部的帽子和假髮的絕佳替代品。許多女性表示，指甲花皇冠確實能發揮療癒作用，在她們脆弱又沮喪的時期，幫助她們建立更正面的自我形象。根據「Henna Heals」創辦人法蘭西絲・達爾文表示，目前在加拿大與美國參與這項計畫的藝術家已成長至超過一百五十位。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "B",
+          "explanation_zh": "句首時間副詞片語 Over the centuries（數世紀以來）強調從過去持續至今的狀態，需搭配現在完成式，故選 have been。",
+          "options": [
+            {
+              "label": "A",
+              "text": "were being",
+              "zh": "過去正被"
+            },
+            {
+              "label": "B",
+              "text": "have been",
+              "zh": "一直被（現在完成式）"
+            },
+            {
+              "label": "C",
+              "text": "will be",
+              "zh": "將會被"
+            },
+            {
+              "label": "D",
+              "text": "had to be",
+              "zh": "必須被"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "B",
+          "explanation_zh": "從傳統婚禮節慶轉變為幫助癌友的現代公益用途，表示這項古老藝術找到了新的「應用方式」，故選 application。",
+          "options": [
+            {
+              "label": "A",
+              "text": "competition",
+              "zh": "競爭"
+            },
+            {
+              "label": "B",
+              "text": "application",
+              "zh": "應用；用途"
+            },
+            {
+              "label": "C",
+              "text": "investigation",
+              "zh": "調查"
+            },
+            {
+              "label": "D",
+              "text": "participation",
+              "zh": "參與"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "C",
+          "explanation_zh": "cope with 意為「應對、面對」，表示幫助癌友面對並處理治療後落髮的困境，故選 cope with。",
+          "options": [
+            {
+              "label": "A",
+              "text": "carry away",
+              "zh": "帶走；使著迷"
+            },
+            {
+              "label": "B",
+              "text": "build on",
+              "zh": "建立在……之上"
+            },
+            {
+              "label": "C",
+              "text": "cope with",
+              "zh": "應對；處理"
+            },
+            {
+              "label": "D",
+              "text": "get off",
+              "zh": "下車；離開"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "D",
+          "explanation_zh": "otherwise 此處表示「若非如此的話；原本」，指若沒有指甲花皇冠，癌症患者「原本」會用帽子與假髮來遮頭，故選 otherwise。",
+          "options": [
+            {
+              "label": "A",
+              "text": "moreover",
+              "zh": "此外"
+            },
+            {
+              "label": "B",
+              "text": "altogether",
+              "zh": "完全地；總共"
+            },
+            {
+              "label": "C",
+              "text": "namely",
+              "zh": "也就是"
+            },
+            {
+              "label": "D",
+              "text": "otherwise",
+              "zh": "否則；原本（若非如此）"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "A",
+          "explanation_zh": "與後文脆弱（vulnerable）及沮喪（depressed）形成對比，指指甲花皇冠能幫助她們建立更「正面的」自我形象，故選 positive。",
+          "options": [
+            {
+              "label": "A",
+              "text": "positive",
+              "zh": "正面的；積極的"
+            },
+            {
+              "label": "B",
+              "text": "general",
+              "zh": "一般的"
+            },
+            {
+              "label": "C",
+              "text": "flexible",
+              "zh": "有彈性的"
+            },
+            {
+              "label": "D",
+              "text": "considerate",
+              "zh": "體貼的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_109_21_25",
+      "exam_year": 109,
+      "section": "綜合測驗",
+      "start_q": 21,
+      "end_q": 25,
+      "title_zh": "植物打噴嚏傳播疾病",
+      "passage_en": "When a person sneezes, the droplets can spread diseases. Now research shows that plants have a somewhat {{21}} problem. Plant diseases can also spread through tiny water drops that jump off leaves — a plant's version of a sneeze. Scientists already knew earlier that wind and splashes of rainwater can move bacteria and other germs from leaf to leaf. {{22}} other possible transmission routes, researchers at Virginia Tech observed water drops on the leaves of wheat plants that were infected with leaf rust. They found that the sick plants could \"sneeze\" and {{23}} tiny water drops filled with leaf rust germs, spreading the disease to neighboring plants. The researchers noticed that small drops of water on the wheat leaves would move to combine and form a larger drop. As they were moving, the energy of the droplets in motion would be released. This energy allowed the water {{24}} into the air, which looked just like sneezing! However, not all plants can sneeze. The ability is {{25}} to those with leaves that are hydrophobic, or repel water — a special feature that forces the liquid to move away when the leaf is exposed to it.",
+      "translation_zh": "當人打噴嚏時，飛沫會傳播疾病。現在研究顯示，植物也有點類似的問題。植物疾病也能透過從葉片彈跳出去的微小水滴傳播——也就是植物版的打噴嚏。科學家早先已知風和飛濺的雨水能將細菌與其他病菌從一片葉子帶到另一片葉子。為了尋找其他可能的傳播途徑，維吉尼亞理工學院的研究人員觀察感染葉鏽病的小麥葉片上的水滴。他們發現生病的植物會「打噴嚏」，噴出充滿葉鏽病菌的微小水滴，將疾病傳染給鄰近植物。研究人員注意到，小麥葉片上的小水滴會移動並結合形成較大的水滴。當它們移動時，運動中水滴的能量便會釋放出來。這股能量讓水珠得以跳躍到空中，看起來就像在打噴嚏一樣！然而，並非所有植物都會打噴嚏。這項能力僅限於葉片具有疏水性、也就是會排斥水份的植物——這是一項當葉片接觸液體時能迫使液體彈開的特殊性質。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "A",
+          "explanation_zh": "前句談人類打噴嚏會傳播疾病，下句接著說植物疾病也會透過彈跳的水滴傳播（also spread），可見植物有「相似的」問題，故選 similar。",
+          "options": [
+            {
+              "label": "A",
+              "text": "similar",
+              "zh": "相似的"
+            },
+            {
+              "label": "B",
+              "text": "miserable",
+              "zh": "悲慘的"
+            },
+            {
+              "label": "C",
+              "text": "realistic",
+              "zh": "現實的"
+            },
+            {
+              "label": "D",
+              "text": "temporary",
+              "zh": "暫時的"
+            }
+          ]
+        },
+        {
+          "question_no": 22,
+          "answer_label": "B",
+          "explanation_zh": "科學家已知風與雨水會傳播病菌，研究人員進一步觀察葉片水滴是「為了尋找」其他可能的傳播途徑，且後方直接接名詞片語，故選 In a search for。",
+          "options": [
+            {
+              "label": "A",
+              "text": "As a result of",
+              "zh": "由於"
+            },
+            {
+              "label": "B",
+              "text": "In a search for",
+              "zh": "為了尋找"
+            },
+            {
+              "label": "C",
+              "text": "With a view to",
+              "zh": "為了（後接 V-ing）"
+            },
+            {
+              "label": "D",
+              "text": "To the extent of",
+              "zh": "達到……的程度"
+            }
+          ]
+        },
+        {
+          "question_no": 23,
+          "answer_label": "A",
+          "explanation_zh": "植物「打噴嚏」並「噴出」帶有病菌的小水滴，使疾病傳給鄰近植物，故選 shoot out。",
+          "options": [
+            {
+              "label": "A",
+              "text": "shoot out",
+              "zh": "噴出；射出"
+            },
+            {
+              "label": "B",
+              "text": "hold on",
+              "zh": "堅持；等一下"
+            },
+            {
+              "label": "C",
+              "text": "come across",
+              "zh": "偶遇"
+            },
+            {
+              "label": "D",
+              "text": "give up",
+              "zh": "放棄"
+            }
+          ]
+        },
+        {
+          "question_no": 24,
+          "answer_label": "B",
+          "explanation_zh": "allow + 受詞 + to V 為固定句型，意為「允許／使某人或某物做某事」，故選不定詞 to jump。",
+          "options": [
+            {
+              "label": "A",
+              "text": "jump",
+              "zh": "跳躍（原形）"
+            },
+            {
+              "label": "B",
+              "text": "to jump",
+              "zh": "跳躍（不定詞）"
+            },
+            {
+              "label": "C",
+              "text": "jumping",
+              "zh": "跳躍（動名詞／現在分詞）"
+            },
+            {
+              "label": "D",
+              "text": "jumped",
+              "zh": "跳躍（過去式／過去分詞）"
+            }
+          ]
+        },
+        {
+          "question_no": 25,
+          "answer_label": "C",
+          "explanation_zh": "be unique to 為固定搭配，意為「為……所獨有的」，呼應前句「並非所有植物都會打噴嚏」，故選 unique。",
+          "options": [
+            {
+              "label": "A",
+              "text": "curious",
+              "zh": "好奇的"
+            },
+            {
+              "label": "B",
+              "text": "relative",
+              "zh": "相對的"
+            },
+            {
+              "label": "C",
+              "text": "unique",
+              "zh": "獨特的；特有的"
+            },
+            {
+              "label": "D",
+              "text": "primitive",
+              "zh": "原始的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_109_26_30",
+      "exam_year": 109,
+      "section": "綜合測驗",
+      "start_q": 26,
+      "end_q": 30,
+      "title_zh": "藍色星期一的行銷迷思",
+      "passage_en": "The idea of Blue Monday dates back to a 2005 campaign by Sky Travel. The travel company wanted to {{26}} people to take January vacations, so they reached out to a psychologist. The scholar then developed an equation to find the most depressing day of the year, and it turned out to be the third Monday in January. Since then, other companies have jumped on the bandwagon to promote everything from soft drinks to new clothes as a {{27}}. A group in the UK even started a website devoted to \" beating Blue Monday.\" Many scientists, however, say there is no evidence that Blue Monday causes any more sadness than other specific days of the year. {{28}}, the idea of Blue Monday persists. According to psychologist Dean Burnett, people feel down in January {{29}} post-holiday discontent, and the Blue Monday claim makes it seem like there are scientific reasons for this. Also, the idea {{30}} a very complex issue regarding depression into something simple and easily understandable, and that tends to appeal to a lot of people.",
+      "translation_zh": "「藍色星期一」的概念可追溯至二〇〇五年天空旅遊（Sky Travel）的一項行銷活動。該旅遊公司想鼓勵民眾在一月去度假，因此找來了一位心理學家。這位學者隨後推導出一個公式來找出一年中最令人憂鬱的日子，結果是一月的第三個星期一。自此之後，其他公司紛紛跟風，將從汽水到新衣服等各種商品宣傳為對抗憂鬱的解方。英國甚至有個團體成立了專門「擊敗藍色星期一」的網站。然而，許多科學家表示，沒有證據顯示藍色星期一會比一年中的其他特定日子帶來更多悲傷。儘管如此，藍色星期一的說法依然存在。根據心理學家迪恩・伯內特的說法，人們在一月感到低落是由於假期過後的失落感，而藍色星期一的說法讓這件事看起來彷彿有科學根據。此外，這個概念將關於憂鬱症的非常複雜議題簡化為容易理解的東西，而這往往能吸引許多人。",
+      "blanks": [
+        {
+          "question_no": 26,
+          "answer_label": "D",
+          "explanation_zh": "encourage sb. to V 為固定搭配，意為「鼓勵某人做某事」，旅遊公司想「鼓勵」民眾在一月度假，故選 encourage。",
+          "options": [
+            {
+              "label": "A",
+              "text": "increase",
+              "zh": "增加"
+            },
+            {
+              "label": "B",
+              "text": "require",
+              "zh": "要求"
+            },
+            {
+              "label": "C",
+              "text": "command",
+              "zh": "命令"
+            },
+            {
+              "label": "D",
+              "text": "encourage",
+              "zh": "鼓勵"
+            }
+          ]
+        },
+        {
+          "question_no": 27,
+          "answer_label": "C",
+          "explanation_zh": "企業跟風將各種商品包裝宣傳為對抗藍色星期一憂鬱情緒的「解方／良藥」，故選 remedy。",
+          "options": [
+            {
+              "label": "A",
+              "text": "disguise",
+              "zh": "偽裝"
+            },
+            {
+              "label": "B",
+              "text": "merit",
+              "zh": "優點"
+            },
+            {
+              "label": "C",
+              "text": "remedy",
+              "zh": "療法；解方"
+            },
+            {
+              "label": "D",
+              "text": "ceremony",
+              "zh": "儀式"
+            }
+          ]
+        },
+        {
+          "question_no": 28,
+          "answer_label": "B",
+          "explanation_zh": "前句指出科學家認為沒有證據支持此說法，本句卻說該概念依然流傳，前後語意轉折，故選 And yet（儘管如此）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "If so",
+              "zh": "如果這樣"
+            },
+            {
+              "label": "B",
+              "text": "And yet",
+              "zh": "然而；儘管如此"
+            },
+            {
+              "label": "C",
+              "text": "On that",
+              "zh": "在那一點上"
+            },
+            {
+              "label": "D",
+              "text": "With this",
+              "zh": "藉此"
+            }
+          ]
+        },
+        {
+          "question_no": 29,
+          "answer_label": "B",
+          "explanation_zh": "假期後的不滿情緒是人們在一月感到沮喪的原因，前後為因果關係，故選介系詞片語 owing to（由於）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "as for",
+              "zh": "至於"
+            },
+            {
+              "label": "B",
+              "text": "owing to",
+              "zh": "由於；因為"
+            },
+            {
+              "label": "C",
+              "text": "in spite of",
+              "zh": "儘管"
+            },
+            {
+              "label": "D",
+              "text": "with respect to",
+              "zh": "關於"
+            }
+          ]
+        },
+        {
+          "question_no": 30,
+          "answer_label": "A",
+          "explanation_zh": "break down A into B 意為「將 A 分解／簡化成 B」，表示把複雜的憂鬱症議題簡化成容易理解的概念，故選 breaks down。",
+          "options": [
+            {
+              "label": "A",
+              "text": "breaks down",
+              "zh": "分解；簡化"
+            },
+            {
+              "label": "B",
+              "text": "mixes up",
+              "zh": "混淆"
+            },
+            {
+              "label": "C",
+              "text": "tears off",
+              "zh": "撕掉"
+            },
+            {
+              "label": "D",
+              "text": "results in",
+              "zh": "導致"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_109_31_40",
+      "exam_year": 109,
+      "section": "文意選填",
+      "start_q": 31,
+      "end_q": 40,
+      "title_zh": "酒窩的成因與遺傳",
+      "passage_en": "Dimples are small folds or indentations on the cheeks of one's face. Generally, they appear on both cheeks; a single dimple on one cheek is a relatively {{31}} phenomenon. Some cultures are found to show preference for dimples on one's cheeks, as the feature is claimed to be a sign of {{32}}. Though often assoc iated with beauty, most dimples are actually a genetic {{33}} caused by shortened facial muscles. When a person smiles, the shorter-than-normal muscle pulls up the facial skin, which in turn creates a small indentation — or dimple — in the skin. Such dimples tend to occur in families, and are assumed to be an inherited feature. In fact, some researchers believe that the {{34}} of dimples from parents to children takes only one gene. If neither of the parents has dimple genes, their children will not {{35}} the trait. Not all dimples are formed by a genetic defect, though; some may appear due to the {{36}} of excessive fat on the face. Such dimples are not a permanent trait, for they vanish when the excessive fat goes away. Many babies, for example, have dimples on their {{37}} cheeks. As they grow older and lose their baby fat, the dimples may {{38}} with time. For those people who were born without {{39}} dimples, various methods can be applied to successfully create them. These methods {{40}} from a simple step like makeup to a drastic one like surgery. It all depends on whether you think it is worth the effort.",
+      "translation_zh": "酒窩是臉頰上的小褶痕或凹陷。一般而言，酒窩會出現在兩邊臉頰上；單邊臉頰的酒窩是相對罕見的現象。研究發現某些文化偏愛臉頰上的酒窩，因為這項特徵被視為吸引力的象徵。雖然常與美麗聯想在一起，但大多數酒窩其實是由較短的臉部肌肉所造成的基因缺陷。當人微笑時，比正常還要短的肌肉會拉提臉部皮膚，進而在皮膚上形成一個小凹陷——也就是酒窩。這類酒窩傾向於在家族中出現，並被認為是一種遺傳特徵。事實上，部分研究人員認為，酒窩從父母遺傳給子女只需要一個基因。如果父母雙方都沒有酒窩基因，他們的孩子就不會展現出這項特徵。不過，並非所有酒窩都是由基因缺陷形成的；有些可能是因為臉部存在過多脂肪而出現。這類酒窩並非永久性的特徵，因為當過多的脂肪消失時，它們也會隨之不見。例如，許多嬰兒圓嘟嘟的臉頰上都有酒窩。隨著他們長大並褪去嬰兒肥，這些酒窩可能會隨時間淡去。對於那些天生沒有自然酒窩的人來說，可以運用各種方法成功製造出酒窩。這些方法的範圍從化妝這類簡單步驟到手術這類激烈手段都有。一切全看你是否認為這值得費一番工夫。",
+      "blanks": [
+        {
+          "question_no": 31,
+          "answer_label": "F",
+          "explanation_zh": "副詞 relatively 修飾形容詞，與前句一般出現在兩邊臉頰對比，單邊酒窩是相對「罕見的」現象，故選 rare。"
+        },
+        {
+          "question_no": 32,
+          "answer_label": "D",
+          "explanation_zh": "介系詞 of 後接名詞，搭配前句某些文化偏愛酒窩，因其被視為「吸引力」的象徵，故選 attractiveness。"
+        },
+        {
+          "question_no": 33,
+          "answer_label": "A",
+          "explanation_zh": "不定冠詞 a 與形容詞 genetic 後接單數可數名詞，與前文美麗（beauty）形成轉折，且下段亦以 genetic defect 呼應，故選 flaw。"
+        },
+        {
+          "question_no": 34,
+          "answer_label": "H",
+          "explanation_zh": "定冠詞 the 後接名詞，the transfer of dimples from parents to children 指酒窩從父母「傳遞」給子女，故選 transfer。"
+        },
+        {
+          "question_no": 35,
+          "answer_label": "B",
+          "explanation_zh": "助動詞 will not 後接原形動詞，表示若父母皆無酒窩基因，子女便不會「展現出」這項特徵，故選 exhibit。"
+        },
+        {
+          "question_no": 36,
+          "answer_label": "J",
+          "explanation_zh": "定冠詞 the 後接名詞，due to the presence of excessive fat 意為「由於臉部存在過多脂肪」，故選 presence。"
+        },
+        {
+          "question_no": 37,
+          "answer_label": "C",
+          "explanation_zh": "名詞 cheeks 前需填入形容詞，形容嬰兒「圓嘟嘟的」臉頰，且與後文 baby fat 相呼應，故選 chubby。"
+        },
+        {
+          "question_no": 38,
+          "answer_label": "E",
+          "explanation_zh": "助動詞 may 後接原形動詞，fade with time 意為「隨時間淡去／消失」，呼應前句的 vanish，故選 fade。"
+        },
+        {
+          "question_no": 39,
+          "answer_label": "I",
+          "explanation_zh": "名詞 dimples 前需填入形容詞，born without natural dimples 指天生沒有「自然的」酒窩，故選 natural。"
+        },
+        {
+          "question_no": 40,
+          "answer_label": "G",
+          "explanation_zh": "range from A to B 為固定搭配，意為「範圍從 A 到 B 都有」，主詞為複數名詞 These methods，故選原形動詞 range。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "flaw",
+          "zh": "n. 缺陷；瑕疵"
+        },
+        {
+          "label": "B",
+          "text": "exhibit",
+          "zh": "v. 展現；表現出"
+        },
+        {
+          "label": "C",
+          "text": "chubby",
+          "zh": "adj. 圓嘟嘟的；豐滿的"
+        },
+        {
+          "label": "D",
+          "text": "attractiveness",
+          "zh": "n. 吸引力"
+        },
+        {
+          "label": "E",
+          "text": "fade",
+          "zh": "v. 淡去；逐漸消失"
+        },
+        {
+          "label": "F",
+          "text": "rare",
+          "zh": "adj. 罕見的"
+        },
+        {
+          "label": "G",
+          "text": "range",
+          "zh": "v. （範圍）從……到……"
+        },
+        {
+          "label": "H",
+          "text": "transfer",
+          "zh": "n. 轉移；傳遞"
+        },
+        {
+          "label": "I",
+          "text": "natural",
+          "zh": "adj. 自然的；天生的"
+        },
+        {
+          "label": "J",
+          "text": "presence",
+          "zh": "n. 存在"
+        }
+      ]
+    },
+    {
+      "id": "cloze_108_16_20",
+      "exam_year": 108,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "愚人節的由來與演變",
+      "passage_en": "April Fools' Day, one of the most light-hearted days of the year, has an unclear origin. Some see it as a celebration related to the turn of the seasons from winter to spring; others, however, believe that it {{16}} the adoption of a new calendar. Ancient cultures celebrated New Year's Day on or around April 1, which roughly coin cides with the beginning of spring. In 1582, Pope Gregory XIII ordered a new calendar, which called for New Year's Day to be celebrated on January 1. However, many people, either refusing to accept the new date or not having heard about it, {{17}} to celebrate New Year's Day on April 1. Other people began to make fun of these traditionalists, sending them on \"fool's errands\" or trying to fool them into believing something false. {{18}}, the practice spread throughout Europe and the rest of the world. Nowadays, on April Fools' Day, people often {{19}} to create elaborate hoaxes to fool others. Newspapers, radio and TV stations, and websites have participated in the April 1 tradition of making {{20}} reports in order to fool their audiences. The BBC once reported that Swiss farmers were experiencing a spaghetti crop and showed scenes of people harvesting noodles from trees. Guess what? Numerous viewers were fooled.",
+      "translation_zh": "愚人節是一年中最輕鬆愉快的日子之一，其起源尚不明確。有些人將其視為與冬去春來季節交替相關的慶典；然而，另一些人則認為它源自於新曆法的採用。古代文化在四月一日左右慶祝新年，這大致與春天的開始相吻合。一五八二年，教宗額我略十三世下令推行新曆法，要求將新年改在一月一日慶祝。然而，許多人要不是拒絕接受新日期，就是尚未聽聞此事，仍繼續在四月一日慶祝新年。其他人便開始嘲弄這些守舊派，派他們去跑「傻瓜差事」，或試圖愚弄他們去相信假消息。最終，這種做法傳遍了歐洲以及世界各地。如今，在愚人節這天，人們經常費盡心思製造精巧的惡作劇來愚弄他人。報紙、廣播電台、電視台和網站也紛紛加入四月一日的傳統，製作虛構報導以欺騙受眾。英國廣播公司曾報導瑞士農民正迎來義大利麵大豐收，並播放人們從樹上採收麵條的畫面。你猜怎麼著？無數觀眾都上當了。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "C",
+          "explanation_zh": "前句提及愚人節起源不明，此處說明另一派人認為愚人節「源自於」新曆法的採用，故選 stems from（源自於）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "leads to",
+              "zh": "導致"
+            },
+            {
+              "label": "B",
+              "text": "brings out",
+              "zh": "使顯現；出版"
+            },
+            {
+              "label": "C",
+              "text": "stems from",
+              "zh": "源自於"
+            },
+            {
+              "label": "D",
+              "text": "comes across",
+              "zh": "偶遇；被理解"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "D",
+          "explanation_zh": "本句主詞為 many people，兩逗號間為分詞構句補充說明，空格缺主要動詞，且敘述一五八二年的過去事實，故選過去式動詞 continued。",
+          "options": [
+            {
+              "label": "A",
+              "text": "continue",
+              "zh": "繼續（現在式）"
+            },
+            {
+              "label": "B",
+              "text": "continuing",
+              "zh": "繼續（現在分詞）"
+            },
+            {
+              "label": "C",
+              "text": "to continue",
+              "zh": "繼續（不定詞）"
+            },
+            {
+              "label": "D",
+              "text": "continued",
+              "zh": "繼續（過去式）"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "B",
+          "explanation_zh": "承接前文人們開始嘲弄守舊派，經過時間演進「最終」傳遍歐洲與世界各地，故選 Eventually。",
+          "options": [
+            {
+              "label": "A",
+              "text": "Precisely",
+              "zh": "精確地"
+            },
+            {
+              "label": "B",
+              "text": "Eventually",
+              "zh": "最終；最後"
+            },
+            {
+              "label": "C",
+              "text": "Additionally",
+              "zh": "此外"
+            },
+            {
+              "label": "D",
+              "text": "Literally",
+              "zh": "字面上地；簡直"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "B",
+          "explanation_zh": "go to great lengths to V 為固定片語，意為「竭盡全力／費盡心思做某事」，呼應後文製造精巧（elaborate）的惡作劇。",
+          "options": [
+            {
+              "label": "A",
+              "text": "come to an end",
+              "zh": "結束"
+            },
+            {
+              "label": "B",
+              "text": "go to great lengths",
+              "zh": "費盡心思；竭盡全力"
+            },
+            {
+              "label": "C",
+              "text": "put in service",
+              "zh": "投入使用"
+            },
+            {
+              "label": "D",
+              "text": "hold in store",
+              "zh": "儲備；即將發生"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "A",
+          "explanation_zh": "媒體為了在愚人節欺騙觀眾而製作「虛構的」報導，與後文瑞士農民採收義大利麵的假新聞相呼應，故選 fictional。",
+          "options": [
+            {
+              "label": "A",
+              "text": "fictional",
+              "zh": "虛構的"
+            },
+            {
+              "label": "B",
+              "text": "essential",
+              "zh": "必要的"
+            },
+            {
+              "label": "C",
+              "text": "ancient",
+              "zh": "古老的"
+            },
+            {
+              "label": "D",
+              "text": "subjective",
+              "zh": "主觀的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_108_21_25",
+      "exam_year": 108,
+      "section": "綜合測驗",
+      "start_q": 21,
+      "end_q": 25,
+      "title_zh": "鳳梨葉製成的環保皮革",
+      "passage_en": "The pineapple, a delicious tropical fruit, has been valued for centuries not only for its distinct and unique taste, but also for its miraculous health and medical benefits. But pineapples can also be a fashionable fruit: Pineapple leaves can {{21}} a substitute for leather. The idea was developed when a Spanish designer travelling to the Philippines observed a traditional Filipino shirt {{22}} together with the fibers of pineapple leaves. After five years of research, she created from pineapple leaves a ma terial which, like real leather, can be used for making bags, shoes, and {{23}} textile products. It is an eco-friendly and bio degradable fiber. This eco-friendly leather has clear {{24}} for the environment, compared to real leather and synthetic leathers. It requires fewer chemicals, making it safer for the workers in factories. Its manufacture also leaves a smaller carbon footprint. In addition, the leftover material following the removal of fibers can even be used as a natural fertilizer back in the pineapple fields. {{25}} its low cost, this innovative material is already being used by many leading fashion companies to make their products.",
+      "translation_zh": "鳳梨是一種美味的熱帶水果，數世紀以來不僅因其獨特風味而備受珍視，更因其神奇的保健與醫療益處而受到重視。但鳳梨也可以是一種時尚的水果：鳳梨葉能夠作為皮革的替代品。這個點子誕生於一位西班牙設計師前往菲律賓旅遊時，觀察到一件以鳳梨葉纖維編織而成的菲律賓傳統服飾。經過五年的研究，她用鳳梨葉研發出一種材質，如同真皮一般，可用來製作包包、鞋子以及其他紡織產品。這是一種環保且可生物分解的纖維。與真皮及合成皮革相比，這種環保皮革對環境具有明顯的優勢。它所需的化學藥劑較少，對工廠工人更加安全，其製造過程留下的碳足跡也較小。此外，去除纖維後剩下的材料甚至能回到鳳梨田裡當作天然肥料。由於其成本低廉，這項創新材質已獲許多頂尖時尚品牌採用來製作產品。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "D",
+          "explanation_zh": "serve as 為固定搭配，意為「作為、充當」，表示鳳梨葉能「充當」皮革的替代品。",
+          "options": [
+            {
+              "label": "A",
+              "text": "bring along",
+              "zh": "帶來；攜帶"
+            },
+            {
+              "label": "B",
+              "text": "turn out",
+              "zh": "結果是；生產"
+            },
+            {
+              "label": "C",
+              "text": "account for",
+              "zh": "佔（比例）；解釋"
+            },
+            {
+              "label": "D",
+              "text": "serve as",
+              "zh": "作為；充當"
+            }
+          ]
+        },
+        {
+          "question_no": 22,
+          "answer_label": "C",
+          "explanation_zh": "感官動詞 observe + 受詞（a traditional Filipino shirt）+ 受詞補語，襯衫是被編織而成，表示被動關係，故選過去分詞 woven。",
+          "options": [
+            {
+              "label": "A",
+              "text": "wove",
+              "zh": "編織（過去式）"
+            },
+            {
+              "label": "B",
+              "text": "weaving",
+              "zh": "編織（現在分詞）"
+            },
+            {
+              "label": "C",
+              "text": "woven",
+              "zh": "被編織（過去分詞）"
+            },
+            {
+              "label": "D",
+              "text": "to weave",
+              "zh": "編織（不定詞）"
+            }
+          ]
+        },
+        {
+          "question_no": 23,
+          "answer_label": "C",
+          "explanation_zh": "列舉包包、鞋子「以及其他」紡織品，other 可直接修飾複數名詞 textile products，故選 other。",
+          "options": [
+            {
+              "label": "A",
+              "text": "else",
+              "zh": "其他的（多置於不定代名詞或疑問詞後）"
+            },
+            {
+              "label": "B",
+              "text": "those",
+              "zh": "那些"
+            },
+            {
+              "label": "C",
+              "text": "other",
+              "zh": "其他的"
+            },
+            {
+              "label": "D",
+              "text": "such",
+              "zh": "如此的"
+            }
+          ]
+        },
+        {
+          "question_no": 24,
+          "answer_label": "A",
+          "explanation_zh": "後文列舉所需化學藥劑較少、碳足跡較小、殘餘物可當天然肥料，說明此材質對環境有明顯「優勢」，故選 advantages。",
+          "options": [
+            {
+              "label": "A",
+              "text": "advantages",
+              "zh": "優勢；好處"
+            },
+            {
+              "label": "B",
+              "text": "considerations",
+              "zh": "考量"
+            },
+            {
+              "label": "C",
+              "text": "opportunities",
+              "zh": "機會"
+            },
+            {
+              "label": "D",
+              "text": "responsibilities",
+              "zh": "責任"
+            }
+          ]
+        },
+        {
+          "question_no": 25,
+          "answer_label": "A",
+          "explanation_zh": "「低成本」是許多頂尖時尚品牌採用該材質的原因，兩者為因果關係，故選介系詞片語 Due to（由於）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "Due to",
+              "zh": "由於"
+            },
+            {
+              "label": "B",
+              "text": "Nothing but",
+              "zh": "只不過；僅僅"
+            },
+            {
+              "label": "C",
+              "text": "In contrast to",
+              "zh": "與……形成對比"
+            },
+            {
+              "label": "D",
+              "text": "On behalf of",
+              "zh": "代表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_108_26_30",
+      "exam_year": 108,
+      "section": "綜合測驗",
+      "start_q": 26,
+      "end_q": 30,
+      "title_zh": "騙過大腦的減重眼鏡",
+      "passage_en": "Researchers from a university in Japan have developed \"diet-glasses\" that play tricks with one's perception of food, which could be helpful to people on a diet. A camera and a viewing system are built {{26}} these glasses. As the wearer brings the foo d toward their mouth, the camera capture s an image of the food. It replays the image back through the glasses after processing it on an attached computer. The size of the food they are about to eat is magnified while {{27}} of their hand remains normal. Their brain is {{28}} tricked into thinking they are eating more than they really are. The study showed that participants who wore the glasses ate 9.3% less than those who did not wear them. The team has also developed a special device which uses scent bottl es and visual trickery to make the wearers of these glasses think that the plain snack they are eating is {{29}} than it actually is. The device, for instance, can be set to {{30}} one's favorite flavor. Recent experiments with this device showed that 80% of the participants were fooled by the smell. For example, some participants thought that they were eating a chocolate snack, but in fact they were not.",
+      "translation_zh": "日本一所大學的研究人員研發出「減重眼鏡」，能對人對食物的感知動手腳，這對節食者可能很有幫助。這副眼鏡內建了攝影機和顯示系統。當配戴者將食物送入口中時，攝影機會拍下食物影像，經由連接的電腦處理後，再透過眼鏡重播畫面。他們即將吃下的食物尺寸會被放大，而手的尺寸則維持正常。因此，他們的大腦就會被騙，誤以為自己吃得比實際上還要多。研究顯示，配戴該眼鏡的受試者比未配戴者少吃了百分之九點三的食物。該團隊還研發了一種特殊裝置，利用氣味瓶與視覺把戲，讓眼鏡配戴者誤以為自己正在吃的清淡零食比實際上更美味。例如，該裝置可設定釋放出個人最喜愛的香氣。近期針對此裝置的實驗顯示，百分之八十的受試者都被氣味騙倒了。舉例來說，有些受試者以為自己在吃巧克力零食，但實際上並非如此。",
+      "blanks": [
+        {
+          "question_no": 26,
+          "answer_label": "B",
+          "explanation_zh": "be built into 為固定搭配，意為「內建於……之中」，表示攝影機與顯示系統內建在眼鏡裡。",
+          "options": [
+            {
+              "label": "A",
+              "text": "beyond",
+              "zh": "超越"
+            },
+            {
+              "label": "B",
+              "text": "into",
+              "zh": "進入……之中"
+            },
+            {
+              "label": "C",
+              "text": "from",
+              "zh": "從"
+            },
+            {
+              "label": "D",
+              "text": "with",
+              "zh": "與；用"
+            }
+          ]
+        },
+        {
+          "question_no": 27,
+          "answer_label": "B",
+          "explanation_zh": "比較結構中，為避免重複前面出現過的單數不可數或可數名詞 the size，需用代名詞 that 代指（that of their hand 即 the size of their hand）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "this",
+              "zh": "這個"
+            },
+            {
+              "label": "B",
+              "text": "that",
+              "zh": "那個（代指前面提過的單數名詞）"
+            },
+            {
+              "label": "C",
+              "text": "some",
+              "zh": "一些"
+            },
+            {
+              "label": "D",
+              "text": "other",
+              "zh": "其他的"
+            }
+          ]
+        },
+        {
+          "question_no": 28,
+          "answer_label": "D",
+          "explanation_zh": "前句說明食物影像放大而手部維持正常，導致「因此」大腦被騙，前後為因果關係，故選 therefore。",
+          "options": [
+            {
+              "label": "A",
+              "text": "beforehand",
+              "zh": "事先"
+            },
+            {
+              "label": "B",
+              "text": "likewise",
+              "zh": "同樣地"
+            },
+            {
+              "label": "C",
+              "text": "instead",
+              "zh": "反而"
+            },
+            {
+              "label": "D",
+              "text": "therefore",
+              "zh": "因此"
+            }
+          ]
+        },
+        {
+          "question_no": 29,
+          "answer_label": "D",
+          "explanation_zh": "搭配氣味瓶讓配戴者覺得清淡（plain）的零食吃起來「更美味」，且後文舉例受試者以為在吃巧克力零食，故選 tastier。",
+          "options": [
+            {
+              "label": "A",
+              "text": "prettier",
+              "zh": "更漂亮的"
+            },
+            {
+              "label": "B",
+              "text": "larger",
+              "zh": "更大的"
+            },
+            {
+              "label": "C",
+              "text": "healthier",
+              "zh": "更健康的"
+            },
+            {
+              "label": "D",
+              "text": "tastier",
+              "zh": "更美味的"
+            }
+          ]
+        },
+        {
+          "question_no": 30,
+          "answer_label": "B",
+          "explanation_zh": "氣味瓶裝置會「釋放」出受試者最喜愛的風味香氣，受詞為 one's favorite flavor，故選 release。",
+          "options": [
+            {
+              "label": "A",
+              "text": "impress",
+              "zh": "使印象深刻"
+            },
+            {
+              "label": "B",
+              "text": "release",
+              "zh": "釋放"
+            },
+            {
+              "label": "C",
+              "text": "bother",
+              "zh": "打擾"
+            },
+            {
+              "label": "D",
+              "text": "attract",
+              "zh": "吸引"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_108_31_40",
+      "exam_year": 108,
+      "section": "文意選填",
+      "start_q": 31,
+      "end_q": 40,
+      "title_zh": "健忘父親的另類優勢",
+      "passage_en": "My father started to suffer from memory loss right after his marriage. Or so my mother told us. She said they were married on May 26, while my dad's memory told him it was June 25. This often {{31}} their anniversary celebration, for his rose bouquet always came one month late. Mom seldom asked Dad to go shopping in the traditional market for her. But whenever Dad {{32}} on going, she made sure that he brought a shopping list. Dad certainly had the l ist {{33}} when he left for the market, but he would somehow forget it, and then would find it again only after he returned home. Of course, the {{34}} that he made were based mainly on his memory of the list. Unfortunately, the items were usually different from Mom's {{35}}. My father's poor memory gave him certain advantages, though. For instance, he was {{36}} with many secrets in my family and our community. Because of his poor memory, he had the {{37}} of hearing everyone's private matters. The reason was {{38}}: Dad would not remember any of it, we thought. As for our neighbors, they liked to invite my father to dinner so that they could tell him stories about their children, parents, friends, and pets. They also believed the secrets in their families would never be {{39}}. They were quite right, for my father cared {{40}} about who did what to whom. But there is one thing he would never forget: showing up for dinner on time.",
+      "translation_zh": "我父親在結婚後不久就開始出現記憶力衰退的情況。至少我母親是這麼告訴我們的。她說他們是在五月二十六日結婚的，但我爸的記憶卻告訴他那是六月二十五日。這經常毀了他們的週年慶祝活動，因為他的玫瑰花束總是遲到一個月。媽很少請爸幫她去傳統市場買菜。但每當爸堅持要去時，她一定會確保他帶上購物清單。爸出門去市場時確實把清單準備好了，但他總會莫名其妙忘了它，直到回家後才又找到。當然，他所買的東西主要都是憑藉他對清單的記憶。不幸的是，買回來的品項通常和媽的要求不一樣。不過，我父親記性不好也帶給他某些優勢。例如，家裡和社區裡的許多秘密都會放心地交託給他。正因為他記憶力差，他享有聽取大家私事的特權。原因很明顯：我們認為爸根本不會記得任何內容。至於鄰居們，他們喜歡邀請我父親吃晚餐，好向他訴說關於孩子、父母、朋友和寵物的故事。他們也相信自己家中的秘密永遠不會被洩漏。他們說得沒錯，因為我父親不太在乎誰對誰做了什麼事。但有一件事他永遠不會忘記：準時出席晚餐。",
+      "blanks": [
+        {
+          "question_no": 31,
+          "answer_label": "G",
+          "explanation_zh": "主詞 This 指記錯結婚紀念日，受詞為 their anniversary celebration，且前後文皆為過去式，表示這經常「毀了」他們的週年慶祝，故選 ruined。"
+        },
+        {
+          "question_no": 32,
+          "answer_label": "E",
+          "explanation_zh": "insist on + V-ing 為固定搭配，意為「堅持做某事」，表示每當爸爸「堅持」要去買菜時，故選 insisted。"
+        },
+        {
+          "question_no": 33,
+          "answer_label": "F",
+          "explanation_zh": "have + 受詞 + ready 為常見用法，意為「把……準備好」，表示爸爸出門時確實把清單準備好了，故選 ready。"
+        },
+        {
+          "question_no": 34,
+          "answer_label": "B",
+          "explanation_zh": "make purchases 為固定搭配，意為「採購；買東西」，且後方有複數動詞 were，故選複數名詞 purchases。"
+        },
+        {
+          "question_no": 35,
+          "answer_label": "D",
+          "explanation_zh": "所有格 Mom's 後應接名詞，表示爸爸買回來的東西通常與媽媽的「要求」不同，故選 requests。"
+        },
+        {
+          "question_no": 36,
+          "answer_label": "C",
+          "explanation_zh": "be trusted with 為固定搭配，意為「被託付……」，表示家人和社區都放心地將秘密託付給他，故選 trusted。"
+        },
+        {
+          "question_no": 37,
+          "answer_label": "H",
+          "explanation_zh": "定冠詞 the 後接名詞，have the privilege of V-ing 意為「享有……的特權」，呼應前句的優勢（advantages），故選 privilege。"
+        },
+        {
+          "question_no": 38,
+          "answer_label": "J",
+          "explanation_zh": "be 動詞 was 後需接形容詞作主詞補語，冒號後說明爸爸記不住任何事，可見原因很「明顯」，故選 obvious。"
+        },
+        {
+          "question_no": 39,
+          "answer_label": "I",
+          "explanation_zh": "would never be + 過去分詞構成被動語態，表示鄰居相信家裡的秘密永遠不會被「洩漏」，故選 revealed。"
+        },
+        {
+          "question_no": 40,
+          "answer_label": "A",
+          "explanation_zh": "care little about 為固定用法，意為「對……幾乎不在乎」，此處 little 作副詞修飾動詞 cared，故選 little。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "little",
+          "zh": "adv. 很少；幾乎不"
+        },
+        {
+          "label": "B",
+          "text": "purchases",
+          "zh": "n. 購買的物品"
+        },
+        {
+          "label": "C",
+          "text": "trusted",
+          "zh": "v. 託付；信任（過去分詞）"
+        },
+        {
+          "label": "D",
+          "text": "requests",
+          "zh": "n. 要求"
+        },
+        {
+          "label": "E",
+          "text": "insisted",
+          "zh": "v. 堅持（過去式）"
+        },
+        {
+          "label": "F",
+          "text": "ready",
+          "zh": "adj. 準備好的"
+        },
+        {
+          "label": "G",
+          "text": "ruined",
+          "zh": "v. 毀壞（過去式）"
+        },
+        {
+          "label": "H",
+          "text": "privilege",
+          "zh": "n. 特權"
+        },
+        {
+          "label": "I",
+          "text": "revealed",
+          "zh": "v. 洩漏；揭露（過去分詞）"
+        },
+        {
+          "label": "J",
+          "text": "obvious",
+          "zh": "adj. 明顯的"
+        }
+      ]
+    },
+    {
+      "id": "cloze_107_16_20",
+      "exam_year": 107,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "如何激發創造力",
+      "passage_en": "It has long been assumed that creativity is some unusual trait enjoyed by the few. However, according to a wide array of scientific and sociological research, creativity is {{16}} a sign of rare genius than a natural human potential. Thus, it can be nurtured and encouraged. It is believed that taking breaks from a problem can help {{17}} a moment of insight or stimulate new ideas. Unconventional solutions can also be explored. That is why some of the most successful companies in the world, such as 3M and Google, encourage their employees to {{18}} all sorts of relaxing activities, such as playing pinball and wandering about the campus. During such breaks, the mind turns inward, {{19}} it can subconsciously puzzle over subtle meanings and connections. Another way to increase creativity is to take risks. This is because many breakthroughs come up when people venture {{20}} their usual routines or areas of expertise. This can be done by, for example, learning new skills or traveling to new countries.",
+      "translation_zh": "長久以來，人們一直認為創造力是少數人才擁有的不凡特質。然而，根據廣泛的科學與社會學研究，創造力與其說是罕見天才的標誌，不如說是人類與生俱來的潛能。因此，它是可以被培養與鼓勵的。人們相信，從問題中抽身休息片刻，有助於激發頓悟的時刻或刺激新點子，也能藉此探索非傳統的解決方案。這就是為什麼世界上一些最成功的公司，例如 3M 和 Google，鼓勵員工參與各式各樣的放鬆活動，像是打彈珠台以及在校園裡漫步。在這樣的休息期間，大腦會轉向內在思考，讓它能潛意識地推敲細微的意義與關聯。另一種提升創造力的方法是勇於冒險。這是因為許多突破都是在人們跨越日常習慣或專業領域時發生的。這可以透過例如學習新技能或前往新國家旅遊來達成。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "B",
+          "explanation_zh": "less A than B 為固定比較句型，意為「與其說是 A，不如說是 B」。前後文以 However 轉折，反駁創造力只屬於少數人的看法，故選 less。",
+          "options": [
+            {
+              "label": "A",
+              "text": "more",
+              "zh": "更多"
+            },
+            {
+              "label": "B",
+              "text": "less",
+              "zh": "較少"
+            },
+            {
+              "label": "C",
+              "text": "better",
+              "zh": "更好"
+            },
+            {
+              "label": "D",
+              "text": "worse",
+              "zh": "更糟"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "A",
+          "explanation_zh": "spark 當動詞時有「激發、引發」之意，spark a moment of insight 意為「激發頓悟的時刻」，與後方 stimulate new ideas 語意呼應。",
+          "options": [
+            {
+              "label": "A",
+              "text": "spark",
+              "zh": "激發；引發"
+            },
+            {
+              "label": "B",
+              "text": "carve",
+              "zh": "雕刻"
+            },
+            {
+              "label": "C",
+              "text": "drill",
+              "zh": "鑽孔；訓練"
+            },
+            {
+              "label": "D",
+              "text": "grind",
+              "zh": "磨碎"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "C",
+          "explanation_zh": "受詞為 all sorts of relaxing activities（各式各樣的放鬆活動），故選 take part in（參與），表示公司鼓勵員工參與這些活動。",
+          "options": [
+            {
+              "label": "A",
+              "text": "refer to",
+              "zh": "提及；參考"
+            },
+            {
+              "label": "B",
+              "text": "answer for",
+              "zh": "對……負責"
+            },
+            {
+              "label": "C",
+              "text": "take part in",
+              "zh": "參與"
+            },
+            {
+              "label": "D",
+              "text": "put up with",
+              "zh": "忍受"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "C",
+          "explanation_zh": "空格引導非限定關係子句，修飾抽象的休息與內在心智狀態，且子句主受詞皆完整，故須用關係副詞 where（在此狀態下）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "if",
+              "zh": "如果"
+            },
+            {
+              "label": "B",
+              "text": "but",
+              "zh": "但是"
+            },
+            {
+              "label": "C",
+              "text": "where",
+              "zh": "在其中；在這種情況下"
+            },
+            {
+              "label": "D",
+              "text": "which",
+              "zh": "哪一個；關係代名詞"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "D",
+          "explanation_zh": "前句提及「勇於冒險（take risks）」，接著說明突破常發生在人們「超越（beyond）」日常習慣或專業領域的時候，故選 beyond。",
+          "options": [
+            {
+              "label": "A",
+              "text": "into",
+              "zh": "進入"
+            },
+            {
+              "label": "B",
+              "text": "without",
+              "zh": "沒有"
+            },
+            {
+              "label": "C",
+              "text": "under",
+              "zh": "在……之下"
+            },
+            {
+              "label": "D",
+              "text": "beyond",
+              "zh": "超越；跨越"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_107_21_25",
+      "exam_year": 107,
+      "section": "綜合測驗",
+      "start_q": 21,
+      "end_q": 25,
+      "title_zh": "用頭髮清理海洋油污",
+      "passage_en": "Hair usually gets greasy when it has not been washed because it soaks up oil — hence the need for shampoo! {{21}} this oil-absorbing feature might not always be so great for our hygiene, it can be great for the environment. Matter of Trust, a nonprofit organization, has an innovative solution for removing the large-scale oil spill in the Gulf of Mexico in 2010, using the ultimate renewable {{22}}: human hair, of which there is an unlimited supply. Since its founding in 1998, Matter of Trust has collected donations of human hair and animal fur to {{23}} the thousands of oil spills that happen each year. The hair and fur are made into mats and brooms and sent to {{24}} waters to absorb the oil. Across the United States each day, 300,000 pounds of hair and fur are cut. Matter of Trust is helping organize the collection of this {{25}} hair and fur through thousands of salons, pet groomers, and ranchers. Individuals can also speak to local hair stylists and pet groomers about sending in leftover hair and fur.",
+      "translation_zh": "頭髮沒洗時通常會變油膩，因為它會吸收油脂——這就是需要洗髮精的原因！雖然這種吸油特性對我們的衛生來說不見得那麼好，但對環境卻可能大有幫助。非營利組織「Matter of Trust」針對 2010 年墨西哥灣大規模漏油事件提出了一項創新解方，使用的正是終極的可再生資源：人類的頭髮，而且供應源源不絕。自 1998 年成立以來，Matter of Trust 便募集人類頭髮與動物毛髮的捐贈，來清理每年發生的數千起漏油事件。這些頭髮與毛髮會被製成吸油墊和掃帚，送往受污染的水域吸收油污。在美國各地，每天有三十萬磅的頭髮與毛髮被剪下。Matter of Trust 正透過數千家美髮沙龍、寵物美容師與牧場主人，協助組織收集這些不需要的頭髮與毛髮。民眾也可以向當地的美髮師與寵物美容師洽詢，將剪下的剩餘毛髮寄送出去。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "B",
+          "explanation_zh": "前半句說吸油特性「對衛生不見得那麼好」，後半句說「對環境卻可能很棒」，前後形成讓步對比，故選連接詞 While（雖然）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "For",
+              "zh": "因為"
+            },
+            {
+              "label": "B",
+              "text": "While",
+              "zh": "雖然"
+            },
+            {
+              "label": "C",
+              "text": "In case",
+              "zh": "萬一"
+            },
+            {
+              "label": "D",
+              "text": "As long as",
+              "zh": "只要"
+            }
+          ]
+        },
+        {
+          "question_no": 22,
+          "answer_label": "D",
+          "explanation_zh": "renewable resource 為常見搭配，意為「可再生資源」，後文以冒號補充說明人類頭髮「供應無限」，更印證其為資源。",
+          "options": [
+            {
+              "label": "A",
+              "text": "equipment",
+              "zh": "設備"
+            },
+            {
+              "label": "B",
+              "text": "ingredient",
+              "zh": "成分；原料"
+            },
+            {
+              "label": "C",
+              "text": "product",
+              "zh": "產品"
+            },
+            {
+              "label": "D",
+              "text": "resource",
+              "zh": "資源"
+            }
+          ]
+        },
+        {
+          "question_no": 23,
+          "answer_label": "B",
+          "explanation_zh": "收集頭髮與動物毛髮的目的是為了「清理（clean up after）」每年發生的漏油事件所造成的污染，其餘選項皆不符語意。",
+          "options": [
+            {
+              "label": "A",
+              "text": "get away with",
+              "zh": "僥倖逃脫"
+            },
+            {
+              "label": "B",
+              "text": "clean up after",
+              "zh": "清理……留下的髒亂；善後"
+            },
+            {
+              "label": "C",
+              "text": "run out of",
+              "zh": "用完"
+            },
+            {
+              "label": "D",
+              "text": "look down upon",
+              "zh": "輕視"
+            }
+          ]
+        },
+        {
+          "question_no": 24,
+          "answer_label": "C",
+          "explanation_zh": "空格修飾名詞 waters（水域），水域是被油污「污染的（polluted）」，呈現被動語意，故選過去分詞轉化的形容詞 polluted。",
+          "options": [
+            {
+              "label": "A",
+              "text": "pollute",
+              "zh": "v. 污染"
+            },
+            {
+              "label": "B",
+              "text": "polluting",
+              "zh": "adj. 造成污染的"
+            },
+            {
+              "label": "C",
+              "text": "polluted",
+              "zh": "adj. 受污染的"
+            },
+            {
+              "label": "D",
+              "text": "pollution",
+              "zh": "n. 污染"
+            }
+          ]
+        },
+        {
+          "question_no": 25,
+          "answer_label": "A",
+          "explanation_zh": "前句提到美國每天剪下三十萬磅的頭髮與毛髮，後句也以 leftover（剩餘的）呼應，可知組織收集的是美髮與美容後「不需要的（unneeded）」毛髮。",
+          "options": [
+            {
+              "label": "A",
+              "text": "unneeded",
+              "zh": "不需要的"
+            },
+            {
+              "label": "B",
+              "text": "overthrown",
+              "zh": "被推翻的"
+            },
+            {
+              "label": "C",
+              "text": "excluded",
+              "zh": "被排除的"
+            },
+            {
+              "label": "D",
+              "text": "disconnected",
+              "zh": "斷開的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_107_26_30",
+      "exam_year": 107,
+      "section": "綜合測驗",
+      "start_q": 26,
+      "end_q": 30,
+      "title_zh": "清醒夢的奧秘與潛能",
+      "passage_en": "You must have had this kind of experience: While in the middle of a normal dream, you suddenly realize that you are dreaming. This kind of dream is called a \"lucid dream.\" The term \"lucid\" means clear; lucid dreamers know that they are dreaming and {{26}} they are dreaming of. It is different from daydreaming. When a person is having a lucid dream, the person's body is {{27}}; when a person daydreams, his/her body is awake. Thus, daydreams are really just waking thoughts. In lucid dreams, however, we are completely immersed in the dream world. Yet, lucid dreaming is {{28}} just having a clear dream. It is your chance to play around with the extraordinary abilities buried in unused parts of your brain. {{29}}, it is a way for you to put the deepest areas of your brai n to good use while you're sleeping. You can be an everyday Jane Doe or John Smith while awake but a superhero while sleeping, {{30}} who you are in real life. All the obstacles of reality can be set aside and you are able to accomplish tasks that you could never manage in waking reality.",
+      "translation_zh": "你一定有過這樣的經驗：在一個正常的夢境進行到一半時，你突然意識到自己正在做夢。這種夢稱為「清醒夢」。「lucid」這個詞的意思是清晰的；清醒夢者知道自己正在做夢，也知道自己夢到了什麼。這與做白日夢不同。當一個人做清醒夢時，他的身體是處於睡眠狀態的；而當一個人做白日夢時，他的身體則是清醒的。因此，白日夢其實只是清醒時的思緒。然而，在清醒夢中，我們完全沉浸在夢境世界裡。不過，做清醒夢不只是擁有一場清晰的夢而已。它是你發揮埋藏在大腦未開發區域中非凡能力的機會。換句話說，這是你在睡覺時善用大腦最深層區域的一種方式。無論你在現實生活中是誰，清醒時你可能是個平凡無奇的張三或李四，但睡夢中卻能成為超級英雄。現實中的所有阻礙都能被拋諸腦後，你也能完成在清醒現實中永遠無法辦到的任務。",
+      "blanks": [
+        {
+          "question_no": 26,
+          "answer_label": "A",
+          "explanation_zh": "空格引導名詞子句作為 know 的第二個受詞，子句中 dreaming of 缺少受詞，故選複合關係代名詞 what（所夢到的事物）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "what",
+              "zh": "什麼（事物）"
+            },
+            {
+              "label": "B",
+              "text": "why",
+              "zh": "為什麼"
+            },
+            {
+              "label": "C",
+              "text": "when",
+              "zh": "何時"
+            },
+            {
+              "label": "D",
+              "text": "which",
+              "zh": "哪一個"
+            }
+          ]
+        },
+        {
+          "question_no": 27,
+          "answer_label": "D",
+          "explanation_zh": "句中以分號對比清醒夢與白日夢，後半句說做白日夢時身體是「清醒的（awake）」，故做清醒夢時身體應是「睡著的（asleep）」。",
+          "options": [
+            {
+              "label": "A",
+              "text": "apart",
+              "zh": "分開地"
+            },
+            {
+              "label": "B",
+              "text": "absent",
+              "zh": "缺席的"
+            },
+            {
+              "label": "C",
+              "text": "alone",
+              "zh": "單獨的"
+            },
+            {
+              "label": "D",
+              "text": "asleep",
+              "zh": "睡著的"
+            }
+          ]
+        },
+        {
+          "question_no": 28,
+          "answer_label": "C",
+          "explanation_zh": "前句開頭為 Yet 進行轉折，後句進一步說明清醒夢能讓你發揮大腦非凡能力，可見清醒夢「不只是（more than）」做一場清晰的夢而已。",
+          "options": [
+            {
+              "label": "A",
+              "text": "related to",
+              "zh": "與……有關"
+            },
+            {
+              "label": "B",
+              "text": "aside from",
+              "zh": "除了……之外"
+            },
+            {
+              "label": "C",
+              "text": "more than",
+              "zh": "不僅是；超過"
+            },
+            {
+              "label": "D",
+              "text": "nothing but",
+              "zh": "只不過是"
+            }
+          ]
+        },
+        {
+          "question_no": 29,
+          "answer_label": "A",
+          "explanation_zh": "前句提到「發揮埋藏在大腦未開發區域的能力」，後句改以「在睡覺時善用大腦最深層區域」重述同一概念，故選 In other words（換句話說）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "In other words",
+              "zh": "換句話說"
+            },
+            {
+              "label": "B",
+              "text": "By no means",
+              "zh": "絕不"
+            },
+            {
+              "label": "C",
+              "text": "At any cost",
+              "zh": "不惜任何代價"
+            },
+            {
+              "label": "D",
+              "text": "On the contrary",
+              "zh": "相反地"
+            }
+          ]
+        },
+        {
+          "question_no": 30,
+          "answer_label": "B",
+          "explanation_zh": "前文說清醒時可以是平凡人，睡覺時卻能成為超級英雄，亦即「無論（regardless of）」你在現實生活中是誰，故選 regardless of。",
+          "options": [
+            {
+              "label": "A",
+              "text": "such as",
+              "zh": "例如"
+            },
+            {
+              "label": "B",
+              "text": "regardless of",
+              "zh": "無論；不管"
+            },
+            {
+              "label": "C",
+              "text": "with respect to",
+              "zh": "關於"
+            },
+            {
+              "label": "D",
+              "text": "on behalf of",
+              "zh": "代表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_107_31_40",
+      "exam_year": 107,
+      "section": "文意選填",
+      "start_q": 31,
+      "end_q": 40,
+      "title_zh": "幸運餅乾的起源傳說",
+      "passage_en": "Fortune cookies, commonly served after meals at Chinese restaurants in the U.S., are characterized by a fortune, which is written on a small piece of paper tucked inside the cookie. There are several {{31}} stories about the origin of the fortune cookie. None of them, however, has been proven to be entirely true. One of these stories {{32}} the cookie's origin back to 13th-and 14th-century China, which was then occupied by the Mongols. According to the legend, notes of {{33}} plans for a revolution to overthrow the Mongols were hidden in mooncakes that would ordinarily have been stuffed with sweet bean paste. The revolution turned out to be {{34}} and eventually led to the formation of the Ming Dynasty. This story may sound highly credible, but there seems to be no solid evidence that it inspired the creation of the {{35}} we know of today as fortune cookies. Another {{36}} claims that David Jung, a Chinese immigrant living in Los Angeles, created the fortune cookie in 1918. Concerned about the poor people he saw wandering near his shop, he made cookies and passed them out free on the streets. Each cookie {{37}} a strip of paper inside with an inspirational Bible quotation on it. However, the more generally accepted story is that the fortune cookie first {{38}} in either 1907 or 1914 in San Francisco, created by a Japanese immigrant, Makoto Hagiwara. The fortune cookie was based on a Japanese snack, but Hagiwara sweetened the recipe to appeal to American {{39}}. He enclosed thank-you notes in the cookies and served them to his guests with tea. Within a few years, Chinese restaurant owners in San Francisco had copied the recipe and {{40}} the thank-you notes with fortune notes. Such fortune cookies became common in Chinese restaurants in the U.S. after World War II.",
+      "translation_zh": "幸運餅乾常在美國的中餐廳餐後供應，其特色是一張塞在餅乾裡的小紙條，上面寫著運勢籤詩。關於幸運餅乾的起源，有好幾種各說各話的傳聞。然而，其中沒有任何一種被證實完全屬實。其中一個故事將這種餅乾的起源追溯到十三、十四世紀的中國，當時正值蒙古人統治時期。根據傳說，推翻蒙古人的秘密起義計畫紙條，被藏在原本通常只會包入甜豆沙餡的月餅裡。這場革命後來獲得成功，並最終促成了明朝的建立。這個故事聽起來或許相當可信，但似乎沒有確鑿證據顯示它啟發了我們今日所熟知的幸運餅乾這項點心的誕生。另一種說法主張，住在洛杉磯的華裔移民 David Jung 於 1918 年創造了幸運餅乾。他因擔憂在店附近徘徊的窮人，便製作餅乾在街頭免費發送。每塊餅乾裡面都裝有一張印有勵志聖經金句的紙條。不過，較廣為接受的說法是，幸運餅乾最早於 1907 年或 1914 年出現在舊金山，由日本移民萩原真（Makoto Hagiwara）所創製。這種幸運餅乾以一種日本點心為藍本，但萩原將食譜加甜以迎合美國人的口味。他在餅乾中夾入感謝紙條，搭配茶水招待賓客。短短幾年內，舊金山的中餐廳老闆便仿效這份食譜，並將感謝紙條換成了運勢籤條。二次世界大戰後，這類幸運餅乾便在美國的中餐廳普及起來。",
+      "blanks": [
+        {
+          "question_no": 31,
+          "answer_label": "C",
+          "explanation_zh": "空格位於 several 與名詞 stories 之間，須填入形容詞；依後文列舉三種不同的起源說法，可知這些故事彼此「互有出入（competing）」。"
+        },
+        {
+          "question_no": 32,
+          "answer_label": "I",
+          "explanation_zh": "trace A back to B 為固定搭配，意為「將 A 追溯至 B」；主詞 One of these stories 為第三人稱單數，動詞用現在式 traces。"
+        },
+        {
+          "question_no": 33,
+          "answer_label": "F",
+          "explanation_zh": "空格修飾名詞 plans，依後文計畫紙條被「藏在」月餅裡以推翻蒙古人，可知這些是「秘密（secret）」計畫。"
+        },
+        {
+          "question_no": 34,
+          "answer_label": "G",
+          "explanation_zh": "空格位於連綴動詞 turned out to be 之後，須填入形容詞；依後文「促成明朝建立」可知革命是「成功的（successful）」。"
+        },
+        {
+          "question_no": 35,
+          "answer_label": "J",
+          "explanation_zh": "空格位於定冠詞 the 之後，關係子句修飾此名詞，指幸運餅乾這項「點心（treats）」。"
+        },
+        {
+          "question_no": 36,
+          "answer_label": "A",
+          "explanation_zh": "空格位於 Another 之後，須填入單數名詞作為主詞；依後文引述另一段起源說法，故選 account（敘述、說法）。"
+        },
+        {
+          "question_no": 37,
+          "answer_label": "D",
+          "explanation_zh": "本句缺過去式及物動詞，主詞為 Each cookie，受詞為 a strip of paper，意為每塊餅乾裡面都「裝有（contained）」一張紙條。"
+        },
+        {
+          "question_no": 38,
+          "answer_label": "B",
+          "explanation_zh": "本句缺過去式不及物動詞，說明幸運餅乾最早於 1907 年或 1914 年「出現（appeared）」在舊金山。"
+        },
+        {
+          "question_no": 39,
+          "answer_label": "H",
+          "explanation_zh": "空格位於形容詞 American 之後，前文提到「將食譜加甜」，目的是迎合美國人的「口味（tastes）」。"
+        },
+        {
+          "question_no": 40,
+          "answer_label": "E",
+          "explanation_zh": "空格與前方的 copied 以 and 連接，須填入過去式動詞；replace A with B 意為「以 B 取代 A」，指將感謝紙條換成運勢籤條。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "account",
+          "zh": "n. 敘述；說法"
+        },
+        {
+          "label": "B",
+          "text": "appeared",
+          "zh": "v. 出現"
+        },
+        {
+          "label": "C",
+          "text": "competing",
+          "zh": "adj. 相互競爭的；互有出入的"
+        },
+        {
+          "label": "D",
+          "text": "contained",
+          "zh": "v. 包含；裝有"
+        },
+        {
+          "label": "E",
+          "text": "replaced",
+          "zh": "v. 取代；替換"
+        },
+        {
+          "label": "F",
+          "text": "secret",
+          "zh": "adj. 秘密的"
+        },
+        {
+          "label": "G",
+          "text": "successful",
+          "zh": "adj. 成功的"
+        },
+        {
+          "label": "H",
+          "text": "tastes",
+          "zh": "n. 口味；品味"
+        },
+        {
+          "label": "I",
+          "text": "traces",
+          "zh": "v. 追溯"
+        },
+        {
+          "label": "J",
+          "text": "treats",
+          "zh": "n. 點心；款待"
+        }
+      ]
+    },
+    {
+      "id": "cloze_106_16_20",
+      "exam_year": 106,
+      "section": "綜合測驗",
+      "start_q": 16,
+      "end_q": 20,
+      "title_zh": "針眼成因與照護",
+      "passage_en": "You begin to notice a bit of pain on your eyelid each time you blink. You {{16}} the mirror to find a tiny red spot on the base of your lower lashes. These {{17}} are probably the beginning of an eye stye. An eye stye is a small bump, resembling a pimple, that develops when an oil gland at the edge of an eyelid becomes infected by bacteria. These bacteria are found in the nose and are easily {{18}} to the eye when you rub your nose, then your eye. Pus will build up in the center of the stye, causing a yellowish spot. Usually a stye is accompanied by a swollen eye. {{19}} a stye can look unpleasant at times, it is usually harmless and doesn't cause vision problems. Most styes heal on their own within a few days. You might speed up healing time by gently pressing a warm washcloth {{20}} your eyelid for 10 minutes, 3 or 4 times a day. Make sure you don't squeeze or pop a stye like you would a pimple. Doing so may cause a severe eye infection.",
+      "translation_zh": "每次眨眼時，你開始注意到眼皮有些疼痛。你照鏡子後，發現下睫毛根部有一個小紅點。這些症狀很可能是針眼的開端。針眼是一種像青春痘的小腫塊，當眼皮邊緣的皮脂腺受到細菌感染時便會形成。這些細菌存在於鼻子裡，當你揉完鼻子又揉眼睛時，便很容易轉移到眼睛。膿液會在針眼中央積聚，形成一個淡黃色的點。通常針眼會伴隨眼睛腫脹。雖然針眼有時看起來不太美觀，但它通常是無害的，也不會造成視力問題。大多數針眼會在幾天內自行痊癒。你可以用溫熱的毛巾輕輕敷在眼皮上十分鐘，每天三到四次，以加速癒合時間。切記不要像擠青春痘一樣去擠壓或刺破針眼，這麼做可能會引發嚴重的眼部感染。",
+      "blanks": [
+        {
+          "question_no": 16,
+          "answer_label": "B",
+          "explanation_zh": "look into the mirror 意為「照鏡子（往鏡子裡看）」，符合「照鏡子後發現下睫毛根部有小紅點」的語境。其餘選項語意皆不合。",
+          "options": [
+            {
+              "label": "A",
+              "text": "check out",
+              "zh": "結帳；查看"
+            },
+            {
+              "label": "B",
+              "text": "look into",
+              "zh": "往……裡面看；調查"
+            },
+            {
+              "label": "C",
+              "text": "watch over",
+              "zh": "照看；監視"
+            },
+            {
+              "label": "D",
+              "text": "see through",
+              "zh": "看穿；貫徹"
+            }
+          ]
+        },
+        {
+          "question_no": 17,
+          "answer_label": "C",
+          "explanation_zh": "前兩句描述「眨眼時眼皮疼痛」與「下睫毛根部出現小紅點」，這些皆屬於疾病的「症狀（symptoms）」，故選 (C)。",
+          "options": [
+            {
+              "label": "A",
+              "text": "incidents",
+              "zh": "事件"
+            },
+            {
+              "label": "B",
+              "text": "measures",
+              "zh": "措施"
+            },
+            {
+              "label": "C",
+              "text": "symptoms",
+              "zh": "症狀"
+            },
+            {
+              "label": "D",
+              "text": "explanations",
+              "zh": "解釋"
+            }
+          ]
+        },
+        {
+          "question_no": 18,
+          "answer_label": "D",
+          "explanation_zh": "句意指鼻腔裡的細菌在揉完鼻子又揉眼睛時，很容易被「轉移（transferred）」到眼睛，搭配 to the eye 表達移動方向，語意最貼切。",
+          "options": [
+            {
+              "label": "A",
+              "text": "attracted",
+              "zh": "吸引"
+            },
+            {
+              "label": "B",
+              "text": "contributed",
+              "zh": "貢獻"
+            },
+            {
+              "label": "C",
+              "text": "exposed",
+              "zh": "暴露"
+            },
+            {
+              "label": "D",
+              "text": "transferred",
+              "zh": "轉移；傳播"
+            }
+          ]
+        },
+        {
+          "question_no": 19,
+          "answer_label": "D",
+          "explanation_zh": "前半句提到針眼「看起來不太美觀」，後半句則說它「通常是無害的」，前後語意呈現讓步轉折關係，故選連接詞 Although（雖然）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "As",
+              "zh": "因為；當"
+            },
+            {
+              "label": "B",
+              "text": "If",
+              "zh": "如果"
+            },
+            {
+              "label": "C",
+              "text": "Unless",
+              "zh": "除非"
+            },
+            {
+              "label": "D",
+              "text": "Although",
+              "zh": "雖然"
+            }
+          ]
+        },
+        {
+          "question_no": 20,
+          "answer_label": "A",
+          "explanation_zh": "press 搭配 against 表示「將某物輕壓或貼緊另一物」，此處指將溫熱毛巾輕敷在眼皮上，故選介系詞 against。",
+          "options": [
+            {
+              "label": "A",
+              "text": "against",
+              "zh": "緊貼著；靠著"
+            },
+            {
+              "label": "B",
+              "text": "among",
+              "zh": "在……之中"
+            },
+            {
+              "label": "C",
+              "text": "about",
+              "zh": "關於；大約"
+            },
+            {
+              "label": "D",
+              "text": "after",
+              "zh": "在……之後"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_106_21_25",
+      "exam_year": 106,
+      "section": "綜合測驗",
+      "start_q": 21,
+      "end_q": 25,
+      "title_zh": "可調尺寸的愛心涼鞋",
+      "passage_en": "Shoes are hugely important for protecting our feet, especially in places like Africa, where healthcare provision is limited. Unfortunately, shoes are not always readily available for people living in poverty, {{21}} shoes that are the right size. Almost as soon as a child receives shoes to wear, he/she is likely to have grown out of them. Then the child has to {{22}} with shoes that are too small. The Shoe That Grows, created by a charity called Because International, changes all this. It allows children to {{23}} their shoes' size as their feet grow. The innovative footwear resembles a common sandal and is made of leather straps and rubber soles, a material similar to that used in tires. They come {{24}} two sizes, and can expand in three places. The straps on the heel and toe control the length of the shoe, {{25}} the two on either side allow for different widths. With this special design, the shoes can \"grow\" up to five sizes and last for at least five years.",
+      "translation_zh": "鞋子對保護我們的雙腳非常重要，特別是在像非洲這樣醫療資源有限的地方。遺憾的是，對於生活在貧困中的人來說，鞋子並非總是唾手可得，更別說尺寸合適的鞋子了。孩子幾乎剛拿到鞋子穿，腳就可能已經長大而穿不下了。接著，孩子就必須勉強穿著太小的鞋子湊合。由名為「Because International」的慈善機構所創製的「會長大的鞋子」，改變了這一切。它讓孩子能隨著雙腳成長而調整鞋子的尺寸。這款創新的鞋款外型類似常見的涼鞋，由皮革綁帶與橡膠鞋底製成，其材質與輪胎所用的相似。這款鞋子有兩種尺寸，且可在三個部位擴展。腳跟與腳趾處的綁帶控制鞋子的長度，而兩側的兩條綁帶則可調整不同的寬度。憑藉這項特殊設計，這種鞋子最多能「長大」五個尺碼，並至少能穿五年。",
+      "blanks": [
+        {
+          "question_no": 21,
+          "answer_label": "D",
+          "explanation_zh": "前句為否定語氣「鞋子並非總是唾手可得」，後方接「合腳的鞋子」，使用 let alone（更別說）來連接語氣更進一層的否定比較，符合上下文邏輯。",
+          "options": [
+            {
+              "label": "A",
+              "text": "except for",
+              "zh": "除了……之外"
+            },
+            {
+              "label": "B",
+              "text": "provided with",
+              "zh": "配備有"
+            },
+            {
+              "label": "C",
+              "text": "far from",
+              "zh": "遠非；一點也不"
+            },
+            {
+              "label": "D",
+              "text": "let alone",
+              "zh": "更別說"
+            }
+          ]
+        },
+        {
+          "question_no": 22,
+          "answer_label": "C",
+          "explanation_zh": "make do with 為固定片語，意為「將就使用、以……湊合」，符合孩子腳長大後仍得勉強穿著太小鞋子的情境。",
+          "options": [
+            {
+              "label": "A",
+              "text": "get done",
+              "zh": "完成"
+            },
+            {
+              "label": "B",
+              "text": "get lost",
+              "zh": "迷路"
+            },
+            {
+              "label": "C",
+              "text": "make do",
+              "zh": "勉強湊合；將就"
+            },
+            {
+              "label": "D",
+              "text": "make believe",
+              "zh": "假裝"
+            }
+          ]
+        },
+        {
+          "question_no": 23,
+          "answer_label": "A",
+          "explanation_zh": "依後文「隨著雙腳成長（as their feet grow）」及鞋子可擴展的設計可知，這款鞋能讓孩子「調整（adjust）」鞋子的尺寸。",
+          "options": [
+            {
+              "label": "A",
+              "text": "adjust",
+              "zh": "調整"
+            },
+            {
+              "label": "B",
+              "text": "explore",
+              "zh": "探索"
+            },
+            {
+              "label": "C",
+              "text": "insert",
+              "zh": "插入"
+            },
+            {
+              "label": "D",
+              "text": "overlook",
+              "zh": "忽略"
+            }
+          ]
+        },
+        {
+          "question_no": 24,
+          "answer_label": "B",
+          "explanation_zh": "come in 搭配尺寸、顏色或款式為固定用法，表示商品「有……（幾種尺寸或款式）可供選擇」，故選 in。",
+          "options": [
+            {
+              "label": "A",
+              "text": "by",
+              "zh": "藉由；在……旁"
+            },
+            {
+              "label": "B",
+              "text": "in",
+              "zh": "以……（尺寸／款式）"
+            },
+            {
+              "label": "C",
+              "text": "from",
+              "zh": "從"
+            },
+            {
+              "label": "D",
+              "text": "down",
+              "zh": "向下"
+            }
+          ]
+        },
+        {
+          "question_no": 25,
+          "answer_label": "B",
+          "explanation_zh": "前半句說明腳跟與腳趾綁帶控制「長度」，後半句說明兩側綁帶調整「寬度」，兩者為對比並列關係，故選連接詞 while（而）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "whether",
+              "zh": "是否"
+            },
+            {
+              "label": "B",
+              "text": "while",
+              "zh": "而；然而"
+            },
+            {
+              "label": "C",
+              "text": "with",
+              "zh": "伴隨；用"
+            },
+            {
+              "label": "D",
+              "text": "for",
+              "zh": "為了；因為"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloze_106_26_30",
+      "exam_year": 106,
+      "section": "綜合測驗",
+      "start_q": 26,
+      "end_q": 30,
+      "title_zh": "壞天氣反而提升工作效率",
+      "passage_en": "Research has proven that weather plays a part in our moods: Warmer temperatures and exposure to sunshine increase positive thinking, whereas cold, rainy days bring anxiety and fatigue. {{26}}, many people believe that bad weather can reduce productivity and efficiency. There is, however, a significant {{27}} between such beliefs and the actual effect of weather on people's performance at work. Using empirical data from laboratory experiments {{28}} observations of a mid-sized Japanese bank in real life, r esearchers find that weather conditions indeed influence a worker's focus. When the weather is bad, individuals tend to focus more on their work rather than thinking about activities they could {{29}} outside of work. But photos showing outdoor activities, such as sailing on a sunny day or walking in the woods, can greatly distract workers and thus {{30}} their productivity. The findings conclude that workers are actually most productive when the weather is lousy — and only if nothing reminds them of good weather.",
+      "translation_zh": "研究已證實天氣會影響我們的情緒：較溫暖的氣溫與日照能增加正面思考，而陰冷下雨的日子則會帶來焦慮與疲憊。因此，許多人認為壞天氣會降低生產力與效率。然而，這種看法與天氣對人們工作表現的實際影響之間，卻存在著顯著的落差。研究人員利用來自實驗室試驗的實證數據，以及對一家日本中型銀行的實際觀察，發現天氣狀況確實會影響員工的專注力。當天氣不好時，人們傾向更專注於手邊的工作，而不會去想下班後可以從事的活動。但若看到展示戶外活動的照片，例如在晴天乘船出遊或在林間散步，就很容易讓員工分心，進而降低他們的生產力。研究結果總結指出，當糟糕的天氣來臨時，員工其實最有生產力——但前提是沒有任何事物讓他們想起好天氣。",
+      "blanks": [
+        {
+          "question_no": 26,
+          "answer_label": "D",
+          "explanation_zh": "前句指出陰雨天會帶來焦慮與疲憊，後句推論許多人便認為壞天氣會降低生產力，前後為因果順接關係，故選 Accordingly（因此）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "At most",
+              "zh": "至多"
+            },
+            {
+              "label": "B",
+              "text": "In contrast",
+              "zh": "相反地"
+            },
+            {
+              "label": "C",
+              "text": "Literally",
+              "zh": "字面上地；簡直"
+            },
+            {
+              "label": "D",
+              "text": "Accordingly",
+              "zh": "因此；相應地"
+            }
+          ]
+        },
+        {
+          "question_no": 27,
+          "answer_label": "A",
+          "explanation_zh": "however 帶出語氣轉折，指出一般人的看法與實際影響之間存在著顯著「落差（gap）」，a gap between A and B 為常見搭配。",
+          "options": [
+            {
+              "label": "A",
+              "text": "gap",
+              "zh": "差距；落差"
+            },
+            {
+              "label": "B",
+              "text": "link",
+              "zh": "關聯"
+            },
+            {
+              "label": "C",
+              "text": "clue",
+              "zh": "線索"
+            },
+            {
+              "label": "D",
+              "text": "ratio",
+              "zh": "比例"
+            }
+          ]
+        },
+        {
+          "question_no": 28,
+          "answer_label": "B",
+          "explanation_zh": "空格前後連接「實驗室的實證數據」與「對日本銀行的實際觀察」兩個並列名詞片語，故選 as well as（以及）。",
+          "options": [
+            {
+              "label": "A",
+              "text": "out of",
+              "zh": "出於；缺乏"
+            },
+            {
+              "label": "B",
+              "text": "as well as",
+              "zh": "以及；和"
+            },
+            {
+              "label": "C",
+              "text": "in case of",
+              "zh": "萬一"
+            },
+            {
+              "label": "D",
+              "text": "due to",
+              "zh": "由於"
+            }
+          ]
+        },
+        {
+          "question_no": 29,
+          "answer_label": "C",
+          "explanation_zh": "先行詞為 activities（活動），engage in activities 為常見搭配，意為「從事活動」，其餘選項皆不合句意。",
+          "options": [
+            {
+              "label": "A",
+              "text": "break off",
+              "zh": "中斷；折斷"
+            },
+            {
+              "label": "B",
+              "text": "approve of",
+              "zh": "贊成"
+            },
+            {
+              "label": "C",
+              "text": "engage in",
+              "zh": "從事；參與"
+            },
+            {
+              "label": "D",
+              "text": "take over",
+              "zh": "接管"
+            }
+          ]
+        },
+        {
+          "question_no": 30,
+          "answer_label": "B",
+          "explanation_zh": "前文提到戶外活動的照片會使員工「分心（distract workers）」，and thus 表因果，因此會「降低（lower）」生產力。",
+          "options": [
+            {
+              "label": "A",
+              "text": "reform",
+              "zh": "改革"
+            },
+            {
+              "label": "B",
+              "text": "lower",
+              "zh": "降低"
+            },
+            {
+              "label": "C",
+              "text": "switch",
+              "zh": "切換"
+            },
+            {
+              "label": "D",
+              "text": "demand",
+              "zh": "要求"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill_106_31_40",
+      "exam_year": 106,
+      "section": "文意選填",
+      "start_q": 31,
+      "end_q": 40,
+      "title_zh": "古埃及的洋蔥文化",
+      "passage_en": "The widespread popularity of onions is not limited to modern-day kitchens. There is evidence of onions being used for culinary and medicinal purposes all over the ancient world. Nonetheless, no culture {{31}} onions quite as much as the ancient Egyptians. For them, the onion was not just food or medicine; it held significant {{32}} meaning. Onions were considered to be {{33}} of eternal life. The circle-within-a-circle structure of an onion, for them, {{34}} the eternity of existence. According to certain documents, ancient Egyptians also used onions for medicinal purposes, but they likely would have viewed the {{35}} power of the vegetable as magical, rather than medical. Onions are depicted in many paintings {{36}} inside pyramids and tombs that span the history of ancient Egypt. They {{37}} as a funeral offering shown upon the altars of the gods. The dead were buried with onions and onion flowers on or around various {{38}} of their bodies. Mummies have also been found with onions and onion flowers {{39}} their pelvis, chest, ears, eyes, and feet. Some scholars theorize that onions may have been used for the dead because it was believed that their strong scent would {{40}} the dead to breathe again. Other researchers believe it was because onions were known for their special curative properties, which would be helpful in the afterlife.",
+      "translation_zh": "洋蔥的廣泛受歡迎並不限於現代廚房。世界各地的古代遺跡中，都有將洋蔥用於烹飪與醫療用途的證據。然而，沒有任何文化像古埃及人那樣崇尚洋蔥。對他們而言，洋蔥不只是食物或藥材，它還具有重大的靈性意義。洋蔥被視為永生的象徵。對他們來說，洋蔥圈中套圈的結構，正反映了生命的永恆不息。根據部分文獻記載，古埃及人也將洋蔥用於醫療目的，但他們很可能會將這種蔬菜的療癒力量視為神奇的魔力，而非醫學作用。在古埃及歷史各時期的金字塔與陵墓內所發現的許多壁畫裡，都描繪著洋蔥。它們在神明祭壇上充當喪葬祭品。往生者下葬時，身體各部位上或周圍都會擺放洋蔥與洋蔥花。人們也曾在木乃伊身上發現用來裝飾骨盆、胸膛、耳朵、眼睛與腳部的洋蔥和洋蔥花。有些學者推測，洋蔥之所以被用於往生者身上，是因為人們相信它濃烈的氣味能促使死者再次呼吸。其他研究人員則認為，這是因為洋蔥以特殊的治癒特性聞名，這對死者在來世會有所助益。",
+      "blanks": [
+        {
+          "question_no": 31,
+          "answer_label": "C",
+          "explanation_zh": "本句缺過去式及物動詞，主詞為 no culture，受詞為 onions，搭配 as much as 表示「沒有任何文化像古埃及人那樣崇尚（admired）洋蔥」。"
+        },
+        {
+          "question_no": 32,
+          "answer_label": "G",
+          "explanation_zh": "空格位於形容詞 significant 與名詞 meaning 之間，須填入形容詞修飾 meaning；後文提到「永生」，故選 spiritual（靈性的）。"
+        },
+        {
+          "question_no": 33,
+          "answer_label": "I",
+          "explanation_zh": "空格位於 be 動詞後、介系詞 of 前，須填入複數名詞與主詞 Onions 對應；symbols of eternal life 意為「永生的象徵」。"
+        },
+        {
+          "question_no": 34,
+          "answer_label": "A",
+          "explanation_zh": "本句缺過去式動詞，說明洋蔥圈中套圈的結構「反映（reflected）」了生命的永恆存在。"
+        },
+        {
+          "question_no": 35,
+          "answer_label": "J",
+          "explanation_zh": "空格位於定冠詞 the 與名詞 power 之間，依前文「將洋蔥用於醫療目的」可知，此處指這種蔬菜的「療癒（healing）」力量。"
+        },
+        {
+          "question_no": 36,
+          "answer_label": "H",
+          "explanation_zh": "空格修飾名詞 many paintings，畫作是被「發現（discovered）」於金字塔與陵墓中，故以過去分詞片語作後位修飾。"
+        },
+        {
+          "question_no": 37,
+          "answer_label": "D",
+          "explanation_zh": "本句缺過去式動詞且須搭配介系詞 as；function as 意為「充當……、作為……之用」，符合「充當喪葬祭品」的語意。"
+        },
+        {
+          "question_no": 38,
+          "answer_label": "B",
+          "explanation_zh": "空格前有形容詞 various，後接 of their bodies，須填入複數名詞 parts，表示身體的各個「部位」。"
+        },
+        {
+          "question_no": 39,
+          "answer_label": "F",
+          "explanation_zh": "空格為 with 受詞補語結構，洋蔥與洋蔥花主動「裝飾（decorating）」木乃伊的骨盆、胸膛等處，故用現在分詞。"
+        },
+        {
+          "question_no": 40,
+          "answer_label": "E",
+          "explanation_zh": "空格位於助動詞 would 之後，須填入原形動詞並搭配「受詞 + to V」句型；prompt the dead to breathe again 意為「促使死者再次呼吸」。"
+        }
+      ],
+      "word_bank": [
+        {
+          "label": "A",
+          "text": "reflected",
+          "zh": "v. 反映；表現"
+        },
+        {
+          "label": "B",
+          "text": "parts",
+          "zh": "n. 部位；部分"
+        },
+        {
+          "label": "C",
+          "text": "admired",
+          "zh": "v. 崇尚；欽佩"
+        },
+        {
+          "label": "D",
+          "text": "functioned",
+          "zh": "v. 充當；發揮作用"
+        },
+        {
+          "label": "E",
+          "text": "prompt",
+          "zh": "v. 促使；激發"
+        },
+        {
+          "label": "F",
+          "text": "decorating",
+          "zh": "v. 裝飾；點綴"
+        },
+        {
+          "label": "G",
+          "text": "spiritual",
+          "zh": "adj. 精神的；靈性的"
+        },
+        {
+          "label": "H",
+          "text": "discovered",
+          "zh": "v. 發現"
+        },
+        {
+          "label": "I",
+          "text": "symbols",
+          "zh": "n. 象徵"
+        },
+        {
+          "label": "J",
+          "text": "healing",
+          "zh": "adj. 療癒的；治病的"
+        }
+      ]
+    }
+  ]
+}

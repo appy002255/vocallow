@@ -1,0 +1,965 @@
+[
+  {
+    "id": "cloze_110_16_20",
+    "exam_year": 110,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "巴塞隆納鴿子節育計畫",
+    "passage_en": "Street pigeons are a common sight in many European cities. In fact, a visit to a major European city just would not be the same {{16}} encountering them: bathing in fountains, perching on historic buildings, and flocking in public squares. In Barcelona, however, the birds are now threatening to {{17}} the city's historic center, pooping on monuments, buildings, and even tourists. The ci ty council originally proposed {{18}} the pigeon population by gathering the birds and shooting them. But that idea led to strong protests from numerous animal rights groups. After heated debates and discussions, the government was finally persuaded to con sider another {{19}} effective method: giving the pigeons birth control. In 2016, the city council decided to put its 85,000 pigeon population on a birth control pill to block the formation of eggs in birds. Starting from April 201 7, the pills were placed in 40 bird feeders {{20}} throughout the city. It was predicted that there would be a decrease of 20 percent in the pigeon population in the first year and between 70 and 80 percent in four or five years.",
+    "translation_zh": "街頭鴿子在許多歐洲城市是常見的景象。事實上，造訪歐洲主要城市時，如果沒有遇見牠們在噴泉裡洗澡、棲息在歷史建築上，以及成群結隊地聚集在公共廣場上，那就不一樣了。然而在巴塞隆納，這些鳥類如今正威脅著要佔領這座城市的歷史中心，在紀念碑、建築物甚至遊客身上排泄。市議會原本提議透過聚集鳥群並射殺來減少鴿子數量。但那個想法引發了眾多動物權利團體的強烈抗議。經過激烈的辯論與討論後，政府終於被說服去考慮另一種同樣有效的方法：給鴿子節育。在2016年，市議會決定讓其85,000隻鴿子服用避孕藥，以阻斷鳥類卵子的形成。從2017年4月起，這些藥丸被放置在遍布全城安裝的40個餵鳥器中。據預測，第一年鴿子數量將會減少20%，而在四到五年內則會減少70%到80%。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "as",
+            "zh": "如同、作為"
+          },
+          {
+            "label": "B",
+            "text": "for",
+            "zh": "為了、對於"
+          },
+          {
+            "label": "C",
+            "text": "though",
+            "zh": "雖然"
+          },
+          {
+            "label": "D",
+            "text": "without",
+            "zh": "沒有"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "空格後接動名詞片語 encountering them，需填入介系詞；依據語意「沒有遇見牠們，造訪歐洲大城就不一樣了」，故選 (D) without。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "set up",
+            "zh": "建立、設置"
+          },
+          {
+            "label": "B",
+            "text": "hang on",
+            "zh": "堅持、稍等"
+          },
+          {
+            "label": "C",
+            "text": "take over",
+            "zh": "接管、佔領"
+          },
+          {
+            "label": "D",
+            "text": "break down",
+            "zh": "故障、分解"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "句意指鴿子數量過多，威脅著要「佔領、盤據」城市歷史中心，到處排泄；片語動詞 take over 意為「佔領、接管」，最符合語境。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "counting",
+            "zh": "計算"
+          },
+          {
+            "label": "B",
+            "text": "reducing",
+            "zh": "減少"
+          },
+          {
+            "label": "C",
+            "text": "displaying",
+            "zh": "展示"
+          },
+          {
+            "label": "D",
+            "text": "maintaining",
+            "zh": "維持"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "後方提到「聚集鳥群並射殺牠們」及「節育」，可知市議會原本提議的是「減少」鴿子數量，故選 (B) reducing。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "nearly",
+            "zh": "幾乎"
+          },
+          {
+            "label": "B",
+            "text": "shortly",
+            "zh": "不久、簡短地"
+          },
+          {
+            "label": "C",
+            "text": "precisely",
+            "zh": "精確地"
+          },
+          {
+            "label": "D",
+            "text": "similarly",
+            "zh": "同樣地"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "空格修飾形容詞 effective，表示與原本方法相比「同樣」有效的方法，故選副詞 (D) similarly。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "installing",
+            "zh": "安裝（主動）"
+          },
+          {
+            "label": "B",
+            "text": "installed",
+            "zh": "被安裝的（被動）"
+          },
+          {
+            "label": "C",
+            "text": "to install",
+            "zh": "去安裝（表目的）"
+          },
+          {
+            "label": "D",
+            "text": "having installed",
+            "zh": "已經安裝（主動完成）"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "名詞 40 bird feeders 與動詞 install 為被動關係（餵鳥器是「被安裝」在城市各處），因此使用過去分詞 (B) installed 作後位修飾。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_110_21_25",
+    "exam_year": 110,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "title_zh": "七度遭雷擊的護林員",
+    "passage_en": "Being hit by lightning is a rare event. Over the course of an 80-year life span, the odds of being hit by lightning are 1 in 3,000, {{21}} the probability of being struck seven different times. Roy Sullivan, a park ranger in the United States, was struck by lightning more recorded times than any other human being. Over his 36-year career, Sullivan was struck by lightning seven times — and {{22}} each shock! Strikes one, two, and three were pure bad luck, he thought. But after strike four, Sullivan became {{23}} death and took precautions during lightning strikes. Strike five occurred in 1973 when Sullivan was on patrol. A storm cloud \" chased\" him until he was struck . The same thing happened again in 1976. Sullivan, while surveying a campground, felt that a cloud was {{24}} him, and tried all he could to run — but it got him anyway. Finally, on {{25}} June 1977, a seventh and final bolt struck Sullivan as he was fishing in a pond. \"I don't believe God is after me,\" he theorized. \"If he was, the first bolt 25 enough. Best I can figure is that I have some chemical, some mineral, in my body that draws lightning. I just wish I knew.\"",
+    "translation_zh": "被閃電擊中是一件罕見的事。在80年的壽命中，被雷擊中的機率是三千分之一，更不用說被擊中七次不同雷擊的機率了。美國國家公園護林員羅伊・蘇利文是有紀錄以來被閃電擊中次數最多的人類。在他36年的職業生涯中，蘇利文被雷擊中了七次——而且每次電擊都大難不死！他認為第一、二、三次純屬倒楣。但在第四次雷擊後，蘇利文開始害怕死亡，並在雷擊發生時採取預防措施。第五次雷擊發生在1973年蘇利文巡邏的時候。一朵暴風雲「追逐」著他，直到他被擊中為止。1976年又發生了同樣的事。蘇利文在勘查露營地時，感覺到有一朵雲正朝他逼近，於是竭盡全力奔跑——但最終還是被擊中了。最後，在1977年6月，當蘇利文在池塘釣魚時，第七道也是最後一道閃電擊中了他。「我不認為上帝在追殺我，」他推測道。「如果祂真的想殺我，第一道閃電就已經足夠了。我能想到的最好解釋是，我體內有某種化學物質或礦物質會吸引閃電。我只希望能知道那是什麼。」",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "if it isn't",
+            "zh": "如果不是"
+          },
+          {
+            "label": "B",
+            "text": "as you can see",
+            "zh": "正如你所見"
+          },
+          {
+            "label": "C",
+            "text": "not to mention",
+            "zh": "更不用說"
+          },
+          {
+            "label": "D",
+            "text": "with regard to",
+            "zh": "關於"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前句提到一生中被雷擊中的機率僅三千分之一，後句進一層強調被擊中七次的機率更微乎其微，故選遞進片語 (C) not to mention（更不用說）。"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "piloted",
+            "zh": "駕駛、引導"
+          },
+          {
+            "label": "B",
+            "text": "rejected",
+            "zh": "拒絕"
+          },
+          {
+            "label": "C",
+            "text": "survived",
+            "zh": "存活、挺過"
+          },
+          {
+            "label": "D",
+            "text": "tracked",
+            "zh": "追蹤"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "破折號後補充他被雷擊七次後的結果，由下文他仍持續工作並受訪可知，他在每次電擊後都「存活下來」，故選 (C) survived。"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "fearful of",
+            "zh": "害怕……的"
+          },
+          {
+            "label": "B",
+            "text": "critical of",
+            "zh": "對……批判的"
+          },
+          {
+            "label": "C",
+            "text": "doubtful about",
+            "zh": "對……懷疑的"
+          },
+          {
+            "label": "D",
+            "text": "positive about",
+            "zh": "對……確信的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "後方提到他在雷擊時開始採取預防措施（took precautions），顯示他開始「害怕」死亡，故選固定搭配 (A) fearful of。"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "coming after",
+            "zh": "追趕、逼近"
+          },
+          {
+            "label": "B",
+            "text": "getting over",
+            "zh": "克服、恢復"
+          },
+          {
+            "label": "C",
+            "text": "holding on to",
+            "zh": "緊握、堅持"
+          },
+          {
+            "label": "D",
+            "text": "watching out for",
+            "zh": "提防、留意"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句提到「暴風雲追逐（chased）他」，且本句後面說他「盡全力奔跑」，可知他感覺雲正「追趕、衝著他來」，故選 (A) coming after。"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "was",
+            "zh": "是（過去式）"
+          },
+          {
+            "label": "B",
+            "text": "had been",
+            "zh": "曾經是（過去完成式）"
+          },
+          {
+            "label": "C",
+            "text": "would be",
+            "zh": "將會是（與現在事實相反）"
+          },
+          {
+            "label": "D",
+            "text": "would have been",
+            "zh": "早就會是（與過去事實相反）"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "此處為與「過去事實相反」的假設語氣（If he was [had been]……，the first bolt……），指當年第一道閃電就已足夠奪命，故主要子句動詞應選 (D) would have been。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_110_26_30",
+    "exam_year": 110,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "title_zh": "熱帶冰河消融的危機",
+    "passage_en": "Glaciers are usually associated with colder climates. But some mountain ranges of South America, Africa, and Indonesia are also {{26}} glaciers and ice sheets. These tropical glaciers serve as a major source of water supply to one-sixth of the world's population. A newly published study, however, revealed that rising temperatures are posing an {{27}} threat to the last tropical glaciers in Indonesia's Papua region. The ice sheets, which once spanned 20 square kilometers, are thinning over five times as quickly compared to a few years ago. {{28}} already shrunk by 85% to a mere 0.5 square kilometers, Papua's glaciers will completely disappear within a decade, researchers have predicted. The disappearance of the glaciers will also leave a significant {{29}} impact. For many indigenous Papuans, the ice sheets represent a sacred symbol. \"The mountains and valleys are the arms and legs of their god and the glaciers are the head,\" explained the head researcher. The study warned that Papua's glaciers are only the \"first to go\" if greenhouse gases are {{30}} and temperatures continue rising. And this is certainly a serious warning about the depressing fate of other glaciers around the world.",
+    "translation_zh": "冰河通常與較寒冷的氣候聯想在一起。但南美洲、非洲和印尼的部分山脈也是冰河與冰蓋的所在地。這些熱帶冰河為全球六分之一的人口提供主要水源。然而，一項新發表的研究顯示，氣溫上升正對印尼巴布亞地區僅存的熱帶冰河構成迫在眉睫的威脅。這片曾綿延20平方公里的冰蓋，變薄的速度是幾年前的五倍多。研究人員預測，在已經萎縮85%至僅剩0.5平方公里的情況下，巴布亞的冰河將在十年內完全消失。冰河的消失也將帶來重大的文化衝擊。對許多巴布亞原住民而言，這些冰蓋代表著神聖的象徵。「山脈和山谷是他們神明的手臂和雙腿，而冰河則是頭部，」首席研究員解釋道。該研究警告，如果溫室氣體任其不受控制且氣溫持續上升，巴布亞的冰河只是「最先消失的」。這無疑是對世界各地其他冰河悲慘命運的嚴重警訊。",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "home to",
+            "zh": "為……的所在地"
+          },
+          {
+            "label": "B",
+            "text": "covers of",
+            "zh": "……的覆蓋物"
+          },
+          {
+            "label": "C",
+            "text": "roofs over",
+            "zh": "在……之上的屋頂"
+          },
+          {
+            "label": "D",
+            "text": "room for",
+            "zh": "容納……的空間"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "固定搭配 be home to 表示「是……的所在地、棲息地」，句意指南美洲、非洲與印尼的山脈也擁有冰河與冰蓋，故選 (A) home to。"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "occasional",
+            "zh": "偶爾的"
+          },
+          {
+            "label": "B",
+            "text": "elaborate",
+            "zh": "精巧的、詳盡的"
+          },
+          {
+            "label": "C",
+            "text": "immediate",
+            "zh": "立即的、迫切的"
+          },
+          {
+            "label": "D",
+            "text": "offensive",
+            "zh": "冒犯的"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "下文指出冰河消融速度是幾年前的五倍以上，且十年內會完全消失，可見氣溫上升構成了「立即、迫切」的威脅，故選 (C) immediate。"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "Have",
+            "zh": "原形／現在式"
+          },
+          {
+            "label": "B",
+            "text": "Had",
+            "zh": "過去式"
+          },
+          {
+            "label": "C",
+            "text": "Having",
+            "zh": "現在分詞（主動完成）"
+          },
+          {
+            "label": "D",
+            "text": "Having been",
+            "zh": "現在分詞（被動完成）"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "此處為分詞構句，省略連接詞與主詞 Papua's glaciers，且 shrink（萎縮）為主動意義的完成狀態，表示「已經萎縮了85%」，故選 (C) Having（構成 Having shrunk）。"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "cultural",
+            "zh": "文化的"
+          },
+          {
+            "label": "B",
+            "text": "moral",
+            "zh": "道德的"
+          },
+          {
+            "label": "C",
+            "text": "political",
+            "zh": "政治的"
+          },
+          {
+            "label": "D",
+            "text": "environmental",
+            "zh": "環境的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "緊接著下文提到冰蓋對巴布亞原住民而言是神聖的宗教象徵，代表神明的頭部，因此冰河消失會造成重大的「文化」衝擊，故選 (A) cultural。"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "kept balanced",
+            "zh": "保持平衡"
+          },
+          {
+            "label": "B",
+            "text": "made released",
+            "zh": "文法不合"
+          },
+          {
+            "label": "C",
+            "text": "seen dismissed",
+            "zh": "文法不合"
+          },
+          {
+            "label": "D",
+            "text": "left unchecked",
+            "zh": "任其不受控制"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "條件子句與氣溫持續上升並列，表示如果溫室氣體「任其不受抑制、未加管制」，冰河將會消失；leave + O + unchecked 的被動語態為 be left unchecked，故選 (D)。"
+      }
+    ]
+  },
+  {
+    "id": "fill_110_31_40",
+    "exam_year": 110,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "title_zh": "輕鬆運動也能帶來健康",
+    "passage_en": "If you cannot find ways to fit exercise into your busy daily schedule, don't worry! Exercise doesn't always have to be laborious. Research shows that {{31}} amounts of exercise — even just 15 minutes a day — helps ease depression, enhance self-image, relieve s tress, and much more. That's right. Doing exercise makes you happy, and you don't have to be a fitness {{32}} to do it. What you need to do is to make \"start slow and have fun\" a motto to {{33}} . Then you'll be well on your way to using physical activity as a tool to make you feel better every day. The \"no pain, no gain\" view of exercise is now considered old-fashioned. In fact, {{34}} health studies prove that exercise doesn't have to hurt to be effective. You might {{35}} that if working out doesn't give you pain, it isn't working. According to fitness trainers, physically {{36}} exercises may make you breathe heavily and your muscles may ache temporarily, but exercise should not be painful. In fact, if it is, it may {{37}} an injury or muscle strain. Many great forms of exercise — like walking, swimming, or gentle stretching — get results without the {{38}} or discomfort some people associate with exercise. For the sake of your health, it is time to make regular exercise a part of your life. Keep in mind that even short periods of low-impact exercise serve as a powerful {{39}} to improve your health. So, no matter how busy you are, try to {{40}} for exercise every day, like a 15-minute walk with your dog. Your body will thank you in many ways.",
+    "translation_zh": "如果你無法找到方法將運動融入忙碌的日程中，別擔心！運動並不一定非得費力不可。研究顯示，適量的運動——即使每天只有15分鐘——也有助於緩解憂鬱、提升自我形象、紓解壓力等等。沒錯，做運動能讓你快樂，而且你不需要成為健身狂熱者也能做到。你需要做的就是把「慢慢開始並享受樂趣」當成遵循的座右銘。接著你就能順利把身體活動當作工具，讓自己每天感覺更好。「一分耕耘，一分收穫（不痛就沒效果）」的運動觀念現在已被視為過時。事實上，最新的健康研究證明，運動不必感到疼痛才有效。你可能會爭辯說，如果健身不會讓你痛，那就沒有效果。根據健身教練的說法，體力上費力的運動可能會讓你呼吸急促、肌肉暫時痠痛，但運動不應該令人痛苦。事實上，如果感到劇痛，那可能意味著受傷或肌肉拉傷。許多極佳的運動形式——例如散步、游泳或溫和的伸展——都能在不造成某些人對運動所聯想到的痠痛或不適的情況下獲得成效。為了你的健康著想，是時候讓規律運動成為你生活的一部分了。請記住，即使是短時間的低衝擊運動，也能作為改善健康的強大途徑。所以，無論你有多忙，每天都要試著騰出時間運動，像是帶你的狗散步15分鐘。你的身體將會在許多方面感謝你。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "means",
+        "zh": "n. 方法、途徑"
+      },
+      {
+        "label": "B",
+        "text": "soreness",
+        "zh": "n. 痠痛"
+      },
+      {
+        "label": "C",
+        "text": "point to",
+        "zh": "v. phr. 指向、顯示"
+      },
+      {
+        "label": "D",
+        "text": "argue",
+        "zh": "v. 爭論、主張"
+      },
+      {
+        "label": "E",
+        "text": "demanding",
+        "zh": "adj. 費力的、要求高的"
+      },
+      {
+        "label": "F",
+        "text": "abide by",
+        "zh": "v. phr. 遵守、遵循"
+      },
+      {
+        "label": "G",
+        "text": "fanatic",
+        "zh": "n. 狂熱者"
+      },
+      {
+        "label": "H",
+        "text": "current",
+        "zh": "adj. 目前的、最新的"
+      },
+      {
+        "label": "I",
+        "text": "make time",
+        "zh": "v. phr. 騰出時間"
+      },
+      {
+        "label": "J",
+        "text": "modest",
+        "zh": "adj. 適度的、不多的"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "J",
+        "explanation_zh": "空格修飾名詞 amounts，後面補充「即使每天只有15分鐘」，可知此處指「適度的、不多的」運動量，故選形容詞 (J) modest。"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "G",
+        "explanation_zh": "不定冠詞 a 與名詞 fitness 之後需接單數可數名詞，表示不需要成為「健身狂熱者」也能享受運動，故選 (G) fanatic。"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "F",
+        "explanation_zh": "不定詞 to 後接原形動詞，修飾前面的 a motto（座右銘），表示「遵循、遵守」的座右銘，故選片語動詞 (F) abide by。"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "H",
+        "explanation_zh": "空格修飾名詞片語 health studies，與前句「old-fashioned（過時的）」形成對比，表示「目前的、最新的」健康研究，故選 (H) current。"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "D",
+        "explanation_zh": "助動詞 might 後接原形動詞，後接 that 引導的名詞子句，表示你可能會「主張、爭辯」不痛就沒效，故選 (D) argue。"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "E",
+        "explanation_zh": "副詞 physically 後接形容詞修飾名詞 exercises，表示「體力上費力的」運動會讓人呼吸急促，故選 (E) demanding。"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "C",
+        "explanation_zh": "助動詞 may 後接原形動詞，句意指劇痛可能「顯示、意味著」受傷或肌肉拉傷，故選 (C) point to。"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "B",
+        "explanation_zh": "定冠詞 the 後接名詞，且與 or 後的 discomfort（不適）對等，表示運動帶來的「痠痛」，故選 (B) soreness。"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "A",
+        "explanation_zh": "形容詞 powerful 後接單數名詞，means 單複數同形，a powerful means to improve your health 意為「改善健康的強大途徑」，故選 (A) means。"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "I",
+        "explanation_zh": "try to 後接原形動詞，與前半句「無論你多忙」呼應，指每天都要試著「騰出時間」運動，故選 (I) make time。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_111_11_15",
+    "exam_year": 111,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "title_zh": "保存紙本文化的書鎮",
+    "passage_en": "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was {{11}} by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye {{12}} up all over the world. Although all book towns have a great number of bookshops, that's where the similarities {{13}} . Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest {{14}} . As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to {{15}} . The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.",
+    "translation_zh": "「書鎮」是指二手書店和古董書店集中的鄉村小鎮。這個概念是由理查・布斯所發起的，他於1961年在英國威河畔海伊開設了第一家二手書店。跟隨他的腳步，許多當地人也開設了自己的書店，這座小鎮很快便成為永續鄉村發展與觀光的典範。自1970年代以來，像威河畔海伊這樣的書鎮在世界各地如雨後春筍般湧現。雖然所有書鎮都有大量的書店，但相似之處也就到此為止。這些小鎮各自展現出獨特的風貌。有些擁有許多小型私人書店，而另一些則有由志工經營的組織。有些甚至會舉辦定期活動來吸引遊客。例如，威河畔海伊每年都會舉辦圖書節。澳洲的克魯尼斯則每月舉辦書談會，邀請作家討論他們最新出版的作品。隨著數位閱讀正在改變我們傳統的閱讀方式，像威河畔海伊這樣的書鎮對於延續紙本文字的生命力顯得格外重要。書本的觸感、氣味、重量，以及知道某本書可能已有百年以上的歷史——這一切都凸顯了將實體書作為科技互補而加以保存的重要性。",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "initiated",
+            "zh": "發起、開創"
+          },
+          {
+            "label": "B",
+            "text": "represented",
+            "zh": "代表"
+          },
+          {
+            "label": "C",
+            "text": "acknowledged",
+            "zh": "承認、感謝"
+          },
+          {
+            "label": "D",
+            "text": "manipulated",
+            "zh": "操縱"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "由後文提到他在1961年開設「第一家」二手書店，可知書鎮這個概念是由他「發起、開創」的，故選 (A) initiated。"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "spring",
+            "zh": "湧現（現在式）"
+          },
+          {
+            "label": "B",
+            "text": "sprang",
+            "zh": "湧現（過去式）"
+          },
+          {
+            "label": "C",
+            "text": "had sprung",
+            "zh": "已湧現（過去完成式）"
+          },
+          {
+            "label": "D",
+            "text": "have been springing",
+            "zh": "持續湧現（現在完成進行式）"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "句首時間副詞片語 Since the 1970s（自1970年代以來）表示從過去持續至今的動作，因此主要子句應搭配現在完成式或現在完成進行式 (D) have been springing。"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "form",
+            "zh": "形成"
+          },
+          {
+            "label": "B",
+            "text": "count",
+            "zh": "算數、重要"
+          },
+          {
+            "label": "C",
+            "text": "end",
+            "zh": "結束、停止"
+          },
+          {
+            "label": "D",
+            "text": "matter",
+            "zh": "要緊"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前句用 Although 讓步，後句緊接著說「每個小鎮都展現各自獨特的特色」，可知相似之處「到此為止」，慣用語為 that's where the similarities end，故選 (C) end。"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "trends",
+            "zh": "趨勢"
+          },
+          {
+            "label": "B",
+            "text": "releases",
+            "zh": "新發行的作品"
+          },
+          {
+            "label": "C",
+            "text": "agendas",
+            "zh": "議程"
+          },
+          {
+            "label": "D",
+            "text": "announcements",
+            "zh": "公告"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "release 作名詞除了「釋放」外，亦可指「新發行的書籍、唱片或電影等作品」，邀請作家討論其最新「出版作品」，故選 (B) releases。"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "get their worldwide fame",
+            "zh": "獲得世界聲譽"
+          },
+          {
+            "label": "B",
+            "text": "conform to the new mode",
+            "zh": "順應新模式"
+          },
+          {
+            "label": "C",
+            "text": "make their visitors satisfied",
+            "zh": "讓訪客滿意"
+          },
+          {
+            "label": "D",
+            "text": "keep the printed word alive",
+            "zh": "延續紙本文字的生命力"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句提到數位閱讀正在改變傳統閱讀方式，後句強調「保存實體書」的重要性，因此書鎮對於「延續紙本文字的生命力」極為重要，故選 (D)。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_111_16_20",
+    "exam_year": 111,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "飛機圓角窗戶的秘密",
+    "passage_en": "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons {{16}} aesthetics. In the early days of aviation, plane windows {{17}} square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is {{18}} when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may {{19}} . Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can {{20}} extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.",
+    "translation_zh": "搭機旅客可能已經注意到，所有飛機的窗戶都是圓角的，而不是我們家中常見的直角。圓形窗戶確實賞心悅目，但它們的設計其實是基於美觀以外的原因。在航空業早期，飛機窗戶過去曾是方形的。後來隨著商業航空旅行在1950年代普及，飛機開始飛得更高、更快，有三架飛機在半空中離奇解體。原因何在？就是方形窗戶。科學家發現，尖角是應力集中的天然弱點。當飛機飛在較高海拔時，這個問題會更加劇，因為內外壓力差增加，導致額外的應力。在高空反覆承受加壓的情況下，方形窗戶的四個角落可能會釀成災難。相對地，弧形窗戶能更均勻地分散應力，降低裂痕或斷裂的可能性。圓形也更堅固且能抵抗變形，因此能承受飛機內外的極端壓力差。因此，圓角窗戶是一項重要的安全創新，能防止飛機在飛行途中解體。由於其更佳的結構完整性，它們也被用於船隻和太空船上。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "contrary to",
+            "zh": "與……相反"
+          },
+          {
+            "label": "B",
+            "text": "except for",
+            "zh": "除了……之外（排除）"
+          },
+          {
+            "label": "C",
+            "text": "more of",
+            "zh": "更多的"
+          },
+          {
+            "label": "D",
+            "text": "other than",
+            "zh": "除了……之外（還有其他）"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句肯定圓窗「確實賞心悅目」，接著用 but 轉折，說明其設計是基於美觀「以外的」原因（即安全性），故選 (D) other than。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "used to be",
+            "zh": "過去曾經是"
+          },
+          {
+            "label": "B",
+            "text": "were to be",
+            "zh": "將會是、註定是"
+          },
+          {
+            "label": "C",
+            "text": "would have been",
+            "zh": "當時將會是（假設）"
+          },
+          {
+            "label": "D",
+            "text": "must have been",
+            "zh": "當時必定是（推測）"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "句首時間點 In the early days of aviation（在航空早期）描述過去的常態，現在已不再如此，故用 (A) used to be（過去曾經是）。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "disguised",
+            "zh": "偽裝、掩飾"
+          },
+          {
+            "label": "B",
+            "text": "understood",
+            "zh": "理解"
+          },
+          {
+            "label": "C",
+            "text": "confronted",
+            "zh": "面對"
+          },
+          {
+            "label": "D",
+            "text": "intensified",
+            "zh": "加劇、強化"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "後面提到在高空時內外壓力差增大並造成額外應力（added stress），可見原本的應力集中問題會「更加嚴重、加劇」，故選 (D) intensified。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "cause conflict",
+            "zh": "引起衝突"
+          },
+          {
+            "label": "B",
+            "text": "rebuild strength",
+            "zh": "重建力量"
+          },
+          {
+            "label": "C",
+            "text": "spell disaster",
+            "zh": "招致災難"
+          },
+          {
+            "label": "D",
+            "text": "endure shock",
+            "zh": "承受衝擊"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前文提及三架飛機因方形窗戶在空中解體，可知在高空反覆加壓下，方形窗的四個角落可能會「招致災難」，固定搭配為 (C) spell disaster。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "tolerate",
+            "zh": "忍受、承受"
+          },
+          {
+            "label": "B",
+            "text": "improve",
+            "zh": "改善"
+          },
+          {
+            "label": "C",
+            "text": "justify",
+            "zh": "證明……正當"
+          },
+          {
+            "label": "D",
+            "text": "obtain",
+            "zh": "獲得"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句指出圓形結構較堅固且能抵抗變形（resist deformation），因此能夠「承受」飛機內外的極端壓力差，故選 (A) tolerate。"
+      }
+    ]
+  },
+  {
+    "id": "fill_111_21_30",
+    "exam_year": 111,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "title_zh": "電影特技演員的演進",
+    "passage_en": "A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry. In this line of work, the person is paid to do daring actions that are deemed too {{21}} for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons. Stunt work emerged out of {{22}} over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured. There were, however, no {{23}} crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it. These people were not trained to perform stunts, so they often {{24}} things for the first time during the actual shooting. They had to learn from their own mistakes, which {{25}} some their lives, and almost all suffered light or severe injuries. Beginning around 1910, audiences developed a taste for serial action movies, which {{26}} the use of dedicated stunt people to perform in dangerous scenes. Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new {{27}} as a stunt person. Tom Mix and Yakima Canutt were among the most famous. The 1960s and '70s {{28}} the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present. Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now {{29}} to create very lifelike scenes without using real stunt people. However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling {{30}} of an actual stunt. So the stunt industry is probably in no immediate danger of dying off.",
+    "translation_zh": "特技演員是指在電視或電影產業中表演危險動作的男性或女性。在這一行中，他們受僱去執行被認為對一般演員來說過於冒險的大膽動作，包括從高處跳下、撞車或持武器打鬥。特技工作是隨著時間出於必要而誕生的。在電影產業早期，演員會親自拍攝特技與危險場景，直到他們開始受傷為止。然而，當時並沒有專業的工作人員來表演令人驚豔的特技。如果某個場景需要完成危險動作，製片人就會僱用任何夠瘋狂或夠缺錢的人去做。這些人並未受過特技訓練，因此他們經常在實際拍攝時才第一次嘗試這些動作。他們必須從自己的錯誤中學習，這讓部分人付出了生命的代價，而且幾乎所有人都曾受過輕重傷。大約從1910年開始，觀眾培養出對系列動作片的喜好，這需要專門的特技人員來演出危險場面。隨著西部片的興起，這種需求也隨之增加，許多騎術精湛的牛仔找到了擔任特技演員的新職業。湯姆・米克斯與亞基馬・卡努特便是其中最著名的代表。1960與1970年代見證了大多數現代特技技術的發展，例如氣動彈射器與火藥爆破血袋。這項技術持續演進至今。如今，電腦合成影像（CGI）在電影製作中被廣泛使用，現在已經有可能在不聘用真人特技演員的情況下創造出非常逼真的場景。然而，CGI本身也有其困難之處，且人們對於真實特技的寫實感與刺激感受永遠都有需求。因此，特技產業短期內可能還沒有消亡的危機。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "possible",
+        "zh": "adj. 可能的"
+      },
+      {
+        "label": "B",
+        "text": "sensation",
+        "zh": "n. 感覺、轟動"
+      },
+      {
+        "label": "C",
+        "text": "risky",
+        "zh": "adj. 冒險的、危險的"
+      },
+      {
+        "label": "D",
+        "text": "cost",
+        "zh": "v. 使喪失、花費"
+      },
+      {
+        "label": "E",
+        "text": "witnessed",
+        "zh": "v. 見證"
+      },
+      {
+        "label": "F",
+        "text": "professional",
+        "zh": "adj. 專業的"
+      },
+      {
+        "label": "G",
+        "text": "called for",
+        "zh": "v. phr. 需要、要求"
+      },
+      {
+        "label": "H",
+        "text": "tried out",
+        "zh": "v. phr. 嘗試、試驗"
+      },
+      {
+        "label": "I",
+        "text": "necessity",
+        "zh": "n. 必要性"
+      },
+      {
+        "label": "J",
+        "text": "career",
+        "zh": "n. 職業、生涯"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "C",
+        "explanation_zh": "too + adj. + for sb. to + V 結構中需填入形容詞，指高處跳下、撞車等動作對一般演員而言太「危險、冒險」，故選 (C) risky。"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "I",
+        "explanation_zh": "介系詞片語 out of 後接抽象名詞，out of necessity 意為「出於必要」，符合後文演員受傷後才催生特技工作的脈絡，故選 (I) necessity。"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "F",
+        "explanation_zh": "空格修飾名詞片語 crew members，且下句提到製片人隨便找「未受過訓練的人」來做，可知當時沒有「專業的」特技人員，故選 (F) professional。"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "H",
+        "explanation_zh": "因未受過訓練，他們往往在實際開拍時才第一次「嘗試、試驗」這些動作，故選過去式片語動詞 (H) tried out。"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "D",
+        "explanation_zh": "固定用法 cost sb. one's life 意為「奪走某人的性命」，且 cost 的過去式與原形同形，故選 (D) cost。"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "G",
+        "explanation_zh": "非限定關係子句中的動詞，指動作片受歡迎「需要」專門的特技人員來演出危險場面，call for 意為「需要」，故選 (G) called for。"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "J",
+        "explanation_zh": "形容詞 new 後接單數可數名詞，指許多騎術精湛的牛仔找到了擔任特技演員的新「職業」，故選 (J) career。"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "E",
+        "explanation_zh": "以年代（The 1960s and '70s）當主詞，搭配動詞 witness 表示「見證」某項發展，為英文常見擬人用法，故選 (E) witnessed。"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "A",
+        "explanation_zh": "虛主詞句型 it is now + adj. + to + V，指現在「有可能」不用真人特技演員就創造出逼真場景，故選 (A) possible。"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "B",
+        "explanation_zh": "形容詞 thrilling 後接名詞，且與 realism（寫實感）並列，指真人特技帶來的刺激「感受」，故選 (B) sensation。"
+      }
+    ]
+  }
+]

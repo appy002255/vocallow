@@ -1,0 +1,818 @@
+[
+  {
+    "id": "cloze_112_11_15",
+    "exam_year": 112,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "title_zh": "樹冠羞避現象之謎",
+    "passage_en": "In certain forests, when you look up you will see a network of cracks formed by gaps between the outermost edges of tree branches. It looks like a precisely engineered jigsaw puzzle, each branch growing just perfectly so it almost, {{11}} , touches the neighboring tree . This beautiful phenomenon is called crown shyness. Scientists have been discussing crown shyness since the 1920s, proposing {{12}} explanations for the phenomenon. Some researchers point out that as trees often grow close together, treetops can easily collide and break when swayed by the wind. In order to protect their branches from breakage, trees maintain \"shyness gaps\" — spaces large enough to prevent them from touching their neighbors. Other scientists suggest that plants, like animals, {{13}} resources — nutrients, water, space, and light. In forested areas with thick tree crowns, there is intense struggle for these resources. Gaps in the treetops resulting from crown shyness may allow trees to increase their {{14}} light and enhance photosynthesis. Additionally, by having branches that do not touch those of their neighbors, trees may be able to limit the spread of leaf-eating insects, and potentially also the transmission of diseases from tree to tree. {{15}} decades of investigation, ther e is no consensus on exactly what causes the beautiful and mysterious phenomenon of crown shyness.",
+    "translation_zh": "在某些森林中，當你抬頭仰望時，會看到由樹枝最外緣之間的縫隙所構成的網狀裂紋。它看起來就像一幅精密設計的拼圖，每根樹枝都生長得恰到好處，幾乎快要卻又不完全碰觸到鄰近的樹木。這個美麗的現象稱為「樹冠羞避」。科學家自1920年代起便一直在討論樹冠羞避，並為此現象提出了多種解釋。部分研究人員指出，由於樹木經常緊密生長在一起，樹梢在受風搖曳時很容易互相碰撞而折斷。為了保護樹枝免於斷裂，樹木會維持「羞避縫隙」——也就是大到足以防止它們碰觸到鄰樹的空間。其他科學家則認為，植物和動物一樣，會競爭養分、水分、空間與陽光等資源。在樹冠濃密的森林地區，對這些資源的爭奪相當激烈。樹冠羞避所產生的樹梢縫隙，能讓樹木增加接觸陽光的機會並促進光合作用。此外，透過讓樹枝不與鄰樹相觸，樹木或許能限制食葉昆蟲的擴散，也可能減少疾病在樹與樹之間的傳播。儘管經過數十年的研究，關於究竟是什麼原因造就了這美麗又神祕的樹冠羞避現象，目前仍未有定論。",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "in no time",
+            "zh": "立刻、馬上"
+          },
+          {
+            "label": "B",
+            "text": "by all means",
+            "zh": "務必、無論如何"
+          },
+          {
+            "label": "C",
+            "text": "but not quite",
+            "zh": "但又不完全"
+          },
+          {
+            "label": "D",
+            "text": "and pretty much",
+            "zh": "而且幾乎"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前文提到樹枝之間留有「縫隙」，且後文說明樹枝彼此不會碰觸，故用「almost, but not quite」表示「幾乎快要，但又不完全」碰觸到，語意最連貫。"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "universal",
+            "zh": "普遍的"
+          },
+          {
+            "label": "B",
+            "text": "productive",
+            "zh": "有生產力的"
+          },
+          {
+            "label": "C",
+            "text": "conventional",
+            "zh": "傳統的"
+          },
+          {
+            "label": "D",
+            "text": "multiple",
+            "zh": "多種的、多重的"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "後文接連舉出「Some researchers……」、「Other scientists……」與「Additionally……」等不同面向的假說，且「explanations」為複數名詞，故選「multiple」（多種的）。"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "get over",
+            "zh": "克服"
+          },
+          {
+            "label": "B",
+            "text": "compete for",
+            "zh": "競爭、爭奪"
+          },
+          {
+            "label": "C",
+            "text": "give way to",
+            "zh": "讓步給"
+          },
+          {
+            "label": "D",
+            "text": "make up for",
+            "zh": "彌補"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "由下一句「intense struggle for these resources」（對這些資源的激烈爭奪）可知，此處應填入「compete for」（競爭、爭奪）資源。"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "reliance on",
+            "zh": "對……的依賴"
+          },
+          {
+            "label": "B",
+            "text": "exposure to",
+            "zh": "接觸、暴露於"
+          },
+          {
+            "label": "C",
+            "text": "sensitivity to",
+            "zh": "對……的敏感度"
+          },
+          {
+            "label": "D",
+            "text": "reflection on",
+            "zh": "對……的反思"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "「exposure to + 名詞」為常見搭配，意為「接觸到……／暴露於……」。樹冠間的縫隙能讓樹木增加「接觸陽光的機會」，進而促進光合作用。"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "For",
+            "zh": "持續、為了"
+          },
+          {
+            "label": "B",
+            "text": "Besides",
+            "zh": "除了……之外"
+          },
+          {
+            "label": "C",
+            "text": "Despite",
+            "zh": "儘管"
+          },
+          {
+            "label": "D",
+            "text": "Concerning",
+            "zh": "關於"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前後句意為讓步轉折：「雖然經過數十年的研究，但仍無共識」。空格後為名詞片語「decades of investigation」，故選介系詞「Despite」（儘管）。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_112_16_20",
+    "exam_year": 112,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "太空微重力與身體變化",
+    "passage_en": "Gravity has been at the top of the science agenda since the start of Mars missions. In the earlier days of space travel, scientists tried to overcome the force of gravity so that a rocket could shoot {{16}} Earth's pull in order to land humans on the moon. Today, they are more interested in how reduced gravity affects the astronauts' {{17}} condition. Our bodies have evolved to exist within Earth's gravity (1 g), not in the weightlessness of space (0 g) or the microgravity of Mars (0.3 g). When on Earth, we have more fluids in our lower body because they are pulled down by Earth's gravity. However, with the absence of gravity in the outer space, our body fluids {{18}} , shifting toward the upper body and the head. As a result, the astronauts have swollen, puffy faces, very much resembling that of the round-headed Charlie Brown in the famous comic strip. This \"Charlie Brown effect\" will be more {{19}} when the astronauts go on their Mars missions, which will take about three years to complete, much longer than missions to the moon. Moreover, the effect is often {{20}} space motion sickness, headaches, and nausea. Such a syndrome is considered the top health risk for the astronauts, and scientists are still trying to figure out how it may be prevented.",
+    "translation_zh": "自從火星任務展開以來，重力一直是科學研究的首要議題。在太空旅行的早期，科學家設法克服重力，使火箭能夠擺脫地球引力升空，將人類送上月球。如今，他們更感興趣的是重力減弱如何影響太空人的身體狀況。我們的身體演化成適合在地球重力（1g）下生存，而非在太空的無重力（0g）或火星的微重力（0.3g）環境中。在地球上時，我們的下半身會有較多體液，因為它們受到地球引力的向下拉扯。然而，在外太空缺乏重力的情況下，我們的體液會重新分布，轉往上半身與頭部移動。結果，太空人會出現浮腫的臉龐，極為神似著名漫畫中圓頭的查理布朗。當太空人執行火星任務時，這種「查理布朗效應」將會更加嚴重，因為火星任務需要約三年才能完成，遠比登月任務耗時更長。此外，這種效應常伴隨太空暈動症、頭痛與噁心。這類症候群被視為太空人面臨的頭號健康風險，科學家目前仍在設法找出預防之道。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "back to",
+            "zh": "回到"
+          },
+          {
+            "label": "B",
+            "text": "free of",
+            "zh": "擺脫、免於"
+          },
+          {
+            "label": "C",
+            "text": "long before",
+            "zh": "早在……之前"
+          },
+          {
+            "label": "D",
+            "text": "straight on",
+            "zh": "直直向前"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前文提到「overcome the force of gravity」（克服重力），因此火箭升空是為了「擺脫」地球引力。「free of」意為「擺脫……、免於……」，符合語意。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "physical",
+            "zh": "身體的"
+          },
+          {
+            "label": "B",
+            "text": "perceptual",
+            "zh": "知覺的"
+          },
+          {
+            "label": "C",
+            "text": "mental",
+            "zh": "心理的"
+          },
+          {
+            "label": "D",
+            "text": "external",
+            "zh": "外部的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "後文都在描述體液分布、臉部浮腫、頭痛與噁心等生理反應，故選「physical」（身體的）。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "redistribute",
+            "zh": "重新分布（原形動詞）"
+          },
+          {
+            "label": "B",
+            "text": "redistributed",
+            "zh": "重新分布（過去式／分詞）"
+          },
+          {
+            "label": "C",
+            "text": "redistributing",
+            "zh": "重新分布（現在分詞）"
+          },
+          {
+            "label": "D",
+            "text": "being redistributed",
+            "zh": "正被重新分布"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "本句主詞為複數名詞「our body fluids」，缺乏主要動詞，且敘述客觀生理現象應使用現在簡單式，故選原形動詞「redistribute」（在此作不及物動詞「重新分布」）。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "contagious",
+            "zh": "具傳染性的"
+          },
+          {
+            "label": "B",
+            "text": "unusual",
+            "zh": "不尋常的"
+          },
+          {
+            "label": "C",
+            "text": "severe",
+            "zh": "嚴重的"
+          },
+          {
+            "label": "D",
+            "text": "aggressive",
+            "zh": "具侵略性的"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "後文提到火星任務耗時長達三年，遠久於登月任務，因此對身體造成的浮腫等健康影響會更「嚴重」（severe）。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "varied with",
+            "zh": "隨……而變化"
+          },
+          {
+            "label": "B",
+            "text": "brought about",
+            "zh": "引起、導致"
+          },
+          {
+            "label": "C",
+            "text": "transferred from",
+            "zh": "從……轉移"
+          },
+          {
+            "label": "D",
+            "text": "accompanied by",
+            "zh": "伴隨著"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "「be accompanied by……」為固定搭配，意為「伴隨著……」。此處指查理布朗效應常伴隨太空暈動症、頭痛與噁心等症狀。"
+      }
+    ]
+  },
+  {
+    "id": "fill_112_21_30",
+    "exam_year": 112,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "title_zh": "正確補水的科學觀念",
+    "passage_en": "Water makes up more than half of our body weight. To sustain this amount of fluid in our bodies, plain water is considered our best choice, for it contains no sugar and no calories. Yet, is water always the healthiest drink we can {{21}} ? Well, it depends on who and where we are, and what we're doing. Obviously, a physically {{22}} person with an outdoor job under the sun will need to drink more fluid than a desk-bound person who lives and works in an air-conditioned place. But there's more to it than that. When a person sweats, he loses water and salt, so he needs to replace both. Replacing lost fluid with just plain water means the body has too much water and not enough salt. To {{23}} things out, the body will get rid of water by producing urine. For this reason, milk can actually be more {{24}} than drinking water. Milk naturally contains salt and lactose, a sugar which the human body needs in small amounts to help stimulate water {{25}} . Coconut water, which contains salt and carbohydrates, is also more functional than water at restoring and maintaining a normal fluid {{26}} after exercise. For the average person, however, water remains a very good {{27}} for keeping hydrated — if you know how to drink it. The secret is: Never wait until the body is telling you you're thirsty, since there must already have been significant changes in your body for it to eventually {{28}} your consciousness. At that point, it might be well past the best moment to take in fluid. Also, drinking a lot of liquid in one go can cause more water to {{29}} the body quickly and come out as urine. To {{30}} this, you need to drink water throughout the day to maintain your hydration levels.",
+    "translation_zh": "水佔了我們體重的一半以上。為了維持體內這麼多的水分，白開水被認為是最佳選擇，因為它不含糖分也沒有熱量。然而，水總是我們能拿取的最健康飲品嗎？這取決於我們是誰、身在何處以及正在做什麼。顯然，在烈日下從事戶外工作、身體活動量大的人，需要比在冷氣房生活與工作的久坐上班族喝更多液體。但事情不僅如此。當人流汗時，會同時流失水分和鹽分，因此兩者都需要補充。若只用白開水補充流失的液體，意味著體內水分過多而鹽分不足。為了使體內達到平衡，身體會藉由排尿來排出水分。基於這個原因，喝牛奶其實可能比喝白開水更有效。牛奶天然含有鹽分與乳糖，人體需要少量的乳糖來協助刺激水分的吸收。含有鹽分與碳水化合物的椰子水，在運動後恢復並維持正常體液狀態方面，也比白開水更具功效。不過對一般人而言，只要懂得如何喝水，水依然是維持水分的極佳選擇。祕訣在於：千萬別等到身體告訴你口渴了才喝，因為你的身體一定早已發生顯著變化，最後才會提醒你的意識。到那時候，可能早就錯過了補水的最佳時機。此外，一次喝下大量液體會導致更多水分迅速通過身體並以尿液形式排出。為了對抗這種情況，你需要在一天當中分次飲水，以維持體內的水分含量。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "absorption",
+        "zh": "(n.) 吸收"
+      },
+      {
+        "label": "B",
+        "text": "active",
+        "zh": "(adj.) 活躍的、好動的"
+      },
+      {
+        "label": "C",
+        "text": "alert",
+        "zh": "(v.) 使警覺、提醒"
+      },
+      {
+        "label": "D",
+        "text": "combat",
+        "zh": "(v.) 對抗、防止"
+      },
+      {
+        "label": "E",
+        "text": "option",
+        "zh": "(n.) 選擇"
+      },
+      {
+        "label": "F",
+        "text": "effective",
+        "zh": "(adj.) 有效的"
+      },
+      {
+        "label": "G",
+        "text": "even",
+        "zh": "(v.) 使平坦、使均衡"
+      },
+      {
+        "label": "H",
+        "text": "status",
+        "zh": "(n.) 狀態、狀況"
+      },
+      {
+        "label": "I",
+        "text": "pass through",
+        "zh": "(phr.) 通過、穿過"
+      },
+      {
+        "label": "J",
+        "text": "reach for",
+        "zh": "(phr.) 伸手拿取"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "J",
+        "explanation_zh": "助動詞「can」後需接原形動詞或片語，且受詞為「drink」（飲品），故選「reach for」（伸手拿取），表示隨手可得的飲品。"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "B",
+        "explanation_zh": "空格位於副詞「physically」與名詞「person」之間，需填入形容詞。「physically active」為常見搭配，意為「身體活動量大的」，與後文的「desk-bound」（久坐辦公桌的）形成對比。"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "G",
+        "explanation_zh": "不定詞「To」後接原形動詞。「even …… out」為固定片語，意為「使……平衡／均衡」，此處指身體藉排尿來平衡體內過多的水分與不足的鹽分。"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "F",
+        "explanation_zh": "be 動詞與「more」後需接形容詞構成比較級，表示牛奶比白開水「更有效」（effective）。"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "A",
+        "explanation_zh": "名詞「water」在此修飾空格中的名詞，構成複合名詞「water absorption」（水分吸收），作「stimulate」的受詞。"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "H",
+        "explanation_zh": "形容詞「normal」與名詞「fluid」後需接名詞，構成「normal fluid status」（正常的體液狀態），符合運動後補水維持生理狀態的語意。"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "E",
+        "explanation_zh": "「a very good」後接單數可數名詞。此處呼應第一段提到的「best choice」，故選同義詞「option」（選擇）。"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "C",
+        "explanation_zh": "不定詞「to」後接原形及物動詞，受詞為「your consciousness」（你的意識），故選「alert」（提醒、使警覺）。"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "I",
+        "explanation_zh": "「cause + 受詞 + to + 原形動詞」的句型中，受詞為「more water」，後文接「and come out as urine」（並以尿液排出），故選「pass through」（通過）身體。"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "D",
+        "explanation_zh": "不定詞「To」後接原形及物動詞，受詞「this」指代前句「水分快速排出」的情況，故選「combat」（對抗、防止）。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_113_11_15",
+    "exam_year": 113,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "title_zh": "神祕客的評鑑任務",
+    "passage_en": "Mystery shoppers are paid consumers who are hired to shop in stores and collect data. They are sent to a wide variety of service-based businesses, including stores, restaurants, and banks — potentially anywhere customers are served. Sometimes referred to as secret shoppers, mystery shoppers {{11}} regular customers to purchase items, eat in restaurants, make inquiries, or return items. They grade and report on the quality of products, customer service, and environment of the stores {{12}} they are assigned. When evaluating a business, mystery shoppers have to follow certain standard procedures to avoid {{13}} . They are often given a checklist that provides directions on what to observe or look out for to ensure consistency. Sometimes these shoppers collect data about their \"normal\" observations, such as cleanliness of the store or timeliness of the service. They may also pretend to be {{14}} customers, arguing with a salesperson without a good reason. With the data they collect, mystery shoppers can identify areas for {{15}} and thereby help enhance the quality of products and services. In this way, these secret shoppers may help a business gain a competitive edge.",
+    "translation_zh": "神祕客是受僱前往商店消費並蒐集資料的付費消費者。他們會被派往各式各樣的服務業店家，包括商店、餐廳與銀行——幾乎是任何有提供顧客服務的地方。有時也被稱為祕密客，神祕客會假扮成一般顧客去購買商品、在餐廳用餐、詢問問題或退貨。他們會針對被指派前往的店家，就其產品品質、顧客服務與環境進行評分與回報。在評估企業時，神祕客必須遵循某些標準程序，以避免個人偏見。他們通常會拿到一份檢核表，上面提供應觀察或留意的項目指引，以確保評鑑的一致性。有時這些神祕客會蒐集關於「一般」觀察項目的資料，例如店內整潔度或服務的即時性。他們也可能假裝成難纏的顧客，毫無理由地與銷售人員爭執。藉由所蒐集的資料，神祕客能找出有待改進的項目，進而協助提升產品與服務品質。透過這種方式，這些祕密客能幫助企業取得競爭優勢。",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "call for",
+            "zh": "要求、需要"
+          },
+          {
+            "label": "B",
+            "text": "pose as",
+            "zh": "假扮成、冒充"
+          },
+          {
+            "label": "C",
+            "text": "attend to",
+            "zh": "處理、照料"
+          },
+          {
+            "label": "D",
+            "text": "engage in",
+            "zh": "從事、參與"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "神祕客是受僱蒐集資料的調查員，必須「假扮成」（pose as）一般顧客進行消費，才能觀察到真實的服務狀況。"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "in that",
+            "zh": "因為、既然"
+          },
+          {
+            "label": "B",
+            "text": "with which",
+            "zh": "藉此、與之"
+          },
+          {
+            "label": "C",
+            "text": "for that",
+            "zh": "為了那件事"
+          },
+          {
+            "label": "D",
+            "text": "to which",
+            "zh": "被指派前往的（介系詞＋關代）"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "動詞「assign」的搭配為「be assigned to + 地點／機構」（被指派前往……），此處將介系詞「to」移至關係代名詞「which」之前，修飾先行詞「the stores」。"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "keen competitions",
+            "zh": "激烈競爭"
+          },
+          {
+            "label": "B",
+            "text": "financial hardship",
+            "zh": "經濟困難"
+          },
+          {
+            "label": "C",
+            "text": "racial conflicts",
+            "zh": "種族衝突"
+          },
+          {
+            "label": "D",
+            "text": "personal bias",
+            "zh": "個人偏見"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "後文提到使用檢核表是為了「ensure consistency」（確保一致性），因此遵循標準程序的目的是避免「personal bias」（個人偏見）。"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "difficult",
+            "zh": "難纏的、刁難的"
+          },
+          {
+            "label": "B",
+            "text": "potential",
+            "zh": "潛在的"
+          },
+          {
+            "label": "C",
+            "text": "constant",
+            "zh": "持續的"
+          },
+          {
+            "label": "D",
+            "text": "anonymous",
+            "zh": "匿名的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "「difficult」在此作「難應付的、難纏的」解（二次引申義），與後文「arguing with a salesperson without a good reason」（無理取鬧與店員爭執）相呼應。"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "distribution",
+            "zh": "分配、分發"
+          },
+          {
+            "label": "B",
+            "text": "expectation",
+            "zh": "期待"
+          },
+          {
+            "label": "C",
+            "text": "improvement",
+            "zh": "改進、改善"
+          },
+          {
+            "label": "D",
+            "text": "management",
+            "zh": "管理"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "「areas for improvement」為常見搭配，意為「有待改進之處」，且與後文「enhance the quality」（提升品質）語意一致。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_113_16_20",
+    "exam_year": 113,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "工業革命的人肉鬧鐘",
+    "passage_en": "The modern worker rolls out of bed, groans, and turns off an alarm clock before reluctantly getting up for the day's work. But how did people get to work on time before alarm clocks were widely used? During the second Industrial Age, people toiled at unusual hours in mines or factories and often had to get up for work early in the morning. They {{16}} alarm clocks because adjustable alarms had been invented by the mid-19th century. But the new device was still relatively expensive and unreliable. British workers thus relied on a human alarm clock known as a \"knocker-up.\" {{17}} sticks or pea shooters, the human alarms would tour the streets, tap on windows, or blast them with dried peas, trying to wake paying customers in time for work. Whether they wielded r ods or pea shooters, knockers-up became {{18}} throughout the United Kingdom. Every morning, these people, often older in age, were seen in big streets and small alleys, waking up their customers professionally. They usually would not leave people's houses until they were sure their customers were awake. While the practice continued in some parts of the country until the 1970s, it {{19}} as alarm clocks became more widespread and affordable. Today, beeping alarm clocks and smartphones that play morning music are surely simpler and more convenient. However, they cannot {{20}} the personal attention coming from the distinctive tap of a pea shooter.",
+    "translation_zh": "現代上班族會翻身下床、呻吟一聲，關掉鬧鐘後才不情願地起身開始一天的工作。但在鬧鐘普及之前，人們是如何準時上班的呢？在第二次工業革命時期，人們在礦坑或工廠裡於不尋常的時段辛勤工作，經常得在清晨早起上工。當時他們本來可以使用鬧鐘，因為可調式鬧鐘在十九世紀中葉便已問世。但這項新裝置當時仍相當昂貴且不可靠。因此，英國勞工仰賴一種被稱為「敲門人」的人肉鬧鐘。這些人肉鬧鐘配備著木棍或吹豆槍，沿街巡迴敲打窗戶，或用乾豌豆射擊窗戶，設法在上班前及時叫醒付費的顧客。無論手持木棍還是吹豆槍，敲門人成為全英國隨處可見的熟悉身影。每天早晨，這些大多較年長的人會出現在大街小巷中，專業地叫醒他們的顧客。他們通常會等到確定顧客已經清醒後才離開。雖然這項職業在英國部分地區一直持續到1970年代，但隨著鬧鐘變得更加普及且價格實惠，它便逐漸式微。如今，發出嗶嗶聲的鬧鐘與能播放晨間音樂的智慧型手機固然更簡單便利，然而，它們卻比不上吹豆槍那獨特敲擊聲所帶來的個人化關懷。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "must be using",
+            "zh": "一定正在使用"
+          },
+          {
+            "label": "B",
+            "text": "could have used",
+            "zh": "本來可以使用"
+          },
+          {
+            "label": "C",
+            "text": "had hardly used",
+            "zh": "幾乎未使用"
+          },
+          {
+            "label": "D",
+            "text": "were mostly using",
+            "zh": "大多正在使用"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "「could have + p.p.」表示與過去事實相反的假設，意為「當時本來可以……（卻沒有）」。因為鬧鐘雖已發明，但太貴又不可靠，所以人們並未使用。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "Aimed at",
+            "zh": "針對、瞄準"
+          },
+          {
+            "label": "B",
+            "text": "Trained for",
+            "zh": "為……受訓"
+          },
+          {
+            "label": "C",
+            "text": "Equipped with",
+            "zh": "配備著"
+          },
+          {
+            "label": "D",
+            "text": "Exhausted by",
+            "zh": "因……而筋疲力竭"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "本句為分詞構句，還原為「As they were equipped with sticks or pea shooters……」，意為「配備著木棍或吹豆槍」，故選「Equipped with」。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "familiar presences",
+            "zh": "熟悉的存在"
+          },
+          {
+            "label": "B",
+            "text": "distant memories",
+            "zh": "遙遠的記憶"
+          },
+          {
+            "label": "C",
+            "text": "vague images",
+            "zh": "模糊的印象"
+          },
+          {
+            "label": "D",
+            "text": "public eyesores",
+            "zh": "公共礙眼之物"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "後文提到每天早晨在大街小巷都能看見他們（were seen in big streets and small alleys），可見敲門人成為全英國「熟悉的存在」（familiar presences）。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "remained",
+            "zh": "維持、留下"
+          },
+          {
+            "label": "B",
+            "text": "dismissed",
+            "zh": "解散、駁回"
+          },
+          {
+            "label": "C",
+            "text": "revised",
+            "zh": "修訂"
+          },
+          {
+            "label": "D",
+            "text": "declined",
+            "zh": "衰落、式微"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "由連接詞「While」（雖然）可知前後語氣對比：雖然這項作法持續到1970年代，但隨著鬧鐘普及又便宜，它便逐漸「式微」（declined）。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "forget",
+            "zh": "忘記"
+          },
+          {
+            "label": "B",
+            "text": "change",
+            "zh": "改變"
+          },
+          {
+            "label": "C",
+            "text": "match",
+            "zh": "比得上、匹敵"
+          },
+          {
+            "label": "D",
+            "text": "regret",
+            "zh": "後悔"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "「match」在此作及物動詞，意為「比得上、與……相匹敵」（一詞多義）。現代鬧鐘雖然方便，但仍比不上敲門人帶來的貼心關懷。"
+      }
+    ]
+  },
+  {
+    "id": "fill_113_21_30",
+    "exam_year": 113,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "title_zh": "日本風之電話的思念",
+    "passage_en": "On a hilltop overlooking the 2011-tsunami hit Otsuchi Town in northeastern Japan, there is a white phone booth standing all alone in the wind. The lonely \"wind phone\" serves to connect family members to their {{21}} loved ones who died in the tsunami that claimed 18,000 lives. People come to speak to those they have lost, to say the words they never got to say on that {{22}} day. The idea for the wind phone was first {{23}} by a Japanese garden designer named Itaru Sasaki, who was grieving over the death of his cousin in 2010, before the tsunami. Feeling that he needed a private space to help him navigate through the {{24}} , Sasaki positioned a booth where he could \"speak\" to the dead relative. The booth he built {{25}} only an old dial phone with a disconnected phone line. When he stepped into the booth, he could pick up the phone to call his cousin, telling him how he was, and how he missed him. Sasaki stated in an interview: \"Because my thoughts couldn't be {{26}} through a regular phone line, I wanted them to be carried on the wind.\" Hence, the wind phone allows Sasaki to create a one-way conversation with deep, soulful personal meaning, and renders the grieving process more {{27}} for him. Sasaki opened his wind phone to th e public in 2011, after the devastating tsunami. News about the phone gradually spread, and the booth has become a {{28}} between the living and the dead. Phones resembling the wind phone have since been built around the world. Some were even set up to allow people to call their loved ones lost in the COVID-19 pandemic. Grieving is a natural {{29}} for coping with loss of a loved one, and people grieve in various ways. For those who speak into the wind phone, {{30}} is always there: They believe that their messages will — through some unknown way — reach the deceased.",
+    "translation_zh": "在日本東北部俯瞰著2011年受海嘯重創的大槌町山頂上，有一座白色電話亭孤零零地佇立在風中。這座孤寂的「風之電話」，是用來將家屬與在奪走一萬八千條人命的海嘯中喪生的已故親人連結起來。人們前來對失去的摯愛說話，訴說在那個決定命運的日子裡沒來得及說出口的話。風之電話的構想最初是由一位名叫佐佐木格的日本庭園設計師提出的，他在2010年海嘯發生前正因表親過世而哀傷不已。由於覺得自己需要一個私密空間來協助度過悲傷，佐佐木設置了一座能讓他與逝去親人「對話」的電話亭。他建造的電話亭裡僅放置了一部沒有接上電話線的舊式轉盤電話。當他走進電話亭時，可以拿起話筒打給表親，告訴他自己的近況，以及他有多麼想念他。佐佐木在受訪時表示：「因為我的思念無法透過一般的電話線傳遞，我希望它們能乘著風傳達出去。」因此，風之電話讓佐佐木得以創造一場具有深沉、觸動心靈之個人意義的單向對話，也讓哀悼的過程對他而言變得較能承受。在2011年毀滅性的海嘯過後，佐佐木向大眾開放了他的風之電話。關於這部電話的消息逐漸傳開，這座電話亭也成為生者與逝者之間的橋樑。此後，世界各地陸續建起了類似風之電話的設施，有些甚至專為讓人們打給在新冠疫情中失去的摯愛而設立。悲傷是面對失去摯愛時一種自然的調適機制，每個人哀悼的方式各不相同。對那些對著風之電話傾訴的人而言，希望永遠存在：他們相信自己的訊息終將以某種未知的方式傳達給逝者。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "passed on",
+        "zh": "(phr.) 傳達、傳遞"
+      },
+      {
+        "label": "B",
+        "text": "bridge",
+        "zh": "(n.) 橋樑、紐帶"
+      },
+      {
+        "label": "C",
+        "text": "sorrow",
+        "zh": "(n.) 悲傷、哀痛"
+      },
+      {
+        "label": "D",
+        "text": "hope",
+        "zh": "(n.) 希望"
+      },
+      {
+        "label": "E",
+        "text": "departed",
+        "zh": "(adj.) 已故的、離世的"
+      },
+      {
+        "label": "F",
+        "text": "mechanism",
+        "zh": "(n.) 機制"
+      },
+      {
+        "label": "G",
+        "text": "housed",
+        "zh": "(v.) 容納、放置"
+      },
+      {
+        "label": "H",
+        "text": "manageable",
+        "zh": "(adj.) 可應付的、可處理的"
+      },
+      {
+        "label": "I",
+        "text": "fateful",
+        "zh": "(adj.) 決定命運的、災難性的"
+      },
+      {
+        "label": "J",
+        "text": "brought forth",
+        "zh": "(phr.) 提出、催生"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "E",
+        "explanation_zh": "空格位於所有格「their」與名詞「loved ones」之間，需填入形容詞。「departed」在此作形容詞，意為「已故的、離世的」，與後文「who died in the tsunami」呼應。"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "I",
+        "explanation_zh": "空格位於「that」與名詞「day」之間，需填入形容詞修飾造成重大傷亡的海嘯發生當天，故選「fateful」（決定命運的、災難性的）。"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "J",
+        "explanation_zh": "主詞為「The idea」，後接被動語態「was first …… by」，需填入過去分詞片語。「bring forth」意為「提出（想法、構想）」，符合句意。"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "C",
+        "explanation_zh": "定冠詞「the」後接名詞。前文提到主角正因親人過世而哀痛（grieving），故選「sorrow」（悲傷），表示「度過悲傷」。"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "G",
+        "explanation_zh": "主詞為「The booth he built」，缺乏過去式及物動詞，受詞為「an old dial phone」，故選「housed」（容納、放置）。"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "A",
+        "explanation_zh": "「couldn't be + 過去分詞」構成被動語態，主詞為「my thoughts」（我的思念），透過電話線「傳遞」，故選「passed on」。"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "H",
+        "explanation_zh": "「render + 受詞 + more + 形容詞」為固定句型，表示使哀悼的過程變得「較能承受／應付」（manageable）。"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "B",
+        "explanation_zh": "不定冠詞「a」後接單數可數名詞，且常與「between A and B」搭配，故選「bridge」（橋樑、紐帶），比喻連結生者與逝者。"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "F",
+        "explanation_zh": "「a natural」後接單數可數名詞，指哀傷是人類面對失落時的一種自然「機制」（mechanism）。"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "D",
+        "explanation_zh": "空格為單數主詞（搭配動詞「is」），冒號後說明人們相信訊息終將傳達給逝者，可見心中懷抱著「希望」（hope）。"
+      }
+    ]
+  }
+]

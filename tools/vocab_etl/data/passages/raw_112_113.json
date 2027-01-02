@@ -1,0 +1,666 @@
+[
+  {
+    "id": "cloze_112_11_15",
+    "exam_year": 112,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "passage_en": "In certain forests, when you look up you will see a network of cracks formed by gaps between the outermost edges of tree branches. It looks like a precisely engineered jigsaw puzzle, each branch growing just perfectly so it almost, {{11}} , touches the neighboring tree . This beautiful phenomenon is called crown shyness. Scientists have been discussing crown shyness since the 1920s, proposing {{12}} explanations for the phenomenon. Some researchers point out that as trees often grow close together, treetops can easily collide and break when swayed by the wind. In order to protect their branches from breakage, trees maintain \"shyness gaps\" — spaces large enough to prevent them from touching their neighbors. Other scientists suggest that plants, like animals, {{13}} resources — nutrients, water, space, and light. In forested areas with thick tree crowns, there is intense struggle for these resources. Gaps in the treetops resulting from crown shyness may allow trees to increase their {{14}} light and enhance photosynthesis. Additionally, by having branches that do not touch those of their neighbors, trees may be able to limit the spread of leaf-eating insects, and potentially also the transmission of diseases from tree to tree. {{15}} decades of investigation, ther e is no consensus on exactly what causes the beautiful and mysterious phenomenon of crown shyness.",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "in no time"
+          },
+          {
+            "label": "B",
+            "text": "by all means"
+          },
+          {
+            "label": "C",
+            "text": "but not quite"
+          },
+          {
+            "label": "D",
+            "text": "and pretty much"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "universal"
+          },
+          {
+            "label": "B",
+            "text": "productive"
+          },
+          {
+            "label": "C",
+            "text": "conventional"
+          },
+          {
+            "label": "D",
+            "text": "multiple"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "get over"
+          },
+          {
+            "label": "B",
+            "text": "compete for"
+          },
+          {
+            "label": "C",
+            "text": "give way to"
+          },
+          {
+            "label": "D",
+            "text": "make up for"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "reliance on"
+          },
+          {
+            "label": "B",
+            "text": "exposure to"
+          },
+          {
+            "label": "C",
+            "text": "sensitivity to"
+          },
+          {
+            "label": "D",
+            "text": "reflection on"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "For"
+          },
+          {
+            "label": "B",
+            "text": "Besides"
+          },
+          {
+            "label": "C",
+            "text": "Despite"
+          },
+          {
+            "label": "D",
+            "text": "Concerning"
+          }
+        ],
+        "answer_label": "C"
+      }
+    ]
+  },
+  {
+    "id": "cloze_112_16_20",
+    "exam_year": 112,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "Gravity has been at the top of the science agenda since the start of Mars missions. In the earlier days of space travel, scientists tried to overcome the force of gravity so that a rocket could shoot {{16}} Earth's pull in order to land humans on the moon. Today, they are more interested in how reduced gravity affects the astronauts' {{17}} condition. Our bodies have evolved to exist within Earth's gravity (1 g), not in the weightlessness of space (0 g) or the microgravity of Mars (0.3 g). When on Earth, we have more fluids in our lower body because they are pulled down by Earth's gravity. However, with the absence of gravity in the outer space, our body fluids {{18}} , shifting toward the upper body and the head. As a result, the astronauts have swollen, puffy faces, very much resembling that of the round-headed Charlie Brown in the famous comic strip. This \"Charlie Brown effect\" will be more {{19}} when the astronauts go on their Mars missions, which will take about three years to complete, much longer than missions to the moon. Moreover, the effect is often {{20}} space motion sickness, headaches, and nausea. Such a syndrome is considered the top health risk for the astronauts, and scientists are still trying to figure out how it may be prevented.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "back to"
+          },
+          {
+            "label": "B",
+            "text": "free of"
+          },
+          {
+            "label": "C",
+            "text": "long before"
+          },
+          {
+            "label": "D",
+            "text": "straight on"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "physical"
+          },
+          {
+            "label": "B",
+            "text": "perceptual"
+          },
+          {
+            "label": "C",
+            "text": "mental"
+          },
+          {
+            "label": "D",
+            "text": "external"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "redistribute"
+          },
+          {
+            "label": "B",
+            "text": "redistributed"
+          },
+          {
+            "label": "C",
+            "text": "redistributing"
+          },
+          {
+            "label": "D",
+            "text": "being redistributed"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "contagious"
+          },
+          {
+            "label": "B",
+            "text": "unusual"
+          },
+          {
+            "label": "C",
+            "text": "severe"
+          },
+          {
+            "label": "D",
+            "text": "aggressive"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "varied with"
+          },
+          {
+            "label": "B",
+            "text": "brought about"
+          },
+          {
+            "label": "C",
+            "text": "transferred from"
+          },
+          {
+            "label": "D",
+            "text": "accompanied by"
+          }
+        ],
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "fill_112_21_30",
+    "exam_year": 112,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "passage_en": "Water makes up more than half of our body weight. To sustain this amount of fluid in our bodies, plain water is considered our best choice, for it contains no sugar and no calories. Yet, is water always the healthiest drink we can {{21}} ? Well, it depends on who and where we are, and what we're doing. Obviously, a physically {{22}} person with an outdoor job under the sun will need to drink more fluid than a desk-bound person who lives and works in an air-conditioned place. But there's more to it than that. When a person sweats, he loses water and salt, so he needs to replace both. Replacing lost fluid with just plain water means the body has too much water and not enough salt. To {{23}} things out, the body will get rid of water by producing urine. For this reason, milk can actually be more {{24}} than drinking water. Milk naturally contains salt and lactose, a sugar which the human body needs in small amounts to help stimulate water {{25}} . Coconut water, which contains salt and carbohydrates, is also more functional than water at restoring and maintaining a normal fluid {{26}} after exercise. For the average person, however, water remains a very good {{27}} for keeping hydrated — if you know how to drink it. The secret is: Never wait until the body is telling you you're thirsty, since there must already have been significant changes in your body for it to eventually {{28}} your consciousness. At that point, it might be well past the best moment to take in fluid. Also, drinking a lot of liquid in one go can cause more water to {{29}} the body quickly and come out as urine. To {{30}} this, you need to drink water throughout the day to maintain your hydration levels.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "absorption"
+      },
+      {
+        "label": "B",
+        "text": "active"
+      },
+      {
+        "label": "C",
+        "text": "alert"
+      },
+      {
+        "label": "D",
+        "text": "combat"
+      },
+      {
+        "label": "E",
+        "text": "option"
+      },
+      {
+        "label": "F",
+        "text": "effective"
+      },
+      {
+        "label": "G",
+        "text": "even"
+      },
+      {
+        "label": "H",
+        "text": "status"
+      },
+      {
+        "label": "I",
+        "text": "pass through"
+      },
+      {
+        "label": "J",
+        "text": "reach for"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "cloze_113_11_15",
+    "exam_year": 113,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "passage_en": "Mystery shoppers are paid consumers who are hired to shop in stores and collect data. They are sent to a wide variety of service-based businesses, including stores, restaurants, and banks — potentially anywhere customers are served. Sometimes referred to as secret shoppers, mystery shoppers {{11}} regular customers to purchase items, eat in restaurants, make inquiries, or return items. They grade and report on the quality of products, customer service, and environment of the stores {{12}} they are assigned. When evaluating a business, mystery shoppers have to follow certain standard procedures to avoid {{13}} . They are often given a checklist that provides directions on what to observe or look out for to ensure consistency. Sometimes these shoppers collect data about their \"normal\" observations, such as cleanliness of the store or timeliness of the service. They may also pretend to be {{14}} customers, arguing with a salesperson without a good reason. With the data they collect, mystery shoppers can identify areas for {{15}} and thereby help enhance the quality of products and services. In this way, these secret shoppers may help a business gain a competitive edge.",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "call for"
+          },
+          {
+            "label": "B",
+            "text": "pose as"
+          },
+          {
+            "label": "C",
+            "text": "attend to"
+          },
+          {
+            "label": "D",
+            "text": "engage in"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "in that"
+          },
+          {
+            "label": "B",
+            "text": "with which"
+          },
+          {
+            "label": "C",
+            "text": "for that"
+          },
+          {
+            "label": "D",
+            "text": "to which"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "keen competitions"
+          },
+          {
+            "label": "B",
+            "text": "financial hardship"
+          },
+          {
+            "label": "C",
+            "text": "racial conflicts"
+          },
+          {
+            "label": "D",
+            "text": "personal bias"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "difficult"
+          },
+          {
+            "label": "B",
+            "text": "potential"
+          },
+          {
+            "label": "C",
+            "text": "constant"
+          },
+          {
+            "label": "D",
+            "text": "anonymous"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "distribution"
+          },
+          {
+            "label": "B",
+            "text": "expectation"
+          },
+          {
+            "label": "C",
+            "text": "improvement"
+          },
+          {
+            "label": "D",
+            "text": "management"
+          }
+        ],
+        "answer_label": "C"
+      }
+    ]
+  },
+  {
+    "id": "cloze_113_16_20",
+    "exam_year": 113,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "The modern worker rolls out of bed, groans, and turns off an alarm clock before reluctantly getting up for the day's work. But how did people get to work on time before alarm clocks were widely used? During the second Industrial Age, people toiled at unusual hours in mines or factories and often had to get up for work early in the morning. They {{16}} alarm clocks because adjustable alarms had been invented by the mid-19th century. But the new device was still relatively expensive and unreliable. British workers thus relied on a human alarm clock known as a \"knocker-up.\" {{17}} sticks or pea shooters, the human alarms would tour the streets, tap on windows, or blast them with dried peas, trying to wake paying customers in time for work. Whether they wielded r ods or pea shooters, knockers-up became {{18}} throughout the United Kingdom. Every morning, these people, often older in age, were seen in big streets and small alleys, waking up their customers professionally. They usually would not leave people's houses until they were sure their customers were awake. While the practice continued in some parts of the country until the 1970s, it {{19}} as alarm clocks became more widespread and affordable. Today, beeping alarm clocks and smartphones that play morning music are surely simpler and more convenient. However, they cannot {{20}} the personal attention coming from the distinctive tap of a pea shooter.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "must be using"
+          },
+          {
+            "label": "B",
+            "text": "could have used"
+          },
+          {
+            "label": "C",
+            "text": "had hardly used"
+          },
+          {
+            "label": "D",
+            "text": "were mostly using"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "Aimed at"
+          },
+          {
+            "label": "B",
+            "text": "Trained for"
+          },
+          {
+            "label": "C",
+            "text": "Equipped with"
+          },
+          {
+            "label": "D",
+            "text": "Exhausted by"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "familiar presences"
+          },
+          {
+            "label": "B",
+            "text": "distant memories"
+          },
+          {
+            "label": "C",
+            "text": "vague images"
+          },
+          {
+            "label": "D",
+            "text": "public eyesores"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "remained"
+          },
+          {
+            "label": "B",
+            "text": "dismissed"
+          },
+          {
+            "label": "C",
+            "text": "revised"
+          },
+          {
+            "label": "D",
+            "text": "declined"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "forget"
+          },
+          {
+            "label": "B",
+            "text": "change"
+          },
+          {
+            "label": "C",
+            "text": "match"
+          },
+          {
+            "label": "D",
+            "text": "regret"
+          }
+        ],
+        "answer_label": "C"
+      }
+    ]
+  },
+  {
+    "id": "fill_113_21_30",
+    "exam_year": 113,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "passage_en": "On a hilltop overlooking the 2011-tsunami hit Otsuchi Town in northeastern Japan, there is a white phone booth standing all alone in the wind. The lonely \"wind phone\" serves to connect family members to their {{21}} loved ones who died in the tsunami that claimed 18,000 lives. People come to speak to those they have lost, to say the words they never got to say on that {{22}} day. The idea for the wind phone was first {{23}} by a Japanese garden designer named Itaru Sasaki, who was grieving over the death of his cousin in 2010, before the tsunami. Feeling that he needed a private space to help him navigate through the {{24}} , Sasaki positioned a booth where he could \"speak\" to the dead relative. The booth he built {{25}} only an old dial phone with a disconnected phone line. When he stepped into the booth, he could pick up the phone to call his cousin, telling him how he was, and how he missed him. Sasaki stated in an interview: \"Because my thoughts couldn't be {{26}} through a regular phone line, I wanted them to be carried on the wind.\" Hence, the wind phone allows Sasaki to create a one-way conversation with deep, soulful personal meaning, and renders the grieving process more {{27}} for him. Sasaki opened his wind phone to th e public in 2011, after the devastating tsunami. News about the phone gradually spread, and the booth has become a {{28}} between the living and the dead. Phones resembling the wind phone have since been built around the world. Some were even set up to allow people to call their loved ones lost in the COVID-19 pandemic. Grieving is a natural {{29}} for coping with loss of a loved one, and people grieve in various ways. For those who speak into the wind phone, {{30}} is always there: They believe that their messages will — through some unknown way — reach the deceased.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "passed on"
+      },
+      {
+        "label": "B",
+        "text": "bridge"
+      },
+      {
+        "label": "C",
+        "text": "sorrow"
+      },
+      {
+        "label": "D",
+        "text": "hope"
+      },
+      {
+        "label": "E",
+        "text": "departed"
+      },
+      {
+        "label": "F",
+        "text": "mechanism"
+      },
+      {
+        "label": "G",
+        "text": "housed"
+      },
+      {
+        "label": "H",
+        "text": "manageable"
+      },
+      {
+        "label": "I",
+        "text": "fateful"
+      },
+      {
+        "label": "J",
+        "text": "brought forth"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "D"
+      }
+    ]
+  }
+]

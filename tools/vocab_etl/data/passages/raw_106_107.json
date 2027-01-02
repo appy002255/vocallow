@@ -1,0 +1,906 @@
+[
+  {
+    "id": "cloze_106_16_20",
+    "exam_year": 106,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "You begin to notice a bit of pain on your eyelid each time you blink. You {{16}} the mirror to find a tiny red spot on the base of your lower lashes. These {{17}} are probably the beginning of an eye stye. An eye stye is a small bump, resembling a pimple, that develops when an oil gland at the edge of an eyelid becomes infected by bacteria. These bacteria are found in the nose and are easily {{18}} to the eye when you rub your nose, then your eye. Pus will build up in the center of the stye, causing a yellowish spot. Usually a stye is accompanied by a swollen eye. {{19}} a stye can look unpleasant at times, it is usually harmless and doesn't cause vision problems. Most styes heal on their own within a few days. You might speed up healing time by gently pressing a warm washcloth {{20}} your eyelid for 10 minutes, 3 or 4 times a day. Make sure you don't squeeze or pop a stye like you would a pimple. Doing so may cause a severe eye infection.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "check out"
+          },
+          {
+            "label": "B",
+            "text": "look into"
+          },
+          {
+            "label": "C",
+            "text": "watch over"
+          },
+          {
+            "label": "D",
+            "text": "see through"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "incidents"
+          },
+          {
+            "label": "B",
+            "text": "measures"
+          },
+          {
+            "label": "C",
+            "text": "symptoms"
+          },
+          {
+            "label": "D",
+            "text": "explanations"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "attracted"
+          },
+          {
+            "label": "B",
+            "text": "contributed"
+          },
+          {
+            "label": "C",
+            "text": "exposed"
+          },
+          {
+            "label": "D",
+            "text": "transferred"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "As"
+          },
+          {
+            "label": "B",
+            "text": "If"
+          },
+          {
+            "label": "C",
+            "text": "Unless"
+          },
+          {
+            "label": "D",
+            "text": "Although"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "against"
+          },
+          {
+            "label": "B",
+            "text": "among"
+          },
+          {
+            "label": "C",
+            "text": "about"
+          },
+          {
+            "label": "D",
+            "text": "after"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_106_21_25",
+    "exam_year": 106,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "passage_en": "Shoes are hugely important for protecting our feet, especially in places like Africa, where healthcare provision is limited. Unfortunately, shoes are not always readily available for people living in poverty, {{21}} shoes that are the right size. Almost as soon as a child receives shoes to wear, he/she is likely to have grown out of them. Then the child has to {{22}} with shoes that are too small. The Shoe That Grows, created by a charity called Because International, changes all this. It allows children to {{23}} their shoes' size as their feet grow. The innovative footwear resembles a common sandal and is made of leather straps and rubber soles, a material similar to that used in tires. They come {{24}} two sizes, and can expand in three places. The straps on the heel and toe control the length of the shoe, {{25}} the two on either side allow for different widths. With this special design, the shoes can \"grow\" up to five sizes and last for at least five years.",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "except for"
+          },
+          {
+            "label": "B",
+            "text": "provided with"
+          },
+          {
+            "label": "C",
+            "text": "far from"
+          },
+          {
+            "label": "D",
+            "text": "let alone"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "get done"
+          },
+          {
+            "label": "B",
+            "text": "get lost"
+          },
+          {
+            "label": "C",
+            "text": "make do"
+          },
+          {
+            "label": "D",
+            "text": "make believe"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "adjust"
+          },
+          {
+            "label": "B",
+            "text": "explore"
+          },
+          {
+            "label": "C",
+            "text": "insert"
+          },
+          {
+            "label": "D",
+            "text": "overlook"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "by"
+          },
+          {
+            "label": "B",
+            "text": "in"
+          },
+          {
+            "label": "C",
+            "text": "from"
+          },
+          {
+            "label": "D",
+            "text": "down"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "whether"
+          },
+          {
+            "label": "B",
+            "text": "while"
+          },
+          {
+            "label": "C",
+            "text": "with"
+          },
+          {
+            "label": "D",
+            "text": "for"
+          }
+        ],
+        "answer_label": "B"
+      }
+    ]
+  },
+  {
+    "id": "cloze_106_26_30",
+    "exam_year": 106,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "passage_en": "Research has proven that weather plays a part in our moods: Warmer temperatures and exposure to sunshine increase positive thinking, whereas cold, rainy days bring anxiety and fatigue. {{26}} , many people believe that bad weather can reduce productivity and efficiency. There is, however, a significant {{27}} between such beliefs and the actual effect of weather on people's performance at work. Using empirical data from laboratory experiments {{28}} observations of a mid-sized Japanese bank in real life, r esearchers find that weather conditions indeed influence a worker's focus. When the weather is bad, individuals tend to focus more on their work rather than thinking about activities they could {{29}} outside of work. But photos showing outdoor activities, such as sailing on a sunny day or walking in the woods, can greatly distract workers and thus {{30}} their productivity. The findings conclude that workers are actually most productive when the weather is lousy — and only if nothing reminds them of good weather.",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "At most"
+          },
+          {
+            "label": "B",
+            "text": "In contrast"
+          },
+          {
+            "label": "C",
+            "text": "Literally"
+          },
+          {
+            "label": "D",
+            "text": "Accordingly"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "gap"
+          },
+          {
+            "label": "B",
+            "text": "link"
+          },
+          {
+            "label": "C",
+            "text": "clue"
+          },
+          {
+            "label": "D",
+            "text": "ratio"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "out of"
+          },
+          {
+            "label": "B",
+            "text": "as well as"
+          },
+          {
+            "label": "C",
+            "text": "in case of"
+          },
+          {
+            "label": "D",
+            "text": "due to"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "break off"
+          },
+          {
+            "label": "B",
+            "text": "approve of"
+          },
+          {
+            "label": "C",
+            "text": "engage in"
+          },
+          {
+            "label": "D",
+            "text": "take over"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "reform"
+          },
+          {
+            "label": "B",
+            "text": "lower"
+          },
+          {
+            "label": "C",
+            "text": "switch"
+          },
+          {
+            "label": "D",
+            "text": "demand"
+          }
+        ],
+        "answer_label": "B"
+      }
+    ]
+  },
+  {
+    "id": "fill_106_31_40",
+    "exam_year": 106,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "passage_en": "The widespread popularity of onions is not limited to modern-day kitchens. There is evidence of onions being used for culinary and medicinal purposes all over the ancient world. Nonetheless, no culture {{31}} onions quite as much as the ancient Egyptians. For them, the onion was not just food or medicine; it held significant {{32}} meaning. Onions were considered to be {{33}} of eternal life. The circle-within-a-circle structure of an onion , for them, {{34}} the eternity of existence. According to certain documents, ancient Egyptians also used onions for medicinal purposes, but they likely would have viewed the {{35}} power of the vegetable as magical, rather than medical. Onions are depicted in many paintings {{36}} inside pyramids and tombs that span the history of ancient Egypt. They {{37}} as a funeral offering shown upon the altars of the gods. The dead were buried with onions and onion flowers on or around various {{38}} of their bodies. Mummies have also been found with onions and onion flowers {{39}} their pelvis, chest, ears, eyes, and feet. Some scholars theorize that onions may have been used for the dead because it was believed that their strong scent would {{40}} the dead to breathe again. Other researchers believe it was because onions were known for their special curative properties, which would be helpful in the afterlife.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "reflected"
+      },
+      {
+        "label": "B",
+        "text": "parts"
+      },
+      {
+        "label": "C",
+        "text": "admired"
+      },
+      {
+        "label": "D",
+        "text": "functioned"
+      },
+      {
+        "label": "E",
+        "text": "prompt"
+      },
+      {
+        "label": "F",
+        "text": "decorating"
+      },
+      {
+        "label": "G",
+        "text": "spiritual"
+      },
+      {
+        "label": "H",
+        "text": "discovered"
+      },
+      {
+        "label": "I",
+        "text": "symbols"
+      },
+      {
+        "label": "J",
+        "text": "healing"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "E"
+      }
+    ]
+  },
+  {
+    "id": "cloze_107_16_20",
+    "exam_year": 107,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "It has long been assumed that creativity is some unusual trait enjoyed by the few. However, according to a wide array of scientific and sociological research, creativity is {{16}} a sign of rare genius than a natural human potential. Thus, it can be nurtured and encouraged. It is believed that taking breaks from a problem can help {{17}} a moment of insight or stimulate new ideas. Unconventional solutions can also be explored. That is why some of the most successful companies in the world, such as 3M and Google, encourage their employees to {{18}} all sorts of relaxing activities, such as playing pinball and wandering about the campus. During such breaks, the mind turns inward, {{19}} it can subconsciously puzzle over subtle meanings and connections. Another way to increase creativity is to take risks. This is because many breakthroughs come up when people venture {{20}} their usual routines or areas of expertise. This can be done by, for example, learning new skills or traveling to new countries.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "more"
+          },
+          {
+            "label": "B",
+            "text": "less"
+          },
+          {
+            "label": "C",
+            "text": "better"
+          },
+          {
+            "label": "D",
+            "text": "worse"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "spark"
+          },
+          {
+            "label": "B",
+            "text": "carve"
+          },
+          {
+            "label": "C",
+            "text": "drill"
+          },
+          {
+            "label": "D",
+            "text": "grind"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "refer to"
+          },
+          {
+            "label": "B",
+            "text": "answer for"
+          },
+          {
+            "label": "C",
+            "text": "take part in"
+          },
+          {
+            "label": "D",
+            "text": "put up with"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "if"
+          },
+          {
+            "label": "B",
+            "text": "but"
+          },
+          {
+            "label": "C",
+            "text": "where"
+          },
+          {
+            "label": "D",
+            "text": "which"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "into"
+          },
+          {
+            "label": "B",
+            "text": "without"
+          },
+          {
+            "label": "C",
+            "text": "under"
+          },
+          {
+            "label": "D",
+            "text": "beyond"
+          }
+        ],
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "cloze_107_21_25",
+    "exam_year": 107,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "passage_en": "Hair usually gets greasy when it has not been washed because it soaks up oil — hence the need for shampoo! {{21}} this oil-absorbing feature might not always be so great for our hygiene, it can be great for the environment. Matter of Trust, a nonprofit organization, has an innovative solution for removing the large-scale oil spill in the Gulf of Mexico in 2010, using the ultimate renewable {{22}} : human hair, of which there is an unlimited supply. Since its founding in 1998, Matter of Trust has collected donations of human hair and animal fur to {{23}} the thousands of oil spills that happen each year. The hair and fur are made into mats and brooms and sent to {{24}} waters to absorb the oil. Across the United States each day, 300,000 pounds of hair and fur are cut. Matter of Trust is helping organize the collection of this {{25}} hair and fur through thousands of salons, pet groomers, and ranchers. Individuals can also speak to local hair stylists and pet groomers about sending in leftover hair and fur.",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "For"
+          },
+          {
+            "label": "B",
+            "text": "While"
+          },
+          {
+            "label": "C",
+            "text": "In case"
+          },
+          {
+            "label": "D",
+            "text": "As long as"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "equipment"
+          },
+          {
+            "label": "B",
+            "text": "ingredient"
+          },
+          {
+            "label": "C",
+            "text": "product"
+          },
+          {
+            "label": "D",
+            "text": "resource"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "get away with"
+          },
+          {
+            "label": "B",
+            "text": "clean up after"
+          },
+          {
+            "label": "C",
+            "text": "run out of"
+          },
+          {
+            "label": "D",
+            "text": "look down upon"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "pollute"
+          },
+          {
+            "label": "B",
+            "text": "polluting"
+          },
+          {
+            "label": "C",
+            "text": "polluted"
+          },
+          {
+            "label": "D",
+            "text": "pollution"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "unneeded"
+          },
+          {
+            "label": "B",
+            "text": "overthrown"
+          },
+          {
+            "label": "C",
+            "text": "excluded"
+          },
+          {
+            "label": "D",
+            "text": "disconnected"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_107_26_30",
+    "exam_year": 107,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "passage_en": "You must have had this kind of experience: While in the middle of a normal dream, you suddenly realize that you are dreaming. This kind of dream is called a \"lucid dream.\" The term \"lucid\" means clear; lucid dreamers know that they are dreaming and {{26}} they are dreaming of. It is different from daydreaming. When a person is having a lucid dream, the person's body is {{27}} ; when a person daydreams, his/her body is awake. Thus, daydreams are really just waking thoughts. In lucid dreams, however, we are completely immersed in the dream world. Yet, lucid dreaming is {{28}} just having a clear dream. It is your chance to play around with the extraordinary abilities buried in unused parts of your brain. {{29}} , it is a way for you to put the deepest areas of your brai n to good use while you're sleeping. You can be an everyday Jane Doe or John Smith while awake but a superhero while sleeping, {{30}} who you are in real life. All the obstacles of reality can be set aside and you are able to accomplish tasks that you could never manage in waking reality.",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "what"
+          },
+          {
+            "label": "B",
+            "text": "why"
+          },
+          {
+            "label": "C",
+            "text": "when"
+          },
+          {
+            "label": "D",
+            "text": "which"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "apart"
+          },
+          {
+            "label": "B",
+            "text": "absent"
+          },
+          {
+            "label": "C",
+            "text": "alone"
+          },
+          {
+            "label": "D",
+            "text": "asleep"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "related to"
+          },
+          {
+            "label": "B",
+            "text": "aside from"
+          },
+          {
+            "label": "C",
+            "text": "more than"
+          },
+          {
+            "label": "D",
+            "text": "nothing but"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "In other words"
+          },
+          {
+            "label": "B",
+            "text": "By no means"
+          },
+          {
+            "label": "C",
+            "text": "At any cost"
+          },
+          {
+            "label": "D",
+            "text": "On the contrary"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "such as"
+          },
+          {
+            "label": "B",
+            "text": "regardless of"
+          },
+          {
+            "label": "C",
+            "text": "with respect to"
+          },
+          {
+            "label": "D",
+            "text": "on behalf of"
+          }
+        ],
+        "answer_label": "B"
+      }
+    ]
+  },
+  {
+    "id": "fill_107_31_40",
+    "exam_year": 107,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "passage_en": "Fortune cookies, commonly served after meals at Chinese restaurants in the U.S., are characterized by a fortune, which is written on a small piece of paper tucked inside the cookie. There are several {{31}} stories about the origin of the fortune cookie. None of them, however, has been proven to be entirely true. One of these stories {{32}} the cookie's origin back to 13th-and 14th-century China, which was then occupied by the Mongols. According to the legend , notes of {{33}} plans for a revolution to overthrow the Mongols were hidden in mooncakes that would ordinarily have been stuffed with sweet bean paste. The revolution turned out to be {{34}} and eventually led to the formation of the Ming Dynasty. This story may sound highly credible, but there seems to be no solid evidence that it inspired the creation of the {{35}} we know of today as fortune cookies. Another {{36}} claims that David Jung, a Chinese immigrant living in Los Angeles, created the fortune cookie in 1918. Concerned about the poor people he saw wandering near his shop, he made cookies and passed them out free on the streets. Each cookie {{37}} a strip of paper inside with an inspirational Bible quotation on it. However, the more generally accepted story is that the fortune cookie first {{38}} in either 1907 or 1914 in San Francisco, created by a Japanese immigrant, Makoto Hagiwara. The fortune cookie was based on a Japanese snack, but Hagiwara sweetened the recipe to appeal to American {{39}} . He enclosed thank-you notes in the cookies and served them to his guests with tea. Within a few years, Chinese restaurant owners in San Francisco had copied the recipe and {{40}} the thank-you notes with fortune notes. Such fortune cookies became common in Chinese restaurants in the U.S. after World War II.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "account"
+      },
+      {
+        "label": "B",
+        "text": "appeared"
+      },
+      {
+        "label": "C",
+        "text": "competing"
+      },
+      {
+        "label": "D",
+        "text": "contained"
+      },
+      {
+        "label": "E",
+        "text": "replaced"
+      },
+      {
+        "label": "F",
+        "text": "secret"
+      },
+      {
+        "label": "G",
+        "text": "successful"
+      },
+      {
+        "label": "H",
+        "text": "tastes"
+      },
+      {
+        "label": "I",
+        "text": "traces"
+      },
+      {
+        "label": "J",
+        "text": "treats"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "E"
+      }
+    ]
+  }
+]

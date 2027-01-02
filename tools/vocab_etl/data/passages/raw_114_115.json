@@ -1,0 +1,666 @@
+[
+  {
+    "id": "cloze_114_11_15",
+    "exam_year": 114,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "passage_en": "In 1995, a group of business and academic leaders met at the home of Juanita Brown and David Isaacs in Mill Valley, California. None of them had any idea they were about to create a social innovation that {{11}} rapidly around the world. The group was supposed to have a large-circle discussion in their beautiful garden. Unfortunately, it started pouring. With their plan {{12}} by the rain, the two dozen participants squeezed into the living room. They broke into s mall, intimate table conversations , recording their insights on paper tablecloths. They periodically stopped their conversations to switch tables so the insights and ideas might {{13}} and deepen. As they moved from one table to another, they noticed new i deas emerging from the discussions. This in turn enriched subsequent rounds of conversation. Over the course of the morning, the innovative discussion process {{14}} a new form of collective effort that transformed the depth, scope, and quality of their discussion. The World Café was {{15}} created. Since that rainy morning in Mill Valley, the World Café approach has been applied to multi-group discussions and cooperative actions by businesses, industries, and educational institutions around the world.",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "had spread"
+          },
+          {
+            "label": "B",
+            "text": "would spread"
+          },
+          {
+            "label": "C",
+            "text": "had been spreading"
+          },
+          {
+            "label": "D",
+            "text": "would have spread"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "facilitated"
+          },
+          {
+            "label": "B",
+            "text": "disrupted"
+          },
+          {
+            "label": "C",
+            "text": "disclosed"
+          },
+          {
+            "label": "D",
+            "text": "fulfilled"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "circulate"
+          },
+          {
+            "label": "B",
+            "text": "emphasize"
+          },
+          {
+            "label": "C",
+            "text": "recover"
+          },
+          {
+            "label": "D",
+            "text": "preserve"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "made up for"
+          },
+          {
+            "label": "B",
+            "text": "kept track of"
+          },
+          {
+            "label": "C",
+            "text": "gave rise to"
+          },
+          {
+            "label": "D",
+            "text": "looked out for"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "still"
+          },
+          {
+            "label": "B",
+            "text": "also"
+          },
+          {
+            "label": "C",
+            "text": "further"
+          },
+          {
+            "label": "D",
+            "text": "thus"
+          }
+        ],
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "cloze_114_16_20",
+    "exam_year": 114,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "If you have ever been sick to your stomach on a rocking boat or a bumpy car ride, you know the discomfort of motion sickness. It can {{16}} suddenly, progressing from a feeling of uneasiness to a cold sweat. Soon, it can lead to dizziness, nausea, and vomiting. Motion sickness occurs when the signals your brain receives from your eyes, ears, and body {{17}} . Your brain doesn't know whether you are stationary or moving when these parts send conflicting information: One part of your balance-sensing system detects that your body is moving, but the other parts {{18}} . Your brain's confused reaction makes you feel sick. You may experience the discomfort from the motion of cars, boats, or amusement park rides. You may also get sick from playing video games, or looking through a microscope. You can take some {{19}} to help avoid the discomfort. If you are traveling, reserve seats where motion is felt the least, such as the front row of a car or forward cars of a train. Looking out into the distance from the vehicle can help {{20}} . You can also take medicine before your ride to avoid or reduce nausea and vomiting.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "crash"
+          },
+          {
+            "label": "B",
+            "text": "flush"
+          },
+          {
+            "label": "C",
+            "text": "burst"
+          },
+          {
+            "label": "D",
+            "text": "strike"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "are not regular"
+          },
+          {
+            "label": "B",
+            "text": "can hardly move"
+          },
+          {
+            "label": "C",
+            "text": "do not match"
+          },
+          {
+            "label": "D",
+            "text": "are rarely cued"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "aren't"
+          },
+          {
+            "label": "B",
+            "text": "won't"
+          },
+          {
+            "label": "C",
+            "text": "don't"
+          },
+          {
+            "label": "D",
+            "text": "haven't"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "special opportunities"
+          },
+          {
+            "label": "B",
+            "text": "preventive measures"
+          },
+          {
+            "label": "C",
+            "text": "potential risks"
+          },
+          {
+            "label": "D",
+            "text": "significant advantages"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "as well"
+          },
+          {
+            "label": "B",
+            "text": "by far"
+          },
+          {
+            "label": "C",
+            "text": "at least"
+          },
+          {
+            "label": "D",
+            "text": "after all"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "fill_114_21_30",
+    "exam_year": 114,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "passage_en": "The Notre-Dame de Paris is one of the most famous cathedrals in Europe. Located at the heart of Paris, this medieval cathedral is {{21}} for its intricate architecture, stunning stained glass windows, and, above all, its bells. Mounted in the two t all towers of the cathedral, Notre-Dame's bells have been ringing for over 800 years. In fact, there is documented {{22}} to the ringing of bells even before the cathedral's construction was completed, dating as far back as the 12th century. The 10 bells vary in size, each {{23}} a name. The largest one, named \"Emmanuel,\" weighs over 13 tons. It is the only one of the whole group that {{24}} the French Revolution, while the rest were melted down for weapons. The melted bells were recast in the late 19th century. But due to their poor acoustic quality, all of the bells were replaced in 2013 — except for Emmanuel, which {{25}} its renowned, excellent sound. This particular bell, ringing in F sharp, is considered one of the most harmonically beautiful in Europe. Over centuries, the bells have become a {{26}} part of life in Paris, where they are known as \"the cathedral's voice.\" They have been used to mark the hours of the day, to call the {{27}} to prayer, and to signal emergency situations such as fire s and invasions. They h ave also rung in times of {{28}} and of mourning, announcing such events as royal weddings and coronations of kings, as well as funerals of heads of state. However, after the devastat ing fire that damaged the cathedral in 2019, the bell s fell {{29}} . The building went through a complex and time-consuming process of {{30}} , and the famous monument was finally reopened on December 8, 2024. The sounds of Notre-Dame bells once again filled the air in Paris, and will be heard for generations to come.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "reference"
+      },
+      {
+        "label": "B",
+        "text": "bearing"
+      },
+      {
+        "label": "C",
+        "text": "familiar"
+      },
+      {
+        "label": "D",
+        "text": "retained"
+      },
+      {
+        "label": "E",
+        "text": "faithful"
+      },
+      {
+        "label": "F",
+        "text": "survived"
+      },
+      {
+        "label": "G",
+        "text": "celebration"
+      },
+      {
+        "label": "H",
+        "text": "restoration"
+      },
+      {
+        "label": "I",
+        "text": "noted"
+      },
+      {
+        "label": "J",
+        "text": "silent"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "H"
+      }
+    ]
+  },
+  {
+    "id": "cloze_115_11_15",
+    "exam_year": 115,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "passage_en": "From the campfire to the café, people have always gathered together to share the latest news. White rhinoceroses, {{11}} , do the same thing — only their choice of meeting place is a giant pile of poop. A new study indicates that rhinos have a smelly way to {{12}} . Scientists studying white rhinos in South Africa have found that these animals leave messages in their poop. In particular, they leave their poop in the same place for all the other members in the group to smell — just like humans leaving messages on social media. Furthermore, different rhinos leave different chemicals in their poop, which provide important {{13}} about the age, sex, general health, and reproductive conditions of each specific rhino. This is of great significance for the peace and harmony in the group. When all members in a group know what's going on with each other, it is {{14}} that they will fight. The researchers have even made \"fake poop\" to see how different rhinos would react. They find that dominant males are particularly {{15}} the \"fake poop\" that carries chemicals from females ready to mate. The males sniff it for longer duration and come back to the same spot more frequently, a clear sign that they are gathering information about mating opportunities from the poop.",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "what is more"
+          },
+          {
+            "label": "B",
+            "text": "it turns out"
+          },
+          {
+            "label": "C",
+            "text": "in other words"
+          },
+          {
+            "label": "D",
+            "text": "all in all"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "demonstrate"
+          },
+          {
+            "label": "B",
+            "text": "immigrate"
+          },
+          {
+            "label": "C",
+            "text": "communicate"
+          },
+          {
+            "label": "D",
+            "text": "manipulate"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "doubts"
+          },
+          {
+            "label": "B",
+            "text": "icons"
+          },
+          {
+            "label": "C",
+            "text": "matches"
+          },
+          {
+            "label": "D",
+            "text": "clues"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "hardly surprising"
+          },
+          {
+            "label": "B",
+            "text": "more acceptable"
+          },
+          {
+            "label": "C",
+            "text": "truly important"
+          },
+          {
+            "label": "D",
+            "text": "less likely"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "responsive to"
+          },
+          {
+            "label": "B",
+            "text": "annoyed at"
+          },
+          {
+            "label": "C",
+            "text": "considerate of"
+          },
+          {
+            "label": "D",
+            "text": "tolerant with"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_115_16_20",
+    "exam_year": 115,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "The history of dim sum stretches back to the early days of the Silk Road, an ancient network of trade routes connecting the East and the West. Those who traveled al ong the routes through China needed places to rest. Teahouses thus sprang up to {{16}} the weary travelers, offering them a cup of tea to help them regain energy. But the culinary art of dim sum {{17}} , for it was considered inappropriate to pair tea with food. Centuries later, the ability of tea to aid in digestion finally became known. Teahouse owners therefore began providing bite-sized snacks as an accompaniment, and the tradition of these Cantonese delicacies was born. Dim sum is more than just an example of Chinese cuisine. It is {{18}} an enjoyable dining experience that can span hours. The small portions were designed to merely \"touch the heart,\" as the name literally means, and {{19}} were first enjoyed as snacks. The small size allows the customer to order a great variety of dishes, creating a banquet of different tastes and flavors. It is customary for big groups to enjoy simple dishes together as {{20}} . Ultimately, dim sum — the food — is only a small part of the dim sum experience.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "accommodate"
+          },
+          {
+            "label": "B",
+            "text": "compensate"
+          },
+          {
+            "label": "C",
+            "text": "anticipate"
+          },
+          {
+            "label": "D",
+            "text": "reinforce"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "would hardly develop"
+          },
+          {
+            "label": "B",
+            "text": "had yet to develop"
+          },
+          {
+            "label": "C",
+            "text": "was fast developing"
+          },
+          {
+            "label": "D",
+            "text": "had almost developed"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "passed on to"
+          },
+          {
+            "label": "B",
+            "text": "brought up as"
+          },
+          {
+            "label": "C",
+            "text": "thought to have"
+          },
+          {
+            "label": "D",
+            "text": "meant to be"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "if so"
+          },
+          {
+            "label": "B",
+            "text": "as such"
+          },
+          {
+            "label": "C",
+            "text": "by then"
+          },
+          {
+            "label": "D",
+            "text": "in that"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "a widely known delicacy"
+          },
+          {
+            "label": "B",
+            "text": "an intimate romantic dinner"
+          },
+          {
+            "label": "C",
+            "text": "a joyful social activity"
+          },
+          {
+            "label": "D",
+            "text": "an amazing local cuisine"
+          }
+        ],
+        "answer_label": "C"
+      }
+    ]
+  },
+  {
+    "id": "fill_115_21_30",
+    "exam_year": 115,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "passage_en": "Are you feeling a little guilty about your daily mid-afternoon snooze? Well, you don't need to. Taking a nap in the middle of the day is by no means {{21}} . In fact, you are giving your brain and your body some time to recharge and turn up refreshed. Research has sh own that napping is linked with brain size and {{22}} ; specifically, it can boost our cognition and memory. In our early 20s, our brain starts shrinking, which gradually slows cognition and increases dementia {{23}} in later life. The brain size of hab itual nappers, however, is found to be better preserved. This suggests that napping may significantly {{24}} age-related brain shrinkage, and thus lower the possibility of developing dementia . Neurologists also confirm that naps can enhance memory and learning. For students cramming for college exams, napping will help {{25}} acquired knowledge and learned skills. Understanding how to perfect your nap is vital for reaping its benefits. To begin with, you need to find out the ideal length of a nap. Some studies recommend napping for 20 to 40 minutes, while others {{26}} shorter naps, such as 15 to 20 minutes . The best nap length , however, may {{27}} a person's physical condition and fatigue level. For some people, even a five-minute nap can bring about surprisingly {{28}} benefits. Furthermore , the environment where naps are taken also plays an important role. A dark space with little distraction is ideal for napping. So, find yourself a quiet place with {{29}} light or with blackout curtains. If you can't find a dark room, consider wearing a sleep mask. You can also add some soothing nature sounds to create a relaxing {{30}} , which can make your naps more effective.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "retain"
+      },
+      {
+        "label": "B",
+        "text": "depend on"
+      },
+      {
+        "label": "C",
+        "text": "atmosphere"
+      },
+      {
+        "label": "D",
+        "text": "delay"
+      },
+      {
+        "label": "E",
+        "text": "unproductive"
+      },
+      {
+        "label": "F",
+        "text": "risk"
+      },
+      {
+        "label": "G",
+        "text": "function"
+      },
+      {
+        "label": "H",
+        "text": "minimal"
+      },
+      {
+        "label": "I",
+        "text": "dramatic"
+      },
+      {
+        "label": "J",
+        "text": "point to"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "C"
+      }
+    ]
+  }
+]

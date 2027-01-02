@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../data/models/passage_models.dart';
 import '../../data/models/vocab_models.dart';
 import '../../state/app_providers.dart';
 import '../../theme/marshmallow_theme.dart';
@@ -13,6 +14,7 @@ import '../../widgets/archive_icon.dart';
 import '../../widgets/particle_burst.dart';
 import '../../widgets/squishy_tap.dart';
 import '../../widgets/star_icon.dart';
+import 'passage_quiz_screen.dart';
 
 enum RandomQuizMode { pastExam, levelVocab, examVault }
 
@@ -402,9 +404,25 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
 
   // Exam Vault search & filter state
   final TextEditingController _vaultSearchController = TextEditingController();
+  final ValueNotifier<bool> _vaultControlsVisible = ValueNotifier<bool>(true);
+  late final PageController _modePageController =
+      PageController(initialPage: _mode.index);
   String _vaultQuery = '';
   ExamVaultFilter _vaultFilter = ExamVaultFilter.all;
   int? _vaultYear;
+
+  bool _handleVaultScroll(ScrollUpdateNotification notification) {
+    final delta = notification.scrollDelta ?? 0;
+    final pixels = notification.metrics.pixels;
+    if (pixels <= 8 && !_vaultControlsVisible.value) {
+      _vaultControlsVisible.value = true;
+    } else if (delta > 6 && pixels > 48 && _vaultControlsVisible.value) {
+      _vaultControlsVisible.value = false;
+    } else if (delta < -6 && !_vaultControlsVisible.value) {
+      _vaultControlsVisible.value = true;
+    }
+    return false;
+  }
 
   List<GeneratedQuizQuestion>? _questions;
   int _currentIndex = 0;
@@ -422,6 +440,8 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
 
   @override
   void dispose() {
+    _modePageController.dispose();
+    _vaultControlsVisible.dispose();
     _vaultSearchController.dispose();
     super.dispose();
   }
@@ -538,24 +558,26 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  SquishyTap(
-                    pressedScale: 0.90,
-                    onTap: () => context.pop(),
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: theme.bgSurface,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        LucideIcons.arrowLeft,
-                        size: 18,
-                        color: theme.textSecondary,
+                  if (context.canPop()) ...<Widget>[
+                    SquishyTap(
+                      pressedScale: 0.90,
+                      onTap: () => context.pop(),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: theme.bgSurface,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          LucideIcons.arrowLeft,
+                          size: 18,
+                          color: theme.textSecondary,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
+                    const SizedBox(width: 12),
+                  ],
                   Text(
                     '考題測驗與題庫',
                     style: TextStyle(
@@ -570,6 +592,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
               MarshmallowSlidingSegmented<RandomQuizMode>(
                 height: 44,
                 selectedValue: _mode,
+                pageController: _modePageController,
                 items: const <({
                   RandomQuizMode value,
                   String label,
@@ -591,26 +614,50 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                     icon: LucideIcons.archive,
                   ),
                 ],
-                onSelected: (m) => setState(() => _mode = m),
+                onSelected: (m) {
+                  setState(() => _mode = m);
+                  if (_modePageController.hasClients) {
+                    _modePageController.animateToPage(
+                      m.index,
+                      duration: const Duration(milliseconds: 240),
+                      curve: Curves.easeOutCubic,
+                    );
+                  }
+                },
               ),
             ],
           ),
         ),
         Expanded(
-          child: _mode == RandomQuizMode.examVault
-              ? _buildExamVaultBody(context)
-              : _buildQuizSetupBody(context),
+          child: PageView(
+            controller: _modePageController,
+            physics: const BouncingScrollPhysics(),
+            onPageChanged: (index) {
+              final next = RandomQuizMode.values[index];
+              if (_mode != next) {
+                setState(() => _mode = next);
+              }
+            },
+            children: <Widget>[
+              _buildQuizSetupBody(context, RandomQuizMode.pastExam),
+              _buildQuizSetupBody(context, RandomQuizMode.levelVocab),
+              _buildExamVaultBody(context),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildQuizSetupBody(BuildContext context) {
+  Widget _buildQuizSetupBody(
+    BuildContext context,
+    RandomQuizMode displayMode,
+  ) {
     final theme = context.marshmallow;
     final store = ref.watch(vocabStoreProvider);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 112),
       children: <Widget>[
         Container(
           padding: const EdgeInsets.all(20),
@@ -621,7 +668,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              if (_mode == RandomQuizMode.pastExam) ...<Widget>[
+              if (displayMode == RandomQuizMode.pastExam) ...<Widget>[
                 Text(
                   '歷屆年份範圍',
                   style: TextStyle(
@@ -831,6 +878,159 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             ),
           ),
         ),
+        if (displayMode == RandomQuizMode.pastExam)
+          ref.watch(examPassagesProvider).when(
+                data: (allPassages) {
+                  final minYear = switch (_yearRange) {
+                    ExamYearRange.all10 => 106,
+                    ExamYearRange.recent5 => 111,
+                    ExamYearRange.recent3 => 113,
+                  };
+                  final cloze = allPassages
+                      .where(
+                        (p) =>
+                            p.section == PassageSectionType.cloze &&
+                            p.examYear >= minYear,
+                      )
+                      .toList(growable: false);
+                  final fill = allPassages
+                      .where(
+                        (p) =>
+                            p.section == PassageSectionType.fillBlank &&
+                            p.examYear >= minYear,
+                      )
+                      .toList(growable: false);
+                  if (cloze.isEmpty && fill.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          '文章題組',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: theme.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: SquishyTap(
+                                onTap: cloze.isEmpty
+                                    ? null
+                                    : () => Navigator.of(
+                                          context,
+                                          rootNavigator: true,
+                                        ).push(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) => PassageQuizScreen(
+                                              passages: cloze,
+                                            ),
+                                          ),
+                                        ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 15,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: theme.bgSurface,
+                                    borderRadius: BorderRadius.circular(
+                                      MarshmallowRadii.card,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        '綜合測驗',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w800,
+                                          color: theme.textPrimary,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        '${cloze.length} 篇',
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: theme.brandSoftText,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: SquishyTap(
+                                onTap: fill.isEmpty
+                                    ? null
+                                    : () => Navigator.of(
+                                          context,
+                                          rootNavigator: true,
+                                        ).push(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) => PassageQuizScreen(
+                                              passages: fill,
+                                            ),
+                                          ),
+                                        ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 15,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: theme.bgSurface,
+                                    borderRadius: BorderRadius.circular(
+                                      MarshmallowRadii.card,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        '文意選填',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w800,
+                                          color: theme.textPrimary,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        '${fill.length} 篇',
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: theme.brandSoftText,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                loading: () => const SizedBox.shrink(),
+                error: (_, __) => const SizedBox.shrink(),
+              ),
       ],
     );
   }
@@ -866,307 +1066,336 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
 
     return Stack(
       children: <Widget>[
-        Column(
-          children: <Widget>[
-            // Search bar
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-              child: TextField(
-                controller: _vaultSearchController,
-                onChanged: (v) => setState(() => _vaultQuery = v),
-                decoration: InputDecoration(
-                  hintText: '搜尋題目、單字或年份',
-                  prefixIcon: Icon(
-                    LucideIcons.search,
-                    size: 17,
-                    color: theme.textTertiary,
-                  ),
-                  suffixIcon: _vaultQuery.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(LucideIcons.x, size: 16),
-                          onPressed: () {
-                            _vaultSearchController.clear();
-                            setState(() => _vaultQuery = '');
-                          },
-                        )
-                      : null,
-                  filled: true,
-                  fillColor: theme.bgSurface,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
-              ),
-            ),
-
-            // Status filter pills (borderless)
-            SizedBox(
-              height: 36,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                children: <Widget>[
-                  _buildVaultFilterPill(
-                    context,
-                    label: '全部 (${allExams.length})',
-                    selected: _vaultFilter == ExamVaultFilter.all,
-                    onTap: () =>
-                        setState(() => _vaultFilter = ExamVaultFilter.all),
-                  ),
-                  const SizedBox(width: 8),
-                  _buildVaultFilterPill(
-                    context,
-                    label: '收藏 (${store.totalStarredExamCount})',
-                    iconWidget: MarshmallowStarIcon(
-                      filled: true,
-                      size: 14,
-                      color: _vaultFilter == ExamVaultFilter.starred
-                          ? theme.brandSoftText
-                          : theme.star.accent,
-                    ),
-                    selected: _vaultFilter == ExamVaultFilter.starred,
-                    onTap: () =>
-                        setState(() => _vaultFilter = ExamVaultFilter.starred),
-                  ),
-                  const SizedBox(width: 8),
-                  _buildVaultFilterPill(
-                    context,
-                    label: '未歸檔',
-                    selected: _vaultFilter == ExamVaultFilter.active,
-                    onTap: () =>
-                        setState(() => _vaultFilter = ExamVaultFilter.active),
-                  ),
-                  const SizedBox(width: 8),
-                  _buildVaultFilterPill(
-                    context,
-                    label: '已歸檔 (${store.totalArchivedExamCount})',
-                    selected: _vaultFilter == ExamVaultFilter.archived,
-                    onTap: () =>
-                        setState(() => _vaultFilter = ExamVaultFilter.archived),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-
-            // Year filter pills (wrap cleanly with zero clipping or horizontal scrollbar)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+        NotificationListener<ScrollUpdateNotification>(
+          onNotification: _handleVaultScroll,
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: <Widget>[
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    _buildChoicePill(
-                      context,
-                      label: '全部年份',
-                      selected: _vaultYear == null,
-                      compact: true,
-                      onTap: () => setState(() => _vaultYear = null),
-                    ),
-                    for (final y in years)
-                      _buildChoicePill(
-                        context,
-                        label: '$y 年',
-                        selected: _vaultYear == y,
-                        compact: true,
-                        onTap: () => setState(
-                          () => _vaultYear = (_vaultYear == y) ? null : y,
+                    // Search bar
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                      child: TextField(
+                        controller: _vaultSearchController,
+                        onChanged: (v) => setState(() => _vaultQuery = v),
+                        decoration: InputDecoration(
+                          hintText: '搜尋題目、單字或年份',
+                          prefixIcon: Icon(
+                            LucideIcons.search,
+                            size: 17,
+                            color: theme.textTertiary,
+                          ),
+                          suffixIcon: _vaultQuery.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(LucideIcons.x, size: 16),
+                                  onPressed: () {
+                                    _vaultSearchController.clear();
+                                    setState(() => _vaultQuery = '');
+                                  },
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: theme.bgSurface,
+                          contentPadding:
+                              const EdgeInsets.symmetric(vertical: 12),
+                          border: OutlineInputBorder(
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.pill),
+                            borderSide: BorderSide.none,
+                          ),
                         ),
                       ),
+                    ),
+
+                    // Status filter pills (borderless)
+                    SizedBox(
+                      height: 36,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        children: <Widget>[
+                          _buildVaultFilterPill(
+                            context,
+                            label: '全部 (${allExams.length})',
+                            selected: _vaultFilter == ExamVaultFilter.all,
+                            onTap: () => setState(
+                              () => _vaultFilter = ExamVaultFilter.all,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          _buildVaultFilterPill(
+                            context,
+                            label: '收藏 (${store.totalStarredExamCount})',
+                            iconWidget: MarshmallowStarIcon(
+                              filled: true,
+                              size: 14,
+                              color: _vaultFilter == ExamVaultFilter.starred
+                                  ? theme.brandSoftText
+                                  : theme.star.accent,
+                            ),
+                            selected: _vaultFilter == ExamVaultFilter.starred,
+                            onTap: () => setState(
+                              () => _vaultFilter = ExamVaultFilter.starred,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          _buildVaultFilterPill(
+                            context,
+                            label: '未歸檔',
+                            selected: _vaultFilter == ExamVaultFilter.active,
+                            onTap: () => setState(
+                              () => _vaultFilter = ExamVaultFilter.active,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          _buildVaultFilterPill(
+                            context,
+                            label: '已歸檔 (${store.totalArchivedExamCount})',
+                            selected: _vaultFilter == ExamVaultFilter.archived,
+                            onTap: () => setState(
+                              () => _vaultFilter = ExamVaultFilter.archived,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+
+                    // Year filter pills (wrap cleanly with zero clipping)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: <Widget>[
+                          _buildChoicePill(
+                            context,
+                            label: '全部年份',
+                            selected: _vaultYear == null,
+                            compact: true,
+                            onTap: () => setState(() => _vaultYear = null),
+                          ),
+                          for (final y in years)
+                            _buildChoicePill(
+                              context,
+                              label: '$y 年',
+                              selected: _vaultYear == y,
+                              compact: true,
+                              onTap: () => setState(
+                                () => _vaultYear = (_vaultYear == y) ? null : y,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
-
-            // Exam list
-            Expanded(
-              child: filtered.isEmpty
-                  ? Center(
-                      child: Text(
-                        '沒有符合條件的歷屆題目',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: theme.textTertiary,
-                        ),
+              if (filtered.isEmpty)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: Text(
+                      '沒有符合條件的歷屆題目',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: theme.textTertiary,
                       ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(20, 2, 20, 96),
-                      itemCount: filtered.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (context, idx) {
-                        final q = filtered[idx];
-                        final p = store.examProgressFor(q.examId);
-                        return SquishyTap(
-                          pressedScale: 0.98,
-                          onTap: () => _startQuizWithList(
-                            <GeneratedQuizQuestion>[
-                              buildQuestionFromExam(store, q),
-                            ],
+                    ),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 2, 20, 156),
+                  sliver: SliverList.separated(
+                    itemCount: filtered.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    itemBuilder: (context, idx) {
+                      final q = filtered[idx];
+                      final p = store.examProgressFor(q.examId);
+                      return SquishyTap(
+                        pressedScale: 0.98,
+                        onTap: () => _startQuizWithList(
+                          <GeneratedQuizQuestion>[
+                            buildQuestionFromExam(store, q),
+                          ],
+                        ),
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: theme.bgSurface,
+                            borderRadius:
+                                BorderRadius.circular(MarshmallowRadii.item),
+                            boxShadow: theme.cardShadow,
                           ),
-                          child: Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: theme.bgSurface,
-                              borderRadius:
-                                  BorderRadius.circular(MarshmallowRadii.item),
-                              boxShadow: theme.cardShadow,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Row(
-                                  children: <Widget>[
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 9,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: theme.brandSoftBg,
+                                      borderRadius: BorderRadius.circular(
+                                        MarshmallowRadii.pill,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      '${q.examYear} 學測 · 第 ${q.questionNo} 題',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        color: theme.brandSoftText,
+                                      ),
+                                    ),
+                                  ),
+                                  if (p.isArchived) ...<Widget>[
+                                    const SizedBox(width: 6),
                                     Container(
                                       padding: const EdgeInsets.symmetric(
-                                        horizontal: 9,
+                                        horizontal: 8,
                                         vertical: 3,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: theme.brandSoftBg,
+                                        color: theme.known.bg,
                                         borderRadius: BorderRadius.circular(
                                           MarshmallowRadii.pill,
                                         ),
                                       ),
                                       child: Text(
-                                        '${q.examYear} 學測 · 第 ${q.questionNo} 題',
+                                        '已歸檔',
                                         style: TextStyle(
-                                          fontSize: 11,
+                                          fontSize: 10,
                                           fontWeight: FontWeight.w800,
-                                          color: theme.brandSoftText,
-                                        ),
-                                      ),
-                                    ),
-                                    if (p.isArchived) ...<Widget>[
-                                      const SizedBox(width: 6),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 3,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: theme.known.bg,
-                                          borderRadius: BorderRadius.circular(
-                                            MarshmallowRadii.pill,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          '已歸檔',
-                                          style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w800,
-                                            color: theme.known.text,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                    const Spacer(),
-                                    SquishyTap(
-                                      pressedScale: 0.85,
-                                      onTap: () {
-                                        HapticFeedback.selectionClick();
-                                        notifier.toggleExamStar(q.examId);
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: MarshmallowStarIcon(
-                                          filled: p.isStarred,
-                                          size: 19,
-                                          color: p.isStarred
-                                              ? theme.star.accent
-                                              : theme.textTertiary,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    SquishyTap(
-                                      pressedScale: 0.85,
-                                      onTap: () {
-                                        HapticFeedback.selectionClick();
-                                        notifier.toggleExamArchive(q.examId);
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: MarshmallowArchiveIcon(
-                                          archived: p.isArchived,
-                                          size: 17,
-                                          color: p.isArchived
-                                              ? theme.known.text
-                                              : theme.textTertiary,
+                                          color: theme.known.text,
                                         ),
                                       ),
                                     ),
                                   ],
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  q.stemEn,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: theme.textPrimary,
-                                    height: 1.45,
+                                  const Spacer(),
+                                  SquishyTap(
+                                    pressedScale: 0.85,
+                                    onTap: () {
+                                      HapticFeedback.selectionClick();
+                                      notifier.toggleExamStar(q.examId);
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(4),
+                                      child: MarshmallowStarIcon(
+                                        filled: p.isStarred,
+                                        size: 19,
+                                        color: p.isStarred
+                                            ? theme.star.accent
+                                            : theme.textTertiary,
+                                      ),
+                                    ),
                                   ),
+                                  const SizedBox(width: 4),
+                                  SquishyTap(
+                                    pressedScale: 0.85,
+                                    onTap: () {
+                                      HapticFeedback.selectionClick();
+                                      notifier.toggleExamArchive(q.examId);
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(4),
+                                      child: MarshmallowArchiveIcon(
+                                        archived: p.isArchived,
+                                        size: 17,
+                                        color: p.isArchived
+                                            ? theme.known.text
+                                            : theme.textTertiary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                q.stemEn,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: theme.textPrimary,
+                                  height: 1.45,
                                 ),
-                                const SizedBox(height: 8),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 4,
-                                  children: q.options
-                                      .map(
-                                        (o) => Text(
-                                          '(${o.label}) ${o.word}',
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                            color: theme.textTertiary,
-                                          ),
+                              ),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 4,
+                                children: q.options
+                                    .map(
+                                      (o) => Text(
+                                        '(${o.label}) ${o.word}',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: theme.textTertiary,
                                         ),
-                                      )
-                                      .toList(),
-                                ),
-                              ],
-                            ),
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
-            ),
-          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+            ],
+          ),
         ),
         if (filtered.isNotEmpty)
           Positioned(
             left: 20,
             right: 20,
-            bottom: 14,
-            child: SquishyTap(
-              onTap: () {
-                final list = filtered
-                    .map((q) => buildQuestionFromExam(store, q))
-                    .toList();
-                _startQuizWithList(list);
+            bottom: 88,
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _vaultControlsVisible,
+              builder: (context, visible, child) {
+                return IgnorePointer(
+                  ignoring: !visible,
+                  child: AnimatedSlide(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOutCubic,
+                    offset: visible ? Offset.zero : const Offset(0, 1.8),
+                    child: child,
+                  ),
+                );
               },
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(
-                  color: theme.brandPrimary,
-                  borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                  boxShadow: theme.ctaGlowShadow,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  '開始測驗（${filtered.length} 題）',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                    color: theme.brandOnPrimary,
+              child: SquishyTap(
+                onTap: () {
+                  final list = filtered
+                      .map((q) => buildQuestionFromExam(store, q))
+                      .toList();
+                  _startQuizWithList(list);
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  decoration: BoxDecoration(
+                    color: theme.brandSoftBg,
+                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '開始測驗（${filtered.length} 題）',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: theme.brandSoftText,
+                    ),
                   ),
                 ),
               ),
@@ -1261,7 +1490,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 108),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[

@@ -1,0 +1,818 @@
+[
+  {
+    "id": "cloze_114_11_15",
+    "exam_year": 114,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "title_zh": "世界咖啡館的誕生",
+    "passage_en": "In 1995, a group of business and academic leaders met at the home of Juanita Brown and David Isaacs in Mill Valley, California. None of them had any idea they were about to create a social innovation that {{11}} rapidly around the world. The group was supposed to have a large-circle discussion in their beautiful garden. Unfortunately, it started pouring. With their plan {{12}} by the rain, the two dozen participants squeezed into the living room. They broke into s mall, intimate table conversations , recording their insights on paper tablecloths. They periodically stopped their conversations to switch tables so the insights and ideas might {{13}} and deepen. As they moved from one table to another, they noticed new i deas emerging from the discussions. This in turn enriched subsequent rounds of conversation. Over the course of the morning, the innovative discussion process {{14}} a new form of collective effort that transformed the depth, scope, and quality of their discussion. The World Café was {{15}} created. Since that rainy morning in Mill Valley, the World Café approach has been applied to multi-group discussions and cooperative actions by businesses, industries, and educational institutions around the world.",
+    "translation_zh": "1995 年，一群商界與學界領袖在加州米爾谷的胡安妮塔・布朗與大衛・艾薩克斯家中聚會。他們當時完全沒想到，自己即將創造出一項將迅速傳遍全球的社會創新。這群人原本預計在美麗的花園裡進行大圓圈討論，不料卻下起傾盆大雨。由於計畫被大雨打亂，這二十四位參與者只好擠進客廳。他們分成幾個小型、親密的小組桌邊對談，並將想法記錄在紙製桌巾上。他們會定期暫停對談並換桌，好讓見解與想法得以流通並深化。隨著眾人從一桌移動到另一桌，他們注意到討論中不斷湧現新想法，這也反過來豐富了後續幾輪的對話。在整個上午的過程中，這套創新的討論模式催生出一種全新的集體協力形式，徹底改變了討論的深度、廣度與品質。「世界咖啡館」便因此誕生。自從米爾谷那個雨天的早晨以來，世界咖啡館的模式已被全球各地的企業、產業與教育機構廣泛應用於多組討論與合作行動中。",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "had spread",
+            "zh": "已經傳開（過去完成式）"
+          },
+          {
+            "label": "B",
+            "text": "would spread",
+            "zh": "將會傳開（過去未來式）"
+          },
+          {
+            "label": "C",
+            "text": "had been spreading",
+            "zh": "一直在傳開（過去完成進行式）"
+          },
+          {
+            "label": "D",
+            "text": "would have spread",
+            "zh": "原本會傳開（與過去事實相反假設）"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "主要子句動詞為過去式 had，形容即將創造出「日後會傳遍全球」的社會創新，須使用過去未來式 would spread，表達從過去時間點看未來發生的事。"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "facilitated",
+            "zh": "促進；使便利"
+          },
+          {
+            "label": "B",
+            "text": "disrupted",
+            "zh": "打亂；中斷"
+          },
+          {
+            "label": "C",
+            "text": "disclosed",
+            "zh": "揭露；公開"
+          },
+          {
+            "label": "D",
+            "text": "fulfilled",
+            "zh": "實現；履行"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "依前後文意，原本要在花園討論卻下起傾盆大雨，計畫受到干擾，且「with + 受詞 + 過去分詞」表被動狀態，故選 disrupted（被打亂）。"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "circulate",
+            "zh": "流通；傳播"
+          },
+          {
+            "label": "B",
+            "text": "emphasize",
+            "zh": "強調"
+          },
+          {
+            "label": "C",
+            "text": "recover",
+            "zh": "恢復；康復"
+          },
+          {
+            "label": "D",
+            "text": "preserve",
+            "zh": "保存；維護"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前文提到定期暫停對談並換桌，目的是讓各桌的見解與想法能夠彼此交流、流通（circulate）並進一步深化，與後文換桌產生新想法呼應。"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "made up for",
+            "zh": "彌補"
+          },
+          {
+            "label": "B",
+            "text": "kept track of",
+            "zh": "追蹤；記錄"
+          },
+          {
+            "label": "C",
+            "text": "gave rise to",
+            "zh": "引發；催生"
+          },
+          {
+            "label": "D",
+            "text": "looked out for",
+            "zh": "留意；照料"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "句意指這套創新的討論過程「催生了」一種全新的集體協力形式，give rise to 表「引起、促成、產生」，最符合語意。"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "still",
+            "zh": "仍然"
+          },
+          {
+            "label": "B",
+            "text": "also",
+            "zh": "也"
+          },
+          {
+            "label": "C",
+            "text": "further",
+            "zh": "進一步"
+          },
+          {
+            "label": "D",
+            "text": "thus",
+            "zh": "因此；就這樣"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "承接前文大雨打亂計畫、眾人改在客廳換桌討論並發展出新模式的過程，「世界咖啡館便因此（thus）誕生」，表因果與總結。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_114_16_20",
+    "exam_year": 114,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "動暈症成因與預防",
+    "passage_en": "If you have ever been sick to your stomach on a rocking boat or a bumpy car ride, you know the discomfort of motion sickness. It can {{16}} suddenly, progressing from a feeling of uneasiness to a cold sweat. Soon, it can lead to dizziness, nausea, and vomiting. Motion sickness occurs when the signals your brain receives from your eyes, ears, and body {{17}} . Your brain doesn't know whether you are stationary or moving when these parts send conflicting information: One part of your balance-sensing system detects that your body is moving, but the other parts {{18}} . Your brain's confused reaction makes you feel sick. You may experience the discomfort from the motion of cars, boats, or amusement park rides. You may also get sick from playing video games, or looking through a microscope. You can take some {{19}} to help avoid the discomfort. If you are traveling, reserve seats where motion is felt the least, such as the front row of a car or forward cars of a train. Looking out into the distance from the vehicle can help {{20}} . You can also take medicine before your ride to avoid or reduce nausea and vomiting.",
+    "translation_zh": "如果你曾在搖晃的船上或顛簸的車程中感到反胃，你一定知道動暈症帶來的不適感。它可能會突然發作，從一陣不安感演變成冒冷汗，很快便會導致頭暈、噁心與嘔吐。當你的大腦從眼睛、耳朵與身體接收到的訊號彼此不一致時，動暈症就會發生。當這些部位傳送相互衝突的訊息時，大腦無法判斷你是處於靜止還是移動狀態：你的平衡感知系統中有一部分偵測到身體正在移動，但其他部分卻沒有。大腦因混亂而產生的反應會讓你感到不適。你可能會因為汽車、船隻或遊樂園設施的晃動而感到這種不舒服，也可能會在玩電玩或透過顯微鏡觀看時感到暈眩。你可以採取一些預防措施來幫助避免這種不適。旅行時，預訂晃動感最小的座位，例如汽車的前座或火車較前方的車廂。從車內往遠方眺望也能有所幫助。你也可以在搭乘前服用藥物，以避免或減輕噁心與嘔吐的症狀。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "crash",
+            "zh": "撞擊；崩潰"
+          },
+          {
+            "label": "B",
+            "text": "flush",
+            "zh": "臉紅；沖洗"
+          },
+          {
+            "label": "C",
+            "text": "burst",
+            "zh": "爆裂；突發"
+          },
+          {
+            "label": "D",
+            "text": "strike",
+            "zh": "襲擊；發作"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "動詞 strike 可指疾病或症狀「突然襲擊、發作」，主詞 It 指代 motion sickness，常與 suddenly 搭配，表動暈症可能毫無預警地發作。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "are not regular",
+            "zh": "不規律"
+          },
+          {
+            "label": "B",
+            "text": "can hardly move",
+            "zh": "幾乎無法移動"
+          },
+          {
+            "label": "C",
+            "text": "do not match",
+            "zh": "不一致；不匹配"
+          },
+          {
+            "label": "D",
+            "text": "are rarely cued",
+            "zh": "極少受到提示"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "後句冒號後解釋「這些部位傳送相互衝突的訊息（conflicting information）」，可知眼睛、耳朵與身體傳給大腦的訊號「不相符、不一致（do not match）」。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "aren't",
+            "zh": "不是"
+          },
+          {
+            "label": "B",
+            "text": "won't",
+            "zh": "不會"
+          },
+          {
+            "label": "C",
+            "text": "don't",
+            "zh": "沒有"
+          },
+          {
+            "label": "D",
+            "text": "haven't",
+            "zh": "尚未"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前半句的動詞為現在簡單式一般動詞 detects（偵測到），為避免重複而省略動詞片語 detect that your body is moving，故後半句須用助動詞 don't 代動詞片語。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "special opportunities",
+            "zh": "特別機會"
+          },
+          {
+            "label": "B",
+            "text": "preventive measures",
+            "zh": "預防措施"
+          },
+          {
+            "label": "C",
+            "text": "potential risks",
+            "zh": "潛在風險"
+          },
+          {
+            "label": "D",
+            "text": "significant advantages",
+            "zh": "顯著優勢"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "後文列舉選前排座位、看遠方、事前服藥等方法來避免或減輕不適，這些皆屬於「預防措施（preventive measures）」，搭配動詞 take（採取）。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "as well",
+            "zh": "也；同樣地"
+          },
+          {
+            "label": "B",
+            "text": "by far",
+            "zh": "到目前為止；顯然"
+          },
+          {
+            "label": "C",
+            "text": "at least",
+            "zh": "至少"
+          },
+          {
+            "label": "D",
+            "text": "after all",
+            "zh": "畢竟"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句已提出選坐晃動最小座位的建議，此處補充「往遠方眺望也能有所幫助」，置於句尾表「也、同樣」須用 as well。"
+      }
+    ]
+  },
+  {
+    "id": "fill_114_21_30",
+    "exam_year": 114,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "title_zh": "巴黎聖母院的鐘聲",
+    "passage_en": "The Notre-Dame de Paris is one of the most famous cathedrals in Europe. Located at the heart of Paris, this medieval cathedral is {{21}} for its intricate architecture, stunning stained glass windows, and, above all, its bells. Mounted in the two t all towers of the cathedral, Notre-Dame's bells have been ringing for over 800 years. In fact, there is documented {{22}} to the ringing of bells even before the cathedral's construction was completed, dating as far back as the 12th century. The 10 bells vary in size, each {{23}} a name. The largest one, named \"Emmanuel,\" weighs over 13 tons. It is the only one of the whole group that {{24}} the French Revolution, while the rest were melted down for weapons. The melted bells were recast in the late 19th century. But due to their poor acoustic quality, all of the bells were replaced in 2013 — except for Emmanuel, which {{25}} its renowned, excellent sound. This particular bell, ringing in F sharp, is considered one of the most harmonically beautiful in Europe. Over centuries, the bells have become a {{26}} part of life in Paris, where they are known as \"the cathedral's voice.\" They have been used to mark the hours of the day, to call the {{27}} to prayer, and to signal emergency situations such as fire s and invasions. They h ave also rung in times of {{28}} and of mourning, announcing such events as royal weddings and coronations of kings, as well as funerals of heads of state. However, after the devastat ing fire that damaged the cathedral in 2019, the bell s fell {{29}} . The building went through a complex and time-consuming process of {{30}} , and the famous monument was finally reopened on December 8, 2024. The sounds of Notre-Dame bells once again filled the air in Paris, and will be heard for generations to come.",
+    "translation_zh": "巴黎聖母院是歐洲最著名的大教堂之一。這座位於巴黎市中心的中世紀大教堂，以其繁複精巧的建築、令人驚豔的彩繪玻璃窗聞名，而最負盛名的莫過於它的鐘。聖母院的鐘懸掛在大教堂的兩座高塔中，已響徹逾八百年。事實上，早在十二世紀大教堂尚未完工之前，便已有關於敲鐘的文獻記載。這十座鐘大小各異，每一座都擁有自己的名字。最大的一座名為「艾曼紐」，重達十三噸以上。它是整組鐘裡唯一在法國大革命中倖存下來的，其餘的鐘則被熔毀製成武器。被熔毀的鐘在十九世紀末重新鑄造，但由於音質不佳，除了保有其享譽盛名的優美音色之艾曼紐鐘外，其餘所有鐘都在 2013 年全數更換。這座以升 F 調鳴響的特別大鐘，被譽為歐洲音色最和諧優美的鐘之一。數個世紀以來，這些鐘聲已成為巴黎生活中熟悉的一部分，在當地被稱為「大教堂之聲」。它們曾用來報時、召喚信徒祈禱，以及在火災或外敵入侵等緊急狀況時發出警示；它們也在歡慶與哀悼的時刻響起，宣告諸如皇室婚禮、國王加冕，以及國家元首葬禮等重大事件。然而，在 2019 年那場重創大教堂的毀滅性大火之後，鐘聲陷入了沉寂。這座建築經歷了繁複且耗時的修復工程，這座著名古蹟終於在 2024 年 12 月 8 日重新開放。巴黎聖母院的鐘聲再次迴盪於巴黎上空，並將世世代代流傳下去。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "reference",
+        "zh": "n. 提及；記載"
+      },
+      {
+        "label": "B",
+        "text": "bearing",
+        "zh": "v. 帶有；擁有（bear 的現在分詞）"
+      },
+      {
+        "label": "C",
+        "text": "familiar",
+        "zh": "adj. 熟悉的；常見的"
+      },
+      {
+        "label": "D",
+        "text": "retained",
+        "zh": "v. 保留；維持（retain 的過去式）"
+      },
+      {
+        "label": "E",
+        "text": "faithful",
+        "zh": "adj. 忠實的；n. 信徒（the faithful）"
+      },
+      {
+        "label": "F",
+        "text": "survived",
+        "zh": "v. 倖存；挺過（survive 的過去式）"
+      },
+      {
+        "label": "G",
+        "text": "celebration",
+        "zh": "n. 慶祝；歡慶"
+      },
+      {
+        "label": "H",
+        "text": "restoration",
+        "zh": "n. 修復；復原"
+      },
+      {
+        "label": "I",
+        "text": "noted",
+        "zh": "adj. 著名的；聞名的"
+      },
+      {
+        "label": "J",
+        "text": "silent",
+        "zh": "adj. 寂靜的；無聲的"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "I",
+        "explanation_zh": "be noted for 為固定搭配，意為「以……聞名」，等同於 be famous for；空格前有 be 動詞 is，故選形容詞 noted。"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "A",
+        "explanation_zh": "空格前有形容詞 documented（有文獻記載的），後接介系詞 to，需填名詞 reference，構成 reference to（對……的提及或記載）。"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "B",
+        "explanation_zh": "此處為「each + 現在分詞」的獨立分詞構句，表主動意義「每一座都帶有名字」，bear a name 意為「擁有名字」，故選 bearing。"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "F",
+        "explanation_zh": "關係子句缺乏過去式及物動詞，依句意「唯一在法國大革命中倖存下來的鐘」，與後文「其餘被熔毀」對比，故選 survived。"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "D",
+        "explanation_zh": "非限定關係子句 which 指代艾曼紐鐘，缺過去式及物動詞；後文提及音質優美，可知它「保留了（retained）」其享譽盛名的音色。"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "C",
+        "explanation_zh": "空格位於冠詞 a 與名詞 part 之間，需填形容詞；由數世紀以來報時、祈禱、警示等功能可知，鐘聲已成為巴黎人生活中「熟悉的（familiar）」一部分。"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "E",
+        "explanation_zh": "「the + 形容詞」可表該類群體的複數名詞，the faithful 特指「信徒、教徒」，call the faithful to prayer 意為「召喚信徒前來祈禱」。"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "G",
+        "explanation_zh": "介系詞 of 後接名詞，且與後方的 of mourning（哀悼）形成對比，後文又舉皇室婚禮與國王加冕為例，故選表「歡慶」的 celebration。"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "J",
+        "explanation_zh": "連綴動詞 fell 後接形容詞作主詞補語，fall silent 為常見搭配，意為「陷入沉寂、停止發聲」，呼應大火後鐘聲停擺。"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "H",
+        "explanation_zh": "介系詞 of 後需接名詞，前文提及大教堂遭大火重創，後文則說於 2024 年重新開放，故中間經歷的是繁複耗時的「修復（restoration）」工程。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_115_11_15",
+    "exam_year": 115,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "title_zh": "白犀牛的糞便社群網",
+    "passage_en": "From the campfire to the café, people have always gathered together to share the latest news. White rhinoceroses, {{11}} , do the same thing — only their choice of meeting place is a giant pile of poop. A new study indicates that rhinos have a smelly way to {{12}} . Scientists studying white rhinos in South Africa have found that these animals leave messages in their poop. In particular, they leave their poop in the same place for all the other members in the group to smell — just like humans leaving messages on social media. Furthermore, different rhinos leave different chemicals in their poop, which provide important {{13}} about the age, sex, general health, and reproductive conditions of each specific rhino. This is of great significance for the peace and harmony in the group. When all members in a group know what's going on with each other, it is {{14}} that they will fight. The researchers have even made \"fake poop\" to see how different rhinos would react. They find that dominant males are particularly {{15}} the \"fake poop\" that carries chemicals from females ready to mate. The males sniff it for longer duration and come back to the same spot more frequently, a clear sign that they are gathering information about mating opportunities from the poop.",
+    "translation_zh": "從營火旁到咖啡館，人們總是聚在一起分享最新消息。事實證明，白犀牛也會做同樣的事——只不過牠們選擇的聚會地點是一大堆糞便。一項新研究顯示，犀牛有一種充滿氣味的溝通方式。研究南非白犀牛的科學家發現，這些動物會在糞便中留下訊息。特別的是，牠們會把糞便排在同一個地方，讓群體裡的其他成員都聞得到——就像人類在社群媒體上留言一樣。此外，不同的犀牛會在糞便中留下不同的化學物質，這些物質提供了關於每隻特定犀牛年齡、性別、整體健康狀況與繁殖條件的重要線索。這對群體內的和平與和諧具有重大意義。當群體中的所有成員都清楚彼此的狀況時，牠們發生打鬥的可能性就會降低。研究人員甚至製作了「假糞便」，以觀察不同犀牛會如何反應。他們發現，居於優勢地位的雄犀牛對帶有準備交配之雌犀牛化學物質的「假糞便」特別有反應。雄犀牛會嗅聞更長的時間，並更頻繁地回到同一個地點，這清楚顯示牠們正從糞便中蒐集有關交配機會的資訊。",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "what is more",
+            "zh": "此外；更重要的是"
+          },
+          {
+            "label": "B",
+            "text": "it turns out",
+            "zh": "結果證明；事實發現"
+          },
+          {
+            "label": "C",
+            "text": "in other words",
+            "zh": "換句話說"
+          },
+          {
+            "label": "D",
+            "text": "all in all",
+            "zh": "總而言之"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "it turns out 可作為插入語置於主詞與動詞之間，意為「結果發現、事實證明」，用來引出白犀牛也有類似聚會習慣的驚奇事實。"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "demonstrate",
+            "zh": "示範；證明"
+          },
+          {
+            "label": "B",
+            "text": "immigrate",
+            "zh": "移入"
+          },
+          {
+            "label": "C",
+            "text": "communicate",
+            "zh": "溝通；交流"
+          },
+          {
+            "label": "D",
+            "text": "manipulate",
+            "zh": "操縱"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "後文解釋犀牛在糞便中留下訊息讓同伴嗅聞，就像人類在社群媒體留言，可知這是牠們獨特的「溝通（communicate）」方式。"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "doubts",
+            "zh": "懷疑"
+          },
+          {
+            "label": "B",
+            "text": "icons",
+            "zh": "圖示；偶像"
+          },
+          {
+            "label": "C",
+            "text": "matches",
+            "zh": "配對；火柴"
+          },
+          {
+            "label": "D",
+            "text": "clues",
+            "zh": "線索；資訊"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "糞便中的化學物質能揭示每隻犀牛的年齡、性別、健康與繁殖狀況，provide clues about…… 為常見搭配，意為「提供關於……的線索」。"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "hardly surprising",
+            "zh": "不足為奇的"
+          },
+          {
+            "label": "B",
+            "text": "more acceptable",
+            "zh": "更能接受的"
+          },
+          {
+            "label": "C",
+            "text": "truly important",
+            "zh": "真正重要的"
+          },
+          {
+            "label": "D",
+            "text": "less likely",
+            "zh": "較不可能的"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句提到這對群體的「和平與和諧」很重要，因此當成員彼此了解狀況時，發生打鬥的機率就會降低，即「較不可能（less likely）」起衝突。"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "responsive to",
+            "zh": "對……有反應"
+          },
+          {
+            "label": "B",
+            "text": "annoyed at",
+            "zh": "對……感到惱怒"
+          },
+          {
+            "label": "C",
+            "text": "considerate of",
+            "zh": "體貼……"
+          },
+          {
+            "label": "D",
+            "text": "tolerant with",
+            "zh": "對……寬容"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "後句描述雄犀牛嗅聞更久且更常回到同一地點，顯示牠們對假糞便上的化學物質反應熱烈，be responsive to 表「對……有反應」，最符合語意。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_115_16_20",
+    "exam_year": 115,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "點心飲茶的演變歷史",
+    "passage_en": "The history of dim sum stretches back to the early days of the Silk Road, an ancient network of trade routes connecting the East and the West. Those who traveled al ong the routes through China needed places to rest. Teahouses thus sprang up to {{16}} the weary travelers, offering them a cup of tea to help them regain energy. But the culinary art of dim sum {{17}} , for it was considered inappropriate to pair tea with food. Centuries later, the ability of tea to aid in digestion finally became known. Teahouse owners therefore began providing bite-sized snacks as an accompaniment, and the tradition of these Cantonese delicacies was born. Dim sum is more than just an example of Chinese cuisine. It is {{18}} an enjoyable dining experience that can span hours. The small portions were designed to merely \"touch the heart,\" as the name literally means, and {{19}} were first enjoyed as snacks. The small size allows the customer to order a great variety of dishes, creating a banquet of different tastes and flavors. It is customary for big groups to enjoy simple dishes together as {{20}} . Ultimately, dim sum — the food — is only a small part of the dim sum experience.",
+    "translation_zh": "點心的歷史可追溯至絲綢之路的早期，這是一條連接東西方的古老貿易路線網絡。經由這些路線穿越中國的旅人需要休息的地方，茶館因此應運而生，為疲憊的旅人提供落腳處，並奉上一杯茶幫助他們恢復體力。但當時點心的烹飪藝術尚未發展出來，因為當時人們認為茶與食物搭配是不合宜的。幾個世紀後，茶葉助消化的功效終於為人所知。茶館老闆於是開始提供一口大小的點心作為佐茶小點，這項廣東佳餚的傳統便由此誕生。點心不僅僅是中式料理的代表，它更意味著一場可持續數小時的愉悅用餐體驗。小份量的設計原本只是為了「點一下心意」，正如其字面意義所示，因此最初是作為零食來享用的。小巧的份量讓顧客能點選各式各樣的菜色，營造出一場匯聚不同滋味與風味的饗宴。一大群人聚在一起享用簡單菜色作為一場歡樂的社交活動，已成為一種習俗。歸根究底，點心——食物本身——只是整個飲茶點心體驗中的一小部分。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "accommodate",
+            "zh": "提供住宿；容納"
+          },
+          {
+            "label": "B",
+            "text": "compensate",
+            "zh": "補償"
+          },
+          {
+            "label": "C",
+            "text": "anticipate",
+            "zh": "預期"
+          },
+          {
+            "label": "D",
+            "text": "reinforce",
+            "zh": "強化"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句提到旅人需要休息的地方，茶館因而興起，目的就是為了「容納、接待（accommodate）」疲憊的旅人並提供茶水。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "would hardly develop",
+            "zh": "幾乎不會發展"
+          },
+          {
+            "label": "B",
+            "text": "had yet to develop",
+            "zh": "尚未發展"
+          },
+          {
+            "label": "C",
+            "text": "was fast developing",
+            "zh": "正在快速發展"
+          },
+          {
+            "label": "D",
+            "text": "had almost developed",
+            "zh": "幾乎已發展完成"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "後句以 for 說明當時認為茶配食物不合宜，且幾個世紀後才開始提供點心，可知在絲路早期，點心藝術「尚未發展（had yet to develop）」。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "passed on to",
+            "zh": "傳給"
+          },
+          {
+            "label": "B",
+            "text": "brought up as",
+            "zh": "被撫養成為"
+          },
+          {
+            "label": "C",
+            "text": "thought to have",
+            "zh": "被認為擁有"
+          },
+          {
+            "label": "D",
+            "text": "meant to be",
+            "zh": "旨在成為；意味著"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "句意指點心不只是食物，它更是「旨在成為、本意就是（meant to be）」一場能持續數小時的愉悅用餐體驗，be meant to be 表設計初衷或本質意義。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "if so",
+            "zh": "如果是這樣"
+          },
+          {
+            "label": "B",
+            "text": "as such",
+            "zh": "因此；就其本身而言"
+          },
+          {
+            "label": "C",
+            "text": "by then",
+            "zh": "到那時"
+          },
+          {
+            "label": "D",
+            "text": "in that",
+            "zh": "因為"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前半句說明點心的字面意義是「點心意（touch the heart）」，「因此／正因為如此（as such）」最初是當作小點心享用，as such 在此承接前述定義與特質。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "a widely known delicacy",
+            "zh": "廣為人知的佳餚"
+          },
+          {
+            "label": "B",
+            "text": "an intimate romantic dinner",
+            "zh": "親密的浪漫晚餐"
+          },
+          {
+            "label": "C",
+            "text": "a joyful social activity",
+            "zh": "歡樂的社交活動"
+          },
+          {
+            "label": "D",
+            "text": "an amazing local cuisine",
+            "zh": "令人驚豔的當地料理"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "句中提到「一大群人（big groups）聚在一起享用（enjoy…… together）」，且末句強調食物本身只是體驗的一小部分，可知飲茶聚餐屬於「歡樂的社交活動（a joyful social activity）」。"
+      }
+    ]
+  },
+  {
+    "id": "fill_115_21_30",
+    "exam_year": 115,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "title_zh": "午睡的益處與技巧",
+    "passage_en": "Are you feeling a little guilty about your daily mid-afternoon snooze? Well, you don't need to. Taking a nap in the middle of the day is by no means {{21}} . In fact, you are giving your brain and your body some time to recharge and turn up refreshed. Research has sh own that napping is linked with brain size and {{22}} ; specifically, it can boost our cognition and memory. In our early 20s, our brain starts shrinking, which gradually slows cognition and increases dementia {{23}} in later life. The brain size of hab itual nappers, however, is found to be better preserved. This suggests that napping may significantly {{24}} age-related brain shrinkage, and thus lower the possibility of developing dementia . Neurologists also confirm that naps can enhance memory and learning. For students cramming for college exams, napping will help {{25}} acquired knowledge and learned skills. Understanding how to perfect your nap is vital for reaping its benefits. To begin with, you need to find out the ideal length of a nap. Some studies recommend napping for 20 to 40 minutes, while others {{26}} shorter naps, such as 15 to 20 minutes . The best nap length , however, may {{27}} a person's physical condition and fatigue level. For some people, even a five-minute nap can bring about surprisingly {{28}} benefits. Furthermore , the environment where naps are taken also plays an important role. A dark space with little distraction is ideal for napping. So, find yourself a quiet place with {{29}} light or with blackout curtains. If you can't find a dark room, consider wearing a sleep mask. You can also add some soothing nature sounds to create a relaxing {{30}} , which can make your naps more effective.",
+    "translation_zh": "你是否曾對每天午後的小睡感到一絲愧疚？其實大可不必。在一天之中小睡片刻絕非毫無生產力之舉；事實上，你是在給大腦與身體一些時間充電，讓自己恢復精神。研究顯示，午睡與大腦體積及功能有關；具體來說，它能提升我們的認知能力與記憶力。從二十歲出頭開始，我們的大腦便會開始萎縮，這會逐漸減緩認知速度，並增加晚年罹患失智症的風險。然而，研究發現有習慣午睡的人，其大腦體積保存得較好。這顯示午睡或許能顯著延緩與年齡相關的大腦萎縮，進而降低罹患失智症的可能性。神經學家也證實，小睡能增強記憶力與學習成效。對於正在為大學考試臨時抱佛腳的學生而言，午睡有助於留存已習得的知識與技能。了解如何讓午睡發揮最大效果，是獲得這些益處的關鍵。首先，你需要找出最理想的午睡時長。部分研究建議小睡二十到四十分鐘，而另一些研究則指向較短的午睡，例如十五到二十分鐘。不過，最佳的午睡長度可能取決於個人的身體狀況與疲勞程度。對某些人來說，哪怕只是五分鐘的小睡，也能帶來出乎意料顯著的好處。此外，午睡的環境也扮演著重要角色。幾乎沒有干擾的昏暗空間最理想，因此請找一個光線極少或裝有遮光窗簾的安靜地方。如果找不到昏暗的房間，不妨考慮戴上眼罩。你也可以播放一些舒緩的自然音效來營造放鬆的氛圍，這能讓你的午睡更有成效。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "retain",
+        "zh": "v. 保留；記住"
+      },
+      {
+        "label": "B",
+        "text": "depend on",
+        "zh": "phr. 取決於；依賴"
+      },
+      {
+        "label": "C",
+        "text": "atmosphere",
+        "zh": "n. 氛圍；氣氛"
+      },
+      {
+        "label": "D",
+        "text": "delay",
+        "zh": "v. 延緩；推遲"
+      },
+      {
+        "label": "E",
+        "text": "unproductive",
+        "zh": "adj. 無生產力的；徒勞的"
+      },
+      {
+        "label": "F",
+        "text": "risk",
+        "zh": "n. 風險"
+      },
+      {
+        "label": "G",
+        "text": "function",
+        "zh": "n. 功能；運作"
+      },
+      {
+        "label": "H",
+        "text": "minimal",
+        "zh": "adj. 極少的；最低限度的"
+      },
+      {
+        "label": "I",
+        "text": "dramatic",
+        "zh": "adj. 顯著的；戲劇性的"
+      },
+      {
+        "label": "J",
+        "text": "point to",
+        "zh": "phr. 指向；顯示"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "E",
+        "explanation_zh": "空格位於 be 動詞與副詞片語 by no means（絕非）之後，需填形容詞；前文要讀者不必對午睡感到愧疚，可知午睡絕非「無生產力的（unproductive）」。"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "G",
+        "explanation_zh": "and 連接對等名詞，與 brain size 並列，後文又說明能提升認知與記憶，可知午睡與大腦的「功能（function）」有關。"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "F",
+        "explanation_zh": "increases 後需接名詞作受詞，dementia risk 為常見搭配，意為「失智症的風險」，與後文「降低罹患失智症的可能性」呼應。"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "D",
+        "explanation_zh": "助動詞 may 後接原形及物動詞；由於常午睡者大腦體積保存較佳，可知午睡能顯著「延緩（delay）」因年齡引起的大腦萎縮。"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "A",
+        "explanation_zh": "help 後接原形不定詞，受詞為「已習得的知識與技能」，故選及物動詞 retain（留存、記住）。"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "J",
+        "explanation_zh": "while 連接對比子句，主詞為複數 others（指其他研究），缺複數現在式動詞片語；前句說部分研究建議 20 至 40 分鐘，另一些研究則「指向、顯示（point to）」較短的午睡。"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "B",
+        "explanation_zh": "助動詞 may 後接原形動詞片語，表示最佳午睡時間「取決於（depend on）」個人的身體狀況與疲勞程度。"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "I",
+        "explanation_zh": "空格位於副詞 surprisingly 與名詞 benefits 之間，需填形容詞；表即使五分鐘的小睡也能帶來「顯著的、驚人的（dramatic）」益處。"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "H",
+        "explanation_zh": "空格修飾不可數名詞 light，前句強調昏暗空間最理想，故選形容詞 minimal，表「極少的」光線。"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "C",
+        "explanation_zh": "不定冠詞 a 與形容詞 relaxing 後需接單數可數名詞，播放自然音效是為了營造放鬆的「氛圍（atmosphere）」。"
+      }
+    ]
+  }
+]

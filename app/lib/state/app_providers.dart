@@ -3,10 +3,12 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/db/vocab_repository.dart';
+import '../data/models/passage_models.dart';
 import '../data/models/vocab_models.dart';
 import '../data/seed/sample_seed_data.dart';
 import '../domain/srs/fsrs_service.dart';
@@ -1524,3 +1526,14 @@ final wordListsProvider =
     StateNotifierProvider<WordListsNotifier, List<WordListModel>>(
   (ref) => WordListsNotifier(),
 );
+
+/// Loads 106–115 GSAT post-Q10 passages (Cloze + Fill-in-the-Blank) from static asset.
+final examPassagesProvider = FutureProvider<List<ExamPassage>>((ref) async {
+  final raw = await rootBundle.loadString('assets/db/gsat_passages.json');
+  final decoded = jsonDecode(raw) as Map<String, dynamic>;
+  final list = decoded['passages'] as List<dynamic>? ?? const <dynamic>[];
+  return list
+      .whereType<Map<String, dynamic>>()
+      .map(ExamPassage.fromJson)
+      .toList(growable: false);
+});

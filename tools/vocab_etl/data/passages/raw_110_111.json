@@ -1,0 +1,786 @@
+[
+  {
+    "id": "cloze_110_16_20",
+    "exam_year": 110,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "Street pigeons are a common sight in many European cities. In fact, a visit to a major European city just would not be the same {{16}} encountering them: bathing in fountains, perching on historic buildings, and flocking in public squares. In Barcelona, however, the birds are now threatening to {{17}} the city's historic center, pooping on monuments, buildings, and even tourists. The ci ty council originally proposed {{18}} the pigeon population by gathering the birds and shooting them. But that idea led to strong protests from numerous animal rights groups. After heated debates and discussions, the government was finally persuaded to con sider another {{19}} effective method: giving the pigeons birth control. In 2016, the city council decided to put its 85,000 pigeon population on a birth control pill to block the formation of eggs in birds. Starting from April 201 7, the pills were placed in 40 bird feeders {{20}} throughout the city. It was predicted that there would be a decrease of 20 percent in the pigeon population in the first year and between 70 and 80 percent in four or five years.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "as"
+          },
+          {
+            "label": "B",
+            "text": "for"
+          },
+          {
+            "label": "C",
+            "text": "though"
+          },
+          {
+            "label": "D",
+            "text": "without"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "set up"
+          },
+          {
+            "label": "B",
+            "text": "hang on"
+          },
+          {
+            "label": "C",
+            "text": "take over"
+          },
+          {
+            "label": "D",
+            "text": "break down"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "counting"
+          },
+          {
+            "label": "B",
+            "text": "reducing"
+          },
+          {
+            "label": "C",
+            "text": "displaying"
+          },
+          {
+            "label": "D",
+            "text": "maintaining"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "nearly"
+          },
+          {
+            "label": "B",
+            "text": "shortly"
+          },
+          {
+            "label": "C",
+            "text": "precisely"
+          },
+          {
+            "label": "D",
+            "text": "similarly"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "installing"
+          },
+          {
+            "label": "B",
+            "text": "installed"
+          },
+          {
+            "label": "C",
+            "text": "to install"
+          },
+          {
+            "label": "D",
+            "text": "having installed"
+          }
+        ],
+        "answer_label": "B"
+      }
+    ]
+  },
+  {
+    "id": "cloze_110_21_25",
+    "exam_year": 110,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "passage_en": "Being hit by lightning is a rare event. Over the course of an 80-year life span, the odds of being hit by lightning are 1 in 3,000, {{21}} the probability of being struck seven different times. Roy Sullivan, a park ranger in the United States, was struck by lightning more recorded times than any other human being. Over his 36-year career, Sullivan was struck by lightning seven times — and {{22}} each shock! Strikes one, two, and three were pure bad luck, he thought. But after strike four, Sullivan became {{23}} death and took precautions during lightning strikes. Strike five occurred in 1973 when Sullivan was on patrol. A storm cloud \" chased\" him until he was struck . The same thing happened again in 1976. Sullivan, while surveying a campground, felt that a cloud was {{24}} him, and tried all he could to run — but it got him anyway. Finally, on {{25}} June 1977, a seventh and final bolt struck Sullivan as he was fishing in a pond. \"I don't believe God is after me,\" he theorized. \"If he was, the first bolt 25 enough. Best I can figure is that I have some chemical, some mineral, in my body that draws lightning. I just wish I knew.\"",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "if it isn't"
+          },
+          {
+            "label": "B",
+            "text": "as you can see"
+          },
+          {
+            "label": "C",
+            "text": "not to mention"
+          },
+          {
+            "label": "D",
+            "text": "with regard to"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "piloted"
+          },
+          {
+            "label": "B",
+            "text": "rejected"
+          },
+          {
+            "label": "C",
+            "text": "survived"
+          },
+          {
+            "label": "D",
+            "text": "tracked"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "fearful of"
+          },
+          {
+            "label": "B",
+            "text": "critical of"
+          },
+          {
+            "label": "C",
+            "text": "doubtful about"
+          },
+          {
+            "label": "D",
+            "text": "positive about"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "coming after"
+          },
+          {
+            "label": "B",
+            "text": "getting over"
+          },
+          {
+            "label": "C",
+            "text": "holding on to"
+          },
+          {
+            "label": "D",
+            "text": "watching out for"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "was"
+          },
+          {
+            "label": "B",
+            "text": "had been"
+          },
+          {
+            "label": "C",
+            "text": "would be"
+          },
+          {
+            "label": "D",
+            "text": "would have been"
+          }
+        ],
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "cloze_110_26_30",
+    "exam_year": 110,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "passage_en": "Glaciers are usually associated with colder climates. But some mountain ranges of South America, Africa, and Indonesia are also {{26}} glaciers and ice sheets. These tropical glaciers serve as a major source of water supply to one-sixth of the world's population. A newly published study, however, revealed that rising temperatures are posing an {{27}} threat to the last tropical glaciers in Indonesia's Papua region. The ice sheets, which once spanned 20 square kilometers, are thinning over five times as quickly compared to a few years ago. {{28}} already shrunk by 85% to a mere 0.5 square kilometers, Papua's glaciers will completely disappear within a decade, researchers have predicted. The disappearance of the glaciers will also leave a significant {{29}} impact. For many indigenous Papuans, the ice sheets represent a sacred symbol. \"The mountains and valleys are the arms and legs of their god and the glaciers are the head,\" explained the head researcher. The study warned that Papua's glaciers are only the \"first to go\" if greenhouse gases are {{30}} and temperatures continue rising. And this is certainly a serious warning about the depressing fate of other glaciers around the world.",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "home to"
+          },
+          {
+            "label": "B",
+            "text": "covers of"
+          },
+          {
+            "label": "C",
+            "text": "roofs over"
+          },
+          {
+            "label": "D",
+            "text": "room for"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "occasional"
+          },
+          {
+            "label": "B",
+            "text": "elaborate"
+          },
+          {
+            "label": "C",
+            "text": "immediate"
+          },
+          {
+            "label": "D",
+            "text": "offensive"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "Have"
+          },
+          {
+            "label": "B",
+            "text": "Had"
+          },
+          {
+            "label": "C",
+            "text": "Having"
+          },
+          {
+            "label": "D",
+            "text": "Having been"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "cultural"
+          },
+          {
+            "label": "B",
+            "text": "moral"
+          },
+          {
+            "label": "C",
+            "text": "political"
+          },
+          {
+            "label": "D",
+            "text": "environmental"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "kept balanced"
+          },
+          {
+            "label": "B",
+            "text": "made released"
+          },
+          {
+            "label": "C",
+            "text": "seen dismissed"
+          },
+          {
+            "label": "D",
+            "text": "left unchecked"
+          }
+        ],
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "fill_110_31_40",
+    "exam_year": 110,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "passage_en": "If you cannot find ways to fit exercise into your busy daily schedule, don't worry! Exercise doesn't always have to be laborious. Research shows that {{31}} amounts of exercise — even just 15 minutes a day — helps ease depression, enhance self-image, relieve s tress, and much more. That's right. Doing exercise makes you happy, and you don't have to be a fitness {{32}} to do it. What you need to do is to make \"start slow and have fun\" a motto to {{33}} . Then you'll be well on your way to using physical activity as a tool to make you feel better every day. The \"no pain, no gain\" view of exercise is now considered old-fashioned. In fact, {{34}} health studies prove that exercise doesn't have to hurt to be effective. You might {{35}} that if working out doesn't give you pain, it isn't working. According to fitness trainers, physically {{36}} exercises may make you breathe heavily and your muscles may ache temporarily, but exercise should not be painful. In fact, if it is, it may {{37}} an injury or muscle strain. Many great forms of exercise — like walking, swimming, or gentle stretching — get results without the {{38}} or discomfort some people associate with exercise. For the sake of your health, it is time to make regular exercise a part of your life. Keep in mind that even short periods of low-impact exercise serve as a powerful {{39}} to improve your health. So, no matter how busy you are, try to {{40}} for exercise every day, like a 15-minute walk with your dog. Your body will thank you in many ways.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "means"
+      },
+      {
+        "label": "B",
+        "text": "soreness"
+      },
+      {
+        "label": "C",
+        "text": "point to"
+      },
+      {
+        "label": "D",
+        "text": "argue"
+      },
+      {
+        "label": "E",
+        "text": "demanding"
+      },
+      {
+        "label": "F",
+        "text": "abide by"
+      },
+      {
+        "label": "G",
+        "text": "fanatic"
+      },
+      {
+        "label": "H",
+        "text": "current"
+      },
+      {
+        "label": "I",
+        "text": "make time"
+      },
+      {
+        "label": "J",
+        "text": "modest"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "I"
+      }
+    ]
+  },
+  {
+    "id": "cloze_111_11_15",
+    "exam_year": 111,
+    "section": "綜合測驗",
+    "start_q": 11,
+    "end_q": 15,
+    "passage_en": "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was {{11}} by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye {{12}} up all over the world. Although all book towns have a great number of bookshops, that's where the similarities {{13}} . Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest {{14}} . As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to {{15}} . The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.",
+    "blanks": [
+      {
+        "question_no": 11,
+        "options": [
+          {
+            "label": "A",
+            "text": "initiated"
+          },
+          {
+            "label": "B",
+            "text": "represented"
+          },
+          {
+            "label": "C",
+            "text": "acknowledged"
+          },
+          {
+            "label": "D",
+            "text": "manipulated"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 12,
+        "options": [
+          {
+            "label": "A",
+            "text": "spring"
+          },
+          {
+            "label": "B",
+            "text": "sprang"
+          },
+          {
+            "label": "C",
+            "text": "had sprung"
+          },
+          {
+            "label": "D",
+            "text": "have been springing"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 13,
+        "options": [
+          {
+            "label": "A",
+            "text": "form"
+          },
+          {
+            "label": "B",
+            "text": "count"
+          },
+          {
+            "label": "C",
+            "text": "end"
+          },
+          {
+            "label": "D",
+            "text": "matter"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 14,
+        "options": [
+          {
+            "label": "A",
+            "text": "trends"
+          },
+          {
+            "label": "B",
+            "text": "releases"
+          },
+          {
+            "label": "C",
+            "text": "agendas"
+          },
+          {
+            "label": "D",
+            "text": "announcements"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 15,
+        "options": [
+          {
+            "label": "A",
+            "text": "get their worldwide fame"
+          },
+          {
+            "label": "B",
+            "text": "conform to the new mode"
+          },
+          {
+            "label": "C",
+            "text": "make their visitors satisfied"
+          },
+          {
+            "label": "D",
+            "text": "keep the printed word alive"
+          }
+        ],
+        "answer_label": "D"
+      }
+    ]
+  },
+  {
+    "id": "cloze_111_16_20",
+    "exam_year": 111,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons {{16}} aesthetics. In the early days of aviation, plane windows {{17}} square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is {{18}} when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may {{19}} . Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can {{20}} extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "contrary to"
+          },
+          {
+            "label": "B",
+            "text": "except for"
+          },
+          {
+            "label": "C",
+            "text": "more of"
+          },
+          {
+            "label": "D",
+            "text": "other than"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "used to be"
+          },
+          {
+            "label": "B",
+            "text": "were to be"
+          },
+          {
+            "label": "C",
+            "text": "would have been"
+          },
+          {
+            "label": "D",
+            "text": "must have been"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "disguised"
+          },
+          {
+            "label": "B",
+            "text": "understood"
+          },
+          {
+            "label": "C",
+            "text": "confronted"
+          },
+          {
+            "label": "D",
+            "text": "intensified"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "cause conflict"
+          },
+          {
+            "label": "B",
+            "text": "rebuild strength"
+          },
+          {
+            "label": "C",
+            "text": "spell disaster"
+          },
+          {
+            "label": "D",
+            "text": "endure shock"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "tolerate"
+          },
+          {
+            "label": "B",
+            "text": "improve"
+          },
+          {
+            "label": "C",
+            "text": "justify"
+          },
+          {
+            "label": "D",
+            "text": "obtain"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "fill_111_21_30",
+    "exam_year": 111,
+    "section": "文意選填",
+    "start_q": 21,
+    "end_q": 30,
+    "passage_en": "A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry. In this line of work, the person is paid to do daring actions that are deemed too {{21}} for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons. Stunt work emerged out of {{22}} over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured. There were, however, no {{23}} crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it. These people were not trained to perform stunts, so they often {{24}} things for the first time during the actual shooting. They had to learn from their own mistakes, which {{25}} some their lives, and almost all suffered light or severe injuries. Beginning around 1910, audiences developed a taste for serial action movies, which {{26}} the use of dedicated stunt people to perform in dangerous scenes. Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new {{27}} as a stunt person. Tom Mix and Yakima Canutt were among the most famous. The 1960s and '70s {{28}} the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present. Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now {{29}} to create very lifelike scenes without using real stunt people. However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling {{30}} of an actual stunt. So the stunt industry is probably in no immediate danger of dying off.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "possible"
+      },
+      {
+        "label": "B",
+        "text": "sensation"
+      },
+      {
+        "label": "C",
+        "text": "risky"
+      },
+      {
+        "label": "D",
+        "text": "cost"
+      },
+      {
+        "label": "E",
+        "text": "witnessed"
+      },
+      {
+        "label": "F",
+        "text": "professional"
+      },
+      {
+        "label": "G",
+        "text": "called for"
+      },
+      {
+        "label": "H",
+        "text": "tried out"
+      },
+      {
+        "label": "I",
+        "text": "necessity"
+      },
+      {
+        "label": "J",
+        "text": "career"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 21,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 22,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 23,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 24,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 25,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 26,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 27,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 28,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 29,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 30,
+        "answer_label": "B"
+      }
+    ]
+  }
+]

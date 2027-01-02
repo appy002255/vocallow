@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "cloze_106_16_20",
+    "exam_year": 106,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "針眼成因與照護",
+    "passage_en": "You begin to notice a bit of pain on your eyelid each time you blink. You {{16}} the mirror to find a tiny red spot on the base of your lower lashes. These {{17}} are probably the beginning of an eye stye. An eye stye is a small bump, resembling a pimple, that develops when an oil gland at the edge of an eyelid becomes infected by bacteria. These bacteria are found in the nose and are easily {{18}} to the eye when you rub your nose, then your eye. Pus will build up in the center of the stye, causing a yellowish spot. Usually a stye is accompanied by a swollen eye. {{19}} a stye can look unpleasant at times, it is usually harmless and doesn't cause vision problems. Most styes heal on their own within a few days. You might speed up healing time by gently pressing a warm washcloth {{20}} your eyelid for 10 minutes, 3 or 4 times a day. Make sure you don't squeeze or pop a stye like you would a pimple. Doing so may cause a severe eye infection.",
+    "translation_zh": "每次眨眼時，你開始注意到眼皮有些疼痛。你照鏡子後，發現下睫毛根部有一個小紅點。這些症狀很可能是針眼的開端。針眼是一種像青春痘的小腫塊，當眼皮邊緣的皮脂腺受到細菌感染時便會形成。這些細菌存在於鼻子裡，當你揉完鼻子又揉眼睛時，便很容易轉移到眼睛。膿液會在針眼中央積聚，形成一個淡黃色的點。通常針眼會伴隨眼睛腫脹。雖然針眼有時看起來不太美觀，但它通常是無害的，也不會造成視力問題。大多數針眼會在幾天內自行痊癒。你可以用溫熱的毛巾輕輕敷在眼皮上十分鐘，每天三到四次，以加速癒合時間。切記不要像擠青春痘一樣去擠壓或刺破針眼，這麼做可能會引發嚴重的眼部感染。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "check out",
+            "zh": "結帳；查看"
+          },
+          {
+            "label": "B",
+            "text": "look into",
+            "zh": "往……裡面看；調查"
+          },
+          {
+            "label": "C",
+            "text": "watch over",
+            "zh": "照看；監視"
+          },
+          {
+            "label": "D",
+            "text": "see through",
+            "zh": "看穿；貫徹"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "look into the mirror 意為「照鏡子（往鏡子裡看）」，符合「照鏡子後發現下睫毛根部有小紅點」的語境。其餘選項語意皆不合。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "incidents",
+            "zh": "事件"
+          },
+          {
+            "label": "B",
+            "text": "measures",
+            "zh": "措施"
+          },
+          {
+            "label": "C",
+            "text": "symptoms",
+            "zh": "症狀"
+          },
+          {
+            "label": "D",
+            "text": "explanations",
+            "zh": "解釋"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前兩句描述「眨眼時眼皮疼痛」與「下睫毛根部出現小紅點」，這些皆屬於疾病的「症狀（symptoms）」，故選 (C)。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "attracted",
+            "zh": "吸引"
+          },
+          {
+            "label": "B",
+            "text": "contributed",
+            "zh": "貢獻"
+          },
+          {
+            "label": "C",
+            "text": "exposed",
+            "zh": "暴露"
+          },
+          {
+            "label": "D",
+            "text": "transferred",
+            "zh": "轉移；傳播"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "句意指鼻腔裡的細菌在揉完鼻子又揉眼睛時，很容易被「轉移（transferred）」到眼睛，搭配 to the eye 表達移動方向，語意最貼切。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "As",
+            "zh": "因為；當"
+          },
+          {
+            "label": "B",
+            "text": "If",
+            "zh": "如果"
+          },
+          {
+            "label": "C",
+            "text": "Unless",
+            "zh": "除非"
+          },
+          {
+            "label": "D",
+            "text": "Although",
+            "zh": "雖然"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前半句提到針眼「看起來不太美觀」，後半句則說它「通常是無害的」，前後語意呈現讓步轉折關係，故選連接詞 Although（雖然）。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "against",
+            "zh": "緊貼著；靠著"
+          },
+          {
+            "label": "B",
+            "text": "among",
+            "zh": "在……之中"
+          },
+          {
+            "label": "C",
+            "text": "about",
+            "zh": "關於；大約"
+          },
+          {
+            "label": "D",
+            "text": "after",
+            "zh": "在……之後"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "press 搭配 against 表示「將某物輕壓或貼緊另一物」，此處指將溫熱毛巾輕敷在眼皮上，故選介系詞 against。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_106_21_25",
+    "exam_year": 106,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "title_zh": "可調尺寸的愛心涼鞋",
+    "passage_en": "Shoes are hugely important for protecting our feet, especially in places like Africa, where healthcare provision is limited. Unfortunately, shoes are not always readily available for people living in poverty, {{21}} shoes that are the right size. Almost as soon as a child receives shoes to wear, he/she is likely to have grown out of them. Then the child has to {{22}} with shoes that are too small. The Shoe That Grows, created by a charity called Because International, changes all this. It allows children to {{23}} their shoes' size as their feet grow. The innovative footwear resembles a common sandal and is made of leather straps and rubber soles, a material similar to that used in tires. They come {{24}} two sizes, and can expand in three places. The straps on the heel and toe control the length of the shoe, {{25}} the two on either side allow for different widths. With this special design, the shoes can \"grow\" up to five sizes and last for at least five years.",
+    "translation_zh": "鞋子對保護我們的雙腳非常重要，特別是在像非洲這樣醫療資源有限的地方。遺憾的是，對於生活在貧困中的人來說，鞋子並非總是唾手可得，更別說尺寸合適的鞋子了。孩子幾乎剛拿到鞋子穿，腳就可能已經長大而穿不下了。接著，孩子就必須勉強穿著太小的鞋子湊合。由名為「Because International」的慈善機構所創製的「會長大的鞋子」，改變了這一切。它讓孩子能隨著雙腳成長而調整鞋子的尺寸。這款創新的鞋款外型類似常見的涼鞋，由皮革綁帶與橡膠鞋底製成，其材質與輪胎所用的相似。這款鞋子有兩種尺寸，且可在三個部位擴展。腳跟與腳趾處的綁帶控制鞋子的長度，而兩側的兩條綁帶則可調整不同的寬度。憑藉這項特殊設計，這種鞋子最多能「長大」五個尺碼，並至少能穿五年。",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "except for",
+            "zh": "除了……之外"
+          },
+          {
+            "label": "B",
+            "text": "provided with",
+            "zh": "配備有"
+          },
+          {
+            "label": "C",
+            "text": "far from",
+            "zh": "遠非；一點也不"
+          },
+          {
+            "label": "D",
+            "text": "let alone",
+            "zh": "更別說"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句為否定語氣「鞋子並非總是唾手可得」，後方接「合腳的鞋子」，使用 let alone（更別說）來連接語氣更進一層的否定比較，符合上下文邏輯。"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "get done",
+            "zh": "完成"
+          },
+          {
+            "label": "B",
+            "text": "get lost",
+            "zh": "迷路"
+          },
+          {
+            "label": "C",
+            "text": "make do",
+            "zh": "勉強湊合；將就"
+          },
+          {
+            "label": "D",
+            "text": "make believe",
+            "zh": "假裝"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "make do with 為固定片語，意為「將就使用、以……湊合」，符合孩子腳長大後仍得勉強穿著太小鞋子的情境。"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "adjust",
+            "zh": "調整"
+          },
+          {
+            "label": "B",
+            "text": "explore",
+            "zh": "探索"
+          },
+          {
+            "label": "C",
+            "text": "insert",
+            "zh": "插入"
+          },
+          {
+            "label": "D",
+            "text": "overlook",
+            "zh": "忽略"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "依後文「隨著雙腳成長（as their feet grow）」及鞋子可擴展的設計可知，這款鞋能讓孩子「調整（adjust）」鞋子的尺寸。"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "by",
+            "zh": "藉由；在……旁"
+          },
+          {
+            "label": "B",
+            "text": "in",
+            "zh": "以……（尺寸／款式）"
+          },
+          {
+            "label": "C",
+            "text": "from",
+            "zh": "從"
+          },
+          {
+            "label": "D",
+            "text": "down",
+            "zh": "向下"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "come in 搭配尺寸、顏色或款式為固定用法，表示商品「有……（幾種尺寸或款式）可供選擇」，故選 in。"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "whether",
+            "zh": "是否"
+          },
+          {
+            "label": "B",
+            "text": "while",
+            "zh": "而；然而"
+          },
+          {
+            "label": "C",
+            "text": "with",
+            "zh": "伴隨；用"
+          },
+          {
+            "label": "D",
+            "text": "for",
+            "zh": "為了；因為"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前半句說明腳跟與腳趾綁帶控制「長度」，後半句說明兩側綁帶調整「寬度」，兩者為對比並列關係，故選連接詞 while（而）。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_106_26_30",
+    "exam_year": 106,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "title_zh": "壞天氣反而提升工作效率",
+    "passage_en": "Research has proven that weather plays a part in our moods: Warmer temperatures and exposure to sunshine increase positive thinking, whereas cold, rainy days bring anxiety and fatigue. {{26}} , many people believe that bad weather can reduce productivity and efficiency. There is, however, a significant {{27}} between such beliefs and the actual effect of weather on people's performance at work. Using empirical data from laboratory experiments {{28}} observations of a mid-sized Japanese bank in real life, r esearchers find that weather conditions indeed influence a worker's focus. When the weather is bad, individuals tend to focus more on their work rather than thinking about activities they could {{29}} outside of work. But photos showing outdoor activities, such as sailing on a sunny day or walking in the woods, can greatly distract workers and thus {{30}} their productivity. The findings conclude that workers are actually most productive when the weather is lousy — and only if nothing reminds them of good weather.",
+    "translation_zh": "研究已證實天氣會影響我們的情緒：較溫暖的氣溫與日照能增加正面思考，而陰冷下雨的日子則會帶來焦慮與疲憊。因此，許多人認為壞天氣會降低生產力與效率。然而，這種看法與天氣對人們工作表現的實際影響之間，卻存在著顯著的落差。研究人員利用來自實驗室試驗的實證數據，以及對一家日本中型銀行的實際觀察，發現天氣狀況確實會影響員工的專注力。當天氣不好時，人們傾向更專注於手邊的工作，而不會去想下班後可以從事的活動。但若看到展示戶外活動的照片，例如在晴天乘船出遊或在林間散步，就很容易讓員工分心，進而降低他們的生產力。研究結果總結指出，當糟糕的天氣來臨時，員工其實最有生產力——但前提是沒有任何事物讓他們想起好天氣。",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "At most",
+            "zh": "至多"
+          },
+          {
+            "label": "B",
+            "text": "In contrast",
+            "zh": "相反地"
+          },
+          {
+            "label": "C",
+            "text": "Literally",
+            "zh": "字面上地；簡直"
+          },
+          {
+            "label": "D",
+            "text": "Accordingly",
+            "zh": "因此；相應地"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句指出陰雨天會帶來焦慮與疲憊，後句推論許多人便認為壞天氣會降低生產力，前後為因果順接關係，故選 Accordingly（因此）。"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "gap",
+            "zh": "差距；落差"
+          },
+          {
+            "label": "B",
+            "text": "link",
+            "zh": "關聯"
+          },
+          {
+            "label": "C",
+            "text": "clue",
+            "zh": "線索"
+          },
+          {
+            "label": "D",
+            "text": "ratio",
+            "zh": "比例"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "however 帶出語氣轉折，指出一般人的看法與實際影響之間存在著顯著「落差（gap）」，a gap between A and B 為常見搭配。"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "out of",
+            "zh": "出於；缺乏"
+          },
+          {
+            "label": "B",
+            "text": "as well as",
+            "zh": "以及；和"
+          },
+          {
+            "label": "C",
+            "text": "in case of",
+            "zh": "萬一"
+          },
+          {
+            "label": "D",
+            "text": "due to",
+            "zh": "由於"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "空格前後連接「實驗室的實證數據」與「對日本銀行的實際觀察」兩個並列名詞片語，故選 as well as（以及）。"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "break off",
+            "zh": "中斷；折斷"
+          },
+          {
+            "label": "B",
+            "text": "approve of",
+            "zh": "贊成"
+          },
+          {
+            "label": "C",
+            "text": "engage in",
+            "zh": "從事；參與"
+          },
+          {
+            "label": "D",
+            "text": "take over",
+            "zh": "接管"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "先行詞為 activities（活動），engage in activities 為常見搭配，意為「從事活動」，其餘選項皆不合句意。"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "reform",
+            "zh": "改革"
+          },
+          {
+            "label": "B",
+            "text": "lower",
+            "zh": "降低"
+          },
+          {
+            "label": "C",
+            "text": "switch",
+            "zh": "切換"
+          },
+          {
+            "label": "D",
+            "text": "demand",
+            "zh": "要求"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前文提到戶外活動的照片會使員工「分心（distract workers）」，and thus 表因果，因此會「降低（lower）」生產力。"
+      }
+    ]
+  },
+  {
+    "id": "fill_106_31_40",
+    "exam_year": 106,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "title_zh": "古埃及的洋蔥文化",
+    "passage_en": "The widespread popularity of onions is not limited to modern-day kitchens. There is evidence of onions being used for culinary and medicinal purposes all over the ancient world. Nonetheless, no culture {{31}} onions quite as much as the ancient Egyptians. For them, the onion was not just food or medicine; it held significant {{32}} meaning. Onions were considered to be {{33}} of eternal life. The circle-within-a-circle structure of an onion , for them, {{34}} the eternity of existence. According to certain documents, ancient Egyptians also used onions for medicinal purposes, but they likely would have viewed the {{35}} power of the vegetable as magical, rather than medical. Onions are depicted in many paintings {{36}} inside pyramids and tombs that span the history of ancient Egypt. They {{37}} as a funeral offering shown upon the altars of the gods. The dead were buried with onions and onion flowers on or around various {{38}} of their bodies. Mummies have also been found with onions and onion flowers {{39}} their pelvis, chest, ears, eyes, and feet. Some scholars theorize that onions may have been used for the dead because it was believed that their strong scent would {{40}} the dead to breathe again. Other researchers believe it was because onions were known for their special curative properties, which would be helpful in the afterlife.",
+    "translation_zh": "洋蔥的廣泛受歡迎並不限於現代廚房。世界各地的古代遺跡中，都有將洋蔥用於烹飪與醫療用途的證據。然而，沒有任何文化像古埃及人那樣崇尚洋蔥。對他們而言，洋蔥不只是食物或藥材，它還具有重大的靈性意義。洋蔥被視為永生的象徵。對他們來說，洋蔥圈中套圈的結構，正反映了生命的永恆不息。根據部分文獻記載，古埃及人也將洋蔥用於醫療目的，但他們很可能會將這種蔬菜的療癒力量視為神奇的魔力，而非醫學作用。在古埃及歷史各時期的金字塔與陵墓內所發現的許多壁畫裡，都描繪著洋蔥。它們在神明祭壇上充當喪葬祭品。往生者下葬時，身體各部位上或周圍都會擺放洋蔥與洋蔥花。人們也曾在木乃伊身上發現用來裝飾骨盆、胸膛、耳朵、眼睛與腳部的洋蔥和洋蔥花。有些學者推測，洋蔥之所以被用於往生者身上，是因為人們相信它濃烈的氣味能促使死者再次呼吸。其他研究人員則認為，這是因為洋蔥以特殊的治癒特性聞名，這對死者在來世會有所助益。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "reflected",
+        "zh": "v. 反映；表現"
+      },
+      {
+        "label": "B",
+        "text": "parts",
+        "zh": "n. 部位；部分"
+      },
+      {
+        "label": "C",
+        "text": "admired",
+        "zh": "v. 崇尚；欽佩"
+      },
+      {
+        "label": "D",
+        "text": "functioned",
+        "zh": "v. 充當；發揮作用"
+      },
+      {
+        "label": "E",
+        "text": "prompt",
+        "zh": "v. 促使；激發"
+      },
+      {
+        "label": "F",
+        "text": "decorating",
+        "zh": "v. 裝飾；點綴"
+      },
+      {
+        "label": "G",
+        "text": "spiritual",
+        "zh": "adj. 精神的；靈性的"
+      },
+      {
+        "label": "H",
+        "text": "discovered",
+        "zh": "v. 發現"
+      },
+      {
+        "label": "I",
+        "text": "symbols",
+        "zh": "n. 象徵"
+      },
+      {
+        "label": "J",
+        "text": "healing",
+        "zh": "adj. 療癒的；治病的"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "C",
+        "explanation_zh": "本句缺過去式及物動詞，主詞為 no culture，受詞為 onions，搭配 as much as 表示「沒有任何文化像古埃及人那樣崇尚（admired）洋蔥」。"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "G",
+        "explanation_zh": "空格位於形容詞 significant 與名詞 meaning 之間，須填入形容詞修飾 meaning；後文提到「永生」，故選 spiritual（靈性的）。"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "I",
+        "explanation_zh": "空格位於 be 動詞後、介系詞 of 前，須填入複數名詞與主詞 Onions 對應；symbols of eternal life 意為「永生的象徵」。"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "A",
+        "explanation_zh": "本句缺過去式動詞，說明洋蔥圈中套圈的結構「反映（reflected）」了生命的永恆存在。"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "J",
+        "explanation_zh": "空格位於定冠詞 the 與名詞 power 之間，依前文「將洋蔥用於醫療目的」可知，此處指這種蔬菜的「療癒（healing）」力量。"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "H",
+        "explanation_zh": "空格修飾名詞 many paintings，畫作是被「發現（discovered）」於金字塔與陵墓中，故以過去分詞片語作後位修飾。"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "D",
+        "explanation_zh": "本句缺過去式動詞且須搭配介系詞 as；function as 意為「充當……、作為……之用」，符合「充當喪葬祭品」的語意。"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "B",
+        "explanation_zh": "空格前有形容詞 various，後接 of their bodies，須填入複數名詞 parts，表示身體的各個「部位」。"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "F",
+        "explanation_zh": "空格為 with 受詞補語結構，洋蔥與洋蔥花主動「裝飾（decorating）」木乃伊的骨盆、胸膛等處，故用現在分詞。"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "E",
+        "explanation_zh": "空格位於助動詞 would 之後，須填入原形動詞並搭配「受詞 + to V」句型；prompt the dead to breathe again 意為「促使死者再次呼吸」。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_107_16_20",
+    "exam_year": 107,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "如何激發創造力",
+    "passage_en": "It has long been assumed that creativity is some unusual trait enjoyed by the few. However, according to a wide array of scientific and sociological research, creativity is {{16}} a sign of rare genius than a natural human potential. Thus, it can be nurtured and encouraged. It is believed that taking breaks from a problem can help {{17}} a moment of insight or stimulate new ideas. Unconventional solutions can also be explored. That is why some of the most successful companies in the world, such as 3M and Google, encourage their employees to {{18}} all sorts of relaxing activities, such as playing pinball and wandering about the campus. During such breaks, the mind turns inward, {{19}} it can subconsciously puzzle over subtle meanings and connections. Another way to increase creativity is to take risks. This is because many breakthroughs come up when people venture {{20}} their usual routines or areas of expertise. This can be done by, for example, learning new skills or traveling to new countries.",
+    "translation_zh": "長久以來，人們一直認為創造力是少數人才擁有的不凡特質。然而，根據廣泛的科學與社會學研究，創造力與其說是罕見天才的標誌，不如說是人類與生俱來的潛能。因此，它是可以被培養與鼓勵的。人們相信，從問題中抽身休息片刻，有助於激發頓悟的時刻或刺激新點子，也能藉此探索非傳統的解決方案。這就是為什麼世界上一些最成功的公司，例如 3M 和 Google，鼓勵員工參與各式各樣的放鬆活動，像是打彈珠台以及在校園裡漫步。在這樣的休息期間，大腦會轉向內在思考，讓它能潛意識地推敲細微的意義與關聯。另一種提升創造力的方法是勇於冒險。這是因為許多突破都是在人們跨越日常習慣或專業領域時發生的。這可以透過例如學習新技能或前往新國家旅遊來達成。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "more",
+            "zh": "更多"
+          },
+          {
+            "label": "B",
+            "text": "less",
+            "zh": "較少"
+          },
+          {
+            "label": "C",
+            "text": "better",
+            "zh": "更好"
+          },
+          {
+            "label": "D",
+            "text": "worse",
+            "zh": "更糟"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "less A than B 為固定比較句型，意為「與其說是 A，不如說是 B」。前後文以 However 轉折，反駁創造力只屬於少數人的看法，故選 less。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "spark",
+            "zh": "激發；引發"
+          },
+          {
+            "label": "B",
+            "text": "carve",
+            "zh": "雕刻"
+          },
+          {
+            "label": "C",
+            "text": "drill",
+            "zh": "鑽孔；訓練"
+          },
+          {
+            "label": "D",
+            "text": "grind",
+            "zh": "磨碎"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "spark 當動詞時有「激發、引發」之意，spark a moment of insight 意為「激發頓悟的時刻」，與後方 stimulate new ideas 語意呼應。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "refer to",
+            "zh": "提及；參考"
+          },
+          {
+            "label": "B",
+            "text": "answer for",
+            "zh": "對……負責"
+          },
+          {
+            "label": "C",
+            "text": "take part in",
+            "zh": "參與"
+          },
+          {
+            "label": "D",
+            "text": "put up with",
+            "zh": "忍受"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "受詞為 all sorts of relaxing activities（各式各樣的放鬆活動），故選 take part in（參與），表示公司鼓勵員工參與這些活動。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "if",
+            "zh": "如果"
+          },
+          {
+            "label": "B",
+            "text": "but",
+            "zh": "但是"
+          },
+          {
+            "label": "C",
+            "text": "where",
+            "zh": "在其中；在這種情況下"
+          },
+          {
+            "label": "D",
+            "text": "which",
+            "zh": "哪一個；關係代名詞"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "空格引導非限定關係子句，修飾抽象的休息與內在心智狀態，且子句主受詞皆完整，故須用關係副詞 where（在此狀態下）。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "into",
+            "zh": "進入"
+          },
+          {
+            "label": "B",
+            "text": "without",
+            "zh": "沒有"
+          },
+          {
+            "label": "C",
+            "text": "under",
+            "zh": "在……之下"
+          },
+          {
+            "label": "D",
+            "text": "beyond",
+            "zh": "超越；跨越"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句提及「勇於冒險（take risks）」，接著說明突破常發生在人們「超越（beyond）」日常習慣或專業領域的時候，故選 beyond。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_107_21_25",
+    "exam_year": 107,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "title_zh": "用頭髮清理海洋油污",
+    "passage_en": "Hair usually gets greasy when it has not been washed because it soaks up oil — hence the need for shampoo! {{21}} this oil-absorbing feature might not always be so great for our hygiene, it can be great for the environment. Matter of Trust, a nonprofit organization, has an innovative solution for removing the large-scale oil spill in the Gulf of Mexico in 2010, using the ultimate renewable {{22}} : human hair, of which there is an unlimited supply. Since its founding in 1998, Matter of Trust has collected donations of human hair and animal fur to {{23}} the thousands of oil spills that happen each year. The hair and fur are made into mats and brooms and sent to {{24}} waters to absorb the oil. Across the United States each day, 300,000 pounds of hair and fur are cut. Matter of Trust is helping organize the collection of this {{25}} hair and fur through thousands of salons, pet groomers, and ranchers. Individuals can also speak to local hair stylists and pet groomers about sending in leftover hair and fur.",
+    "translation_zh": "頭髮沒洗時通常會變油膩，因為它會吸收油脂——這就是需要洗髮精的原因！雖然這種吸油特性對我們的衛生來說不見得那麼好，但對環境卻可能大有幫助。非營利組織「Matter of Trust」針對 2010 年墨西哥灣大規模漏油事件提出了一項創新解方，使用的正是終極的可再生資源：人類的頭髮，而且供應源源不絕。自 1998 年成立以來，Matter of Trust 便募集人類頭髮與動物毛髮的捐贈，來清理每年發生的數千起漏油事件。這些頭髮與毛髮會被製成吸油墊和掃帚，送往受污染的水域吸收油污。在美國各地，每天有三十萬磅的頭髮與毛髮被剪下。Matter of Trust 正透過數千家美髮沙龍、寵物美容師與牧場主人，協助組織收集這些不需要的頭髮與毛髮。民眾也可以向當地的美髮師與寵物美容師洽詢，將剪下的剩餘毛髮寄送出去。",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "For",
+            "zh": "因為"
+          },
+          {
+            "label": "B",
+            "text": "While",
+            "zh": "雖然"
+          },
+          {
+            "label": "C",
+            "text": "In case",
+            "zh": "萬一"
+          },
+          {
+            "label": "D",
+            "text": "As long as",
+            "zh": "只要"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前半句說吸油特性「對衛生不見得那麼好」，後半句說「對環境卻可能很棒」，前後形成讓步對比，故選連接詞 While（雖然）。"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "equipment",
+            "zh": "設備"
+          },
+          {
+            "label": "B",
+            "text": "ingredient",
+            "zh": "成分；原料"
+          },
+          {
+            "label": "C",
+            "text": "product",
+            "zh": "產品"
+          },
+          {
+            "label": "D",
+            "text": "resource",
+            "zh": "資源"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "renewable resource 為常見搭配，意為「可再生資源」，後文以冒號補充說明人類頭髮「供應無限」，更印證其為資源。"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "get away with",
+            "zh": "僥倖逃脫"
+          },
+          {
+            "label": "B",
+            "text": "clean up after",
+            "zh": "清理……留下的髒亂；善後"
+          },
+          {
+            "label": "C",
+            "text": "run out of",
+            "zh": "用完"
+          },
+          {
+            "label": "D",
+            "text": "look down upon",
+            "zh": "輕視"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "收集頭髮與動物毛髮的目的是為了「清理（clean up after）」每年發生的漏油事件所造成的污染，其餘選項皆不符語意。"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "pollute",
+            "zh": "v. 污染"
+          },
+          {
+            "label": "B",
+            "text": "polluting",
+            "zh": "adj. 造成污染的"
+          },
+          {
+            "label": "C",
+            "text": "polluted",
+            "zh": "adj. 受污染的"
+          },
+          {
+            "label": "D",
+            "text": "pollution",
+            "zh": "n. 污染"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "空格修飾名詞 waters（水域），水域是被油污「污染的（polluted）」，呈現被動語意，故選過去分詞轉化的形容詞 polluted。"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "unneeded",
+            "zh": "不需要的"
+          },
+          {
+            "label": "B",
+            "text": "overthrown",
+            "zh": "被推翻的"
+          },
+          {
+            "label": "C",
+            "text": "excluded",
+            "zh": "被排除的"
+          },
+          {
+            "label": "D",
+            "text": "disconnected",
+            "zh": "斷開的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句提到美國每天剪下三十萬磅的頭髮與毛髮，後句也以 leftover（剩餘的）呼應，可知組織收集的是美髮與美容後「不需要的（unneeded）」毛髮。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_107_26_30",
+    "exam_year": 107,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "title_zh": "清醒夢的奧秘與潛能",
+    "passage_en": "You must have had this kind of experience: While in the middle of a normal dream, you suddenly realize that you are dreaming. This kind of dream is called a \"lucid dream.\" The term \"lucid\" means clear; lucid dreamers know that they are dreaming and {{26}} they are dreaming of. It is different from daydreaming. When a person is having a lucid dream, the person's body is {{27}} ; when a person daydreams, his/her body is awake. Thus, daydreams are really just waking thoughts. In lucid dreams, however, we are completely immersed in the dream world. Yet, lucid dreaming is {{28}} just having a clear dream. It is your chance to play around with the extraordinary abilities buried in unused parts of your brain. {{29}} , it is a way for you to put the deepest areas of your brai n to good use while you're sleeping. You can be an everyday Jane Doe or John Smith while awake but a superhero while sleeping, {{30}} who you are in real life. All the obstacles of reality can be set aside and you are able to accomplish tasks that you could never manage in waking reality.",
+    "translation_zh": "你一定有過這樣的經驗：在一個正常的夢境進行到一半時，你突然意識到自己正在做夢。這種夢稱為「清醒夢」。「lucid」這個詞的意思是清晰的；清醒夢者知道自己正在做夢，也知道自己夢到了什麼。這與做白日夢不同。當一個人做清醒夢時，他的身體是處於睡眠狀態的；而當一個人做白日夢時，他的身體則是清醒的。因此，白日夢其實只是清醒時的思緒。然而，在清醒夢中，我們完全沉浸在夢境世界裡。不過，做清醒夢不只是擁有一場清晰的夢而已。它是你發揮埋藏在大腦未開發區域中非凡能力的機會。換句話說，這是你在睡覺時善用大腦最深層區域的一種方式。無論你在現實生活中是誰，清醒時你可能是個平凡無奇的張三或李四，但睡夢中卻能成為超級英雄。現實中的所有阻礙都能被拋諸腦後，你也能完成在清醒現實中永遠無法辦到的任務。",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "what",
+            "zh": "什麼（事物）"
+          },
+          {
+            "label": "B",
+            "text": "why",
+            "zh": "為什麼"
+          },
+          {
+            "label": "C",
+            "text": "when",
+            "zh": "何時"
+          },
+          {
+            "label": "D",
+            "text": "which",
+            "zh": "哪一個"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "空格引導名詞子句作為 know 的第二個受詞，子句中 dreaming of 缺少受詞，故選複合關係代名詞 what（所夢到的事物）。"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "apart",
+            "zh": "分開地"
+          },
+          {
+            "label": "B",
+            "text": "absent",
+            "zh": "缺席的"
+          },
+          {
+            "label": "C",
+            "text": "alone",
+            "zh": "單獨的"
+          },
+          {
+            "label": "D",
+            "text": "asleep",
+            "zh": "睡著的"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "句中以分號對比清醒夢與白日夢，後半句說做白日夢時身體是「清醒的（awake）」，故做清醒夢時身體應是「睡著的（asleep）」。"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "related to",
+            "zh": "與……有關"
+          },
+          {
+            "label": "B",
+            "text": "aside from",
+            "zh": "除了……之外"
+          },
+          {
+            "label": "C",
+            "text": "more than",
+            "zh": "不僅是；超過"
+          },
+          {
+            "label": "D",
+            "text": "nothing but",
+            "zh": "只不過是"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前句開頭為 Yet 進行轉折，後句進一步說明清醒夢能讓你發揮大腦非凡能力，可見清醒夢「不只是（more than）」做一場清晰的夢而已。"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "In other words",
+            "zh": "換句話說"
+          },
+          {
+            "label": "B",
+            "text": "By no means",
+            "zh": "絕不"
+          },
+          {
+            "label": "C",
+            "text": "At any cost",
+            "zh": "不惜任何代價"
+          },
+          {
+            "label": "D",
+            "text": "On the contrary",
+            "zh": "相反地"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句提到「發揮埋藏在大腦未開發區域的能力」，後句改以「在睡覺時善用大腦最深層區域」重述同一概念，故選 In other words（換句話說）。"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "such as",
+            "zh": "例如"
+          },
+          {
+            "label": "B",
+            "text": "regardless of",
+            "zh": "無論；不管"
+          },
+          {
+            "label": "C",
+            "text": "with respect to",
+            "zh": "關於"
+          },
+          {
+            "label": "D",
+            "text": "on behalf of",
+            "zh": "代表"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前文說清醒時可以是平凡人，睡覺時卻能成為超級英雄，亦即「無論（regardless of）」你在現實生活中是誰，故選 regardless of。"
+      }
+    ]
+  },
+  {
+    "id": "fill_107_31_40",
+    "exam_year": 107,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "title_zh": "幸運餅乾的起源傳說",
+    "passage_en": "Fortune cookies, commonly served after meals at Chinese restaurants in the U.S., are characterized by a fortune, which is written on a small piece of paper tucked inside the cookie. There are several {{31}} stories about the origin of the fortune cookie. None of them, however, has been proven to be entirely true. One of these stories {{32}} the cookie's origin back to 13th-and 14th-century China, which was then occupied by the Mongols. According to the legend , notes of {{33}} plans for a revolution to overthrow the Mongols were hidden in mooncakes that would ordinarily have been stuffed with sweet bean paste. The revolution turned out to be {{34}} and eventually led to the formation of the Ming Dynasty. This story may sound highly credible, but there seems to be no solid evidence that it inspired the creation of the {{35}} we know of today as fortune cookies. Another {{36}} claims that David Jung, a Chinese immigrant living in Los Angeles, created the fortune cookie in 1918. Concerned about the poor people he saw wandering near his shop, he made cookies and passed them out free on the streets. Each cookie {{37}} a strip of paper inside with an inspirational Bible quotation on it. However, the more generally accepted story is that the fortune cookie first {{38}} in either 1907 or 1914 in San Francisco, created by a Japanese immigrant, Makoto Hagiwara. The fortune cookie was based on a Japanese snack, but Hagiwara sweetened the recipe to appeal to American {{39}} . He enclosed thank-you notes in the cookies and served them to his guests with tea. Within a few years, Chinese restaurant owners in San Francisco had copied the recipe and {{40}} the thank-you notes with fortune notes. Such fortune cookies became common in Chinese restaurants in the U.S. after World War II.",
+    "translation_zh": "幸運餅乾常在美國的中餐廳餐後供應，其特色是一張塞在餅乾裡的小紙條，上面寫著運勢籤詩。關於幸運餅乾的起源，有好幾種各說各話的傳聞。然而，其中沒有任何一種被證實完全屬實。其中一個故事將這種餅乾的起源追溯到十三、十四世紀的中國，當時正值蒙古人統治時期。根據傳說，推翻蒙古人的秘密起義計畫紙條，被藏在原本通常只會包入甜豆沙餡的月餅裡。這場革命後來獲得成功，並最終促成了明朝的建立。這個故事聽起來或許相當可信，但似乎沒有確鑿證據顯示它啟發了我們今日所熟知的幸運餅乾這項點心的誕生。另一種說法主張，住在洛杉磯的華裔移民 David Jung 於 1918 年創造了幸運餅乾。他因擔憂在店附近徘徊的窮人，便製作餅乾在街頭免費發送。每塊餅乾裡面都裝有一張印有勵志聖經金句的紙條。不過，較廣為接受的說法是，幸運餅乾最早於 1907 年或 1914 年出現在舊金山，由日本移民萩原真（Makoto Hagiwara）所創製。這種幸運餅乾以一種日本點心為藍本，但萩原將食譜加甜以迎合美國人的口味。他在餅乾中夾入感謝紙條，搭配茶水招待賓客。短短幾年內，舊金山的中餐廳老闆便仿效這份食譜，並將感謝紙條換成了運勢籤條。二次世界大戰後，這類幸運餅乾便在美國的中餐廳普及起來。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "account",
+        "zh": "n. 敘述；說法"
+      },
+      {
+        "label": "B",
+        "text": "appeared",
+        "zh": "v. 出現"
+      },
+      {
+        "label": "C",
+        "text": "competing",
+        "zh": "adj. 相互競爭的；互有出入的"
+      },
+      {
+        "label": "D",
+        "text": "contained",
+        "zh": "v. 包含；裝有"
+      },
+      {
+        "label": "E",
+        "text": "replaced",
+        "zh": "v. 取代；替換"
+      },
+      {
+        "label": "F",
+        "text": "secret",
+        "zh": "adj. 秘密的"
+      },
+      {
+        "label": "G",
+        "text": "successful",
+        "zh": "adj. 成功的"
+      },
+      {
+        "label": "H",
+        "text": "tastes",
+        "zh": "n. 口味；品味"
+      },
+      {
+        "label": "I",
+        "text": "traces",
+        "zh": "v. 追溯"
+      },
+      {
+        "label": "J",
+        "text": "treats",
+        "zh": "n. 點心；款待"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "C",
+        "explanation_zh": "空格位於 several 與名詞 stories 之間，須填入形容詞；依後文列舉三種不同的起源說法，可知這些故事彼此「互有出入（competing）」。"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "I",
+        "explanation_zh": "trace A back to B 為固定搭配，意為「將 A 追溯至 B」；主詞 One of these stories 為第三人稱單數，動詞用現在式 traces。"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "F",
+        "explanation_zh": "空格修飾名詞 plans，依後文計畫紙條被「藏在」月餅裡以推翻蒙古人，可知這些是「秘密（secret）」計畫。"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "G",
+        "explanation_zh": "空格位於連綴動詞 turned out to be 之後，須填入形容詞；依後文「促成明朝建立」可知革命是「成功的（successful）」。"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "J",
+        "explanation_zh": "空格位於定冠詞 the 之後，關係子句修飾此名詞，指幸運餅乾這項「點心（treats）」。"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "A",
+        "explanation_zh": "空格位於 Another 之後，須填入單數名詞作為主詞；依後文引述另一段起源說法，故選 account（敘述、說法）。"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "D",
+        "explanation_zh": "本句缺過去式及物動詞，主詞為 Each cookie，受詞為 a strip of paper，意為每塊餅乾裡面都「裝有（contained）」一張紙條。"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "B",
+        "explanation_zh": "本句缺過去式不及物動詞，說明幸運餅乾最早於 1907 年或 1914 年「出現（appeared）」在舊金山。"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "H",
+        "explanation_zh": "空格位於形容詞 American 之後，前文提到「將食譜加甜」，目的是迎合美國人的「口味（tastes）」。"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "E",
+        "explanation_zh": "空格與前方的 copied 以 and 連接，須填入過去式動詞；replace A with B 意為「以 B 取代 A」，指將感謝紙條換成運勢籤條。"
+      }
+    ]
+  }
+]

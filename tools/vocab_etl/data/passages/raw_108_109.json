@@ -1,0 +1,906 @@
+[
+  {
+    "id": "cloze_108_16_20",
+    "exam_year": 108,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "April Fools' Day, one of the most light-hearted days of the year, has an unclear origin. Some see it as a celebration related to the turn of the seasons from winter to spring; others, however, believe that it {{16}} the adoption of a new calendar. Ancient cultures celebrated New Year's Day on or around April 1, which roughly coin cides with the beginning of spring. In 1582, Pope Gregory XIII ordered a new calendar, which called for New Year's Day to be celebrated on January 1. However, many people, either refusing to accept the new date or not having heard about it, {{17}} to celebrate New Year's Day on April 1. Other people began to make fun of these traditionalists, sending them on \"fool's errands\" or trying to fool them into believing something false. {{18}} , the practice spread throughout Europe and the rest of the world. Nowadays, on April Fools' Day, people often {{19}} to create elaborate hoaxes to fool others. Newspapers, radio and TV stations, and websites have participated in the April 1 tradition of making {{20}} reports in order to fool their audiences. The BBC once reported that Swiss farmers were experiencing a spaghetti crop and showed scenes of people harvesting noodles from trees. Guess what? Numerous viewers were fooled.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "leads to"
+          },
+          {
+            "label": "B",
+            "text": "brings out"
+          },
+          {
+            "label": "C",
+            "text": "stems from"
+          },
+          {
+            "label": "D",
+            "text": "comes across"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "continue"
+          },
+          {
+            "label": "B",
+            "text": "continuing"
+          },
+          {
+            "label": "C",
+            "text": "to continue"
+          },
+          {
+            "label": "D",
+            "text": "continued"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "Precisely"
+          },
+          {
+            "label": "B",
+            "text": "Eventually"
+          },
+          {
+            "label": "C",
+            "text": "Additionally"
+          },
+          {
+            "label": "D",
+            "text": "Literally"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "come to an end"
+          },
+          {
+            "label": "B",
+            "text": "go to great lengths"
+          },
+          {
+            "label": "C",
+            "text": "put in service"
+          },
+          {
+            "label": "D",
+            "text": "hold in store"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "fictional"
+          },
+          {
+            "label": "B",
+            "text": "essential"
+          },
+          {
+            "label": "C",
+            "text": "ancient"
+          },
+          {
+            "label": "D",
+            "text": "subjective"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_108_21_25",
+    "exam_year": 108,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "passage_en": "The pineapple, a delicious tropical fruit, has been valued for centuries not only for its distinct and unique taste, but also for its miraculous health and medical benefits. But pineapples can also be a fashionable fruit: Pineapple leaves can {{21}} a substitute for leather. The idea was developed when a Spanish designer travelling to the Philippines observed a traditional Filipino shirt {{22}} together with the fibers of pineapple leaves. After five years of research, she created from pineapple leaves a ma terial which, like real leather, can be used for making bags, shoes, and {{23}} textile products. It is an eco-friendly and bio degradable fiber. This eco-friendly leather has clear {{24}} for the environment, compared to real leather and synthetic leathers. It requires fewer chemicals, making it safer for the workers in factories. Its manufacture also leaves a smaller carbon footprint. In addition , the leftover material following the removal of fibers can even be used as a natural fertilizer back in the pineapple fields. {{25}} its low cost, this innovative material is already being used by many leading fashion companies to make their products.",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "bring along"
+          },
+          {
+            "label": "B",
+            "text": "turn out"
+          },
+          {
+            "label": "C",
+            "text": "account for"
+          },
+          {
+            "label": "D",
+            "text": "serve as"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "wove"
+          },
+          {
+            "label": "B",
+            "text": "weaving"
+          },
+          {
+            "label": "C",
+            "text": "woven"
+          },
+          {
+            "label": "D",
+            "text": "to weave"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "else"
+          },
+          {
+            "label": "B",
+            "text": "those"
+          },
+          {
+            "label": "C",
+            "text": "other"
+          },
+          {
+            "label": "D",
+            "text": "such"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "advantages"
+          },
+          {
+            "label": "B",
+            "text": "considerations"
+          },
+          {
+            "label": "C",
+            "text": "opportunities"
+          },
+          {
+            "label": "D",
+            "text": "responsibilities"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "Due to"
+          },
+          {
+            "label": "B",
+            "text": "Nothing but"
+          },
+          {
+            "label": "C",
+            "text": "In contrast to"
+          },
+          {
+            "label": "D",
+            "text": "On behalf of"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_108_26_30",
+    "exam_year": 108,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "passage_en": "Researchers from a university in Japan have developed \"diet-glasses\" that play tricks with one's perception of food, which could be helpful to people on a diet. A camera and a viewing system are built {{26}} these glasses. As the wearer brings the foo d toward their mouth, the camera capture s an image of the food. It replays the image back through the glasses after processing it on an attached computer. The size of the food they are about to eat is magnified while {{27}} of their hand remains normal. Their brain is {{28}} tricked into thinking they are eating more than they really are. The study showed that participants who wore the glasses ate 9.3% less than those who did not wear them. The team has also developed a special device which uses scent bottl es and visual trickery to make the wearers of these glasses think that the plain snack they are eating is {{29}} than it actually is. The device, for instance, can be set to {{30}} one's favorite flavor. Recent experiments with this device showed that 80% of the participants were fooled by the smell . For example, some participants thought that they were eating a chocolate snack , but in fact they were not.",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "beyond"
+          },
+          {
+            "label": "B",
+            "text": "into"
+          },
+          {
+            "label": "C",
+            "text": "from"
+          },
+          {
+            "label": "D",
+            "text": "with"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "this"
+          },
+          {
+            "label": "B",
+            "text": "that"
+          },
+          {
+            "label": "C",
+            "text": "some"
+          },
+          {
+            "label": "D",
+            "text": "other"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "beforehand"
+          },
+          {
+            "label": "B",
+            "text": "likewise"
+          },
+          {
+            "label": "C",
+            "text": "instead"
+          },
+          {
+            "label": "D",
+            "text": "therefore"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "prettier"
+          },
+          {
+            "label": "B",
+            "text": "larger"
+          },
+          {
+            "label": "C",
+            "text": "healthier"
+          },
+          {
+            "label": "D",
+            "text": "tastier"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "impress"
+          },
+          {
+            "label": "B",
+            "text": "release"
+          },
+          {
+            "label": "C",
+            "text": "bother"
+          },
+          {
+            "label": "D",
+            "text": "attract"
+          }
+        ],
+        "answer_label": "B"
+      }
+    ]
+  },
+  {
+    "id": "fill_108_31_40",
+    "exam_year": 108,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "passage_en": "My father started to suffer from memory loss right after his marriage. Or so my mother told us. She said they were married on May 26, while my dad's memory told him it was June 25. This often {{31}} their anniversary celebration, for his rose bouquet always came one month late. Mom seldom asked Dad to go shopping in the traditional market for her. But whenever Dad {{32}} on going, she made sure that he brought a shopping list. Dad certainly had the l ist {{33}} when he left for the market, but he would somehow forget it, and then would find it again only after he returned home. Of course, the {{34}} that he made were based mainly on his memory of the list. Unfortunately, the items were usually different from Mom's {{35}} . My father's poor memory gave him certain advantages, though. For instance, he was {{36}} with many secrets in my family and our community. Because of his poor memory, he had the {{37}} of hearing everyone's private matters. The reason was {{38}} : Dad would not remember any of it, we thought. As for our neighbors, they liked to invite my father to dinner so that they could tell him stories about their children, parents, friends, and pets. They also believed the secrets in their families would never be {{39}} . They were quite right, for my father cared {{40}} about who did what to whom. But there is one thing he would never forget: showing up for dinner on time.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "little"
+      },
+      {
+        "label": "B",
+        "text": "purchases"
+      },
+      {
+        "label": "C",
+        "text": "trusted"
+      },
+      {
+        "label": "D",
+        "text": "requests"
+      },
+      {
+        "label": "E",
+        "text": "insisted"
+      },
+      {
+        "label": "F",
+        "text": "ready"
+      },
+      {
+        "label": "G",
+        "text": "ruined"
+      },
+      {
+        "label": "H",
+        "text": "privilege"
+      },
+      {
+        "label": "I",
+        "text": "revealed"
+      },
+      {
+        "label": "J",
+        "text": "obvious"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "G"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_109_16_20",
+    "exam_year": 109,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "passage_en": "The art and tradition of using all-natural paste from the henna plant to create temporary henna tattoos goes back to ancient Asia and the Middle East. Over the centuries, henna tattoos {{16}} used in weddings and holiday celebrations because they are thought to carry blessings from the gods. Today, the ancient art form has found a new {{17}} in the hands of contemporary artists. Henna Heals, an artist group based in Canada, uses henna tattoos to help women suffering from cancer feel confident and beautiful again. They draw elegant henna crowns on the women's bare heads to help them {{18}} the loss of their hair after cancer treatment. Featuring floral patterns, religious symbols, and messages of hope, the painted henna crowns are amazing substitutes for the hats and wigs that the cancer patients would {{19}} use to cover their heads. Many women report that the henna crowns really work as a healing device, helping them build a more {{20}} self-image at a time when they are vulnerable and depressed. According to Frances Darwin, founder of Henna Heals, the number of artists now involved in the project across Canada and the US has grown to over 150.",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "were being"
+          },
+          {
+            "label": "B",
+            "text": "have been"
+          },
+          {
+            "label": "C",
+            "text": "will be"
+          },
+          {
+            "label": "D",
+            "text": "had to be"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "competition"
+          },
+          {
+            "label": "B",
+            "text": "application"
+          },
+          {
+            "label": "C",
+            "text": "investigation"
+          },
+          {
+            "label": "D",
+            "text": "participation"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "carry away"
+          },
+          {
+            "label": "B",
+            "text": "build on"
+          },
+          {
+            "label": "C",
+            "text": "cope with"
+          },
+          {
+            "label": "D",
+            "text": "get off"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "moreover"
+          },
+          {
+            "label": "B",
+            "text": "altogether"
+          },
+          {
+            "label": "C",
+            "text": "namely"
+          },
+          {
+            "label": "D",
+            "text": "otherwise"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "positive"
+          },
+          {
+            "label": "B",
+            "text": "general"
+          },
+          {
+            "label": "C",
+            "text": "flexible"
+          },
+          {
+            "label": "D",
+            "text": "considerate"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "cloze_109_21_25",
+    "exam_year": 109,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "passage_en": "When a person sneezes, the droplets can spread diseases. Now research shows that plants have a somewhat {{21}} problem. Plant diseases can also spread through tiny water drops that jump off leaves — a plant's version of a sneeze. Scientists already knew earlier that wind and splashes of rainwater can move bacteria and other germs from leaf to leaf. {{22}} other possible transmission routes, researchers at Virginia Tech observed water drops on the leaves of wheat plants that were infected with leaf rust. They found that the sick plants could \"sneeze\" and {{23}} tiny water drops filled with leaf rust germs, spreading the disease to neighboring plants. The researchers noticed that small drops of water on the wheat leaves would move to combine and form a larger drop. As they were moving, the energy of the droplets in motion would be released. This energy allowed the water {{24}} into the air, which looked just like sneezing! However, not all plants can sneeze. The ability is {{25}} to those with leaves that are hydrophobic, or repel water — a special feature that forces the liquid to move away when the leaf is exposed to it.",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "similar"
+          },
+          {
+            "label": "B",
+            "text": "miserable"
+          },
+          {
+            "label": "C",
+            "text": "realistic"
+          },
+          {
+            "label": "D",
+            "text": "temporary"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "As a result of"
+          },
+          {
+            "label": "B",
+            "text": "In a search for"
+          },
+          {
+            "label": "C",
+            "text": "With a view to"
+          },
+          {
+            "label": "D",
+            "text": "To the extent of"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "shoot out"
+          },
+          {
+            "label": "B",
+            "text": "hold on"
+          },
+          {
+            "label": "C",
+            "text": "come across"
+          },
+          {
+            "label": "D",
+            "text": "give up"
+          }
+        ],
+        "answer_label": "A"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "jump"
+          },
+          {
+            "label": "B",
+            "text": "to jump"
+          },
+          {
+            "label": "C",
+            "text": "jumping"
+          },
+          {
+            "label": "D",
+            "text": "jumped"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "curious"
+          },
+          {
+            "label": "B",
+            "text": "relative"
+          },
+          {
+            "label": "C",
+            "text": "unique"
+          },
+          {
+            "label": "D",
+            "text": "primitive"
+          }
+        ],
+        "answer_label": "C"
+      }
+    ]
+  },
+  {
+    "id": "cloze_109_26_30",
+    "exam_year": 109,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "passage_en": "The idea of Blue Monday dates back to a 2005 campaign by Sky Travel. The travel company wanted to {{26}} people to take January vacations, so they reached out to a psychologist. The scholar then developed an equation to find the most depressing day of the year, and it turned out to be the third Monday in January. Since then, other companies have jumped on the bandwagon to promote everything from soft drinks to new clothes as a {{27}} . A group in the UK even started a website devoted to \" beating Blue Monday.\" Many scientists, however, say there is no evidence that Blue Monday causes any more sadness than other specific days of the year. {{28}} , the idea of Blue Monday persists. According to psychologist Dean Burnett, people feel down in January {{29}} post-holiday discontent, and the Blue Monday claim makes it seem like there are scientific reasons for this. Also, the idea {{30}} a very complex issue regarding depression into something simple and easily understandable, and that tends to appeal to a lot of people.",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "increase"
+          },
+          {
+            "label": "B",
+            "text": "require"
+          },
+          {
+            "label": "C",
+            "text": "command"
+          },
+          {
+            "label": "D",
+            "text": "encourage"
+          }
+        ],
+        "answer_label": "D"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "disguise"
+          },
+          {
+            "label": "B",
+            "text": "merit"
+          },
+          {
+            "label": "C",
+            "text": "remedy"
+          },
+          {
+            "label": "D",
+            "text": "ceremony"
+          }
+        ],
+        "answer_label": "C"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "If so"
+          },
+          {
+            "label": "B",
+            "text": "And yet"
+          },
+          {
+            "label": "C",
+            "text": "On that"
+          },
+          {
+            "label": "D",
+            "text": "With this"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "as for"
+          },
+          {
+            "label": "B",
+            "text": "owing to"
+          },
+          {
+            "label": "C",
+            "text": "in spite of"
+          },
+          {
+            "label": "D",
+            "text": "with respect to"
+          }
+        ],
+        "answer_label": "B"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "breaks down"
+          },
+          {
+            "label": "B",
+            "text": "mixes up"
+          },
+          {
+            "label": "C",
+            "text": "tears off"
+          },
+          {
+            "label": "D",
+            "text": "results in"
+          }
+        ],
+        "answer_label": "A"
+      }
+    ]
+  },
+  {
+    "id": "fill_109_31_40",
+    "exam_year": 109,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "passage_en": "Dimples are small folds or indentations on the cheeks of one's face. Generally, they appear on both cheeks; a single dimple on one cheek is a relatively {{31}} phenomenon. Some cultures are found to show preference for dimples on one's cheeks, as the feature is claimed to be a sign of {{32}} . Though often assoc iated with beauty , most dimples are actually a genetic {{33}} caused by shortened facial muscles. When a person smiles, the shorter-than-normal muscle pulls up the facial skin, which in turn creates a small indentation — or dimple — in the skin. Such dimples tend to occur in families, and are assumed to be an inherited feature . In fact, some researchers believe that the {{34}} of dimples from parents to children takes only one gene. If neither of the parents has dimple genes, their children will not {{35}} the trait. Not all dimples are formed by a genetic defect, though; some may appear due to the {{36}} of excessive fat on the face. Such dimples are not a permanent trait, for they vanish when the excessive fat goes away. Many babies, for example, have dimples on their {{37}} cheeks. As they grow older and lose their baby fat, the dimples may {{38}} with time. For those people who were born without {{39}} dimples, various methods can be applied to successfully create them. These methods {{40}} from a simple step like makeup to a drastic one like surgery. It all depends on whether you think it is worth the effort.",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "flaw"
+      },
+      {
+        "label": "B",
+        "text": "exhibit"
+      },
+      {
+        "label": "C",
+        "text": "chubby"
+      },
+      {
+        "label": "D",
+        "text": "attractiveness"
+      },
+      {
+        "label": "E",
+        "text": "fade"
+      },
+      {
+        "label": "F",
+        "text": "rare"
+      },
+      {
+        "label": "G",
+        "text": "range"
+      },
+      {
+        "label": "H",
+        "text": "transfer"
+      },
+      {
+        "label": "I",
+        "text": "natural"
+      },
+      {
+        "label": "J",
+        "text": "presence"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "F"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "D"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "A"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "H"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "B"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "J"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "C"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "E"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "I"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "G"
+      }
+    ]
+  }
+]

@@ -3263,18 +3263,7 @@ class _PastExamQuizSheetState extends ConsumerState<_PastExamQuizSheet> {
                 );
               }),
               if (answered) ...<Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Text(
-                    '點任一選項可直接前往該單字介紹',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: theme.textTertiary,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),

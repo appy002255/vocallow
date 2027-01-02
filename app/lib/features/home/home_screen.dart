@@ -237,8 +237,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  // Daily Mix Level Selector (Lv.1 - Lv.6 multi-select, borderless)
-                  Row(
+                  // Daily Mix Level Selector (Lv.1 - Lv.6 single clean row)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
                         '複習級數',
@@ -248,50 +249,48 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           color: theme.textTertiary,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: List<Widget>.generate(6, (idx) {
-                            final lvl = idx + 1;
-                            final selected =
-                                settings.dailyMixLevels.contains(lvl);
-                            final palette = theme.levelPalette(lvl);
-                            return SquishyTap(
-                              pressedScale: 0.92,
-                              onTap: () => ref
-                                  .read(appSettingsProvider.notifier)
-                                  .toggleDailyMixLevel(lvl),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 220),
-                                curve: const Cubic(0.22, 1.0, 0.36, 1.0),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: selected
-                                      ? palette.bg
-                                      : theme.bgSurfaceSecondary,
-                                  borderRadius: BorderRadius.circular(
-                                    MarshmallowRadii.pill,
-                                  ),
-                                ),
-                                child: Text(
-                                  'Lv.$lvl',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w800,
-                                    color: selected
-                                        ? palette.text
-                                        : theme.textTertiary,
-                                  ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 7,
+                        runSpacing: 6,
+                        children: List<Widget>.generate(6, (idx) {
+                          final lvl = idx + 1;
+                          final selected =
+                              settings.dailyMixLevels.contains(lvl);
+                          final palette = theme.levelPalette(lvl);
+                          return SquishyTap(
+                            pressedScale: 0.92,
+                            onTap: () => ref
+                                .read(appSettingsProvider.notifier)
+                                .toggleDailyMixLevel(lvl),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 11,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? palette.bg
+                                    : theme.bgSurfaceSecondary,
+                                borderRadius: BorderRadius.circular(
+                                  MarshmallowRadii.pill,
                                 ),
                               ),
-                            );
-                          }),
-                        ),
+                              child: Text(
+                                'Lv.$lvl',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: selected
+                                      ? palette.text
+                                      : theme.textTertiary,
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
                       ),
                     ],
                   ),
@@ -322,7 +321,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             children: <Widget>[
                               Icon(
                                 LucideIcons.play,
-                                size: 18,
+                                size: 19,
                                 color: theme.brandOnPrimary,
                               ),
                               const SizedBox(width: 8),
@@ -331,8 +330,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     ? '繼續複習今日牌組'
                                     : '開始加碼複習牌組',
                                 style: TextStyle(
-                                  fontSize: 15,
+                                  fontSize: 15.5,
                                   fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.2,
                                   color: theme.brandOnPrimary,
                                 ),
                               ),
@@ -417,61 +417,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            // Random Quiz & Exam Vault Entry Card (Borderless)
-            SquishyTap(
-              pressedScale: 0.97,
-              onTap: () => context.push('/quiz'),
-              child: StudioGlassCard(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 16,
-                ),
-                fallbackColor: theme.brandSoftBg,
-                fallbackBorder: Border.all(color: Colors.transparent),
-                child: Row(
-                  children: <Widget>[
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: theme.isGlass
-                            ? theme.textPrimary.withValues(alpha: 0.08)
-                            : theme.bgSurface,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(
-                        LucideIcons.fileCheck2,
-                        size: 20,
-                        color: theme.isGlass
-                            ? theme.textPrimary
-                            : theme.brandSoftText,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        '考題測驗與題庫歸檔',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: theme.isGlass
-                              ? theme.textPrimary
-                              : theme.brandSoftText,
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      LucideIcons.chevronRight,
-                      size: 18,
-                      color: theme.isGlass
-                          ? theme.textPrimary
-                          : theme.brandSoftText,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
             // High-Frequency Past-Exam Sprint Entry Card (Lv.3–6)
             SquishyTap(
               pressedScale: 0.97,
@@ -492,20 +437,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 fallbackBorder: Border.all(color: Colors.transparent),
                 child: Row(
                   children: <Widget>[
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: theme.isGlass
-                            ? theme.textPrimary.withValues(alpha: 0.08)
-                            : theme.bgSurfaceSecondary,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      alignment: Alignment.center,
-                      child: MarshmallowSparklesIcon(
-                        size: 19,
-                        color: theme.brandSoftText,
-                      ),
+                    MarshmallowSparklesIcon(
+                      size: 20,
+                      color: theme.brandSoftText,
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -545,40 +479,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             const SizedBox(height: 26),
 
             // GSAT Level 1-6 Progress Ring Grid
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(
-                  '學測級數進度',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: theme.textPrimary,
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () => context.go('/library'),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.only(left: 8, top: 4, bottom: 4),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  iconAlignment: IconAlignment.end,
-                  icon: Icon(
-                    LucideIcons.chevronRight,
-                    size: 16,
-                    color: theme.brandSoftText,
-                  ),
-                  label: Text(
-                    '看全部',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: theme.brandSoftText,
-                    ),
-                  ),
-                ),
-              ],
+            Text(
+              '學測級數進度',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: theme.textPrimary,
+              ),
             ),
             const SizedBox(height: 8),
             LayoutBuilder(
@@ -604,7 +511,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       level: level,
                       wordCount: count,
                       ratio: ratio,
-                      isCoreHighlight: level == 4,
                       badgeBg: palette.bg,
                       badgeText: palette.text,
                       onTap: () {
@@ -788,7 +694,6 @@ class _LevelRingCard extends StatelessWidget {
     required this.level,
     required this.wordCount,
     required this.ratio,
-    required this.isCoreHighlight,
     required this.badgeBg,
     required this.badgeText,
     required this.onTap,
@@ -798,7 +703,6 @@ class _LevelRingCard extends StatelessWidget {
   final int level;
   final int wordCount;
   final double ratio;
-  final bool isCoreHighlight;
   final Color badgeBg;
   final Color badgeText;
   final VoidCallback onTap;
@@ -819,30 +723,13 @@ class _LevelRingCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  'Lv.$level',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: badgeText,
-                  ),
-                ),
-                if (isCoreHighlight) ...<Widget>[
-                  const SizedBox(width: 4),
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: badgeText,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ],
-              ],
+            Text(
+              'Lv.$level',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: badgeText,
+              ),
             ),
             const SizedBox(height: 8),
             _ProgressRing(
@@ -953,13 +840,20 @@ class _ProgressRingPainter extends CustomPainter {
     canvas.drawCircle(center, radius, trackPaint);
 
     if (progress > 0.001) {
+      final visualProgress = math.max(progress, 0.045);
       final arcPaint = Paint()
         ..color = progressColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = strokeWidth
         ..strokeCap = StrokeCap.round;
       final rect = Rect.fromCircle(center: center, radius: radius);
-      canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * progress, false, arcPaint);
+      canvas.drawArc(
+        rect,
+        -math.pi / 2,
+        2 * math.pi * visualProgress,
+        false,
+        arcPaint,
+      );
     }
   }
 
@@ -1161,9 +1055,40 @@ class _MyWordListsStrip extends ConsumerStatefulWidget {
 }
 
 class _MyWordListsStripState extends ConsumerState<_MyWordListsStrip> {
+  final ScrollController _stripController = ScrollController();
+  final ValueNotifier<int> _edgeMask = ValueNotifier<int>(0);
   String? _draggingListId;
   String? _hoverTargetListId;
   bool _hoverDelete = false;
+  int _lastListCount = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    _stripController.addListener(_updateEdgeMask);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateEdgeMask());
+  }
+
+  @override
+  void dispose() {
+    _stripController
+      ..removeListener(_updateEdgeMask)
+      ..dispose();
+    _edgeMask.dispose();
+    super.dispose();
+  }
+
+  void _updateEdgeMask() {
+    if (!mounted || !_stripController.hasClients) return;
+    final pos = _stripController.position;
+    if (!pos.hasContentDimensions) return;
+    final fadeLeft = pos.pixels > 4;
+    final fadeRight = pos.pixels < pos.maxScrollExtent - 4;
+    final next = (fadeLeft ? 1 : 0) | (fadeRight ? 2 : 0);
+    if (_edgeMask.value != next) {
+      _edgeMask.value = next;
+    }
+  }
 
   Future<void> _confirmDeleteList(
     BuildContext context,
@@ -1265,6 +1190,10 @@ class _MyWordListsStripState extends ConsumerState<_MyWordListsStrip> {
   Widget build(BuildContext context) {
     final theme = context.marshmallow;
     final lists = ref.watch(wordListsProvider);
+    if (lists.length != _lastListCount) {
+      _lastListCount = lists.length;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _updateEdgeMask());
+    }
     final isDragging = _draggingListId != null;
 
     return Column(
@@ -1342,13 +1271,21 @@ class _MyWordListsStripState extends ConsumerState<_MyWordListsStrip> {
         const SizedBox(height: 10),
         SizedBox(
           height: 84,
-          child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context).copyWith(
-              scrollbars: false,
-            ),
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
+          child: NotificationListener<ScrollMetricsNotification>(
+            onNotification: (_) {
+              _updateEdgeMask();
+              return false;
+            },
+            child: ValueListenableBuilder<int>(
+              valueListenable: _edgeMask,
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(context).copyWith(
+                  scrollbars: false,
+                ),
+                child: ListView(
+                  controller: _stripController,
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
               children: <Widget>[
                 _ListStripCard(
                   iconWidget: MarshmallowStarIcon(
@@ -1436,6 +1373,54 @@ class _MyWordListsStripState extends ConsumerState<_MyWordListsStrip> {
                   const SizedBox(width: 10),
                 ],
               ],
+            ),
+              ),
+              builder: (context, mask, child) {
+                if (mask == 0) return child!;
+                final fadeLeft = (mask & 1) != 0;
+                final fadeRight = (mask & 2) != 0;
+                return ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (bounds) {
+                    if (fadeLeft && fadeRight) {
+                      return const LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        stops: <double>[0.0, 0.06, 0.86, 1.0],
+                        colors: <Color>[
+                          Colors.transparent,
+                          Colors.black,
+                          Colors.black,
+                          Colors.transparent,
+                        ],
+                      ).createShader(bounds);
+                    }
+                    if (fadeRight) {
+                      return const LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        stops: <double>[0.0, 0.84, 1.0],
+                        colors: <Color>[
+                          Colors.black,
+                          Colors.black,
+                          Colors.transparent,
+                        ],
+                      ).createShader(bounds);
+                    }
+                    return const LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      stops: <double>[0.0, 0.08, 1.0],
+                      colors: <Color>[
+                        Colors.transparent,
+                        Colors.black,
+                        Colors.black,
+                      ],
+                    ).createShader(bounds);
+                  },
+                  child: child,
+                );
+              },
             ),
           ),
         ),

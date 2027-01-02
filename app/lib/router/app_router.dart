@@ -63,6 +63,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             },
           ),
           GoRoute(
+            path: '/quiz',
+            pageBuilder: (context, state) => _softTabPage(
+              key: state.pageKey,
+              child: const RandomQuizScreen(),
+            ),
+          ),
+          GoRoute(
             path: '/settings',
             pageBuilder: (context, state) => _softTabPage(
               key: state.pageKey,
@@ -92,14 +99,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             child: MorphemeDetailScreen(morphemeKey: key),
           );
         },
-      ),
-      GoRoute(
-        parentNavigatorKey: _rootNavigatorKey,
-        path: '/quiz',
-        pageBuilder: (context, state) => _iosSlidePage(
-          key: state.pageKey,
-          child: const RandomQuizScreen(),
-        ),
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
@@ -150,7 +149,8 @@ class _VocallowShellScaffold extends StatelessWidget {
 
   int get _currentIndex {
     if (location.startsWith('/library')) return 1;
-    if (location.startsWith('/settings')) return 2;
+    if (location.startsWith('/quiz')) return 2;
+    if (location.startsWith('/settings')) return 3;
     return 0;
   }
 
@@ -201,14 +201,16 @@ class _VocallowShellScaffold extends StatelessWidget {
                   final vx = details.primaryVelocity ?? 0;
                   if (vx < -220) {
                     if (_currentIndex == 0) context.go('/library');
-                    if (_currentIndex == 1) context.go('/settings');
+                    if (_currentIndex == 1) context.go('/quiz');
+                    if (_currentIndex == 2) context.go('/settings');
                   } else if (vx > 220) {
+                    if (_currentIndex == 3) context.go('/quiz');
                     if (_currentIndex == 2) context.go('/library');
                     if (_currentIndex == 1) context.go('/home');
                   }
                 },
                 child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 340),
+                constraints: const BoxConstraints(maxWidth: 380),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
@@ -286,6 +288,11 @@ class _VocallowShellScaffold extends StatelessWidget {
         ),
         (
           value: 2,
+          label: '考題',
+          icon: LucideIcons.fileCheck2,
+        ),
+        (
+          value: 3,
           label: '進度',
           icon: LucideIcons.slidersHorizontal,
         ),
@@ -293,7 +300,8 @@ class _VocallowShellScaffold extends StatelessWidget {
       onSelected: (index) {
         if (index == 0) context.go('/home');
         if (index == 1) context.go('/library');
-        if (index == 2) context.go('/settings');
+        if (index == 2) context.go('/quiz');
+        if (index == 3) context.go('/settings');
       },
     );
   }

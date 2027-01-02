@@ -1078,8 +1078,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       return _normalizeForSearch(text).contains(normalizedQuery);
     }).toList();
 
+    final activeKeys = list.map((m) => m.morphemeKey).toSet();
+    final totalByKey = <String, int>{};
+    final learnedByKey = <String, int>{};
+    final seenInWord = <String>{};
+    for (final w in store.words) {
+      if (w.morphemes.isEmpty) continue;
+      seenInWord.clear();
+      final isLearned =
+          store.progressFor(w.wordKey).status == WordLearningStatus.learned;
+      for (final m in w.morphemes) {
+        final key = m.morphemeKey;
+        if (!activeKeys.contains(key) || !seenInWord.add(key)) continue;
+        totalByKey[key] = (totalByKey[key] ?? 0) + 1;
+        if (isLearned) {
+          learnedByKey[key] = (learnedByKey[key] ?? 0) + 1;
+        }
+      }
+    }
+
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
+      addAutomaticKeepAlives: false,
       itemCount: list.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
@@ -1089,93 +1109,87 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
       itemBuilder: (context, index) {
         final item = list[index];
-        final familyWords = store.wordsForMorpheme(item.morphemeKey);
-        final learnedCount = familyWords
-            .where(
-              (w) =>
-                  store.progressFor(w.wordKey).status ==
-                  WordLearningStatus.learned,
-            )
-            .length;
-        final ratio =
-            familyWords.isEmpty ? 0.0 : learnedCount / familyWords.length;
+        final totalCount = totalByKey[item.morphemeKey] ?? 0;
+        final learnedCount = learnedByKey[item.morphemeKey] ?? 0;
+        final ratio = totalCount == 0 ? 0.0 : learnedCount / totalCount;
 
-        return Material(
-          color: theme.bgSurface,
-          borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-          child: InkWell(
-            onTap: () => context.push(
-              '/morpheme/${Uri.encodeComponent(item.morphemeKey)}',
-            ),
+        return RepaintBoundary(
+          child: Material(
+            color: theme.bgSurface,
             borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-                border: Border.all(color: theme.borderSubtle),
-                boxShadow: theme.cardShadow,
+            child: InkWell(
+              onTap: () => context.push(
+                '/morpheme/${Uri.encodeComponent(item.morphemeKey)}',
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: palette.bg,
-                      borderRadius:
-                          BorderRadius.circular(MarshmallowRadii.morpheme),
-                    ),
-                    child: Text(
-                      item.canonicalForm,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: palette.text,
+              borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+                  border: Border.all(color: theme.borderSubtle),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    item.meaningZh,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: theme.textPrimary,
-                    ),
-                  ),
-                  const Spacer(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                        '已學 $learnedCount / ${familyWords.length} 字',
+                      decoration: BoxDecoration(
+                        color: palette.bg,
+                        borderRadius:
+                            BorderRadius.circular(MarshmallowRadii.morpheme),
+                      ),
+                      child: Text(
+                        item.canonicalForm,
                         style: TextStyle(
-                          fontSize: 11,
-                          color: theme.textTertiary,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: palette.text,
                         ),
                       ),
-                      Icon(
-                        LucideIcons.chevronRight,
-                        size: 14,
-                        color: theme.textTertiary,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      item.meaningZh,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: theme.textPrimary,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
-                    child: LinearProgressIndicator(
+                    ),
+                    const Spacer(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          '已學 $learnedCount / $totalCount 字',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: theme.textTertiary,
+                          ),
+                        ),
+                        Icon(
+                          LucideIcons.chevronRight,
+                          size: 14,
+                          color: theme.textTertiary,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    LinearProgressIndicator(
                       value: ratio,
                       minHeight: 5,
+                      borderRadius: BorderRadius.circular(MarshmallowRadii.pill),
                       backgroundColor: theme.bgSurfaceSecondary,
                       valueColor:
                           AlwaysStoppedAnimation<Color>(theme.known.accent),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -1187,9 +1201,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   Widget _buildAppendixGrid(BuildContext context, VocabStoreState store) {
     final theme = context.marshmallow;
     const categories = AppendixCategory.values;
+    final countsByCategory = <AppendixCategory, int>{};
+    for (final w in store.words) {
+      final cat = w.appendixCategory;
+      if (cat != null) {
+        countsByCategory[cat] = (countsByCategory[cat] ?? 0) + 1;
+      }
+    }
 
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
+      addAutomaticKeepAlives: false,
       itemCount: categories.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
@@ -1199,53 +1221,55 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
       itemBuilder: (context, index) {
         final cat = categories[index];
-        final catWords = store.wordsForAppendix(cat);
+        final catCount = countsByCategory[cat] ?? 0;
         final palette = theme.levelPalette((index % 6) + 1);
 
-        return Material(
-          color: theme.isGlass ? Colors.transparent : theme.bgSurface,
-          borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-          child: InkWell(
-            onTap: () => setState(() => _selectedAppendix = cat),
+        return RepaintBoundary(
+          child: Material(
+            color: theme.isGlass ? Colors.transparent : theme.bgSurface,
             borderRadius: BorderRadius.circular(MarshmallowRadii.card),
-            child: StudioGlassCard(
-              padding: const EdgeInsets.all(16),
-              fallbackColor: Colors.transparent,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: palette.bg,
-                      borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              onTap: () => setState(() => _selectedAppendix = cat),
+              borderRadius: BorderRadius.circular(MarshmallowRadii.card),
+              child: StudioGlassCard(
+                padding: const EdgeInsets.all(16),
+                fallbackColor: Colors.transparent,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: palette.bg,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        _appendixIcon(cat),
+                        size: 19,
+                        color: palette.text,
+                      ),
                     ),
-                    child: Icon(
-                      _appendixIcon(cat),
-                      size: 19,
-                      color: palette.text,
+                    const SizedBox(height: 12),
+                    Text(
+                      cat.labelZh,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: theme.textPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    cat.labelZh,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: theme.textPrimary,
+                    const Spacer(),
+                    Text(
+                      '$catCount 詞',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: palette.text,
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    '${catWords.length} 詞',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: palette.text,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

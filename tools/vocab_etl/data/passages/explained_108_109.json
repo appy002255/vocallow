@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "cloze_108_16_20",
+    "exam_year": 108,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "愚人節的由來與演變",
+    "passage_en": "April Fools' Day, one of the most light-hearted days of the year, has an unclear origin. Some see it as a celebration related to the turn of the seasons from winter to spring; others, however, believe that it {{16}} the adoption of a new calendar. Ancient cultures celebrated New Year's Day on or around April 1, which roughly coin cides with the beginning of spring. In 1582, Pope Gregory XIII ordered a new calendar, which called for New Year's Day to be celebrated on January 1. However, many people, either refusing to accept the new date or not having heard about it, {{17}} to celebrate New Year's Day on April 1. Other people began to make fun of these traditionalists, sending them on \"fool's errands\" or trying to fool them into believing something false. {{18}} , the practice spread throughout Europe and the rest of the world. Nowadays, on April Fools' Day, people often {{19}} to create elaborate hoaxes to fool others. Newspapers, radio and TV stations, and websites have participated in the April 1 tradition of making {{20}} reports in order to fool their audiences. The BBC once reported that Swiss farmers were experiencing a spaghetti crop and showed scenes of people harvesting noodles from trees. Guess what? Numerous viewers were fooled.",
+    "translation_zh": "愚人節是一年中最輕鬆愉快的日子之一，其起源尚不明確。有些人將其視為與冬去春來季節交替相關的慶典；然而，另一些人則認為它源自於新曆法的採用。古代文化在四月一日左右慶祝新年，這大致與春天的開始相吻合。一五八二年，教宗額我略十三世下令推行新曆法，要求將新年改在一月一日慶祝。然而，許多人要不是拒絕接受新日期，就是尚未聽聞此事，仍繼續在四月一日慶祝新年。其他人便開始嘲弄這些守舊派，派他們去跑「傻瓜差事」，或試圖愚弄他們去相信假消息。最終，這種做法傳遍了歐洲以及世界各地。如今，在愚人節這天，人們經常費盡心思製造精巧的惡作劇來愚弄他人。報紙、廣播電台、電視台和網站也紛紛加入四月一日的傳統，製作虛構報導以欺騙受眾。英國廣播公司曾報導瑞士農民正迎來義大利麵大豐收，並播放人們從樹上採收麵條的畫面。你猜怎麼著？無數觀眾都上當了。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "leads to",
+            "zh": "導致"
+          },
+          {
+            "label": "B",
+            "text": "brings out",
+            "zh": "使顯現；出版"
+          },
+          {
+            "label": "C",
+            "text": "stems from",
+            "zh": "源自於"
+          },
+          {
+            "label": "D",
+            "text": "comes across",
+            "zh": "偶遇；被理解"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "前句提及愚人節起源不明，此處說明另一派人認為愚人節「源自於」新曆法的採用，故選 stems from（源自於）。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "continue",
+            "zh": "繼續（現在式）"
+          },
+          {
+            "label": "B",
+            "text": "continuing",
+            "zh": "繼續（現在分詞）"
+          },
+          {
+            "label": "C",
+            "text": "to continue",
+            "zh": "繼續（不定詞）"
+          },
+          {
+            "label": "D",
+            "text": "continued",
+            "zh": "繼續（過去式）"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "本句主詞為 many people，兩逗號間為分詞構句補充說明，空格缺主要動詞，且敘述一五八二年的過去事實，故選過去式動詞 continued。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "Precisely",
+            "zh": "精確地"
+          },
+          {
+            "label": "B",
+            "text": "Eventually",
+            "zh": "最終；最後"
+          },
+          {
+            "label": "C",
+            "text": "Additionally",
+            "zh": "此外"
+          },
+          {
+            "label": "D",
+            "text": "Literally",
+            "zh": "字面上地；簡直"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "承接前文人們開始嘲弄守舊派，經過時間演進「最終」傳遍歐洲與世界各地，故選 Eventually。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "come to an end",
+            "zh": "結束"
+          },
+          {
+            "label": "B",
+            "text": "go to great lengths",
+            "zh": "費盡心思；竭盡全力"
+          },
+          {
+            "label": "C",
+            "text": "put in service",
+            "zh": "投入使用"
+          },
+          {
+            "label": "D",
+            "text": "hold in store",
+            "zh": "儲備；即將發生"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "go to great lengths to V 為固定片語，意為「竭盡全力／費盡心思做某事」，呼應後文製造精巧（elaborate）的惡作劇。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "fictional",
+            "zh": "虛構的"
+          },
+          {
+            "label": "B",
+            "text": "essential",
+            "zh": "必要的"
+          },
+          {
+            "label": "C",
+            "text": "ancient",
+            "zh": "古老的"
+          },
+          {
+            "label": "D",
+            "text": "subjective",
+            "zh": "主觀的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "媒體為了在愚人節欺騙觀眾而製作「虛構的」報導，與後文瑞士農民採收義大利麵的假新聞相呼應，故選 fictional。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_108_21_25",
+    "exam_year": 108,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "title_zh": "鳳梨葉製成的環保皮革",
+    "passage_en": "The pineapple, a delicious tropical fruit, has been valued for centuries not only for its distinct and unique taste, but also for its miraculous health and medical benefits. But pineapples can also be a fashionable fruit: Pineapple leaves can {{21}} a substitute for leather. The idea was developed when a Spanish designer travelling to the Philippines observed a traditional Filipino shirt {{22}} together with the fibers of pineapple leaves. After five years of research, she created from pineapple leaves a ma terial which, like real leather, can be used for making bags, shoes, and {{23}} textile products. It is an eco-friendly and bio degradable fiber. This eco-friendly leather has clear {{24}} for the environment, compared to real leather and synthetic leathers. It requires fewer chemicals, making it safer for the workers in factories. Its manufacture also leaves a smaller carbon footprint. In addition , the leftover material following the removal of fibers can even be used as a natural fertilizer back in the pineapple fields. {{25}} its low cost, this innovative material is already being used by many leading fashion companies to make their products.",
+    "translation_zh": "鳳梨是一種美味的熱帶水果，數世紀以來不僅因其獨特風味而備受珍視，更因其神奇的保健與醫療益處而受到重視。但鳳梨也可以是一種時尚的水果：鳳梨葉能夠作為皮革的替代品。這個點子誕生於一位西班牙設計師前往菲律賓旅遊時，觀察到一件以鳳梨葉纖維編織而成的菲律賓傳統服飾。經過五年的研究，她用鳳梨葉研發出一種材質，如同真皮一般，可用來製作包包、鞋子以及其他紡織產品。這是一種環保且可生物分解的纖維。與真皮及合成皮革相比，這種環保皮革對環境具有明顯的優勢。它所需的化學藥劑較少，對工廠工人更加安全，其製造過程留下的碳足跡也較小。此外，去除纖維後剩下的材料甚至能回到鳳梨田裡當作天然肥料。由於其成本低廉，這項創新材質已獲許多頂尖時尚品牌採用來製作產品。",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "bring along",
+            "zh": "帶來；攜帶"
+          },
+          {
+            "label": "B",
+            "text": "turn out",
+            "zh": "結果是；生產"
+          },
+          {
+            "label": "C",
+            "text": "account for",
+            "zh": "佔（比例）；解釋"
+          },
+          {
+            "label": "D",
+            "text": "serve as",
+            "zh": "作為；充當"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "serve as 為固定搭配，意為「作為、充當」，表示鳳梨葉能「充當」皮革的替代品。"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "wove",
+            "zh": "編織（過去式）"
+          },
+          {
+            "label": "B",
+            "text": "weaving",
+            "zh": "編織（現在分詞）"
+          },
+          {
+            "label": "C",
+            "text": "woven",
+            "zh": "被編織（過去分詞）"
+          },
+          {
+            "label": "D",
+            "text": "to weave",
+            "zh": "編織（不定詞）"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "感官動詞 observe + 受詞（a traditional Filipino shirt）+ 受詞補語，襯衫是被編織而成，表示被動關係，故選過去分詞 woven。"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "else",
+            "zh": "其他的（多置於不定代名詞或疑問詞後）"
+          },
+          {
+            "label": "B",
+            "text": "those",
+            "zh": "那些"
+          },
+          {
+            "label": "C",
+            "text": "other",
+            "zh": "其他的"
+          },
+          {
+            "label": "D",
+            "text": "such",
+            "zh": "如此的"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "列舉包包、鞋子「以及其他」紡織品，other 可直接修飾複數名詞 textile products，故選 other。"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "advantages",
+            "zh": "優勢；好處"
+          },
+          {
+            "label": "B",
+            "text": "considerations",
+            "zh": "考量"
+          },
+          {
+            "label": "C",
+            "text": "opportunities",
+            "zh": "機會"
+          },
+          {
+            "label": "D",
+            "text": "responsibilities",
+            "zh": "責任"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "後文列舉所需化學藥劑較少、碳足跡較小、殘餘物可當天然肥料，說明此材質對環境有明顯「優勢」，故選 advantages。"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "Due to",
+            "zh": "由於"
+          },
+          {
+            "label": "B",
+            "text": "Nothing but",
+            "zh": "只不過；僅僅"
+          },
+          {
+            "label": "C",
+            "text": "In contrast to",
+            "zh": "與……形成對比"
+          },
+          {
+            "label": "D",
+            "text": "On behalf of",
+            "zh": "代表"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "「低成本」是許多頂尖時尚品牌採用該材質的原因，兩者為因果關係，故選介系詞片語 Due to（由於）。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_108_26_30",
+    "exam_year": 108,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "title_zh": "騙過大腦的減重眼鏡",
+    "passage_en": "Researchers from a university in Japan have developed \"diet-glasses\" that play tricks with one's perception of food, which could be helpful to people on a diet. A camera and a viewing system are built {{26}} these glasses. As the wearer brings the foo d toward their mouth, the camera capture s an image of the food. It replays the image back through the glasses after processing it on an attached computer. The size of the food they are about to eat is magnified while {{27}} of their hand remains normal. Their brain is {{28}} tricked into thinking they are eating more than they really are. The study showed that participants who wore the glasses ate 9.3% less than those who did not wear them. The team has also developed a special device which uses scent bottl es and visual trickery to make the wearers of these glasses think that the plain snack they are eating is {{29}} than it actually is. The device, for instance, can be set to {{30}} one's favorite flavor. Recent experiments with this device showed that 80% of the participants were fooled by the smell . For example, some participants thought that they were eating a chocolate snack , but in fact they were not.",
+    "translation_zh": "日本一所大學的研究人員研發出「減重眼鏡」，能對人對食物的感知動手腳，這對節食者可能很有幫助。這副眼鏡內建了攝影機和顯示系統。當配戴者將食物送入口中時，攝影機會拍下食物影像，經由連接的電腦處理後，再透過眼鏡重播畫面。他們即將吃下的食物尺寸會被放大，而手的尺寸則維持正常。因此，他們的大腦就會被騙，誤以為自己吃得比實際上還要多。研究顯示，配戴該眼鏡的受試者比未配戴者少吃了百分之九點三的食物。該團隊還研發了一種特殊裝置，利用氣味瓶與視覺把戲，讓眼鏡配戴者誤以為自己正在吃的清淡零食比實際上更美味。例如，該裝置可設定釋放出個人最喜愛的香氣。近期針對此裝置的實驗顯示，百分之八十的受試者都被氣味騙倒了。舉例來說，有些受試者以為自己在吃巧克力零食，但實際上並非如此。",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "beyond",
+            "zh": "超越"
+          },
+          {
+            "label": "B",
+            "text": "into",
+            "zh": "進入……之中"
+          },
+          {
+            "label": "C",
+            "text": "from",
+            "zh": "從"
+          },
+          {
+            "label": "D",
+            "text": "with",
+            "zh": "與；用"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "be built into 為固定搭配，意為「內建於……之中」，表示攝影機與顯示系統內建在眼鏡裡。"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "this",
+            "zh": "這個"
+          },
+          {
+            "label": "B",
+            "text": "that",
+            "zh": "那個（代指前面提過的單數名詞）"
+          },
+          {
+            "label": "C",
+            "text": "some",
+            "zh": "一些"
+          },
+          {
+            "label": "D",
+            "text": "other",
+            "zh": "其他的"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "比較結構中，為避免重複前面出現過的單數不可數或可數名詞 the size，需用代名詞 that 代指（that of their hand 即 the size of their hand）。"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "beforehand",
+            "zh": "事先"
+          },
+          {
+            "label": "B",
+            "text": "likewise",
+            "zh": "同樣地"
+          },
+          {
+            "label": "C",
+            "text": "instead",
+            "zh": "反而"
+          },
+          {
+            "label": "D",
+            "text": "therefore",
+            "zh": "因此"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "前句說明食物影像放大而手部維持正常，導致「因此」大腦被騙，前後為因果關係，故選 therefore。"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "prettier",
+            "zh": "更漂亮的"
+          },
+          {
+            "label": "B",
+            "text": "larger",
+            "zh": "更大的"
+          },
+          {
+            "label": "C",
+            "text": "healthier",
+            "zh": "更健康的"
+          },
+          {
+            "label": "D",
+            "text": "tastier",
+            "zh": "更美味的"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "搭配氣味瓶讓配戴者覺得清淡（plain）的零食吃起來「更美味」，且後文舉例受試者以為在吃巧克力零食，故選 tastier。"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "impress",
+            "zh": "使印象深刻"
+          },
+          {
+            "label": "B",
+            "text": "release",
+            "zh": "釋放"
+          },
+          {
+            "label": "C",
+            "text": "bother",
+            "zh": "打擾"
+          },
+          {
+            "label": "D",
+            "text": "attract",
+            "zh": "吸引"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "氣味瓶裝置會「釋放」出受試者最喜愛的風味香氣，受詞為 one's favorite flavor，故選 release。"
+      }
+    ]
+  },
+  {
+    "id": "fill_108_31_40",
+    "exam_year": 108,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "title_zh": "健忘父親的另類優勢",
+    "passage_en": "My father started to suffer from memory loss right after his marriage. Or so my mother told us. She said they were married on May 26, while my dad's memory told him it was June 25. This often {{31}} their anniversary celebration, for his rose bouquet always came one month late. Mom seldom asked Dad to go shopping in the traditional market for her. But whenever Dad {{32}} on going, she made sure that he brought a shopping list. Dad certainly had the l ist {{33}} when he left for the market, but he would somehow forget it, and then would find it again only after he returned home. Of course, the {{34}} that he made were based mainly on his memory of the list. Unfortunately, the items were usually different from Mom's {{35}} . My father's poor memory gave him certain advantages, though. For instance, he was {{36}} with many secrets in my family and our community. Because of his poor memory, he had the {{37}} of hearing everyone's private matters. The reason was {{38}} : Dad would not remember any of it, we thought. As for our neighbors, they liked to invite my father to dinner so that they could tell him stories about their children, parents, friends, and pets. They also believed the secrets in their families would never be {{39}} . They were quite right, for my father cared {{40}} about who did what to whom. But there is one thing he would never forget: showing up for dinner on time.",
+    "translation_zh": "我父親在結婚後不久就開始出現記憶力衰退的情況。至少我母親是這麼告訴我們的。她說他們是在五月二十六日結婚的，但我爸的記憶卻告訴他那是六月二十五日。這經常毀了他們的週年慶祝活動，因為他的玫瑰花束總是遲到一個月。媽很少請爸幫她去傳統市場買菜。但每當爸堅持要去時，她一定會確保他帶上購物清單。爸出門去市場時確實把清單準備好了，但他總會莫名其妙忘了它，直到回家後才又找到。當然，他所買的東西主要都是憑藉他對清單的記憶。不幸的是，買回來的品項通常和媽的要求不一樣。不過，我父親記性不好也帶給他某些優勢。例如，家裡和社區裡的許多秘密都會放心地交託給他。正因為他記憶力差，他享有聽取大家私事的特權。原因很明顯：我們認為爸根本不會記得任何內容。至於鄰居們，他們喜歡邀請我父親吃晚餐，好向他訴說關於孩子、父母、朋友和寵物的故事。他們也相信自己家中的秘密永遠不會被洩漏。他們說得沒錯，因為我父親不太在乎誰對誰做了什麼事。但有一件事他永遠不會忘記：準時出席晚餐。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "little",
+        "zh": "adv. 很少；幾乎不"
+      },
+      {
+        "label": "B",
+        "text": "purchases",
+        "zh": "n. 購買的物品"
+      },
+      {
+        "label": "C",
+        "text": "trusted",
+        "zh": "v. 託付；信任（過去分詞）"
+      },
+      {
+        "label": "D",
+        "text": "requests",
+        "zh": "n. 要求"
+      },
+      {
+        "label": "E",
+        "text": "insisted",
+        "zh": "v. 堅持（過去式）"
+      },
+      {
+        "label": "F",
+        "text": "ready",
+        "zh": "adj. 準備好的"
+      },
+      {
+        "label": "G",
+        "text": "ruined",
+        "zh": "v. 毀壞（過去式）"
+      },
+      {
+        "label": "H",
+        "text": "privilege",
+        "zh": "n. 特權"
+      },
+      {
+        "label": "I",
+        "text": "revealed",
+        "zh": "v. 洩漏；揭露（過去分詞）"
+      },
+      {
+        "label": "J",
+        "text": "obvious",
+        "zh": "adj. 明顯的"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "G",
+        "explanation_zh": "主詞 This 指記錯結婚紀念日，受詞為 their anniversary celebration，且前後文皆為過去式，表示這經常「毀了」他們的週年慶祝，故選 ruined。"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "E",
+        "explanation_zh": "insist on + V-ing 為固定搭配，意為「堅持做某事」，表示每當爸爸「堅持」要去買菜時，故選 insisted。"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "F",
+        "explanation_zh": "have + 受詞 + ready 為常見用法，意為「把……準備好」，表示爸爸出門時確實把清單準備好了，故選 ready。"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "B",
+        "explanation_zh": "make purchases 為固定搭配，意為「採購；買東西」，且後方有複數動詞 were，故選複數名詞 purchases。"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "D",
+        "explanation_zh": "所有格 Mom's 後應接名詞，表示爸爸買回來的東西通常與媽媽的「要求」不同，故選 requests。"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "C",
+        "explanation_zh": "be trusted with 為固定搭配，意為「被託付……」，表示家人和社區都放心地將秘密託付給他，故選 trusted。"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "H",
+        "explanation_zh": "定冠詞 the 後接名詞，have the privilege of V-ing 意為「享有……的特權」，呼應前句的優勢（advantages），故選 privilege。"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "J",
+        "explanation_zh": "be 動詞 was 後需接形容詞作主詞補語，冒號後說明爸爸記不住任何事，可見原因很「明顯」，故選 obvious。"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "I",
+        "explanation_zh": "would never be + 過去分詞構成被動語態，表示鄰居相信家裡的秘密永遠不會被「洩漏」，故選 revealed。"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "A",
+        "explanation_zh": "care little about 為固定用法，意為「對……幾乎不在乎」，此處 little 作副詞修飾動詞 cared，故選 little。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_109_16_20",
+    "exam_year": 109,
+    "section": "綜合測驗",
+    "start_q": 16,
+    "end_q": 20,
+    "title_zh": "撫慰癌友的指甲花刺青",
+    "passage_en": "The art and tradition of using all-natural paste from the henna plant to create temporary henna tattoos goes back to ancient Asia and the Middle East. Over the centuries, henna tattoos {{16}} used in weddings and holiday celebrations because they are thought to carry blessings from the gods. Today, the ancient art form has found a new {{17}} in the hands of contemporary artists. Henna Heals, an artist group based in Canada, uses henna tattoos to help women suffering from cancer feel confident and beautiful again. They draw elegant henna crowns on the women's bare heads to help them {{18}} the loss of their hair after cancer treatment. Featuring floral patterns, religious symbols, and messages of hope, the painted henna crowns are amazing substitutes for the hats and wigs that the cancer patients would {{19}} use to cover their heads. Many women report that the henna crowns really work as a healing device, helping them build a more {{20}} self-image at a time when they are vulnerable and depressed. According to Frances Darwin, founder of Henna Heals, the number of artists now involved in the project across Canada and the US has grown to over 150.",
+    "translation_zh": "使用指甲花植物的純天然糊狀物來製作暫時性指甲花刺青的藝術與傳統，可追溯至古代的亞洲與中東地區。數世紀以來，指甲花刺青一直被用於婚禮和節慶活動，因為人們認為它承載著神明的祝福。如今，這項古老的藝術形式在當代藝術家手中找到了新的應用方式。位於加拿大的藝術家團體「Henna Heals」利用指甲花刺青，幫助罹癌女性重拾自信與美麗。她們在女性光禿的頭頂繪製優雅的指甲花皇冠，協助她們面對癌症治療後的落髮問題。這些彩繪指甲花皇冠帶有花卉圖案、宗教符號與希望的訊息，是癌症患者原本會用來遮蓋頭部的帽子和假髮的絕佳替代品。許多女性表示，指甲花皇冠確實能發揮療癒作用，在她們脆弱又沮喪的時期，幫助她們建立更正面的自我形象。根據「Henna Heals」創辦人法蘭西絲・達爾文表示，目前在加拿大與美國參與這項計畫的藝術家已成長至超過一百五十位。",
+    "blanks": [
+      {
+        "question_no": 16,
+        "options": [
+          {
+            "label": "A",
+            "text": "were being",
+            "zh": "過去正被"
+          },
+          {
+            "label": "B",
+            "text": "have been",
+            "zh": "一直被（現在完成式）"
+          },
+          {
+            "label": "C",
+            "text": "will be",
+            "zh": "將會被"
+          },
+          {
+            "label": "D",
+            "text": "had to be",
+            "zh": "必須被"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "句首時間副詞片語 Over the centuries（數世紀以來）強調從過去持續至今的狀態，需搭配現在完成式，故選 have been。"
+      },
+      {
+        "question_no": 17,
+        "options": [
+          {
+            "label": "A",
+            "text": "competition",
+            "zh": "競爭"
+          },
+          {
+            "label": "B",
+            "text": "application",
+            "zh": "應用；用途"
+          },
+          {
+            "label": "C",
+            "text": "investigation",
+            "zh": "調查"
+          },
+          {
+            "label": "D",
+            "text": "participation",
+            "zh": "參與"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "從傳統婚禮節慶轉變為幫助癌友的現代公益用途，表示這項古老藝術找到了新的「應用方式」，故選 application。"
+      },
+      {
+        "question_no": 18,
+        "options": [
+          {
+            "label": "A",
+            "text": "carry away",
+            "zh": "帶走；使著迷"
+          },
+          {
+            "label": "B",
+            "text": "build on",
+            "zh": "建立在……之上"
+          },
+          {
+            "label": "C",
+            "text": "cope with",
+            "zh": "應對；處理"
+          },
+          {
+            "label": "D",
+            "text": "get off",
+            "zh": "下車；離開"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "cope with 意為「應對、面對」，表示幫助癌友面對並處理治療後落髮的困境，故選 cope with。"
+      },
+      {
+        "question_no": 19,
+        "options": [
+          {
+            "label": "A",
+            "text": "moreover",
+            "zh": "此外"
+          },
+          {
+            "label": "B",
+            "text": "altogether",
+            "zh": "完全地；總共"
+          },
+          {
+            "label": "C",
+            "text": "namely",
+            "zh": "也就是"
+          },
+          {
+            "label": "D",
+            "text": "otherwise",
+            "zh": "否則；原本（若非如此）"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "otherwise 此處表示「若非如此的話；原本」，指若沒有指甲花皇冠，癌症患者「原本」會用帽子與假髮來遮頭，故選 otherwise。"
+      },
+      {
+        "question_no": 20,
+        "options": [
+          {
+            "label": "A",
+            "text": "positive",
+            "zh": "正面的；積極的"
+          },
+          {
+            "label": "B",
+            "text": "general",
+            "zh": "一般的"
+          },
+          {
+            "label": "C",
+            "text": "flexible",
+            "zh": "有彈性的"
+          },
+          {
+            "label": "D",
+            "text": "considerate",
+            "zh": "體貼的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "與後文脆弱（vulnerable）及沮喪（depressed）形成對比，指指甲花皇冠能幫助她們建立更「正面的」自我形象，故選 positive。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_109_21_25",
+    "exam_year": 109,
+    "section": "綜合測驗",
+    "start_q": 21,
+    "end_q": 25,
+    "title_zh": "植物打噴嚏傳播疾病",
+    "passage_en": "When a person sneezes, the droplets can spread diseases. Now research shows that plants have a somewhat {{21}} problem. Plant diseases can also spread through tiny water drops that jump off leaves — a plant's version of a sneeze. Scientists already knew earlier that wind and splashes of rainwater can move bacteria and other germs from leaf to leaf. {{22}} other possible transmission routes, researchers at Virginia Tech observed water drops on the leaves of wheat plants that were infected with leaf rust. They found that the sick plants could \"sneeze\" and {{23}} tiny water drops filled with leaf rust germs, spreading the disease to neighboring plants. The researchers noticed that small drops of water on the wheat leaves would move to combine and form a larger drop. As they were moving, the energy of the droplets in motion would be released. This energy allowed the water {{24}} into the air, which looked just like sneezing! However, not all plants can sneeze. The ability is {{25}} to those with leaves that are hydrophobic, or repel water — a special feature that forces the liquid to move away when the leaf is exposed to it.",
+    "translation_zh": "當人打噴嚏時，飛沫會傳播疾病。現在研究顯示，植物也有點類似的問題。植物疾病也能透過從葉片彈跳出去的微小水滴傳播——也就是植物版的打噴嚏。科學家早先已知風和飛濺的雨水能將細菌與其他病菌從一片葉子帶到另一片葉子。為了尋找其他可能的傳播途徑，維吉尼亞理工學院的研究人員觀察感染葉鏽病的小麥葉片上的水滴。他們發現生病的植物會「打噴嚏」，噴出充滿葉鏽病菌的微小水滴，將疾病傳染給鄰近植物。研究人員注意到，小麥葉片上的小水滴會移動並結合形成較大的水滴。當它們移動時，運動中水滴的能量便會釋放出來。這股能量讓水珠得以跳躍到空中，看起來就像在打噴嚏一樣！然而，並非所有植物都會打噴嚏。這項能力僅限於葉片具有疏水性、也就是會排斥水份的植物——這是一項當葉片接觸液體時能迫使液體彈開的特殊性質。",
+    "blanks": [
+      {
+        "question_no": 21,
+        "options": [
+          {
+            "label": "A",
+            "text": "similar",
+            "zh": "相似的"
+          },
+          {
+            "label": "B",
+            "text": "miserable",
+            "zh": "悲慘的"
+          },
+          {
+            "label": "C",
+            "text": "realistic",
+            "zh": "現實的"
+          },
+          {
+            "label": "D",
+            "text": "temporary",
+            "zh": "暫時的"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "前句談人類打噴嚏會傳播疾病，下句接著說植物疾病也會透過彈跳的水滴傳播（also spread），可見植物有「相似的」問題，故選 similar。"
+      },
+      {
+        "question_no": 22,
+        "options": [
+          {
+            "label": "A",
+            "text": "As a result of",
+            "zh": "由於"
+          },
+          {
+            "label": "B",
+            "text": "In a search for",
+            "zh": "為了尋找"
+          },
+          {
+            "label": "C",
+            "text": "With a view to",
+            "zh": "為了（後接 V-ing）"
+          },
+          {
+            "label": "D",
+            "text": "To the extent of",
+            "zh": "達到……的程度"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "科學家已知風與雨水會傳播病菌，研究人員進一步觀察葉片水滴是「為了尋找」其他可能的傳播途徑，且後方直接接名詞片語，故選 In a search for。"
+      },
+      {
+        "question_no": 23,
+        "options": [
+          {
+            "label": "A",
+            "text": "shoot out",
+            "zh": "噴出；射出"
+          },
+          {
+            "label": "B",
+            "text": "hold on",
+            "zh": "堅持；等一下"
+          },
+          {
+            "label": "C",
+            "text": "come across",
+            "zh": "偶遇"
+          },
+          {
+            "label": "D",
+            "text": "give up",
+            "zh": "放棄"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "植物「打噴嚏」並「噴出」帶有病菌的小水滴，使疾病傳給鄰近植物，故選 shoot out。"
+      },
+      {
+        "question_no": 24,
+        "options": [
+          {
+            "label": "A",
+            "text": "jump",
+            "zh": "跳躍（原形）"
+          },
+          {
+            "label": "B",
+            "text": "to jump",
+            "zh": "跳躍（不定詞）"
+          },
+          {
+            "label": "C",
+            "text": "jumping",
+            "zh": "跳躍（動名詞／現在分詞）"
+          },
+          {
+            "label": "D",
+            "text": "jumped",
+            "zh": "跳躍（過去式／過去分詞）"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "allow + 受詞 + to V 為固定句型，意為「允許／使某人或某物做某事」，故選不定詞 to jump。"
+      },
+      {
+        "question_no": 25,
+        "options": [
+          {
+            "label": "A",
+            "text": "curious",
+            "zh": "好奇的"
+          },
+          {
+            "label": "B",
+            "text": "relative",
+            "zh": "相對的"
+          },
+          {
+            "label": "C",
+            "text": "unique",
+            "zh": "獨特的；特有的"
+          },
+          {
+            "label": "D",
+            "text": "primitive",
+            "zh": "原始的"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "be unique to 為固定搭配，意為「為……所獨有的」，呼應前句「並非所有植物都會打噴嚏」，故選 unique。"
+      }
+    ]
+  },
+  {
+    "id": "cloze_109_26_30",
+    "exam_year": 109,
+    "section": "綜合測驗",
+    "start_q": 26,
+    "end_q": 30,
+    "title_zh": "藍色星期一的行銷迷思",
+    "passage_en": "The idea of Blue Monday dates back to a 2005 campaign by Sky Travel. The travel company wanted to {{26}} people to take January vacations, so they reached out to a psychologist. The scholar then developed an equation to find the most depressing day of the year, and it turned out to be the third Monday in January. Since then, other companies have jumped on the bandwagon to promote everything from soft drinks to new clothes as a {{27}} . A group in the UK even started a website devoted to \" beating Blue Monday.\" Many scientists, however, say there is no evidence that Blue Monday causes any more sadness than other specific days of the year. {{28}} , the idea of Blue Monday persists. According to psychologist Dean Burnett, people feel down in January {{29}} post-holiday discontent, and the Blue Monday claim makes it seem like there are scientific reasons for this. Also, the idea {{30}} a very complex issue regarding depression into something simple and easily understandable, and that tends to appeal to a lot of people.",
+    "translation_zh": "「藍色星期一」的概念可追溯至二〇〇五年天空旅遊（Sky Travel）的一項行銷活動。該旅遊公司想鼓勵民眾在一月去度假，因此找來了一位心理學家。這位學者隨後推導出一個公式來找出一年中最令人憂鬱的日子，結果是一月的第三個星期一。自此之後，其他公司紛紛跟風，將從汽水到新衣服等各種商品宣傳為對抗憂鬱的解方。英國甚至有個團體成立了專門「擊敗藍色星期一」的網站。然而，許多科學家表示，沒有證據顯示藍色星期一會比一年中的其他特定日子帶來更多悲傷。儘管如此，藍色星期一的說法依然存在。根據心理學家迪恩・伯內特的說法，人們在一月感到低落是由於假期過後的失落感，而藍色星期一的說法讓這件事看起來彷彿有科學根據。此外，這個概念將關於憂鬱症的非常複雜議題簡化為容易理解的東西，而這往往能吸引許多人。",
+    "blanks": [
+      {
+        "question_no": 26,
+        "options": [
+          {
+            "label": "A",
+            "text": "increase",
+            "zh": "增加"
+          },
+          {
+            "label": "B",
+            "text": "require",
+            "zh": "要求"
+          },
+          {
+            "label": "C",
+            "text": "command",
+            "zh": "命令"
+          },
+          {
+            "label": "D",
+            "text": "encourage",
+            "zh": "鼓勵"
+          }
+        ],
+        "answer_label": "D",
+        "explanation_zh": "encourage sb. to V 為固定搭配，意為「鼓勵某人做某事」，旅遊公司想「鼓勵」民眾在一月度假，故選 encourage。"
+      },
+      {
+        "question_no": 27,
+        "options": [
+          {
+            "label": "A",
+            "text": "disguise",
+            "zh": "偽裝"
+          },
+          {
+            "label": "B",
+            "text": "merit",
+            "zh": "優點"
+          },
+          {
+            "label": "C",
+            "text": "remedy",
+            "zh": "療法；解方"
+          },
+          {
+            "label": "D",
+            "text": "ceremony",
+            "zh": "儀式"
+          }
+        ],
+        "answer_label": "C",
+        "explanation_zh": "企業跟風將各種商品包裝宣傳為對抗藍色星期一憂鬱情緒的「解方／良藥」，故選 remedy。"
+      },
+      {
+        "question_no": 28,
+        "options": [
+          {
+            "label": "A",
+            "text": "If so",
+            "zh": "如果這樣"
+          },
+          {
+            "label": "B",
+            "text": "And yet",
+            "zh": "然而；儘管如此"
+          },
+          {
+            "label": "C",
+            "text": "On that",
+            "zh": "在那一點上"
+          },
+          {
+            "label": "D",
+            "text": "With this",
+            "zh": "藉此"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "前句指出科學家認為沒有證據支持此說法，本句卻說該概念依然流傳，前後語意轉折，故選 And yet（儘管如此）。"
+      },
+      {
+        "question_no": 29,
+        "options": [
+          {
+            "label": "A",
+            "text": "as for",
+            "zh": "至於"
+          },
+          {
+            "label": "B",
+            "text": "owing to",
+            "zh": "由於；因為"
+          },
+          {
+            "label": "C",
+            "text": "in spite of",
+            "zh": "儘管"
+          },
+          {
+            "label": "D",
+            "text": "with respect to",
+            "zh": "關於"
+          }
+        ],
+        "answer_label": "B",
+        "explanation_zh": "假期後的不滿情緒是人們在一月感到沮喪的原因，前後為因果關係，故選介系詞片語 owing to（由於）。"
+      },
+      {
+        "question_no": 30,
+        "options": [
+          {
+            "label": "A",
+            "text": "breaks down",
+            "zh": "分解；簡化"
+          },
+          {
+            "label": "B",
+            "text": "mixes up",
+            "zh": "混淆"
+          },
+          {
+            "label": "C",
+            "text": "tears off",
+            "zh": "撕掉"
+          },
+          {
+            "label": "D",
+            "text": "results in",
+            "zh": "導致"
+          }
+        ],
+        "answer_label": "A",
+        "explanation_zh": "break down A into B 意為「將 A 分解／簡化成 B」，表示把複雜的憂鬱症議題簡化成容易理解的概念，故選 breaks down。"
+      }
+    ]
+  },
+  {
+    "id": "fill_109_31_40",
+    "exam_year": 109,
+    "section": "文意選填",
+    "start_q": 31,
+    "end_q": 40,
+    "title_zh": "酒窩的成因與遺傳",
+    "passage_en": "Dimples are small folds or indentations on the cheeks of one's face. Generally, they appear on both cheeks; a single dimple on one cheek is a relatively {{31}} phenomenon. Some cultures are found to show preference for dimples on one's cheeks, as the feature is claimed to be a sign of {{32}} . Though often assoc iated with beauty , most dimples are actually a genetic {{33}} caused by shortened facial muscles. When a person smiles, the shorter-than-normal muscle pulls up the facial skin, which in turn creates a small indentation — or dimple — in the skin. Such dimples tend to occur in families, and are assumed to be an inherited feature . In fact, some researchers believe that the {{34}} of dimples from parents to children takes only one gene. If neither of the parents has dimple genes, their children will not {{35}} the trait. Not all dimples are formed by a genetic defect, though; some may appear due to the {{36}} of excessive fat on the face. Such dimples are not a permanent trait, for they vanish when the excessive fat goes away. Many babies, for example, have dimples on their {{37}} cheeks. As they grow older and lose their baby fat, the dimples may {{38}} with time. For those people who were born without {{39}} dimples, various methods can be applied to successfully create them. These methods {{40}} from a simple step like makeup to a drastic one like surgery. It all depends on whether you think it is worth the effort.",
+    "translation_zh": "酒窩是臉頰上的小褶痕或凹陷。一般而言，酒窩會出現在兩邊臉頰上；單邊臉頰的酒窩是相對罕見的現象。研究發現某些文化偏愛臉頰上的酒窩，因為這項特徵被視為吸引力的象徵。雖然常與美麗聯想在一起，但大多數酒窩其實是由較短的臉部肌肉所造成的基因缺陷。當人微笑時，比正常還要短的肌肉會拉提臉部皮膚，進而在皮膚上形成一個小凹陷——也就是酒窩。這類酒窩傾向於在家族中出現，並被認為是一種遺傳特徵。事實上，部分研究人員認為，酒窩從父母遺傳給子女只需要一個基因。如果父母雙方都沒有酒窩基因，他們的孩子就不會展現出這項特徵。不過，並非所有酒窩都是由基因缺陷形成的；有些可能是因為臉部存在過多脂肪而出現。這類酒窩並非永久性的特徵，因為當過多的脂肪消失時，它們也會隨之不見。例如，許多嬰兒圓嘟嘟的臉頰上都有酒窩。隨著他們長大並褪去嬰兒肥，這些酒窩可能會隨時間淡去。對於那些天生沒有自然酒窩的人來說，可以運用各種方法成功製造出酒窩。這些方法的範圍從化妝這類簡單步驟到手術這類激烈手段都有。一切全看你是否認為這值得費一番工夫。",
+    "word_bank": [
+      {
+        "label": "A",
+        "text": "flaw",
+        "zh": "n. 缺陷；瑕疵"
+      },
+      {
+        "label": "B",
+        "text": "exhibit",
+        "zh": "v. 展現；表現出"
+      },
+      {
+        "label": "C",
+        "text": "chubby",
+        "zh": "adj. 圓嘟嘟的；豐滿的"
+      },
+      {
+        "label": "D",
+        "text": "attractiveness",
+        "zh": "n. 吸引力"
+      },
+      {
+        "label": "E",
+        "text": "fade",
+        "zh": "v. 淡去；逐漸消失"
+      },
+      {
+        "label": "F",
+        "text": "rare",
+        "zh": "adj. 罕見的"
+      },
+      {
+        "label": "G",
+        "text": "range",
+        "zh": "v. （範圍）從……到……"
+      },
+      {
+        "label": "H",
+        "text": "transfer",
+        "zh": "n. 轉移；傳遞"
+      },
+      {
+        "label": "I",
+        "text": "natural",
+        "zh": "adj. 自然的；天生的"
+      },
+      {
+        "label": "J",
+        "text": "presence",
+        "zh": "n. 存在"
+      }
+    ],
+    "blanks": [
+      {
+        "question_no": 31,
+        "answer_label": "F",
+        "explanation_zh": "副詞 relatively 修飾形容詞，與前句一般出現在兩邊臉頰對比，單邊酒窩是相對「罕見的」現象，故選 rare。"
+      },
+      {
+        "question_no": 32,
+        "answer_label": "D",
+        "explanation_zh": "介系詞 of 後接名詞，搭配前句某些文化偏愛酒窩，因其被視為「吸引力」的象徵，故選 attractiveness。"
+      },
+      {
+        "question_no": 33,
+        "answer_label": "A",
+        "explanation_zh": "不定冠詞 a 與形容詞 genetic 後接單數可數名詞，與前文美麗（beauty）形成轉折，且下段亦以 genetic defect 呼應，故選 flaw。"
+      },
+      {
+        "question_no": 34,
+        "answer_label": "H",
+        "explanation_zh": "定冠詞 the 後接名詞，the transfer of dimples from parents to children 指酒窩從父母「傳遞」給子女，故選 transfer。"
+      },
+      {
+        "question_no": 35,
+        "answer_label": "B",
+        "explanation_zh": "助動詞 will not 後接原形動詞，表示若父母皆無酒窩基因，子女便不會「展現出」這項特徵，故選 exhibit。"
+      },
+      {
+        "question_no": 36,
+        "answer_label": "J",
+        "explanation_zh": "定冠詞 the 後接名詞，due to the presence of excessive fat 意為「由於臉部存在過多脂肪」，故選 presence。"
+      },
+      {
+        "question_no": 37,
+        "answer_label": "C",
+        "explanation_zh": "名詞 cheeks 前需填入形容詞，形容嬰兒「圓嘟嘟的」臉頰，且與後文 baby fat 相呼應，故選 chubby。"
+      },
+      {
+        "question_no": 38,
+        "answer_label": "E",
+        "explanation_zh": "助動詞 may 後接原形動詞，fade with time 意為「隨時間淡去／消失」，呼應前句的 vanish，故選 fade。"
+      },
+      {
+        "question_no": 39,
+        "answer_label": "I",
+        "explanation_zh": "名詞 dimples 前需填入形容詞，born without natural dimples 指天生沒有「自然的」酒窩，故選 natural。"
+      },
+      {
+        "question_no": 40,
+        "answer_label": "G",
+        "explanation_zh": "range from A to B 為固定搭配，意為「範圍從 A 到 B 都有」，主詞為複數名詞 These methods，故選原形動詞 range。"
+      }
+    ]
+  }
+]
